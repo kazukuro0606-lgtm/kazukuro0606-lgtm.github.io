@@ -3,3 +3,7 @@ token.json
 credentials/
 *.env
 .DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/

@@ -1,195 +1,177 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google-site-verification" content="MlElCuj4qlvK0Rmh-LOx6n6DRgm9SaqMLWZOh7b-SS0" />
-  <title>Kuro ずんだもん吹奏楽解説｜公式ページ</title>
-  <meta name="description" content="Kuro（黒川）のnote記事をもとに、吹奏楽・トロンボーンの練習のコツや合奏の疑問をずんだもん・四国めたんの掛け合いで解説するYouTubeチャンネルの公式ページです。">
-  <style>
-    :root {
-      --bg: #f6f8fc;
-      --card: #ffffff;
-      --navy: #16223e;
-      --accent: #2a76d2;
-      --green: #2e9e48;
-      --text: #1f2a44;
-      --muted: #5a6782;
-      --border: #dde4f0;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
-    }
-    header {
-      background: linear-gradient(135deg, #16223e 0%, #263c66 100%);
-      color: #fff;
-      padding: 48px 20px 40px;
-      text-align: center;
-    }
-    header .badge {
-      display: inline-block;
-      background: var(--green);
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    header h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.6rem, 4vw, 2.3rem);
-      line-height: 1.3;
-    }
-    header p {
-      margin: 0 auto;
-      max-width: 680px;
-      color: #dbe4f6;
-      font-size: 1rem;
-    }
-    nav {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      text-align: center;
-    }
-    nav a {
-      color: var(--navy);
-      text-decoration: none;
-      font-weight: 600;
-      margin: 0 14px;
-      font-size: 0.95rem;
-    }
-    nav a:hover { color: var(--accent); text-decoration: underline; }
-    main {
-      max-width: 820px;
-      margin: 32px auto;
-      padding: 0 20px 48px;
-    }
-    section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 8px rgba(22, 34, 62, 0.04);
-    }
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.25rem;
-      color: var(--navy);
-      border-left: 4px solid var(--accent);
-      padding-left: 12px;
-    }
-    ul {
-      padding-left: 20px;
-      margin: 10px 0 0;
-    }
-    li { margin-bottom: 8px; }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 11px 20px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-    .btn-yt { background: #d93025; color: #fff; }
-    .btn-note { background: #249f80; color: #fff; }
-    .btn-sub { background: #eef3fb; color: var(--navy); border: 1px solid var(--border); }
-    .btn:hover { opacity: 0.9; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      padding: 24px 20px 40px;
-      border-top: 1px solid var(--border);
-    }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="MlElCuj4qlvK0Rmh-LOx6n6DRgm9SaqMLWZOh7b-SS0" />
+<title>黒川和輝 | Kazuki Kurokawa — Trombone</title>
+<meta name="description" content="洗足学園音楽大学トロンボーン専攻・黒川和輝のプロフィール。レッスン・部活指導、note、練習教材、解説動画の案内。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1a17; --paper:#f7f3ea; --brass:#b08a3e; --brass-soft:#e9dcbc;
+    --muted:#6b6456; --line:#ddd3bd; --card:#fffdf7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.9;font-size:16px}
+  a{color:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header.hero{padding:96px 0 72px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+    border:1px solid var(--brass-soft);box-shadow:0 0 0 40px rgba(176,138,62,.05),0 0 0 90px rgba(176,138,62,.035)}
+  .eyebrow{font-size:.78rem;letter-spacing:.32em;color:var(--brass);text-transform:uppercase;font-weight:700}
+  h1{font-family:"Shippori Mincho",serif;font-weight:700;font-size:clamp(2.4rem,7vw,3.6rem);line-height:1.25;margin:18px 0 6px}
+  .roman{font-family:"Shippori Mincho",serif;font-size:1.05rem;color:var(--muted);letter-spacing:.12em}
+  .lead{margin-top:28px;max-width:34em;font-size:1.02rem}
+  nav.jump{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px}
+  nav.jump a{font-size:.85rem;text-decoration:none;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+  nav.jump a:hover{border-color:var(--brass);color:var(--brass)}
+
+  /* sections */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:"Shippori Mincho",serif;font-size:1.55rem;font-weight:700;display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+  h2 small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.72rem;letter-spacing:.28em;color:var(--brass);font-weight:700}
+
+  /* timeline */
+  .timeline{list-style:none;border-left:2px solid var(--brass-soft);padding-left:24px}
+  .timeline li{position:relative;padding-bottom:18px}
+  .timeline li::before{content:"";position:absolute;left:-31px;top:.72em;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--brass)}
+  .timeline time{display:block;font-size:.8rem;color:var(--muted);letter-spacing:.08em}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px}
+  .card h3{font-size:1.02rem;margin-bottom:6px}
+  .card p{font-size:.92rem;color:var(--muted);line-height:1.8}
+  a.card{text-decoration:none;display:block;transition:transform .15s,border-color .15s}
+  a.card:hover{transform:translateY(-2px);border-color:var(--brass)}
+  .card .go{display:inline-block;margin-top:12px;font-size:.8rem;color:var(--brass);font-weight:700;letter-spacing:.08em}
+  .tag{display:inline-block;font-size:.7rem;letter-spacing:.14em;color:var(--brass);font-weight:700;margin-bottom:8px}
+
+  dl.facts{display:grid;grid-template-columns:8.5em 1fr;row-gap:10px;column-gap:16px}
+  dl.facts dt{color:var(--muted);font-size:.9rem}
+
+  footer{padding:40px 0 56px;font-size:.82rem;color:var(--muted)}
+  footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+  @media (max-width:560px){
+    header.hero{padding:72px 0 56px}
+    dl.facts{grid-template-columns:1fr;row-gap:2px}
+    dl.facts dd{margin-bottom:10px}
+  }
+</style>
 </head>
 <body>
-  <header>
-    <div class="badge">吹奏楽・トロンボーン解説</div>
-    <h1>Kuro ずんだもん解説動画</h1>
-    <p>トロンボーンの練習のコツと合奏の「なぜ？」を解説するnote記事を、ずんだもん・四国めたんの掛け合いで分かりやすく動画化しています。</p>
-  </header>
 
-  <nav>
-    <a href="./index.html">トップ</a>
-    <a href="./privacy.html">プライバシーポリシー</a>
-    <a href="https://www.youtube.com/@Kuro_0606" target="_blank" rel="noopener noreferrer">YouTubeチャンネル</a>
-    <a href="https://note.com/modern_toucan463" target="_blank" rel="noopener noreferrer">note記事一覧</a>
-  </nav>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Trombone · Teaching · Writing</p>
+    <h1>黒川 和輝</h1>
+    <p class="roman">Kazuki Kurokawa</p>
+    <p class="lead">洗足学園音楽大学でトロンボーンを専攻しています。演奏のかたわら、中高生へのレッスンや部活指導、練習法の記事・教材づくりを通して、「明日の練習で何をすればいいか」が分かる発信を続けています。</p>
+    <nav class="jump" aria-label="ページ内リンク">
+      <a href="#profile">プロフィール</a>
+      <a href="#career">経歴・資格</a>
+      <a href="#activities">活動</a>
+      <a href="#links">発信・教材</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
 
-  <main>
-    <section>
-      <h2>チャンネル紹介</h2>
-      <p>
-        本サイトは、音楽大学でトロンボーンを専攻し高校吹奏楽部で金管指導を行っている <strong>Kuro（黒川）</strong> が運営する YouTube チャンネル「ずんだもん解説動画」の公式案内ページです。
-      </p>
-      <p>
-        note で公開している練習法・合奏の解説記事をもとに、「よくある悩み → 研究や音響学で分かっていること → 明日の練習で試せること」の流れで、本編解説動画（横型）およびショート動画（縦型）を制作・発信しています。
-      </p>
-      <div class="links">
-        <a class="btn btn-yt" href="https://www.youtube.com/@Kuro_0606" target="_blank" rel="noopener noreferrer">YouTube（@Kuro_0606）を見る</a>
-        <a class="btn btn-note" href="https://note.com/modern_toucan463" target="_blank" rel="noopener noreferrer">note（元記事）を読む</a>
-        <a class="btn btn-sub" href="./privacy.html">プライバシーポリシーを見る</a>
+<main>
+  <section id="profile">
+    <div class="wrap">
+      <h2>プロフィール <small>PROFILE</small></h2>
+      <dl class="facts">
+        <dt>所属</dt><dd>洗足学園音楽大学 音楽学部 音楽学科<br>管楽器コース トロンボーン専攻</dd>
+        <dt>楽器</dt><dd>テナーバストロンボーン</dd>
+        <dt>出身</dt><dd>神奈川県</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="career">
+    <div class="wrap">
+      <h2>経歴・資格 <small>CAREER</small></h2>
+      <ul class="timeline">
+        <li><time>2017</time>第二級アマチュア無線技士 取得</li>
+        <li><time>2025.04</time>洗足学園音楽大学 音楽学部 音楽学科 入学</li>
+        <li><time>2026.04</time>かながわ地域クラブ活動指導者研修講座（神奈川県）修了</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="activities">
+    <div class="wrap">
+      <h2>活動 <small>ACTIVITIES</small></h2>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">TEACHING</span>
+          <h3>レッスン・部活指導</h3>
+          <p>中高生のトロンボーン奏者へのレッスンや、吹奏楽部の指導を行っています。</p>
+        </div>
+        <div class="card">
+          <span class="tag">ENSEMBLE</span>
+          <h3>洗足学園音楽大学トロンボーン研究会</h3>
+          <p>学内のトロンボーン奏者で集まり、アンサンブルの演奏活動をしています。</p>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section>
-      <h2>主な解説テーマ</h2>
-      <ul>
-        <li>コラール・合奏での音程やハーモニーの合わせ方</li>
-        <li>トロンボーン・金管楽器の基礎練習とコンディション管理</li>
-        <li>アンサンブル練習やパートリーダー運営の進め方</li>
-        <li>音楽教育・演奏科学の研究にもとづく練習法の工夫</li>
-      </ul>
-    </section>
+  <section id="links">
+    <div class="wrap">
+      <h2>発信・教材 <small>WORKS</small></h2>
+      <div class="grid">
+        <a class="card" href="https://note.com/modern_toucan463" target="_blank" rel="noopener">
+          <span class="tag">NOTE</span>
+          <h3>練習のヒントを書いた記事</h3>
+          <p>吹奏楽・アンサンブルの悩みについて、研究で分かっていることと明日の練習で試せることをまとめています。</p>
+          <span class="go">note を読む →</span>
+        </a>
+        <a class="card" href="https://kazumuse.booth.pm/" target="_blank" rel="noopener">
+          <span class="tag">BOOTH</span>
+          <h3>kazumuse｜トロンボーン練習教材</h3>
+          <p>今日の練習で何をすればいいか、すぐわかる。中高生とパートリーダー向けの、印刷して使える練習教材です。</p>
+          <span class="go">ショップを見る →</span>
+        </a>
+        <a class="card" href="https://www.youtube.com/@Kuro_0606" target="_blank" rel="noopener">
+          <span class="tag">YOUTUBE</span>
+          <h3>ずんだもん解説動画</h3>
+          <p>note の記事を、ずんだもんと四国めたんの掛け合いで分かりやすく解説した動画です。</p>
+          <span class="go">チャンネルを見る →</span>
+        </a>
+        <a class="card" href="https://x.com/KazuMuseTrb" target="_blank" rel="noopener">
+          <span class="tag">X</span>
+          <h3>@KazuMuseTrb</h3>
+          <p>教材の新作や更新のお知らせをしています。</p>
+          <span class="go">X を見る →</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-    <section>
-      <h2>動画アップロードツールについて</h2>
-      <p>
-        本ページは、運営者自身が管理する YouTube チャンネル（<code>@Kuro_0606</code>）へ自作の解説動画を予約アップロードするための個人用自動化ツールの公式サイトも兼ねています。YouTube Data API の利用方針およびデータの取り扱いについては、<a href="./privacy.html">プライバシーポリシー</a>をご確認ください。
-      </p>
-    </section>
+  <section id="contact">
+    <div class="wrap">
+      <h2>お問い合わせ <small>CONTACT</small></h2>
+      <p>レッスンのご相談などは、メールでお気軽にどうぞ。<br>
+      <a href="mailto:kazukuro0606@gmail.com">kazukuro0606@gmail.com</a></p>
+      <p style="margin-top:10px;font-size:.88rem;color:var(--muted)">教材についてのご質問は、BOOTH のメッセージ機能からも受け付けています。</p>
+    </div>
+  </section>
+</main>
 
-    <section>
-      <h2>使用素材・クレジット</h2>
-      <ul>
-        <li>音声：VOICEVOX:ずんだもん / VOICEVOX:四国めたん</li>
-        <li>立ち絵：坂本アヒル 様</li>
-        <li>BGM：甘茶の音楽工房</li>
-      </ul>
-    </section>
+<footer>
+  <div class="wrap row">
+    <span>© Kazuki Kurokawa</span>
+    <a href="privacy.html">プライバシーポリシー</a>
+  </div>
+</footer>
 
-    <section>
-      <h2>お問い合わせ</h2>
-      <p>
-        本チャンネルやページに関するお問い合わせは、以下のメールアドレスまでご連絡ください。<br>
-        メール：<a href="mailto:kazukuro0606@gmail.com">kazukuro0606@gmail.com</a>
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    <p>
-      <a href="./index.html">トップ</a> ｜ <a href="./privacy.html">プライバシーポリシー (Privacy Policy)</a>
-    </p>
-    <p>&copy; 2026 Kuro（黒川）</p>
-  </footer>
 </body>
 </html>
