@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kazukuro0606-lgtm.github.io/sitemap.xml
