@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>純正律＆スライドトレーナー｜kazumuse</title>
+  <meta name="description" content="トロンボーン・低音金管向けの完全オフライン純正律ハモり＆全音域（ペダルB♭〜ハイB♭）スライド補正トレーナー。" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --surface: #f1eee7;
+      --border: #ddd7cb;
+      --fg: #1d2127;
+      --muted: #5d646e;
+      --primary: #b5651d;
+      --primary-fg: #ffffff;
+      --success: #1f7a4c;
+      --warning: #b86b00;
+      --error: #c23b3b;
+      --chart-1: #2b6cb0;
+      --chart-2: #0f766e;
+      --chart-3: #7c5c2e;
+      --shadow: 0 1px 2px rgba(20, 22, 25, 0.05);
+      --modal-bg: rgba(15, 18, 22, 0.56);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #141619;
+      --card: #1d2025;
+      --surface: #171a1f;
+      --border: #2f353e;
+      --fg: #eef1f5;
+      --muted: #9aa3ae;
+      --primary: #e09644;
+      --primary-fg: #18120b;
+      --success: #3fb978;
+      --warning: #e5a03c;
+      --error: #ef6b6b;
+      --chart-1: #63a4ff;
+      --chart-2: #2dd4bf;
+      --chart-3: #d4a359;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --modal-bg: rgba(0, 0, 0, 0.7);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans CJK JP", "Meiryo", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .mono {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono CJK JP", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden { display: none !important; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 20px 24px 36px; gap: 16px; }
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .brand-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Controls & Buttons */
+    .select-ctrl {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .select-ctrl:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-surface { background: var(--surface); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-play {
+      padding: 9px 18px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+    .btn-sm { padding: 4px 8px; font-size: 12px; border-radius: 6px; }
+    .btn-icon { width: 28px; height: 28px; padding: 0; font-size: 15px; font-weight: 700; }
+
+    /* Segmented Groups */
+    .seg-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      gap: 2px;
+    }
+    .seg-group.in-card { background: var(--surface); border-radius: 8px; }
+    .seg-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--fg);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .seg-btn.pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .seg-btn.pill:hover { border-color: var(--primary); }
+    .seg-btn[aria-pressed="true"],
+    .key-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* Nav */
+    .mode-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Cards & Layout */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .subbox {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .divider-top {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .key-chord-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 900px) {
+      .key-chord-grid { grid-template-columns: 7fr 5fr; align-items: center; }
+      .chord-align-end { justify-content: flex-end; }
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 960px) {
+      .workspace-grid { grid-template-columns: 8fr 4fr; align-items: start; }
+    }
+
+    .hero-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .hero-strip { grid-template-columns: 5fr 7fr; align-items: center; }
+      .hero-left { border-right: 1px solid var(--border); padding-right: 12px; }
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    @media (min-width: 600px) {
+      .ladder-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    }
+
+    .ladder-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+    .ladder-btn:hover { border-color: var(--primary); }
+    .ladder-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .metrics-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      text-align: center;
+    }
+    .metric-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 4px;
+    }
+    .metric-label { font-size: 12px; color: var(--muted); }
+    .metric-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+
+    .voices-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .voices-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      .voices-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .voice-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .voice-card[data-selected="true"] {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .range-inspector {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .range-inspector { grid-template-columns: 5fr 7fr; align-items: center; }
+    }
+
+    /* Pills & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .dir-pill {
+      font-size: 14px;
+      font-weight: 800;
+      padding: 5px 12px;
+    }
+    .custom-badge {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--border);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: var(--primary);
+      border: 2px solid var(--card);
+      margin-top: -6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--border);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: var(--primary);
+      border: 2px solid var(--card);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    .scroll-x { width: 100%; overflow-x: auto; }
+    .svg-block { display: block; height: auto; }
+
+    /* Equalizer animation */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-wrap { display: inline-flex; align-items: flex-end; gap: 2px; margin-left: 4px; }
+    .eq-bar {
+      display: inline-block;
+      width: 2.5px;
+      height: 11px;
+      border-radius: 9999px;
+      background: var(--success);
+      transform-origin: bottom;
+      animation: eqPulse 0.85s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+
+    .staff-note-hit { cursor: pointer; }
+
+    /* Accordion */
+    details > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      user-select: none;
+    }
+    details > summary::-webkit-details-marker { display: none; }
+    details .chev { transition: transform 0.15s ease; color: var(--muted); }
+    details[open] .chev { transform: rotate(180deg); }
+    .details-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* Range note grid pills */
+    .rnote-btn {
+      padding: 5px 8px;
+      min-width: 54px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .rnote-btn:hover { border-color: var(--primary); }
+    .rnote-btn.warn-5 { border-color: var(--warning); }
+    .rnote-btn.warn-7 { border-color: var(--error); }
+    .rnote-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Guide Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: var(--modal-bg);
+    }
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .modal-head {
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .modal-body h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--primary);
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .guide-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .ref-table th, .ref-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .ref-table th { color: var(--muted); font-weight: 600; }
+    .ref-table td.num { text-align: right; }
+
+    .foot-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+  <link rel="stylesheet" href="../site-common.css" />
+  <style>.km-web-banner{max-width:960px;margin:12px auto 0;padding:8px 14px;background:#fdf5ea;border:1px solid #e6c9a2;border-radius:10px;font-size:12px;color:#6e4012;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;} .km-web-banner a{color:#9c5010;font-weight:800;}</style>
+</head>
+<body>
+  <nav class="km-nav">
+    <div class="km-nav-inner">
+      <a class="km-nav-brand" href="../tools/index.html"><span class="km-nav-dot"></span>kazumuse 練習ツール＆音響学</a>
+      <div class="km-nav-links">
+        <a href="../tools/index.html">ツール一覧</a>
+        <a href="../hamori/index.html">うなり消しゲーム</a>
+        <a href="../trainer/index.html" class="active">スライドトレーナー</a>
+        <a href="../about.html">運営者・お問合せ</a>
+      </div>
+    </div>
+  </nav>
+<div style="padding:0 12px;"><div class="km-web-banner">
+  <span>🎺 <strong>Web無料公開版</strong>（ブラウザでそのまま練習OK）</span>
+  <span>広告なし・オフライン保存版は <a href="https://kazumuse.booth.pm/" target="_blank" rel="noopener">BOOTH「kazumuse」</a> へ</span>
+</div></div>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>純正律＆スライドトレーナー</h1>
+        <span class="brand-tag mono">kazumuse</span>
+      </div>
+      <div class="topbar-controls">
+        <select id="ref-pitch-select" aria-label="基準ピッチ" class="select-ctrl mono">
+          <option value="440">A=440</option>
+          <option value="441">A=441</option>
+          <option value="442" selected>A=442</option>
+        </select>
+        <select id="timbre-select" aria-label="音色" class="select-ctrl">
+          <option value="brass" selected>トロンボーン</option>
+          <option value="organ">オルガン</option>
+          <option value="sine">純音</option>
+        </select>
+        <button id="theme-toggle-btn" type="button" class="btn" title="ライト／ダーク切替" aria-label="ライト／ダーク切替">🌙</button>
+        <button id="open-guide-btn" type="button" class="btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2-2.5 4"/><circle cx="12" cy="17.2" r="0.8" fill="var(--primary)"/>
+          </svg>
+          <span>詳しい操作はこちら</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Tabs + Clef -->
+    <nav class="mode-nav" aria-label="モード切替">
+      <div class="seg-group" role="tablist">
+        <button id="tab-btn-chord" type="button" role="tab" aria-selected="true" aria-pressed="true" class="seg-btn">和音ハモり</button>
+        <button id="tab-btn-range" type="button" role="tab" aria-selected="false" aria-pressed="false" class="seg-btn">全音域マップ（B♭1–B♭4）</button>
+      </div>
+      <div class="seg-group" role="group" aria-label="音部記号">
+        <button id="clef-bass-btn" type="button" class="seg-btn" aria-pressed="true">ヘ音</button>
+        <button id="clef-tenor-btn" type="button" class="seg-btn" aria-pressed="false">テノール</button>
+      </div>
+    </nav>
+
+    <!-- ==================== TAB 1: CHORD HARMONY ==================== -->
+    <div id="tab-panel-chord" style="display:flex;flex-direction:column;gap:14px;">
+
+      <!-- Transport & Key/Chord Strip -->
+      <section class="panel" aria-label="再生と和音選択">
+        <div class="row-between">
+          <div class="row-wrap">
+            <button id="play-toggle-btn" type="button" class="btn btn-primary btn-play">
+              <svg id="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span id="play-btn-label">再生</span>
+            </button>
+            <div class="seg-group in-card" role="group" aria-label="音律">
+              <button id="mode-ji-btn" type="button" class="seg-btn" aria-pressed="true">純正律</button>
+              <button id="mode-et-btn" type="button" class="seg-btn" aria-pressed="false">平均律</button>
+            </div>
+          </div>
+
+          <div class="row-wrap" style="gap:12px;">
+            <label for="master-volume" class="row-wrap" style="font-size:12px;color:var(--muted);" title="音量">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              </svg>
+              <input id="master-volume" type="range" min="0" max="100" value="65" style="width:92px;" />
+              <span id="volume-readout" class="mono" style="color:var(--fg);width:32px;">65%</span>
+            </label>
+            <label class="row-wrap" style="font-size:12px;font-weight:600;cursor:pointer;user-select:none;">
+              <input id="partial-tendency-toggle" type="checkbox" checked style="accent-color:var(--primary);width:14px;height:14px;" />
+              <span>自然倍音反映</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="key-chord-grid divider-top">
+          <div id="key-selector" class="row-wrap" role="group" aria-label="調"></div>
+          <div id="chord-selector" class="row-wrap chord-align-end" role="group" aria-label="和音"></div>
+        </div>
+      </section>
+
+      <!-- Main Workspace -->
+      <div class="workspace-grid">
+        <!-- Left: Slide + Mini Staff + Harmonic Ladder + Ear Trainer -->
+        <section class="panel" aria-label="スライド補正ビジュアル">
+          <div class="row-between">
+            <div class="row-wrap">
+              <span id="direction-pill" class="badge dir-pill" style="color:var(--success);">◎ ±0mm</span>
+              <span id="selected-note-badge" class="badge mono">Tb1・D4(レ)</span>
+              <span id="playing-now-badge" class="badge" style="color:var(--muted);">待機</span>
+            </div>
+            <div class="row-wrap">
+              <button id="solo-preview-btn" type="button" class="btn btn-surface">♪ 単音</button>
+              <button id="practice-minus-one-btn" type="button" class="btn btn-surface">この音を抜く</button>
+            </div>
+          </div>
+
+          <!-- Mini Note Staff + Harmonic Ladder -->
+          <div class="subbox hero-strip">
+            <div class="hero-left">
+              <svg id="mini-note-staff-svg" viewBox="0 0 165 144" class="svg-block" style="width:128px;flex-shrink:0;" role="img" aria-label="現在音のミニ譜面"></svg>
+              <div style="display:flex;flex-direction:column;gap:5px;min-width:0;">
+                <div id="mini-note-title" class="mono" style="font-size:20px;font-weight:800;line-height:1.1;">D4 <span style="font-size:13px;font-weight:600;color:var(--muted);font-family:inherit;">レ</span></div>
+                <div><span id="mini-note-partial-tag" class="badge" style="background:var(--card);color:var(--primary);padding:2px 8px;">1Pos・第5倍音</span></div>
+                <div id="mini-note-role-sub" class="mono" style="font-size:12px;color:var(--muted);">長3度 -13.7¢</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:6px;min-width:0;">
+              <div class="row-between">
+                <span id="harmonic-ladder-title" style="font-size:12px;font-weight:700;">1Pos（B♭系列）</span>
+                <span style="font-size:12px;color:var(--muted);">タップで試聴</span>
+              </div>
+              <div id="harmonic-ladder" class="ladder-grid"></div>
+            </div>
+          </div>
+
+          <!-- Slide SVG -->
+          <div class="scroll-x">
+            <svg id="slide-svg" viewBox="0 0 700 184" class="svg-block" style="width:100%;min-width:520px;" role="img" aria-label="トロンボーンスライド補正図"></svg>
+          </div>
+
+          <!-- 4 Compact Metrics -->
+          <div class="metrics-4">
+            <div class="metric-cell">
+              <div class="metric-label">目標</div>
+              <div id="metric-ji-cents" class="metric-val mono">-13.7¢</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">自然倍音</div>
+              <div id="metric-partial" class="metric-val mono">-13.7¢</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">補正</div>
+              <div id="metric-slide-mm" class="metric-val mono">±0mm</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">周波数</div>
+              <div id="metric-freq" class="metric-val mono">292.6Hz</div>
+            </div>
+          </div>
+
+          <!-- Ear Trainer -->
+          <div class="subbox" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row-between">
+              <div class="row-wrap" style="gap:8px;">
+                <span style="font-size:12px;font-weight:700;">微調整</span>
+                <span id="ear-status-badge" class="mono" style="font-size:12px;font-weight:700;">◎ 純正律</span>
+                <span id="beat-rate-readout" class="mono" style="font-size:12px;color:var(--muted);">うなり 0.0Hz</span>
+              </div>
+              <div class="row-wrap">
+                <button id="ear-randomize-btn" type="button" class="btn btn-sm">ずらす</button>
+                <button id="ear-snap-ji-btn" type="button" class="btn btn-sm">純正律</button>
+                <button id="ear-snap-et-btn" type="button" class="btn btn-sm">0¢</button>
+              </div>
+            </div>
+
+            <div class="scroll-x">
+              <svg id="cent-meter-svg" viewBox="0 0 600 44" class="svg-block" style="width:100%;min-width:300px;" role="img" aria-label="セント偏差ゲージ"></svg>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="mono" style="font-size:12px;color:var(--muted);flex-shrink:0;">-45¢</span>
+              <input id="fine-detune-slider" type="range" min="-45" max="45" step="0.5" value="-13.7" style="width:100%;" aria-label="セント微調整" />
+              <span class="mono" style="font-size:12px;color:var(--muted);flex-shrink:0;">+45¢</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Sidebar: Clickable Chord Staff + Collapsible Note -->
+        <aside style="display:flex;flex-direction:column;gap:14px;min-width:0;">
+          <section class="panel" aria-label="和音譜面">
+            <div class="row-between">
+              <span style="font-size:12px;font-weight:700;">ボイシング譜面</span>
+              <span style="font-size:12px;color:var(--muted);">音符タップで切替</span>
+            </div>
+            <div class="scroll-x">
+              <svg id="staff-svg" viewBox="0 0 280 176" class="svg-block" style="width:100%;" role="img" aria-label="和音の楽譜"></svg>
+            </div>
+          </section>
+
+          <details class="panel">
+            <summary>
+              <span>この音の音響メモを見る</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="details-body">
+              <p id="acoustic-note-text" style="margin:0 0 8px;color:var(--fg);"></p>
+              <p id="position-caveat-text" style="margin:0;"></p>
+            </div>
+          </details>
+        </aside>
+      </div>
+
+      <!-- 4-Voice Free Pitch Editor -->
+      <section class="panel" aria-label="パート別ボイシング">
+        <div class="row-between">
+          <div class="row-wrap">
+            <span style="font-size:12px;font-weight:700;">パート別（音程変更・ミュート）</span>
+            <span id="custom-voicing-badge" class="badge custom-badge hidden" style="padding:2px 8px;">カスタム配置</span>
+          </div>
+          <div class="row-wrap">
+            <button id="reset-voicing-btn" type="button" class="btn btn-surface btn-sm">↺ 初期配置</button>
+            <button id="unmute-all-btn" type="button" class="btn btn-surface btn-sm">全ON</button>
+          </div>
+        </div>
+        <div id="voice-cards-grid" class="voices-grid"></div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: FULL RANGE (PEDAL Bb1 - HIGH Bb4) ==================== -->
+    <div id="tab-panel-range" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <section class="panel" aria-label="全音域・自然倍音マップ">
+        <div class="row-between">
+          <div id="range-filter-bar" class="row-wrap" role="group" aria-label="音域フィルタ">
+            <button type="button" data-range-filter="all" class="seg-btn pill" aria-pressed="true">全37音</button>
+            <button type="button" data-range-filter="pedal_f" class="seg-btn pill" aria-pressed="false">ペダル・F管</button>
+            <button type="button" data-range-filter="low_mid" class="seg-btn pill" aria-pressed="false">第2–4倍音</button>
+            <button type="button" data-range-filter="high" class="seg-btn pill" aria-pressed="false">第5–8倍音</button>
+          </div>
+          <label class="row-wrap" style="font-size:12px;font-weight:600;cursor:pointer;user-select:none;">
+            <input id="range-autoplay-toggle" type="checkbox" checked style="accent-color:var(--primary);width:14px;height:14px;" />
+            <span>♪ 自動再生</span>
+          </label>
+        </div>
+
+        <div class="scroll-x">
+          <svg id="range-chart-svg" viewBox="0 0 920 206" class="svg-block" style="width:100%;min-width:720px;" role="img" aria-label="ペダルB♭1からハイB♭4までの自然倍音グラフ"></svg>
+        </div>
+
+        <div id="range-note-grid" class="row-wrap" style="gap:5px;"></div>
+      </section>
+
+      <section class="panel" aria-label="選択中の音の詳細">
+        <div class="range-inspector">
+          <div class="subbox" style="display:flex;align-items:center;gap:14px;min-width:0;">
+            <svg id="range-staff-svg" viewBox="0 0 165 144" class="svg-block" style="width:136px;flex-shrink:0;" role="img" aria-label="選択音の五線譜"></svg>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0;flex:1;">
+              <div style="display:flex;align-items:baseline;gap:6px;">
+                <span id="range-note-title" class="mono" style="font-size:22px;font-weight:800;">D4</span>
+                <span id="range-note-solfege" style="font-size:14px;font-weight:600;color:var(--muted);">レ</span>
+              </div>
+              <div class="row-wrap">
+                <span id="range-register-badge" class="badge" style="background:var(--card);color:var(--primary);padding:2px 8px;">第5倍音</span>
+                <span id="range-pos-badge" class="badge mono" style="background:var(--card);padding:2px 8px;">1Pos</span>
+              </div>
+              <div id="range-tendency-line" class="mono" style="font-size:12px;color:var(--muted);">自然倍音 -13.7¢</div>
+              <div class="row-wrap">
+                <button id="range-play-natural-btn" type="button" class="btn btn-primary">♪ 自然倍音</button>
+                <button id="range-play-et-btn" type="button" class="btn">♪ 平均律 (0¢)</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
+            <div class="row-between">
+              <span id="range-direction-pill" class="badge dir-pill" style="color:var(--error);">⚠ 1Pos上限</span>
+              <div id="range-role-selector" class="row-wrap" role="group" aria-label="狙う音程">
+                <button type="button" data-role-cents="0" class="seg-btn pill" aria-pressed="true">0¢</button>
+                <button type="button" data-role-cents="-13.686" class="seg-btn pill" aria-pressed="false">長3</button>
+                <button type="button" data-role-cents="15.641" class="seg-btn pill" aria-pressed="false">短3</button>
+                <button type="button" data-role-cents="-31.174" class="seg-btn pill" aria-pressed="false">自然7</button>
+              </div>
+            </div>
+
+            <div class="scroll-x">
+              <svg id="range-slide-svg" viewBox="0 0 700 184" class="svg-block" style="width:100%;min-width:500px;" role="img" aria-label="選択音のスライド図"></svg>
+            </div>
+
+            <details class="subbox">
+              <summary>
+                <span>この音の実戦アドバイスを見る</span>
+                <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </summary>
+              <div class="details-body" id="range-advice-text"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot-note">
+      <span>完全オフライン動作｜数値はB♭テナーバス標準管長（約2.74m）に基づく目安です</span>
+      <span class="mono">kazumuse / 黒川和輝</span>
+    </footer>
+  </div>
+
+  <!-- Detailed Guide Modal -->
+  <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="guide-modal-title" style="margin:0;font-size:16px;font-weight:800;">詳しい操作ガイド＆音程のしくみ</h2>
+        <button id="close-guide-btn" type="button" class="btn btn-surface">閉じる (Esc)</button>
+      </div>
+      <div class="modal-body">
+        <section>
+          <h3>1. 基本の使い方（3ステップ）</h3>
+          <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
+            <li><strong>調と和音を選び「再生」</strong>（スペースキーでも再生／停止できます）。鳴らしたまま <strong>純正律 ↔ 平均律</strong> を切り替えると、第3音・第7音の「うなり」がスッと消える瞬間を聴き比べられます。</li>
+            <li><strong>自分のパートを「この音を抜く」でミュート</strong>すると、残りのパートだけがドローンとして鳴り、そのまま1人ハモり練習ができます。パートカードの <strong>[−][音名][＋]</strong> で転回形や自作曲の和音も自由に組めます。</li>
+            <li><strong>微調整「ずらす」</strong>を押すとわざと音程がズレた状態で鳴ります。スライダーを動かし、うなりが消える緑のゾーンを耳で探してみてください。</li>
+          </ol>
+        </section>
+
+        <section class="divider-top">
+          <h3>2. 図形・色・マークの見方</h3>
+          <div class="guide-grid">
+            <div class="subbox">
+              <div style="font-weight:700;margin-bottom:4px;">スライド図の矢印と mm</div>
+              <div style="font-size:12px;color:var(--muted);">白丸＝標準ポジション、色丸＝目標位置。<strong>→ 外へ（＋mm）</strong>は音を低く、<strong>← 内へ（−mm）</strong>は音を高くします。</div>
+            </div>
+            <div class="subbox">
+              <div style="font-weight:700;margin-bottom:4px;">倍音列・音符タップ</div>
+              <div style="font-size:12px;color:var(--muted);">倍音列のタイルを押すとリップスラー各音を単音試聴できます。右側のボイシング譜面も音符クリックでパート切替できます。</div>
+            </div>
+            <div class="subbox">
+              <div style="font-weight:700;margin-bottom:4px;">全音域マップの色分け</div>
+              <div style="font-size:12px;color:var(--muted);"><strong>黄（第5倍音 -14¢）</strong>・<strong>赤（第7倍音 -31¢）</strong>は楽器の自然倍音が低くなりやすい音域です。青緑は F管トリガー音域です。</div>
+            </div>
+            <div class="subbox">
+              <div style="font-weight:700;margin-bottom:4px;">F管音域（E♭2〜B1）の目盛り</div>
+              <div style="font-size:12px;color:var(--muted);">F管はB♭管より約1.33倍長いため、1半音ごとのスライド幅も広くなります。スライド図の下にF管用の F1〜F6 目盛りを重ねて表示します。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="divider-top">
+          <h3>3. 純正律＆トロンボーン自然倍音の目安表</h3>
+          <table class="ref-table">
+            <thead>
+              <tr><th>項目</th><th style="text-align:right;">平均律との差</th><th>スライドの感覚</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>長3度（5:4）</td><td class="num mono">-13.7¢</td><td>やや外へ（約 +1.1〜1.4cm）</td></tr>
+              <tr><td>短3度（6:5）</td><td class="num mono">+15.6¢</td><td>やや内へ（約 -1.3〜1.6cm）</td></tr>
+              <tr><td>完全5度（3:2）</td><td class="num mono">+2.0¢</td><td>ごくわずかに内・息で調整</td></tr>
+              <tr><td>自然短7度（7:4）</td><td class="num mono">-31.2¢</td><td>しっかり外へ（約 +2.5〜3.0cm）</td></tr>
+              <tr><td>第5倍音（B3–D4）</td><td class="num mono">自然 -13.7¢</td><td>もともと低め（長3度と相性◎）</td></tr>
+              <tr><td>第7倍音（G♭4–G4）</td><td class="num mono">自然 -31.2¢</td><td>かなり低め（短めPos／替Pos）</td></tr>
+            </tbody>
+          </table>
+          <p style="margin:8px 0 0;font-size:12px;color:var(--muted);">
+            ※ 実際の音程は楽器の個体差・マウスピース・室温・奏法で変わります。数値は出発点の目安として、最後は必ず「耳でうなりが消える点」を探してください。
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 0. Theme Initialization (Light/Dark + System Preference)
+      // ============================================================
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let currentTheme = prefersDark ? 'dark' : 'light';
+      function applyTheme(theme) {
+        currentTheme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        const btn = document.getElementById('theme-toggle-btn');
+        if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      }
+      applyTheme(currentTheme);
+
+      // ============================================================
+      // 1. Music Theory & Trombone Acoustics Data
+      // ============================================================
+      const KEYS = [
+        { id: 'Bb', label: 'B♭', pc: 10, rootMidi: 46, preferFlat: true },
+        { id: 'Eb', label: 'E♭', pc: 3,  rootMidi: 51, preferFlat: true },
+        { id: 'F',  label: 'F',  pc: 5,  rootMidi: 41, preferFlat: true },
+        { id: 'Ab', label: 'A♭', pc: 8,  rootMidi: 44, preferFlat: true },
+        { id: 'C',  label: 'C',  pc: 0,  rootMidi: 48, preferFlat: false },
+        { id: 'Db', label: 'D♭', pc: 1,  rootMidi: 49, preferFlat: true },
+        { id: 'G',  label: 'G',  pc: 7,  rootMidi: 43, preferFlat: false },
+        { id: 'D',  label: 'D',  pc: 2,  rootMidi: 50, preferFlat: false },
+        { id: 'A',  label: 'A',  pc: 9,  rootMidi: 45, preferFlat: false },
+        { id: 'E',  label: 'E',  pc: 4,  rootMidi: 40, preferFlat: false },
+        { id: 'B',  label: 'B',  pc: 11, rootMidi: 47, preferFlat: false },
+        { id: 'Gb', label: 'G♭', pc: 6,  rootMidi: 42, preferFlat: true }
+      ];
+
+      function jiOffsetCents(num, den, semitones) {
+        return 1200 * Math.log2(num / den) - semitones * 100;
+      }
+
+      const CHORDS = [
+        {
+          id: 'major', shortName: '長三和音',
+          voices: [
+            { semitones: 0, partName: 'Tb4' }, { semitones: 7, partName: 'Tb3' },
+            { semitones: 12, partName: 'Tb2' }, { semitones: 16, partName: 'Tb1' }
+          ],
+          defaultSelectIndex: 3
+        },
+        {
+          id: 'minor', shortName: '短三和音',
+          voices: [
+            { semitones: 0, partName: 'Tb4' }, { semitones: 7, partName: 'Tb3' },
+            { semitones: 12, partName: 'Tb2' }, { semitones: 15, partName: 'Tb1' }
+          ],
+          defaultSelectIndex: 3
+        },
+        {
+          id: 'dom7', shortName: '属七(7)',
+          voices: [
+            { semitones: 0, partName: 'Tb4' }, { semitones: 7, partName: 'Tb3' },
+            { semitones: 10, partName: 'Tb2' }, { semitones: 16, partName: 'Tb1' }
+          ],
+          defaultSelectIndex: 2
+        },
+        {
+          id: 'maj7', shortName: 'Maj7',
+          voices: [
+            { semitones: 0, partName: 'Tb4' }, { semitones: 7, partName: 'Tb3' },
+            { semitones: 11, partName: 'Tb2' }, { semitones: 16, partName: 'Tb1' }
+          ],
+          defaultSelectIndex: 2
+        },
+        {
+          id: 'open5', shortName: '5度基礎',
+          voices: [
+            { semitones: 0, partName: 'Tb4' }, { semitones: 7, partName: 'Tb3' },
+            { semitones: 12, partName: 'Tb2' }, { semitones: 19, partName: 'Tb1' }
+          ],
+          defaultSelectIndex: 1
+        }
+      ];
+
+      const FLAT_NAMES    = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+      const SHARP_NAMES   = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+      const SOLFEGE_FLAT  = ['ド', 'レ♭', 'レ', 'ミ♭', 'ミ', 'ファ', 'ソ♭', 'ソ', 'ラ♭', 'ラ', 'シ♭', 'シ'];
+      const SOLFEGE_SHARP = ['ド', 'ド♯', 'レ', 'レ♯', 'ミ', 'ファ', 'ファ♯', 'ソ', 'ソ♯', 'ラ', 'ラ♯', 'シ'];
+      const DIATONIC_INDEX_FLAT  = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
+      const DIATONIC_INDEX_SHARP = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6];
+      const ACCIDENTAL_FLAT  = ['', '♭', '', '♭', '', '', '♭', '', '♭', '', '♭', ''];
+      const ACCIDENTAL_SHARP = ['', '♯', '', '♯', '', '', '♯', '', '♯', '', '♯', ''];
+
+      function midiToName(midi, preferFlat) {
+        const pc = ((midi % 12) + 12) % 12;
+        const oct = Math.floor(midi / 12) - 1;
+        return (preferFlat ? FLAT_NAMES[pc] : SHARP_NAMES[pc]) + oct;
+      }
+
+      function midiToSolfege(midi, preferFlat) {
+        const pc = ((midi % 12) + 12) % 12;
+        return preferFlat ? SOLFEGE_FLAT[pc] : SOLFEGE_SHARP[pc];
+      }
+
+      const PARTIAL_TENDENCY = { 1: 0, 2: 0, 3: 2.0, 4: 0, 5: -13.7, 6: 2.0, 7: -31.2, 8: 0, 9: 3.9, 10: -13.7 };
+
+      const PARTIAL_SERIES = [
+        { partial: 1, semi: 0,  shortLabel: 'ペダル' },
+        { partial: 2, semi: 12, shortLabel: '第2' },
+        { partial: 3, semi: 19, shortLabel: '第3' },
+        { partial: 4, semi: 24, shortLabel: '第4' },
+        { partial: 5, semi: 28, shortLabel: '第5' },
+        { partial: 6, semi: 31, shortLabel: '第6' },
+        { partial: 7, semi: 34, shortLabel: '第7' },
+        { partial: 8, semi: 36, shortLabel: '第8' }
+      ];
+
+      const TROMBONE_MAP = {
+        34: { pos: 1, partial: 1, register: 'pedal', labelPos: '1Pos(ペダル)', hint: 'ペダルB♭（第1倍音）。上の倍音列の支えで鳴るため、口の形と息のスピードで音程が動きやすいのが特徴です。' },
+        35: { pos: 7, partial: 2, fValve: true, fPos: 7, beyondSlide: true, register: 'fvalve', labelPos: 'F管7+(限界)', hint: '単F管テナーバスではスライド長が不足するため、F抜管をE管付近まで抜くかバストロンボーン第2管が必要です。' },
+        36: { pos: 7, partial: 2, fValve: true, fPos: 6, register: 'fvalve', labelPos: 'F管6Pos', hint: 'F管はB♭管より約1.33倍長いため、F管6PosはB♭管の7Posいっぱい近くまで伸ばします。' },
+        37: { pos: 6, partial: 2, fValve: true, fPos: 5, register: 'fvalve', labelPos: 'F管5Pos', hint: 'F管使用。通常の5Posよりかなり外側（B♭管6Pos付近）に出すと音程が安定します。' },
+        38: { pos: 5, partial: 2, fValve: true, fPos: 4, register: 'fvalve', labelPos: 'F管4Pos', hint: 'F管使用。B♭管4Posの位置だと大きく上ずるため、5Pos寄りまで広めに伸ばします。' },
+        39: { pos: 4, partial: 2, fValve: true, fPos: 3, register: 'fvalve', labelPos: 'F管3Pos', hint: 'F管使用の入口。通常の3Posと4Posの中間あたりまで外へ伸ばします。' },
+        40: { pos: 7, partial: 2, register: 'low_mid', fTrigger: 'F2Pos(外)', hint: 'B♭管7Pos。F管2Posで吹くときは通常の2Posより約2.5cm外へ。' },
+        41: { pos: 6, partial: 2, register: 'low_mid', fTrigger: 'F1Pos', hint: 'B♭管6PosまたはF管1Pos。F抜管のチューニングで音程が変わります。' },
+        42: { pos: 5, partial: 2, register: 'low_mid', hint: '第2倍音（安定域）。管が長いため音程変化あたりのスライド移動幅が大きめです。' },
+        43: { pos: 4, partial: 2, register: 'low_mid', hint: '第2倍音（安定域）。和音の土台になりやすい音域です。' },
+        44: { pos: 3, partial: 2, register: 'low_mid', hint: '第2倍音（安定域）。' },
+        45: { pos: 2, partial: 2, register: 'low_mid', hint: '第2倍音（安定域）。' },
+        46: { pos: 1, partial: 2, register: 'low_mid', hint: 'B♭トロンボーンの基本となる低音B♭（第2倍音）。' },
+        47: { pos: 7, partial: 3, register: 'low_mid', fTrigger: 'F2Pos(外)', hint: '第3倍音（自然 +2.0¢ ごくわずかに高め）。' },
+        48: { pos: 6, partial: 3, register: 'low_mid', fTrigger: 'F1Pos', hint: '第3倍音（自然 +2.0¢）。実戦ではF管1Posが頻出します。' },
+        49: { pos: 5, partial: 3, register: 'low_mid', hint: '第3倍音（自然 +2.0¢ ごくわずかに高め）。' },
+        50: { pos: 4, partial: 3, register: 'low_mid', hint: '第3倍音（自然 +2.0¢ ごくわずかに高め）。' },
+        51: { pos: 3, partial: 3, register: 'low_mid', hint: '第3倍音（自然 +2.0¢）。吹奏楽で頻出するE♭3。' },
+        52: { pos: 2, partial: 3, register: 'low_mid', hint: '第3倍音（自然 +2.0¢ ごくわずかに高め）。' },
+        53: { pos: 1, partial: 3, register: 'low_mid', alt: '替6Pos(第4)', hint: '第3倍音（自然 +2.0¢）。B♭長三和音の完全5度（+2.0¢）と一致します。' },
+        54: { pos: 5, partial: 4, register: 'low_mid', hint: '第4倍音（自然 0¢）。安定したオクターブ系倍音です。' },
+        55: { pos: 4, partial: 4, register: 'low_mid', hint: '第4倍音（自然 0¢）。' },
+        56: { pos: 3, partial: 4, register: 'low_mid', hint: '第4倍音（自然 0¢）。' },
+        57: { pos: 2, partial: 4, register: 'low_mid', alt: '替6Pos(第5)', hint: '第4倍音（自然 0¢）。F長調の長3度では約11mm外へ伸ばすと綺麗にハモります。' },
+        58: { pos: 1, partial: 4, register: 'low_mid', alt: '替5Pos(第5)', hint: '第4倍音（自然 0¢）。吹奏楽のチューニング基準音（B♭3）。' },
+        59: { pos: 4, partial: 5, register: 'high', alt: '替7Pos(第6)', hint: '【第5倍音】自然倍音が約14¢低め。単音・根音では4Posより約12mm内側へ寄せます。' },
+        60: { pos: 3, partial: 5, register: 'high', alt: '替6Pos(第6)', hint: '【第5倍音】自然倍音が約14¢低め。単音は3Posより約11mm内側へ。A♭長調の長3度なら標準付近でハモります。' },
+        61: { pos: 2, partial: 5, register: 'high', alt: '替5Pos(第6)', hint: '【第5倍音】自然倍音が約14¢低め。単音は2Posより約10mm内側へ寄せます。' },
+        62: { pos: 1, partial: 5, register: 'high', alt: '替4Pos(第6)', hint: '【第5倍音】自然倍音が約14¢低めで1Pos上限。B♭長調の長3度は絶妙にハモりますが、単音やD根音では替4Posや息の支えで高めに保ちます。' },
+        63: { pos: 3, partial: 6, register: 'high', hint: '第6倍音（自然 +2.0¢ ごくわずかに高め）。高音域で当てやすい音です。' },
+        64: { pos: 2, partial: 6, register: 'high', alt: '替5Pos(第7)', hint: '第6倍音（自然 +2.0¢）。' },
+        65: { pos: 1, partial: 6, register: 'high', alt: '替4Pos(第7)', hint: '第6倍音（自然 +2.0¢）。' },
+        66: { pos: 3, partial: 7, register: 'high', alt: '替5Pos(第8)', hint: '【第7倍音】自然倍音が約31¢低め！3Posより大きく内側（約2.5〜3cm）へ入れるか替5Posを使います。' },
+        67: { pos: 2, partial: 7, register: 'high', alt: '替4Pos(第8)', hint: '【第7倍音】自然倍音が約31¢低め！短めの2Posで吹くのが鉄則（替4Pos＝第8倍音も定番）。' },
+        68: { pos: 3, partial: 8, register: 'high', alt: '替1Pos(第7/-31¢)', hint: '第8倍音（自然 0¢）。1Pos（第7倍音）は-31¢低いため通常3Pos。B♭7の自然7度なら1Posが活かせます。' },
+        69: { pos: 2, partial: 8, register: 'high', hint: '第8倍音（自然 0¢）。倍音間隔が狭いため息のスピードと耳の狙いが鍵になります。' },
+        70: { pos: 1, partial: 8, register: 'high', hint: 'ハイB♭（High B♭・第8倍音・自然 0¢）。' }
+      };
+
+      function getTromboneInfo(midi) {
+        const clamped = Math.max(34, Math.min(70, midi));
+        const base = TROMBONE_MAP[clamped] || { pos: 1, partial: 4, register: 'low_mid' };
+        return { ...base, naturalCents: PARTIAL_TENDENCY[base.partial] ?? 0 };
+      }
+
+      function calcSlideMm(pos, deltaCentsNeeded, isFValve = false, fPos = 1) {
+        const L1 = isFValve ? 3657 : 2740;
+        const p = isFValve ? fPos : pos;
+        const Lpos = L1 * Math.pow(2, (p - 1) / 12);
+        return (Lpos * (Math.pow(2, -deltaCentsNeeded / 1200) - 1)) / 2;
+      }
+
+      function posToSlideOffsetMm(posFloat) {
+        const L1 = 2740;
+        return (L1 * Math.pow(2, (posFloat - 1) / 12) - L1) / 2;
+      }
+
+      function fPosToSlideOffsetMm(fPosFloat) {
+        const LF1 = 3657;
+        return (LF1 * Math.pow(2, (fPosFloat - 1) / 12) - LF1) / 2;
+      }
+
+      const INTERVAL_JI = {
+        0:  { role: '根音/8度', shortRole: 'Root', num: 1,  den: 1,  ratioText: '1:1',   forceFlat: false },
+        1:  { role: '短2度',    shortRole: 'm2',   num: 16, den: 15, ratioText: '16:15', forceFlat: true  },
+        2:  { role: '長2/9度',  shortRole: 'M2',   num: 9,  den: 8,  ratioText: '9:8',   forceFlat: false },
+        3:  { role: '短3度',    shortRole: 'm3',   num: 6,  den: 5,  ratioText: '6:5',   forceFlat: true  },
+        4:  { role: '長3度',    shortRole: 'M3',   num: 5,  den: 4,  ratioText: '5:4',   forceFlat: false },
+        5:  { role: '完全4度',  shortRole: 'P4',   num: 4,  den: 3,  ratioText: '4:3',   forceFlat: false },
+        6:  { role: '増4/減5',  shortRole: 'TT',   num: 45, den: 32, ratioText: '45:32', forceFlat: false },
+        7:  { role: '完全5度',  shortRole: 'P5',   num: 3,  den: 2,  ratioText: '3:2',   forceFlat: false },
+        8:  { role: '短6度',    shortRole: 'm6',   num: 8,  den: 5,  ratioText: '8:5',   forceFlat: true  },
+        9:  { role: '長6度',    shortRole: 'M6',   num: 5,  den: 3,  ratioText: '5:3',   forceFlat: false },
+        10: { role: '自然7度',  shortRole: 'm7',   num: 7,  den: 4,  ratioText: '7:4',   forceFlat: true  },
+        11: { role: '長7度',    shortRole: 'M7',   num: 15, den: 8,  ratioText: '15:8',  forceFlat: false }
+      };
+
+      // ============================================================
+      // 2. State
+      // ============================================================
+      const state = {
+        activeTab: 'chord',
+        keyId: 'Bb',
+        chordId: 'major',
+        refA4: 442,
+        temperament: 'ji',
+        timbre: 'brass',
+        considerPartialTendency: true,
+        clef: 'bass',
+        volume: 0.65,
+        isPlaying: false,
+        selectedVoiceIdx: 3,
+        voiceMuted: [false, false, false, false],
+        voiceMidis: null,
+        manualDetuneCents: null,
+        rangeSelectedMidi: 62,
+        rangeFilter: 'all',
+        rangeRoleCents: 0,
+        rangeAutoPlay: true
+      };
+
+      function getCurrentKey() { return KEYS.find(k => k.id === state.keyId) || KEYS[0]; }
+      function getCurrentChord() { return CHORDS.find(c => c.id === state.chordId) || CHORDS[0]; }
+
+      function getPresetMidis() {
+        const key = getCurrentKey();
+        return getCurrentChord().voices.map(v => Math.max(34, Math.min(70, key.rootMidi + v.semitones)));
+      }
+
+      function ensureVoiceMidis() {
+        const preset = getPresetMidis();
+        if (!state.voiceMidis || state.voiceMidis.length !== preset.length) {
+          state.voiceMidis = preset.slice();
+        }
+        return state.voiceMidis;
+      }
+
+      function isCustomVoicing() {
+        const preset = getPresetMidis();
+        const cur = ensureVoiceMidis();
+        return preset.some((m, i) => cur[i] !== m);
+      }
+
+      function getComputedVoices() {
+        const key = getCurrentKey();
+        const chord = getCurrentChord();
+        const midis = ensureVoiceMidis();
+        return chord.voices.map((v, idx) => {
+          const midi = Math.max(34, Math.min(70, midis[idx]));
+          const semiFromRoot = ((midi - key.rootMidi) % 12 + 12) % 12;
+          const iv = INTERVAL_JI[semiFromRoot];
+          const useFlat = iv.forceFlat ? true : key.preferFlat;
+          const etFreq = state.refA4 * Math.pow(2, (midi - 69) / 12);
+          const jiCents = jiOffsetCents(iv.num, iv.den, semiFromRoot);
+          let activeCents = state.temperament === 'ji' ? jiCents : 0;
+          if (idx === state.selectedVoiceIdx && state.manualDetuneCents !== null) {
+            activeCents = state.manualDetuneCents;
+          }
+          const freq = etFreq * Math.pow(2, activeCents / 1200);
+          const tb = getTromboneInfo(midi);
+          const nominalPitchOffset = state.considerPartialTendency ? tb.naturalCents : 0;
+          const targetOffset = state.temperament === 'ji' ? jiCents : 0;
+          const requiredPitchShift = targetOffset - nominalPitchOffset;
+          const slideMm = calcSlideMm(tb.pos, requiredPitchShift, !!tb.fValve, tb.fPos || 1);
+          const blockedByPos1 = !tb.fValve && tb.pos === 1 && slideMm < -1.5;
+
+          return {
+            idx,
+            partName: v.partName,
+            role: (semiFromRoot === 0 && midi > key.rootMidi) ? '8度' : iv.role,
+            shortRole: (semiFromRoot === 0 && midi > key.rootMidi) ? 'Oct' : iv.shortRole,
+            num: iv.num, den: iv.den, ratioText: iv.ratioText,
+            semitones: semiFromRoot, midi, useFlat,
+            noteName: midiToName(midi, useFlat),
+            solfege: midiToSolfege(midi, useFlat),
+            etFreq, jiCents, activeCents, freq, tb,
+            requiredPitchShift, slideMm, blockedByPos1,
+            muted: !!state.voiceMuted[idx]
+          };
+        });
+      }
+
+      // ============================================================
+      // 3. Web Audio API Engine
+      // ============================================================
+      let audioCtx = null;
+      let masterGain = null;
+      let activeNodes = [];
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = state.volume * 0.32;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function stopAudio() {
+        if (!audioCtx || activeNodes.length === 0) return;
+        const now = audioCtx.currentTime;
+        activeNodes.forEach(n => {
+          try {
+            n.gain.gain.cancelScheduledValues(now);
+            n.gain.gain.setValueAtTime(n.gain.gain.value, now);
+            n.gain.gain.linearRampToValueAtTime(0.0001, now + 0.14);
+            n.osc1.stop(now + 0.16);
+            if (n.osc2) n.osc2.stop(now + 0.16);
+          } catch (e) {}
+        });
+        activeNodes = [];
+      }
+
+      function buildVoiceChain(freq, now) {
+        const gain = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        const osc1 = audioCtx.createOscillator();
+        let osc2 = null;
+
+        if (state.timbre === 'brass') {
+          osc1.type = 'sawtooth';
+          osc1.frequency.setValueAtTime(freq, now);
+          osc2 = audioCtx.createOscillator();
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(freq, now);
+          const g2 = audioCtx.createGain();
+          g2.gain.value = 0.55;
+          filter.frequency.setValueAtTime(Math.min(1800, freq * 4.2 + 240), now);
+          filter.Q.value = 1.1;
+          osc1.connect(filter);
+          osc2.connect(g2);
+          g2.connect(filter);
+        } else if (state.timbre === 'organ') {
+          osc1.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, now);
+          osc2 = audioCtx.createOscillator();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(freq * 2, now);
+          const g2 = audioCtx.createGain();
+          g2.gain.value = 0.28;
+          filter.frequency.setValueAtTime(3200, now);
+          osc1.connect(filter);
+          osc2.connect(g2);
+          g2.connect(filter);
+        } else {
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, now);
+          filter.frequency.setValueAtTime(4000, now);
+          osc1.connect(filter);
+        }
+
+        filter.connect(gain);
+        gain.connect(masterGain);
+        return { osc1, osc2, filter, gain };
+      }
+
+      function startAudio() {
+        ensureAudio();
+        stopAudio();
+        const voices = getComputedVoices();
+        const now = audioCtx.currentTime;
+        const perVoiceLevel = 1 / Math.sqrt(Math.max(1, voices.length));
+
+        activeNodes = voices.map(v => {
+          const chain = buildVoiceChain(v.freq, now);
+          const targetAmp = v.muted ? 0.0001 : perVoiceLevel;
+          chain.gain.gain.setValueAtTime(0.0001, now);
+          chain.gain.gain.linearRampToValueAtTime(targetAmp, now + 0.07);
+          chain.osc1.start(now);
+          if (chain.osc2) chain.osc2.start(now);
+          return { ...chain, perVoiceLevel };
+        });
+      }
+
+      function updateAudioSmooth() {
+        if (!state.isPlaying || !audioCtx) return;
+        const voices = getComputedVoices();
+        if (activeNodes.length !== voices.length) { startAudio(); return; }
+        const now = audioCtx.currentTime;
+        masterGain.gain.setTargetAtTime(state.volume * 0.32, now, 0.03);
+        voices.forEach((v, idx) => {
+          const n = activeNodes[idx];
+          if (!n) return;
+          n.osc1.frequency.setTargetAtTime(v.freq, now, 0.02);
+          if (n.osc2) n.osc2.frequency.setTargetAtTime(v.freq * (state.timbre === 'organ' ? 2 : 1), now, 0.02);
+          if (state.timbre === 'brass') n.filter.frequency.setTargetAtTime(Math.min(1800, v.freq * 4.2 + 240), now, 0.03);
+          n.gain.gain.setTargetAtTime(v.muted ? 0.0001 : n.perVoiceLevel, now, 0.03);
+        });
+      }
+
+      function playSinglePreview(freq, durationSec = 0.85) {
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        const chain = buildVoiceChain(freq, now);
+        chain.gain.gain.setValueAtTime(0.0001, now);
+        chain.gain.gain.linearRampToValueAtTime(0.75, now + 0.045);
+        chain.gain.gain.setValueAtTime(0.75, now + Math.max(0.1, durationSec - 0.16));
+        chain.gain.gain.linearRampToValueAtTime(0.0001, now + durationSec);
+        chain.osc1.start(now);
+        chain.osc1.stop(now + durationSec + 0.02);
+        if (chain.osc2) {
+          chain.osc2.start(now);
+          chain.osc2.stop(now + durationSec + 0.02);
+        }
+      }
+
+      // ============================================================
+      // 4. SVG Renderers
+      // ============================================================
+      function formatDirectionPill(el, deltaMm, blockedByPos1, beyondSlide) {
+        const mm = Math.round(deltaMm);
+        const absMm = Math.abs(mm);
+        if (beyondSlide) {
+          el.textContent = '⚠ 単F管の限界';
+          el.style.color = 'var(--error)';
+        } else if (blockedByPos1) {
+          el.textContent = '⚠ 1Pos上限（替Pos／息）';
+          el.style.color = 'var(--error)';
+        } else if (absMm <= 1) {
+          el.textContent = '◎ 標準位置 (±0mm)';
+          el.style.color = 'var(--success)';
+        } else if (mm > 0) {
+          el.textContent = `→ 外へ +${mm}mm`;
+          el.style.color = 'var(--primary)';
+        } else {
+          el.textContent = `← 内へ ${mm}mm`;
+          el.style.color = 'var(--primary)';
+        }
+      }
+
+      function drawSingleNoteStaff(svg, midi, useFlat, noteName, isLive) {
+        const lineSpacing = 8;
+        const topLineY = 62;
+        const bottomLineY = topLineY + 4 * lineSpacing;
+        const bottomLineDiatonic = state.clef === 'bass' ? 18 : 22;
+
+        let lines = '';
+        for (let i = 0; i < 5; i++) {
+          const y = topLineY + i * lineSpacing;
+          lines += `<line x1="12" y1="${y}" x2="153" y2="${y}" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.1" />`;
+        }
+
+        const clefHtml = state.clef === 'bass'
+          ? `<g stroke="var(--fg)" fill="none" stroke-linecap="round"><circle cx="22" cy="70" r="2.5" fill="var(--fg)" stroke="none" /><path d="M 22 70 C 22 62, 35 61, 35 71 C 35 80, 27 87, 20 91" stroke-width="2.4" /><circle cx="40" cy="66" r="1.5" fill="var(--fg)" stroke="none" /><circle cx="40" cy="74" r="1.5" fill="var(--fg)" stroke="none" /></g>`
+          : `<g stroke="var(--fg)" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="62" x2="19" y2="94" stroke-width="2.6" /><line x1="23.5" y1="62" x2="23.5" y2="94" stroke-width="1" /><path d="M 26 70 C 30 69, 33 66, 33 63.5 C 33 61, 30 60.5, 28 62" stroke-width="1.8" /><path d="M 26 70 C 30 71, 33 75, 33 80 C 33 85, 29 88, 27 86" stroke-width="1.8" /><circle cx="26" cy="70" r="1.7" fill="var(--fg)" stroke="none" /></g>`;
+
+        const pc = ((midi % 12) + 12) % 12;
+        const oct = Math.floor(midi / 12) - 1;
+        const stepInOct = useFlat ? DIATONIC_INDEX_FLAT[pc] : DIATONIC_INDEX_SHARP[pc];
+        const acc = useFlat ? ACCIDENTAL_FLAT[pc] : ACCIDENTAL_SHARP[pc];
+        const diatonic = oct * 7 + stepInOct;
+        const stepDiff = diatonic - bottomLineDiatonic;
+        const noteY = bottomLineY - stepDiff * (lineSpacing / 2);
+        const noteX = 100;
+
+        let ledgers = '';
+        if (stepDiff < 0) {
+          for (let s = -2; s >= stepDiff; s -= 2) {
+            const ly = bottomLineY - s * (lineSpacing / 2);
+            ledgers += `<line x1="${noteX - 12}" y1="${ly}" x2="${noteX + 12}" y2="${ly}" stroke="var(--muted)" stroke-width="1.15" />`;
+          }
+        }
+        if (stepDiff > 8) {
+          for (let s = 10; s <= stepDiff; s += 2) {
+            const ly = bottomLineY - s * (lineSpacing / 2);
+            ledgers += `<line x1="${noteX - 12}" y1="${ly}" x2="${noteX + 12}" y2="${ly}" stroke="var(--muted)" stroke-width="1.15" />`;
+          }
+        }
+
+        const stemDown = stepDiff >= 4;
+        const stemHtml = stemDown
+          ? `<line x1="${noteX - 5.4}" y1="${noteY + 1}" x2="${noteX - 5.4}" y2="${noteY + 24}" stroke="var(--primary)" stroke-width="1.7" stroke-linecap="round" />`
+          : `<line x1="${noteX + 5.4}" y1="${noteY - 1}" x2="${noteX + 5.4}" y2="${noteY - 24}" stroke="var(--primary)" stroke-width="1.7" stroke-linecap="round" />`;
+
+        svg.innerHTML = `
+          <rect x="1" y="1" width="163" height="142" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1" />
+          ${lines}
+          <line x1="12" y1="${topLineY}" x2="12" y2="${bottomLineY}" stroke="var(--fg)" stroke-width="1.2" />
+          <line x1="153" y1="${topLineY}" x2="153" y2="${bottomLineY}" stroke="var(--fg)" stroke-width="1.2" />
+          ${clefHtml}
+          ${ledgers}
+          ${acc ? `<text x="${noteX - 18}" y="${noteY + 4.5}" fill="var(--primary)" font-size="14" font-weight="700">${acc}</text>` : ''}
+          ${isLive ? `<circle cx="${noteX}" cy="${noteY}" r="11" fill="none" stroke="var(--success)" stroke-width="1.8" stroke-opacity="0.75" />` : ''}
+          ${stemHtml}
+          <ellipse cx="${noteX}" cy="${noteY}" rx="6" ry="4.2" transform="rotate(-18 ${noteX} ${noteY})" fill="var(--primary)" />
+          <text x="82.5" y="135" text-anchor="middle" fill="var(--muted)" font-size="12">${noteName}</text>
+        `;
+      }
+
+      function renderHarmonicLadder(voice) {
+        const container = document.getElementById('harmonic-ladder');
+        const pos = voice.tb.pos;
+        const fundMidi = 35 - pos;
+        const fundName = midiToName(fundMidi, true).replace(/[0-9]/g, '');
+        document.getElementById('harmonic-ladder-title').textContent = `${pos}Pos（${fundName}系列）`;
+
+        container.innerHTML = PARTIAL_SERIES.map(item => {
+          const midi = fundMidi + item.semi;
+          const isCurrent = !voice.tb.fValve && item.partial === voice.tb.partial;
+          const useFlat = isCurrent ? voice.useFlat : true;
+          const name = midiToName(midi, useFlat);
+          const nat = PARTIAL_TENDENCY[item.partial] ?? 0;
+          const natText = nat === 0 ? '±0' : `${nat > 0 ? '+' : ''}${Math.round(nat)}¢`;
+          const etFreq = state.refA4 * Math.pow(2, (midi - 69) / 12);
+          const natFreq = etFreq * Math.pow(2, (state.considerPartialTendency ? nat : 0) / 1200);
+
+          return `
+            <button type="button" data-ladder-freq="${natFreq.toFixed(2)}" class="ladder-btn ${isCurrent ? 'active' : ''}">
+              <span style="font-size:11px;opacity:0.8;">${item.shortLabel}</span>
+              <span class="mono" style="font-size:12px;font-weight:700;">${name}</span>
+              <span class="mono" style="font-size:11px;opacity:${isCurrent ? '0.9' : '0.7'};">${natText}</span>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-ladder-freq]').forEach(btn => {
+          btn.addEventListener('click', () => playSinglePreview(Number(btn.dataset.ladderFreq), 0.72));
+        });
+      }
+
+      function renderCentMeterSvg(voice) {
+        const svg = document.getElementById('cent-meter-svg');
+        const leftX = 36, rightX = 564;
+        function cToX(c) { return leftX + ((Math.max(-45, Math.min(45, c)) + 45) / 90) * (rightX - leftX); }
+        const x0 = cToX(0), xJi = cToX(voice.jiCents), xCur = cToX(voice.activeCents);
+        const zoneW = Math.abs(cToX(2) - cToX(-2));
+        const inZone = Math.abs(voice.activeCents - voice.jiCents) <= 1.5;
+
+        let ticks = '';
+        [-40, -30, -20, -10, 0, 10, 20, 30, 40].forEach(c => {
+          const x = cToX(c);
+          ticks += `<line x1="${x.toFixed(1)}" y1="16" x2="${x.toFixed(1)}" y2="${c === 0 ? 30 : 24}" stroke="${c === 0 ? 'var(--fg)' : 'var(--border)'}" stroke-width="${c === 0 ? 1.8 : 1}" />`;
+        });
+
+        svg.innerHTML = `
+          <rect x="${leftX}" y="19" width="${rightX - leftX}" height="8" rx="4" fill="var(--card)" stroke="var(--border)" stroke-width="1" />
+          ${ticks}
+          <rect x="${(xJi - zoneW / 2).toFixed(1)}" y="16" width="${zoneW.toFixed(1)}" height="14" rx="4" fill="var(--success)" fill-opacity="0.28" stroke="var(--success)" stroke-width="1.2" />
+          <text x="${xJi.toFixed(1)}" y="12" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">純正律 ${voice.jiCents >= 0 ? '+' : ''}${voice.jiCents.toFixed(1)}¢</text>
+          <text x="${x0.toFixed(1)}" y="41" text-anchor="middle" fill="var(--muted)" font-size="12">0¢</text>
+          <polygon points="${xCur.toFixed(1)},29 ${(xCur - 5).toFixed(1)},38 ${(xCur + 5).toFixed(1)},38" fill="${inZone ? 'var(--success)' : 'var(--primary)'}" />
+          <circle cx="${xCur.toFixed(1)}" cy="23" r="5" fill="${inZone ? 'var(--success)' : 'var(--primary)'}" stroke="var(--card)" stroke-width="1.5" />
+        `;
+      }
+
+      function drawSlideSvg(svg, opts) {
+        const { tb, noteName, solfege, deltaMm, blockedByPos1, isLive } = opts;
+        const W = 700, leftX = 76, rightX = 648;
+        const maxMm = posToSlideOffsetMm(7.5);
+        function mmToX(mm) { return leftX + (mm / maxMm) * (rightX - leftX); }
+
+        const nominalMm = tb.fValve ? fPosToSlideOffsetMm(tb.fPos) : posToSlideOffsetMm(tb.pos);
+        const clampedNomMm = Math.min(maxMm, nominalMm);
+        const targetMm = Math.max(0, Math.min(maxMm, nominalMm + deltaMm));
+        const nomX = mmToX(clampedNomMm);
+        const tgtX = mmToX(targetMm);
+
+        let ticksHtml = '';
+        for (let p = 1; p <= 7; p++) {
+          const x = mmToX(posToSlideOffsetMm(p));
+          const isCurrent = !tb.fValve && p === tb.pos;
+          ticksHtml += `
+            <line x1="${x.toFixed(1)}" y1="48" x2="${x.toFixed(1)}" y2="128" stroke="${isCurrent ? 'var(--fg)' : 'var(--border)'}" stroke-width="${isCurrent ? 2 : 1}" stroke-dasharray="${isCurrent ? '' : '3,3'}" />
+            <text x="${x.toFixed(1)}" y="148" text-anchor="middle" fill="${isCurrent ? 'var(--fg)' : 'var(--muted)'}" font-size="13" font-weight="${isCurrent ? '700' : '500'}">${p}</text>
+          `;
+        }
+
+        let fScaleHtml = '';
+        if (tb.fValve) {
+          for (let fp = 1; fp <= 6; fp++) {
+            const fx = mmToX(Math.min(maxMm, fPosToSlideOffsetMm(fp)));
+            fScaleHtml += `
+              <line x1="${fx.toFixed(1)}" y1="112" x2="${fx.toFixed(1)}" y2="128" stroke="var(--chart-2)" stroke-width="1.8" />
+              <text x="${fx.toFixed(1)}" y="172" text-anchor="middle" fill="var(--chart-2)" font-size="12" font-weight="${fp === tb.fPos ? '700' : '500'}">F${fp}</text>
+            `;
+          }
+        }
+
+        const diffMmRounded = Math.round(deltaMm);
+        const absDiff = Math.abs(diffMmRounded);
+        let accentColor = tb.fValve ? 'var(--chart-2)' : 'var(--success)';
+        if (blockedByPos1 || tb.beyondSlide) accentColor = 'var(--error)';
+        else if (absDiff >= 5) accentColor = 'var(--primary)';
+
+        const calloutX = Math.max(150, Math.min(W - 150, (nomX + tgtX) / 2));
+        const shiftText = tb.beyondSlide
+          ? '単F管の限界'
+          : (blockedByPos1 ? '1Pos上限' : (absDiff <= 1 ? '◎ ±0mm' : (diffMmRounded > 0 ? `→ +${diffMmRounded}mm` : `← ${diffMmRounded}mm`)));
+        const handleX = Math.max(leftX + 4, tgtX);
+
+        svg.innerHTML = `
+          <text x="14" y="22" fill="var(--muted)" font-size="12">← 高く</text>
+          <text x="${W - 14}" y="22" text-anchor="end" fill="var(--muted)" font-size="12">低く →</text>
+          <rect x="${leftX}" y="64" width="${rightX - leftX}" height="48" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1" />
+          ${ticksHtml}
+          <line x1="22" y1="79" x2="${rightX}" y2="79" stroke="var(--muted)" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" />
+          <line x1="22" y1="97" x2="${rightX}" y2="97" stroke="var(--muted)" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" />
+          <rect x="14" y="70" width="44" height="36" rx="6" fill="var(--card)" stroke="${tb.fValve ? 'var(--chart-2)' : 'var(--border)'}" stroke-width="1.5" />
+          <text x="36" y="92" text-anchor="middle" fill="${tb.fValve ? 'var(--chart-2)' : 'var(--muted)'}" font-size="12" font-weight="700">${tb.fValve ? 'F管' : '手元'}</text>
+          <circle cx="${nomX.toFixed(1)}" cy="88" r="7" fill="var(--card)" stroke="var(--muted)" stroke-width="2" />
+          <path d="M ${leftX} 77 L ${handleX.toFixed(1)} 77 Q ${(handleX + 14).toFixed(1)} 88 ${handleX.toFixed(1)} 99 L ${leftX} 99" fill="none" stroke="${accentColor}" stroke-width="4.5" stroke-linecap="round" />
+          <line x1="${handleX.toFixed(1)}" y1="73" x2="${handleX.toFixed(1)}" y2="103" stroke="${accentColor}" stroke-width="4" stroke-linecap="round" />
+          ${isLive ? `<circle cx="${tgtX.toFixed(1)}" cy="88" r="12" fill="none" stroke="var(--success)" stroke-width="2" stroke-opacity="0.7" />` : ''}
+          <circle cx="${tgtX.toFixed(1)}" cy="88" r="6" fill="${accentColor}" stroke="var(--card)" stroke-width="2" />
+          ${Math.abs(tgtX - nomX) >= 2.5 ? `<line x1="${nomX.toFixed(1)}" y1="38" x2="${tgtX.toFixed(1)}" y2="38" stroke="${accentColor}" stroke-width="2.5" /><circle cx="${tgtX.toFixed(1)}" cy="38" r="4" fill="${accentColor}" />` : ''}
+          <text x="${calloutX.toFixed(1)}" y="24" text-anchor="middle" fill="${accentColor}" font-size="13" font-weight="700">${noteName}(${solfege}) ${shiftText}</text>
+          ${tb.fValve ? fScaleHtml : `
+            <circle cx="84" cy="170" r="4" fill="var(--card)" stroke="var(--muted)" stroke-width="1.5" />
+            <text x="93" y="174" fill="var(--muted)" font-size="12">標準 ${tb.pos}Pos</text>
+            <circle cx="178" cy="170" r="4" fill="${accentColor}" />
+            <text x="187" y="174" fill="var(--fg)" font-size="12" font-weight="600">目標</text>
+            ${tb.alt ? `<text x="${W - 14}" y="174" text-anchor="end" fill="var(--muted)" font-size="12">${tb.alt}</text>` : ''}
+          `}
+        `;
+      }
+
+      function renderStaffSvg(voices) {
+        const svg = document.getElementById('staff-svg');
+        const lineSpacing = 9;
+        const topLineY = 66;
+        const bottomLineDiatonic = state.clef === 'bass' ? 18 : 22;
+
+        let staffLines = '';
+        for (let i = 0; i < 5; i++) {
+          const y = topLineY + i * lineSpacing;
+          staffLines += `<line x1="14" y1="${y}" x2="144" y2="${y}" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.2" />`;
+        }
+
+        const clefHtml = state.clef === 'bass'
+          ? `<g stroke="var(--fg)" fill="none" stroke-linecap="round"><circle cx="26" cy="75" r="2.8" fill="var(--fg)" stroke="none" /><path d="M 26 75 C 26 66, 41 65, 41 76 C 41 86, 31 94, 23 99" stroke-width="2.7" /><circle cx="46" cy="70.5" r="1.7" fill="var(--fg)" stroke="none" /><circle cx="46" cy="79.5" r="1.7" fill="var(--fg)" stroke="none" /></g>`
+          : `<g stroke="var(--fg)" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="23" y1="66" x2="23" y2="102" stroke-width="2.9" /><line x1="28" y1="66" x2="28" y2="102" stroke-width="1.1" /><path d="M 31 75 C 35 74, 39 70, 39 67 C 39 64, 35 63.5, 33 65.5" stroke-width="2" /><path d="M 31 75 C 35 76, 39 81, 39 87 C 39 92, 34 96, 32 93" stroke-width="2" /><circle cx="31" cy="75" r="1.9" fill="var(--fg)" stroke="none" /></g>`;
+
+        const noteItems = voices.map(v => {
+          const pc = ((v.midi % 12) + 12) % 12;
+          const oct = Math.floor(v.midi / 12) - 1;
+          const stepInOct = v.useFlat ? DIATONIC_INDEX_FLAT[pc] : DIATONIC_INDEX_SHARP[pc];
+          const acc = v.useFlat ? ACCIDENTAL_FLAT[pc] : ACCIDENTAL_SHARP[pc];
+          const diatonic = oct * 7 + stepInOct;
+          const stepDiff = diatonic - bottomLineDiatonic;
+          const y = (topLineY + 4 * lineSpacing) - stepDiff * (lineSpacing / 2);
+          return { v, diatonic, stepDiff, y, acc, labelY: y };
+        }).sort((a, b) => a.y - b.y); // top-to-bottom for label de-collision
+
+        // De-collide right-hand labels (guarantee >= 18px vertical gap, keep inside SVG bounds)
+        const minGap = 18;
+        for (let i = 1; i < noteItems.length; i++) {
+          if (noteItems[i].labelY - noteItems[i - 1].labelY < minGap) {
+            noteItems[i].labelY = noteItems[i - 1].labelY + minGap;
+          }
+        }
+        // Center shift slightly if bottom pushed too low
+        const maxY = 160;
+        if (noteItems.length && noteItems[noteItems.length - 1].labelY > maxY) {
+          const shift = noteItems[noteItems.length - 1].labelY - maxY;
+          noteItems.forEach(it => { it.labelY = Math.max(18, it.labelY - shift); });
+        }
+
+        // Re-sort low-to-high for standard notehead offset flip
+        const byPitch = [...noteItems].sort((a, b) => a.diatonic - b.diatonic);
+        let prevDiatonic = -999;
+        let offsetFlip = false;
+        byPitch.forEach(item => {
+          offsetFlip = (item.diatonic - prevDiatonic <= 1) ? !offsetFlip : false;
+          prevDiatonic = item.diatonic;
+          item.offsetFlip = offsetFlip;
+        });
+
+        let notesHtml = '';
+        byPitch.forEach(item => {
+          const isSel = item.v.idx === state.selectedVoiceIdx;
+          const isMuted = item.v.muted;
+          const isSounding = state.isPlaying && !isMuted;
+          const baseX = 96 + (item.offsetFlip ? 14 : 0);
+          const y = item.y;
+
+          let ledgers = '';
+          if (item.stepDiff < 0) {
+            for (let s = -2; s >= item.stepDiff; s -= 2) {
+              const ly = (topLineY + 4 * lineSpacing) - s * (lineSpacing / 2);
+              ledgers += `<line x1="${baseX - 11}" y1="${ly}" x2="${baseX + 11}" y2="${ly}" stroke="var(--muted)" stroke-width="1.2" />`;
+            }
+          }
+          if (item.stepDiff > 8) {
+            for (let s = 10; s <= item.stepDiff; s += 2) {
+              const ly = (topLineY + 4 * lineSpacing) - s * (lineSpacing / 2);
+              ledgers += `<line x1="${baseX - 11}" y1="${ly}" x2="${baseX + 11}" y2="${ly}" stroke="var(--muted)" stroke-width="1.2" />`;
+            }
+          }
+
+          const fillColor = isSel ? 'var(--primary)' : (isMuted ? 'var(--border)' : 'var(--fg)');
+          const accX = baseX - 18 - (item.offsetFlip ? 10 : 0);
+          const prefix = isMuted ? '× ' : (isSounding ? '♪ ' : '');
+          const ly = item.labelY;
+
+          notesHtml += `
+            <g class="staff-note-hit" data-staff-voice-idx="${item.v.idx}">
+              <rect x="76" y="${Math.min(y, ly) - 8}" width="200" height="${Math.abs(ly - y) + 17}" fill="transparent" />
+              <line x1="${baseX + 9}" y1="${y}" x2="152" y2="${ly}" stroke="${isSel ? 'var(--primary)' : 'var(--border)'}" stroke-width="${isSel ? 1.3 : 1}" stroke-dasharray="${isSel ? '' : '2,2'}" />
+              ${ledgers}
+              ${item.acc ? `<text x="${accX}" y="${y + 4.5}" fill="${fillColor}" font-size="14" font-weight="700">${item.acc}</text>` : ''}
+              <ellipse cx="${baseX}" cy="${y}" rx="6.2" ry="4.5" transform="rotate(-18 ${baseX} ${y})" fill="${fillColor}" opacity="${isMuted && !isSel ? '0.45' : '1'}" />
+              ${isSel ? `<circle cx="${baseX}" cy="${y}" r="9.5" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-dasharray="3,2" />` : ''}
+              <text x="156" y="${ly + 4}" fill="${isSel ? 'var(--primary)' : (isMuted ? 'var(--muted)' : 'var(--fg)')}" font-size="12" font-weight="${isSel ? '700' : '500'}">
+                ${prefix}${item.v.noteName}(${item.v.solfege}) ${item.v.shortRole}
+              </text>
+            </g>
+          `;
+        });
+
+        svg.innerHTML = `
+          ${staffLines}
+          <line x1="14" y1="${topLineY}" x2="14" y2="${topLineY + 4 * lineSpacing}" stroke="var(--fg)" stroke-width="1.5" />
+          <line x1="144" y1="${topLineY}" x2="144" y2="${topLineY + 4 * lineSpacing}" stroke="var(--fg)" stroke-width="1.5" />
+          ${clefHtml}
+          ${notesHtml}
+        `;
+
+        svg.querySelectorAll('[data-staff-voice-idx]').forEach(el => {
+          el.addEventListener('click', () => {
+            state.selectedVoiceIdx = Number(el.dataset.staffVoiceIdx);
+            state.manualDetuneCents = null;
+            renderAll();
+            updateAudioSmooth();
+          });
+        });
+      }
+
+      // ============================================================
+      // 5. Tab 2: Full Range Pitch Map (Bb1 .. Bb4)
+      // ============================================================
+      function getRangeNoteColor(tb) {
+        if (tb.register === 'pedal') return 'var(--chart-3)';
+        if (tb.fValve) return 'var(--chart-2)';
+        if (tb.partial === 7) return 'var(--error)';
+        if (tb.partial === 5) return 'var(--warning)';
+        if (tb.partial === 3 || tb.partial === 6) return 'var(--chart-1)';
+        return 'var(--success)';
+      }
+
+      function renderRangeChartSvg() {
+        const svg = document.getElementById('range-chart-svg');
+        const leftX = 52, rightX = 898, topY = 26, bottomY = 152;
+        function cToY(c) { return topY + ((10 - c) / 46) * (bottomY - topY); }
+        const y0 = cToY(0), yMinus14 = cToY(-13.7), yMinus31 = cToY(-31.2);
+        const stepX = (rightX - leftX) / 36;
+
+        const bands = [
+          { start: 34, end: 34, label: 'P', color: 'var(--chart-3)' },
+          { start: 35, end: 39, label: 'F管', color: 'var(--chart-2)' },
+          { start: 40, end: 46, label: '第2', color: 'var(--success)' },
+          { start: 47, end: 53, label: '第3(+2)', color: 'var(--chart-1)' },
+          { start: 54, end: 58, label: '第4', color: 'var(--success)' },
+          { start: 59, end: 62, label: '第5(-14)', color: 'var(--warning)' },
+          { start: 63, end: 65, label: '第6', color: 'var(--chart-1)' },
+          { start: 66, end: 67, label: '第7(-31)', color: 'var(--error)' },
+          { start: 68, end: 70, label: '第8', color: 'var(--success)' }
+        ];
+
+        const bandsHtml = bands.map(b => {
+          const x1 = leftX + (b.start - 34) * stepX - stepX * 0.45;
+          const x2 = leftX + (b.end - 34) * stepX + stepX * 0.45;
+          return `
+            <rect x="${x1.toFixed(1)}" y="${topY}" width="${Math.max(12, x2 - x1).toFixed(1)}" height="${bottomY - topY}" fill="${b.color}" fill-opacity="0.09" rx="4" />
+            <text x="${((x1 + x2) / 2).toFixed(1)}" y="16" text-anchor="middle" fill="${b.color}" font-size="12" font-weight="700">${b.label}</text>
+          `;
+        }).join('');
+
+        let barsHtml = '';
+        for (let midi = 34; midi <= 70; midi++) {
+          const x = leftX + (midi - 34) * stepX;
+          const tb = getTromboneInfo(midi);
+          const yVal = cToY(tb.naturalCents);
+          const color = getRangeNoteColor(tb);
+          const isSel = midi === state.rangeSelectedMidi;
+          const name = midiToName(midi, true);
+          const showLabel = [34, 36, 40, 46, 51, 53, 58, 60, 62, 65, 67, 70].includes(midi) || isSel;
+          const barTop = Math.min(y0, yVal);
+          const barH = Math.max(3, Math.abs(yVal - y0));
+
+          barsHtml += `
+            <g class="staff-note-hit" data-range-midi="${midi}">
+              <rect x="${(x - stepX / 2).toFixed(1)}" y="${topY}" width="${stepX.toFixed(1)}" height="${bottomY - topY + 26}" fill="transparent" />
+              ${isSel ? `<rect x="${(x - 10).toFixed(1)}" y="${topY}" width="20" height="${bottomY - topY}" rx="4" fill="var(--primary)" fill-opacity="0.16" />` : ''}
+              <rect x="${(x - 5).toFixed(1)}" y="${barTop.toFixed(1)}" width="10" height="${barH.toFixed(1)}" rx="3" fill="${isSel ? 'var(--primary)' : color}" opacity="${isSel ? '1' : '0.82'}" />
+              <circle cx="${x.toFixed(1)}" cy="${yVal.toFixed(1)}" r="${isSel ? 6 : 4}" fill="${isSel ? 'var(--primary)' : color}" stroke="var(--card)" stroke-width="${isSel ? 2 : 1.2}" />
+              ${showLabel ? `<text x="${x.toFixed(1)}" y="${isSel ? 192 : 172}" text-anchor="middle" fill="${isSel ? 'var(--primary)' : 'var(--muted)'}" font-size="12" font-weight="${isSel ? '700' : '500'}">${name}</text>` : ''}
+            </g>
+          `;
+        }
+
+        svg.innerHTML = `
+          ${bandsHtml}
+          <line x1="${leftX - 6}" y1="${y0.toFixed(1)}" x2="${rightX + 6}" y2="${y0.toFixed(1)}" stroke="var(--fg)" stroke-opacity="0.45" stroke-width="1.2" />
+          <text x="6" y="${(y0 + 4).toFixed(1)}" fill="var(--fg)" font-size="12" font-weight="600">0¢</text>
+          <line x1="${leftX - 6}" y1="${yMinus14.toFixed(1)}" x2="${rightX + 6}" y2="${yMinus14.toFixed(1)}" stroke="var(--warning)" stroke-opacity="0.45" stroke-dasharray="4,3" stroke-width="1" />
+          <text x="2" y="${(yMinus14 + 4).toFixed(1)}" fill="var(--warning)" font-size="12">-14</text>
+          <line x1="${leftX - 6}" y1="${yMinus31.toFixed(1)}" x2="${rightX + 6}" y2="${yMinus31.toFixed(1)}" stroke="var(--error)" stroke-opacity="0.45" stroke-dasharray="4,3" stroke-width="1" />
+          <text x="2" y="${(yMinus31 + 4).toFixed(1)}" fill="var(--error)" font-size="12">-31</text>
+          ${barsHtml}
+        `;
+
+        svg.querySelectorAll('[data-range-midi]').forEach(el => {
+          el.addEventListener('click', () => selectRangeMidi(Number(el.dataset.rangeMidi)));
+        });
+      }
+
+      function renderRangeNoteGrid() {
+        const grid = document.getElementById('range-note-grid');
+        const notes = [];
+        for (let midi = 34; midi <= 70; midi++) {
+          const tb = getTromboneInfo(midi);
+          if (state.rangeFilter === 'pedal_f' && !(tb.register === 'pedal' || tb.register === 'fvalve')) continue;
+          if (state.rangeFilter === 'low_mid' && tb.register !== 'low_mid') continue;
+          if (state.rangeFilter === 'high' && tb.register !== 'high') continue;
+          notes.push({ midi, tb });
+        }
+
+        grid.innerHTML = notes.map(({ midi, tb }) => {
+          const isSel = midi === state.rangeSelectedMidi;
+          const name = midiToName(midi, true);
+          const badge = tb.register === 'pedal' ? 'P' : (tb.fValve ? `F${tb.fPos}` : `${tb.pos}`);
+          const warnCls = !isSel && tb.partial === 7 ? 'warn-7' : (!isSel && tb.partial === 5 ? 'warn-5' : '');
+          return `
+            <button type="button" data-grid-midi="${midi}" class="rnote-btn ${warnCls} ${isSel ? 'active' : ''}">
+              <div class="mono" style="font-size:12px;font-weight:700;">${name}</div>
+              <div class="mono" style="font-size:11px;opacity:${isSel ? '0.9' : '0.7'};">${badge}</div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-grid-midi]').forEach(btn => {
+          btn.addEventListener('click', () => selectRangeMidi(Number(btn.dataset.gridMidi)));
+        });
+      }
+
+      function renderRangeExplorer() {
+        const midi = state.rangeSelectedMidi;
+        const tb = getTromboneInfo(midi);
+        const name = midiToName(midi, true);
+        const solf = midiToSolfege(midi, true);
+        const requiredShift = state.rangeRoleCents - tb.naturalCents;
+        const deltaMm = calcSlideMm(tb.pos, requiredShift, !!tb.fValve, tb.fPos || 1);
+        const blockedByPos1 = !tb.fValve && tb.pos === 1 && deltaMm < -1.5;
+
+        document.querySelectorAll('#range-filter-bar button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rangeFilter === state.rangeFilter)));
+        document.querySelectorAll('#range-role-selector button').forEach(b => b.setAttribute('aria-pressed', String(Math.abs(Number(b.dataset.roleCents) - state.rangeRoleCents) < 0.1)));
+
+        document.getElementById('range-note-title').textContent = name;
+        document.getElementById('range-note-solfege').textContent = solf;
+        document.getElementById('range-register-badge').textContent = tb.register === 'pedal' ? 'ペダル' : (tb.fValve ? 'F管' : `第${tb.partial}倍音`);
+        document.getElementById('range-pos-badge').textContent = tb.labelPos || `${tb.pos}Pos`;
+
+        const natSign = tb.naturalCents >= 0 ? '+' : '';
+        document.getElementById('range-tendency-line').textContent = `自然倍音 ${natSign}${tb.naturalCents.toFixed(1)}¢`;
+
+        formatDirectionPill(document.getElementById('range-direction-pill'), deltaMm, blockedByPos1, !!tb.beyondSlide);
+        document.getElementById('range-advice-text').textContent = `${tb.hint || ''}${tb.alt ? `（替：${tb.alt}）` : ''}`;
+
+        drawSingleNoteStaff(document.getElementById('range-staff-svg'), midi, true, name, false);
+        renderRangeChartSvg();
+        renderRangeNoteGrid();
+        drawSlideSvg(document.getElementById('range-slide-svg'), {
+          tb, noteName: name, solfege: solf, deltaMm, blockedByPos1, isLive: false
+        });
+      }
+
+      function selectRangeMidi(midi) {
+        state.rangeSelectedMidi = Math.max(34, Math.min(70, midi));
+        renderRangeExplorer();
+        if (state.rangeAutoPlay) {
+          const tb = getTromboneInfo(state.rangeSelectedMidi);
+          const etFreq = state.refA4 * Math.pow(2, (state.rangeSelectedMidi - 69) / 12);
+          playSinglePreview(etFreq * Math.pow(2, tb.naturalCents / 1200), 0.78);
+        }
+      }
+
+      // ============================================================
+      // 6. Chord Tab UI Render
+      // ============================================================
+      function updateAcousticMemo(voice) {
+        const noteEl = document.getElementById('acoustic-note-text');
+        const caveatEl = document.getElementById('position-caveat-text');
+        const ji = voice.jiCents;
+        if (Math.abs(ji) < 0.5) noteEl.textContent = `基準音（${voice.ratioText}・0¢）。この音が和音の土台になります。`;
+        else if (ji < -20) noteEl.textContent = `自然短7度（7:4・${ji.toFixed(1)}¢）。平均律より大きく下げるとうなりが消えます。`;
+        else if (ji < -8) noteEl.textContent = `${voice.role}（${voice.ratioText}・${ji.toFixed(1)}¢）。少し下げると澄んだ響きになります。`;
+        else if (ji > 8) noteEl.textContent = `${voice.role}（${voice.ratioText}・+${ji.toFixed(1)}¢）。やや高めに取ると明るくハモります。`;
+        else noteEl.textContent = `完全5度（3:2・+${ji.toFixed(1)}¢）。差は微小なので息の支えで揃えます。`;
+        caveatEl.textContent = `${voice.tb.hint || ''}${voice.tb.alt ? `（${voice.tb.alt}）` : ''}`;
+      }
+
+      function renderSelectors() {
+        const keyContainer = document.getElementById('key-selector');
+        keyContainer.innerHTML = KEYS.map(k => `<button type="button" data-key="${k.id}" class="seg-btn pill key-btn" aria-pressed="${k.id === state.keyId}">${k.label}</button>`).join('');
+
+        const chordContainer = document.getElementById('chord-selector');
+        chordContainer.innerHTML = CHORDS.map(c => `<button type="button" data-chord="${c.id}" class="seg-btn pill" aria-pressed="${c.id === state.chordId}">${c.shortName}</button>`).join('');
+
+        keyContainer.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.keyId = btn.dataset.key;
+            state.voiceMidis = getPresetMidis();
+            state.manualDetuneCents = null;
+            renderAll();
+            updateAudioSmooth();
+          });
+        });
+
+        chordContainer.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.chordId = btn.dataset.chord;
+            const chord = getCurrentChord();
+            state.selectedVoiceIdx = chord.defaultSelectIndex;
+            state.voiceMuted = chord.voices.map(() => false);
+            state.voiceMidis = getPresetMidis();
+            state.manualDetuneCents = null;
+            renderAll();
+            if (state.isPlaying) startAudio();
+          });
+        });
+      }
+
+      function buildNoteOptionsHtml(selectedMidi, preferFlat) {
+        let html = '';
+        for (let m = 34; m <= 70; m++) {
+          html += `<option value="${m}" ${m === selectedMidi ? 'selected' : ''}>${midiToName(m, preferFlat)} (${midiToSolfege(m, preferFlat)})</option>`;
+        }
+        return html;
+      }
+
+      function setVoiceMidi(idx, nextMidi) {
+        const clamped = Math.max(34, Math.min(70, nextMidi));
+        const midis = ensureVoiceMidis();
+        if (midis[idx] === clamped) return;
+        midis[idx] = clamped;
+        state.selectedVoiceIdx = idx;
+        state.manualDetuneCents = null;
+        renderAll();
+        if (state.isPlaying) updateAudioSmooth();
+        else {
+          const updated = getComputedVoices()[idx];
+          if (updated) playSinglePreview(updated.freq, 0.55);
+        }
+      }
+
+      function renderVoiceCards(voices) {
+        const grid = document.getElementById('voice-cards-grid');
+        grid.innerHTML = voices.map(v => {
+          const isSel = v.idx === state.selectedVoiceIdx;
+          const isSounding = state.isPlaying && !v.muted;
+          const mm = Math.round(v.slideMm);
+          const posTag = v.tb.fValve ? `F${v.tb.fPos}` : `${v.tb.pos}P`;
+          const mmStr = v.tb.beyondSlide ? '限界' : (v.blockedByPos1 ? '上限' : (Math.abs(mm) <= 1 ? '±0mm' : (mm > 0 ? `+${mm}mm` : `${mm}mm`)));
+          const eqHtml = isSounding ? `<span class="eq-wrap" aria-label="発音中"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>` : '';
+          const muteStyle = v.muted ? 'border-color:var(--error);color:var(--error);' : (isSounding ? 'border-color:var(--success);color:var(--success);' : '');
+
+          return `
+            <div class="voice-card" data-voice-idx="${v.idx}" data-selected="${isSel}">
+              <div class="row-between" style="gap:4px;">
+                <div style="font-size:12px;color:var(--muted);font-weight:700;display:flex;align-items:center;">
+                  <span>${v.partName}・${v.role}</span>${eqHtml}
+                </div>
+                <button type="button" data-mute-idx="${v.idx}" class="btn btn-sm" style="${muteStyle}">${v.muted ? '抜く' : '♪'}</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <button type="button" data-step-idx="${v.idx}" data-step-delta="-1" aria-label="${v.partName}を半音下げる" class="btn btn-icon">−</button>
+                <select data-midi-select-idx="${v.idx}" aria-label="${v.partName}の音高" class="select-ctrl mono" style="flex:1;min-width:0;height:28px;padding:0 6px;">
+                  ${buildNoteOptionsHtml(v.midi, v.useFlat)}
+                </select>
+                <button type="button" data-step-idx="${v.idx}" data-step-delta="1" aria-label="${v.partName}を半音上げる" class="btn btn-icon">＋</button>
+              </div>
+              <div class="row-between divider-top" style="padding-top:6px;">
+                <span class="mono" style="font-size:12px;font-weight:600;color:var(--muted);">${posTag} / ${mmStr}</span>
+                <div class="row-wrap" style="gap:4px;">
+                  <button type="button" data-step-idx="${v.idx}" data-step-delta="-12" class="btn btn-sm" style="padding:2px 6px;">-8va</button>
+                  <button type="button" data-step-idx="${v.idx}" data-step-delta="12" class="btn btn-sm" style="padding:2px 6px;">+8va</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.voice-card').forEach(card => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('button') || e.target.closest('select')) return;
+            state.selectedVoiceIdx = Number(card.dataset.voiceIdx);
+            state.manualDetuneCents = null;
+            renderAll();
+            updateAudioSmooth();
+          });
+        });
+
+        grid.querySelectorAll('[data-mute-idx]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = Number(btn.dataset.muteIdx);
+            state.voiceMuted[idx] = !state.voiceMuted[idx];
+            renderAll();
+            updateAudioSmooth();
+          });
+        });
+
+        grid.querySelectorAll('[data-step-idx]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = Number(btn.dataset.stepIdx);
+            setVoiceMidi(idx, ensureVoiceMidis()[idx] + Number(btn.dataset.stepDelta));
+          });
+        });
+
+        grid.querySelectorAll('[data-midi-select-idx]').forEach(selEl => {
+          selEl.addEventListener('click', (e) => e.stopPropagation());
+          selEl.addEventListener('change', (e) => {
+            e.stopPropagation();
+            setVoiceMidi(Number(selEl.dataset.midiSelectIdx), Number(selEl.value));
+          });
+        });
+      }
+
+      function renderAll() {
+        const voices = getComputedVoices();
+        const sel = voices[state.selectedVoiceIdx] || voices[0];
+
+        document.querySelectorAll('#key-selector button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === state.keyId)));
+        document.querySelectorAll('#chord-selector button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.chord === state.chordId)));
+        document.getElementById('mode-ji-btn').setAttribute('aria-pressed', String(state.temperament === 'ji'));
+        document.getElementById('mode-et-btn').setAttribute('aria-pressed', String(state.temperament === 'et'));
+        document.getElementById('clef-bass-btn').setAttribute('aria-pressed', String(state.clef === 'bass'));
+        document.getElementById('clef-tenor-btn').setAttribute('aria-pressed', String(state.clef === 'tenor'));
+        document.getElementById('custom-voicing-badge').classList.toggle('hidden', !isCustomVoicing());
+
+        document.getElementById('play-btn-label').textContent = state.isPlaying ? '停止' : '再生';
+        document.getElementById('play-icon').innerHTML = state.isPlaying
+          ? '<rect x="6" y="6" width="12" height="12" rx="1.5" />'
+          : '<path d="M8 5v14l11-7z"/>';
+
+        const nominalPitchOffset = state.considerPartialTendency ? sel.tb.naturalCents : 0;
+        const activeDeltaMm = calcSlideMm(sel.tb.pos, sel.activeCents - nominalPitchOffset, !!sel.tb.fValve, sel.tb.fPos || 1);
+        formatDirectionPill(document.getElementById('direction-pill'), activeDeltaMm, sel.blockedByPos1, !!sel.tb.beyondSlide);
+        document.getElementById('selected-note-badge').textContent = `${sel.partName}・${sel.noteName}(${sel.solfege})`;
+
+        const playNowBadge = document.getElementById('playing-now-badge');
+        if (!state.isPlaying) {
+          playNowBadge.innerHTML = '待機';
+          playNowBadge.style.color = 'var(--muted)';
+        } else if (sel.muted) {
+          playNowBadge.innerHTML = '自分で吹く';
+          playNowBadge.style.color = 'var(--error)';
+        } else {
+          playNowBadge.innerHTML = '<span class="eq-wrap" style="margin:0;"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span><span>発音中</span>';
+          playNowBadge.style.color = 'var(--success)';
+        }
+
+        const jiSign = sel.jiCents >= 0 ? '+' : '';
+        document.getElementById('mini-note-title').innerHTML = `${sel.noteName} <span style="font-size:13px;font-weight:600;color:var(--muted);font-family:inherit;">${sel.solfege}</span>`;
+        document.getElementById('mini-note-partial-tag').textContent = sel.tb.fValve ? `F管${sel.tb.fPos}Pos` : `${sel.tb.pos}Pos・第${sel.tb.partial}倍音`;
+        document.getElementById('mini-note-role-sub').textContent = `${sel.role} ${jiSign}${sel.jiCents.toFixed(1)}¢`;
+        document.getElementById('practice-minus-one-btn').textContent = sel.muted ? '音を戻す' : 'この音を抜く';
+
+        document.getElementById('metric-ji-cents').textContent = `${jiSign}${sel.jiCents.toFixed(1)}¢`;
+        const natSign = sel.tb.naturalCents >= 0 ? '+' : '';
+        document.getElementById('metric-partial').textContent = `${natSign}${sel.tb.naturalCents.toFixed(1)}¢`;
+        const mmR = Math.round(activeDeltaMm);
+        document.getElementById('metric-slide-mm').textContent = sel.tb.beyondSlide ? '限界' : (sel.blockedByPos1 ? '上限' : (Math.abs(mmR) <= 1 ? '±0mm' : (mmR > 0 ? `+${mmR}mm` : `${mmR}mm`)));
+        document.getElementById('metric-freq').textContent = `${sel.freq.toFixed(1)}Hz`;
+
+        document.getElementById('fine-detune-slider').value = sel.activeCents.toFixed(1);
+        const diffFromJi = sel.activeCents - sel.jiCents;
+        const targetJiFreq = sel.etFreq * Math.pow(2, sel.jiCents / 1200);
+        const beatHz = Math.abs(sel.freq - targetJiFreq) * Math.min(sel.den, 4);
+        document.getElementById('beat-rate-readout').textContent = `うなり ${beatHz < 0.25 ? '0.0' : beatHz.toFixed(1)}Hz`;
+
+        const badge = document.getElementById('ear-status-badge');
+        if (Math.abs(diffFromJi) <= 1.5) { badge.textContent = '◎ 純正律'; badge.style.color = 'var(--success)'; }
+        else if (Math.abs(sel.activeCents) <= 0.6) { badge.textContent = '平均律 (0¢)'; badge.style.color = 'var(--warning)'; }
+        else { badge.textContent = `${sel.activeCents >= 0 ? '+' : ''}${sel.activeCents.toFixed(1)}¢`; badge.style.color = 'var(--primary)'; }
+
+        drawSingleNoteStaff(document.getElementById('mini-note-staff-svg'), sel.midi, sel.useFlat, sel.noteName, state.isPlaying && !sel.muted);
+        renderHarmonicLadder(sel);
+        drawSlideSvg(document.getElementById('slide-svg'), {
+          tb: sel.tb, noteName: sel.noteName, solfege: sel.solfege,
+          deltaMm: activeDeltaMm, blockedByPos1: sel.blockedByPos1, isLive: state.isPlaying && !sel.muted
+        });
+        renderCentMeterSvg(sel);
+        renderStaffSvg(voices);
+        renderVoiceCards(voices);
+        updateAcousticMemo(sel);
+
+        const isChordTab = state.activeTab === 'chord';
+        document.getElementById('tab-panel-chord').classList.toggle('hidden', !isChordTab);
+        document.getElementById('tab-panel-range').classList.toggle('hidden', isChordTab);
+        document.getElementById('tab-btn-chord').setAttribute('aria-pressed', String(isChordTab));
+        document.getElementById('tab-btn-chord').setAttribute('aria-selected', String(isChordTab));
+        document.getElementById('tab-btn-range').setAttribute('aria-pressed', String(!isChordTab));
+        document.getElementById('tab-btn-range').setAttribute('aria-selected', String(!isChordTab));
+
+        renderRangeExplorer();
+      }
+
+      // ============================================================
+      // 7. Event Listeners
+      // ============================================================
+      const guideModal = document.getElementById('guide-modal');
+      function openGuide() { guideModal.classList.remove('hidden'); }
+      function closeGuide() { guideModal.classList.add('hidden'); }
+
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark'));
+      document.getElementById('open-guide-btn').addEventListener('click', openGuide);
+      document.getElementById('close-guide-btn').addEventListener('click', closeGuide);
+      guideModal.addEventListener('click', (e) => { if (e.target === guideModal) closeGuide(); });
+
+      document.getElementById('tab-btn-chord').addEventListener('click', () => { state.activeTab = 'chord'; renderAll(); });
+      document.getElementById('tab-btn-range').addEventListener('click', () => {
+        state.activeTab = 'range';
+        if (state.isPlaying) { state.isPlaying = false; stopAudio(); }
+        renderAll();
+      });
+
+      document.getElementById('play-toggle-btn').addEventListener('click', () => {
+        state.isPlaying = !state.isPlaying;
+        state.isPlaying ? startAudio() : stopAudio();
+        renderAll();
+      });
+
+      document.getElementById('solo-preview-btn').addEventListener('click', () => {
+        const sel = getComputedVoices()[state.selectedVoiceIdx];
+        if (sel) playSinglePreview(sel.freq, 1.0);
+      });
+
+      document.getElementById('mode-ji-btn').addEventListener('click', () => { state.temperament = 'ji'; state.manualDetuneCents = null; renderAll(); updateAudioSmooth(); });
+      document.getElementById('mode-et-btn').addEventListener('click', () => { state.temperament = 'et'; state.manualDetuneCents = null; renderAll(); updateAudioSmooth(); });
+      document.getElementById('ref-pitch-select').addEventListener('change', (e) => { state.refA4 = Number(e.target.value); renderAll(); updateAudioSmooth(); });
+      document.getElementById('timbre-select').addEventListener('change', (e) => { state.timbre = e.target.value; if (state.isPlaying) startAudio(); });
+      document.getElementById('master-volume').addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        state.volume = val / 100;
+        document.getElementById('volume-readout').textContent = `${val}%`;
+        updateAudioSmooth();
+      });
+      document.getElementById('partial-tendency-toggle').addEventListener('change', (e) => { state.considerPartialTendency = e.target.checked; renderAll(); });
+      document.getElementById('clef-bass-btn').addEventListener('click', () => { state.clef = 'bass'; renderAll(); });
+      document.getElementById('clef-tenor-btn').addEventListener('click', () => { state.clef = 'tenor'; renderAll(); });
+
+      document.getElementById('practice-minus-one-btn').addEventListener('click', () => {
+        state.voiceMuted[state.selectedVoiceIdx] = !state.voiceMuted[state.selectedVoiceIdx];
+        renderAll();
+        updateAudioSmooth();
+      });
+      document.getElementById('reset-voicing-btn').addEventListener('click', () => {
+        state.voiceMidis = getPresetMidis();
+        state.manualDetuneCents = null;
+        renderAll();
+        updateAudioSmooth();
+      });
+      document.getElementById('unmute-all-btn').addEventListener('click', () => {
+        state.voiceMuted = state.voiceMuted.map(() => false);
+        renderAll();
+        updateAudioSmooth();
+      });
+
+      document.getElementById('fine-detune-slider').addEventListener('input', (e) => {
+        state.manualDetuneCents = Number(e.target.value);
+        renderAll();
+        updateAudioSmooth();
+      });
+      document.getElementById('ear-snap-ji-btn').addEventListener('click', () => { state.temperament = 'ji'; state.manualDetuneCents = null; renderAll(); updateAudioSmooth(); });
+      document.getElementById('ear-snap-et-btn').addEventListener('click', () => { state.temperament = 'et'; state.manualDetuneCents = 0; renderAll(); updateAudioSmooth(); });
+      document.getElementById('ear-randomize-btn').addEventListener('click', () => {
+        const sel = getComputedVoices()[state.selectedVoiceIdx];
+        const dir = Math.random() < 0.5 ? -1 : 1;
+        state.manualDetuneCents = Math.max(-45, Math.min(45, Math.round((sel.jiCents + dir * (15 + Math.random() * 17)) * 2) / 2));
+        if (!state.isPlaying) { state.isPlaying = true; startAudio(); } else { updateAudioSmooth(); }
+        renderAll();
+      });
+
+      document.getElementById('range-autoplay-toggle').addEventListener('change', (e) => { state.rangeAutoPlay = e.target.checked; });
+      document.querySelectorAll('#range-filter-bar button').forEach(btn => {
+        btn.addEventListener('click', () => { state.rangeFilter = btn.dataset.rangeFilter; renderRangeExplorer(); });
+      });
+      document.querySelectorAll('#range-role-selector button').forEach(btn => {
+        btn.addEventListener('click', () => { state.rangeRoleCents = Number(btn.dataset.roleCents); renderRangeExplorer(); });
+      });
+      document.getElementById('range-play-natural-btn').addEventListener('click', () => {
+        const midi = state.rangeSelectedMidi;
+        const tb = getTromboneInfo(midi);
+        const etFreq = state.refA4 * Math.pow(2, (midi - 69) / 12);
+        playSinglePreview(etFreq * Math.pow(2, tb.naturalCents / 1200), 1.0);
+      });
+      document.getElementById('range-play-et-btn').addEventListener('click', () => {
+        const etFreq = state.refA4 * Math.pow(2, (state.rangeSelectedMidi - 69) / 12);
+        playSinglePreview(etFreq, 1.0);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !guideModal.classList.contains('hidden')) { closeGuide(); return; }
+        if (e.code === 'Space' && !['INPUT', 'SELECT', 'BUTTON'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          if (state.activeTab === 'chord') document.getElementById('play-toggle-btn').click();
+          else document.getElementById('range-play-natural-btn').click();
+        }
+      });
+
+      renderSelectors();
+      renderAll();
+    })();
+  </script>
+  <div style="padding:0 12px;"><div class="km-ad-wrap" data-ad-slot="trainer_bottom"></div></div>
+  <footer class="km-footer">
+    <div class="km-footer-links">
+      <a href="../tools/index.html">ツール＆コラム一覧</a>
+      <a href="../hamori/index.html">うなり消しチャレンジ</a>
+      <a href="../trainer/index.html">純正律＆スライドトレーナー</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../about.html">運営者情報・お問い合わせ</a>
+    </div>
+    <div>© 2026 kazumuse（黒川和輝 / @KazuMuseTrb）</div>
+  </footer>
+  <script src="../ads-config.js"></script>
+</body>
+</html>

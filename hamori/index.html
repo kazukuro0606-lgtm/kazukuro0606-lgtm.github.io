@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>うなり消し・ハモり耳チャレンジ｜kazumuse</title>
+  <meta name="description" content="チューナー禁止！耳だけで和音の「うなり」を消せるか？吹奏楽・金管奏者のための30秒・純正律ハモり耳診断ゲーム（制作：黒川和輝 / kazumuse）" />
+  <meta property="og:title" content="チューナー禁止！うなり消し・ハモり耳チャレンジ｜kazumuse" />
+  <meta property="og:description" content="耳だけで長3度(-13.7¢)や第7倍音(-31.2¢)のうなりを消せるか？30秒でSS〜Cランク診断＆結果カード出力！" />
+  <meta property="og:image" content="https://kazukuro0606-lgtm.github.io/hamori/ogp.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #fbf9f4;
+      --card: #ffffff;
+      --ink: #1b2028;
+      --muted: #616976;
+      --border: #dfd8ca;
+      --brass: #b8651b;
+      --brass-bright: #e59a42;
+      --brass-soft: #fdf5ea;
+      --dark: #1c212b;
+      --green: #1d7a4a;
+      --green-soft: #edf8f2;
+      --blue: #225a9c;
+      --blue-soft: #f0f6fd;
+      --red: #be3434;
+      --red-soft: #fdf2f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Noto Sans CJK JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 14px 12px 32px;
+    }
+    .mono { font-family: "Noto Sans Mono CJK JP", ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 7px;
+      font-weight: 900; font-size: 13px; color: var(--ink);
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--brass-bright), var(--brass));
+      flex-shrink: 0;
+    }
+    .help-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .help-btn:hover { border-color: var(--brass); color: var(--brass); }
+
+    /* Card container */
+    .panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 10px 28px rgba(27, 32, 40, 0.06);
+    }
+    .hidden { display: none !important; }
+
+    /* Start screen */
+    .hero-card {
+      background: linear-gradient(150deg, #1b2029 0%, #262e3c 58%, #3c2a1a 100%);
+      color: #f8f5ef;
+      border-radius: 18px;
+      padding: 24px 18px 22px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(20, 24, 32, 0.18);
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+      color: #f4cb95;
+      background: rgba(229, 154, 66, 0.16);
+      border: 1px solid rgba(229, 154, 66, 0.5);
+      padding: 4px 12px; border-radius: 999px;
+    }
+    .hero-title {
+      font-size: 23.5px; font-weight: 900; line-height: 1.3;
+      margin-top: 13px; letter-spacing: -0.02em;
+    }
+    .hero-title span { color: #f2b462; }
+    .hero-sub {
+      font-size: 12.8px; color: #d0d7e2; margin-top: 8px;
+    }
+    .hero-svg {
+      margin: 16px auto 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .hero-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-bottom: 18px; text-align: center;
+    }
+    .h-step {
+      background: rgba(255,255,255,0.07);
+      border-radius: 10px; padding: 9px 4px;
+      font-size: 11.2px; font-weight: 700; color: #e6ebf2;
+      white-space: nowrap;
+    }
+    .h-step b { display: block; color: #f4cb95; font-size: 14px; margin-bottom: 2px; }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      background: linear-gradient(135deg, #e79e45, #bf671a);
+      color: #1a1209;
+      box-shadow: 0 8px 20px rgba(191, 103, 26, 0.34);
+      transition: transform 0.1s, filter 0.15s;
+    }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-primary:active { transform: scale(0.985); }
+    .btn-dark {
+      width: 100%;
+      border: none; border-radius: 12px; padding: 13px 18px;
+      font-size: 15px; font-weight: 900; cursor: pointer;
+      background: var(--dark); color: #fff;
+    }
+    .btn-outline {
+      width: 100%;
+      background: var(--card); border: 1.5px solid var(--border); color: var(--ink);
+      border-radius: 12px; padding: 11px 16px;
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--brass); color: var(--brass); }
+
+    .start-foot {
+      margin-top: 12px;
+      font-size: 11.2px; color: #b7c0ce;
+    }
+
+    /* Progress Dots */
+    .prog-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 28px; height: 7px; border-radius: 999px;
+      background: #e6dfd2; transition: background 0.2s;
+    }
+    .dot.active { background: var(--brass); }
+    .dot.done-s { background: var(--green); }
+    .dot.done-a { background: #d4892a; }
+    .dot.done-c { background: var(--red); }
+    .q-counter {
+      font-size: 12px; font-weight: 800; color: var(--muted);
+    }
+
+    /* Question Header + Mini Staff */
+    .q-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: #faf7f0;
+      border: 1px solid #e7dfd0;
+      border-radius: 13px;
+      padding: 11px 13px;
+      margin-bottom: 13px;
+    }
+    .q-badge {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      background: var(--dark); color: #f4cb95;
+      padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;
+    }
+    .q-title { font-size: 17px; font-weight: 900; line-height: 1.25; }
+    .q-role { font-size: 12.5px; font-weight: 700; color: var(--brass); margin-top: 2px; }
+    .staff-box {
+      width: 116px; flex-shrink: 0;
+      background: #fff; border: 1px solid #e1d9c9; border-radius: 10px; padding: 3px 5px;
+    }
+
+    /* Sound Control Row */
+    .sound-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .play-toggle {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      border: 2px solid var(--dark);
+      background: var(--dark); color: #fff;
+      border-radius: 12px; padding: 10px 12px;
+      font-size: 13.5px; font-weight: 900; cursor: pointer;
+      white-space: nowrap;
+    }
+    .play-toggle.on {
+      background: var(--green); border-color: var(--green);
+    }
+    .tuner-lock {
+      display: flex; align-items: center; gap: 4px;
+      background: #f4efe4; border: 1px solid #ded5c4; color: #6e6353;
+      border-radius: 10px; padding: 10px 10px;
+      font-size: 11px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* Tactile Slide Control */
+    .slide-stage {
+      background: linear-gradient(180deg, #faf6ee 0%, #f3ece0 100%);
+      border: 1.5px solid #dfd5c3;
+      border-radius: 15px;
+      padding: 14px 14px 14px;
+      margin-bottom: 14px;
+    }
+    .slide-hint {
+      text-align: center; font-size: 12px; font-weight: 800; color: var(--brass);
+      margin-bottom: 6px;
+    }
+    .slide-labels {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; font-weight: 800; color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .range-wrap {
+      position: relative; padding: 8px 0 6px;
+    }
+    .brass-rail {
+      position: absolute; left: 4px; right: 4px; top: 50%; transform: translateY(-50%);
+      height: 12px; border-radius: 999px;
+      background: linear-gradient(180deg, #d7b278 0%, #f3d7a3 45%, #b8843f 100%);
+      border: 1px solid #a06f2c;
+      pointer-events: none;
+    }
+    input[type="range"].pitch-slider {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 38px; background: transparent; position: relative; z-index: 2;
+      cursor: pointer;
+    }
+    input[type="range"].pitch-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff4dc, #d98732 65%, #964c0d 100%);
+      border: 3px solid #1c212b;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+    }
+    input[type="range"].pitch-slider::-moz-range-thumb {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff4dc, #d98732 65%, #964c0d 100%);
+      border: 3px solid #1c212b;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+    }
+    .nudge-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+    }
+    .nudge-btn {
+      background: #fff; border: 1.5px solid #d7ccb8; border-radius: 10px;
+      padding: 10px 8px; font-size: 13px; font-weight: 800; color: var(--ink);
+      cursor: pointer;
+    }
+    .nudge-btn:active { background: var(--brass-soft); border-color: var(--brass); }
+
+    /* Reveal Card (after answering) */
+    .reveal-box {
+      border-radius: 15px; padding: 15px; margin-bottom: 14px;
+      border: 2px solid var(--border); background: #fff;
+    }
+    .reveal-box.great { border-color: #93d0af; background: var(--green-soft); }
+    .reveal-box.good { border-color: #e6c08d; background: var(--brass-soft); }
+    .reveal-box.trap { border-color: #e2a4a4; background: var(--red-soft); }
+    .rev-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .rev-verdict { font-size: 17px; font-weight: 900; line-height: 1.25; }
+    .rev-err {
+      font-size: 12.5px; font-weight: 900; padding: 4px 9px; border-radius: 8px;
+      background: rgba(255,255,255,0.9); color: var(--ink);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .trap-pill {
+      display: inline-block; margin-bottom: 8px;
+      background: var(--red); color: #fff;
+      font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    }
+    .meter-svg { width: 100%; display: block; margin: 6px 0 8px; }
+    .rev-tip { font-size: 12.5px; color: #363e49; line-height: 1.55; }
+    .ab-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;
+    }
+    .ab-btn {
+      background: #fff; border: 1.5px solid #cfd6e0; border-radius: 9px;
+      padding: 8px 10px; font-size: 12px; font-weight: 800; cursor: pointer; color: var(--ink);
+    }
+    .ab-btn.just { border-color: var(--green); color: var(--green); }
+
+    /* Final Result Screen */
+    .res-hero {
+      background: linear-gradient(150deg, #1b2029 0%, #262e3c 60%, #3d2b1b 100%);
+      color: #f8f5ee; border-radius: 16px; padding: 22px 18px;
+      text-align: center; margin-bottom: 14px;
+    }
+    .rank-circle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 78px; height: 78px; border-radius: 50%;
+      background: linear-gradient(135deg, #f6c87a, #c7721f);
+      color: #1b130a; font-size: 34px; font-weight: 900;
+      box-shadow: 0 8px 24px rgba(229, 154, 66, 0.42);
+      margin-bottom: 10px;
+    }
+    .res-title { font-size: 21px; font-weight: 900; line-height: 1.3; }
+    .res-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px; padding: 9px 10px;
+    }
+    .stat-pill span { display: block; font-size: 11px; color: #c5cedb; }
+    .stat-pill strong { font-size: 18px; color: #f6ce91; }
+    .diag-tag {
+      display: inline-block; margin-top: 12px;
+      background: rgba(255,255,255,0.12); color: #f8e3be;
+      font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+    }
+
+    .score-list {
+      display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px;
+    }
+    .sc-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: #faf7f1; border: 1px solid #e5ddce; border-radius: 10px;
+      padding: 8px 12px; font-size: 12.5px;
+    }
+    .sc-name { font-weight: 800; }
+    .sc-val { font-weight: 900; white-space: nowrap; }
+    .sc-val.g { color: var(--green); }
+    .sc-val.y { color: #b86b00; }
+    .sc-val.r { color: var(--red); }
+
+    .share-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;
+    }
+    .btn-x {
+      border: none; border-radius: 12px; padding: 13px 12px;
+      background: #0f1419; color: #fff; font-size: 13.5px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-png {
+      border: none; border-radius: 12px; padding: 13px 12px;
+      background: var(--brass); color: #fff; font-size: 13.5px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    .promo-box {
+      background: #faf6ee; border: 1.5px solid #e4d6be; border-radius: 13px;
+      padding: 13px 14px; margin-top: 14px; font-size: 12px; color: #434b56;
+    }
+    .promo-box strong { color: var(--brass); font-size: 13px; display: block; margin-bottom: 5px; }
+    .promo-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .promo-link {
+      display: inline-block; text-decoration: none;
+      background: #fff; border: 1px solid #d7c7ad; color: var(--ink);
+      border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 800;
+    }
+    .promo-link:hover { border-color: var(--brass); color: var(--brass); }
+
+    /* Help Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(16, 20, 28, 0.62);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-card {
+      background: var(--card); border-radius: 16px; max-width: 480px; width: 100%;
+      max-height: 85vh; overflow-y: auto; padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 900; color: var(--brass); }
+    .close-btn {
+      background: #f2ede3; border: none; border-radius: 8px; padding: 5px 11px;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .modal-body h3 { font-size: 13.5px; font-weight: 900; margin: 12px 0 5px; color: var(--ink); }
+    .modal-body p, .modal-body li { font-size: 12.5px; color: #434b56; line-height: 1.6; }
+    .modal-body ul { padding-left: 18px; }
+  </style>
+  <link rel="stylesheet" href="../site-common.css" />
+  <style>body{padding:0 !important;} .app{padding:14px 12px 6px;}</style>
+</head>
+<body>
+  <nav class="km-nav">
+    <div class="km-nav-inner">
+      <a class="km-nav-brand" href="../tools/index.html"><span class="km-nav-dot"></span>kazumuse 練習ツール＆音響学</a>
+      <div class="km-nav-links">
+        <a href="../tools/index.html">ツール一覧</a>
+        <a href="../hamori/index.html" class="active">うなり消しゲーム</a>
+        <a href="../trainer/index.html">スライドトレーナー</a>
+        <a href="../about.html">運営者・お問合せ</a>
+      </div>
+    </div>
+  </nav>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand"><span class="brand-dot"></span>うなり消し・ハモり耳チャレンジ</div>
+      <button id="openHelpBtn" class="help-btn" type="button">？ ルール・解説</button>
+    </div>
+
+    <!-- ==================== START SCREEN ==================== -->
+    <section id="startScreen" class="hero-card">
+      <div class="hero-kicker mono">NO TUNER CHALLENGE — BY KAZUMUSE</div>
+      <h1 class="hero-title">チューナー禁止！<br />耳だけで<span>うなり</span>を消せるか？</h1>
+      <p class="hero-sub">吹奏楽・金管奏者のための30秒<br />純正律ハモり耳診断（全5問）</p>
+
+      <div class="hero-svg">
+        <svg viewBox="0 0 420 82" width="100%" style="display:block;">
+          <rect x="6" y="6" width="194" height="70" rx="10" fill="rgba(235,146,66,0.12)" stroke="rgba(235,146,66,0.45)" />
+          <text x="103" y="24" text-anchor="middle" fill="#f5c98e" font-size="11" font-weight="800">平均律 0¢（ワワワ…と唸る）</text>
+          <path d="M 18 52 L 26 42 L 34 62 L 42 36 L 50 68 L 58 46 L 66 56 L 74 49 L 82 57 L 90 38 L 98 66 L 106 44 L 114 54 L 122 50 L 130 58 L 138 37 L 146 67 L 154 45 L 162 55 L 170 49 L 178 58 L 188 42" fill="none" stroke="#f0a854" stroke-width="1.8"/>
+
+          <text x="210" y="47" text-anchor="middle" fill="#cfd6e2" font-size="16" font-weight="900">→</text>
+
+          <rect x="220" y="6" width="194" height="70" rx="10" fill="rgba(82,196,140,0.14)" stroke="rgba(82,196,140,0.5)" />
+          <text x="317" y="24" text-anchor="middle" fill="#9de8c2" font-size="11" font-weight="800">純正律（うなりが消えて澄む！）</text>
+          <path d="M 232 52 Q 244 36, 256 52 T 280 52 T 304 52 T 328 52 T 352 52 T 376 52 T 400 52" fill="none" stroke="#5ed49a" stroke-width="2.2"/>
+        </svg>
+      </div>
+
+      <div class="hero-steps">
+        <div class="h-step"><b>① 聴く</b>和音を鳴らす</div>
+        <div class="h-step"><b>② 動かす</b>うなりを消す</div>
+        <div class="h-step"><b>③ 診断</b>SS〜C判定</div>
+      </div>
+
+      <button id="startBtn" class="btn-primary" type="button">▶ チャレンジを始める（音が出ます）</button>
+      <div class="start-foot">イヤホン推奨・完全無料 ／ 制作：黒川和輝（@KazuMuseTrb）</div>
+    </section>
+
+    <!-- ==================== GAME SCREEN ==================== -->
+    <section id="gameScreen" class="panel hidden">
+      <div class="prog-row">
+        <div class="dots" id="progDots"></div>
+        <div class="q-counter mono" id="qCounter">Q 1 / 5</div>
+      </div>
+
+      <div class="q-header">
+        <div>
+          <span class="q-badge" id="qBadge">LEVEL 1</span>
+          <div class="q-title" id="qTitle">B♭長三和音</div>
+          <div class="q-role" id="qRole">動かす音：長3度（D4）</div>
+        </div>
+        <div class="staff-box" id="staffBox"></div>
+      </div>
+
+      <div class="sound-row">
+        <button id="playToggleBtn" class="play-toggle" type="button">🔊 和音を鳴らす</button>
+        <div class="tuner-lock" id="tunerLock">🔒 チューナー封印中</div>
+      </div>
+
+      <!-- Tuning UI -->
+      <div id="tuningArea">
+        <div class="slide-stage">
+          <div class="slide-hint">うなりが止まる位置へスライド</div>
+          <div class="slide-labels">
+            <span>← 低く（スライド外）</span>
+            <span>高く（スライド内）→</span>
+          </div>
+          <div class="range-wrap">
+            <div class="brass-rail"></div>
+            <input id="pitchSlider" class="pitch-slider" type="range" min="-50" max="50" step="0.5" value="0" aria-label="音程スライダー" />
+          </div>
+          <div class="nudge-row">
+            <button id="nudgeDown" class="nudge-btn" type="button">◀ わずかに低く</button>
+            <button id="nudgeUp" class="nudge-btn" type="button">わずかに高く ▶</button>
+          </div>
+        </div>
+        <button id="submitBtn" class="btn-primary" type="button">ここで決定！</button>
+      </div>
+
+      <!-- Reveal UI -->
+      <div id="revealArea" class="hidden">
+        <div id="revealBox" class="reveal-box">
+          <div id="trapPill" class="trap-pill hidden">⚡「チューナーの呪い」発動（平均律0¢付近）</div>
+          <div class="rev-top">
+            <div id="revVerdict" class="rev-verdict">神ハモり！</div>
+            <div id="revErr" class="rev-err mono">誤差 +1.2¢</div>
+          </div>
+          <svg id="meterSvg" class="meter-svg" viewBox="0 0 460 78"></svg>
+          <div id="revTip" class="rev-tip"></div>
+          <div class="ab-row">
+            <button id="hearMineBtn" class="ab-btn" type="button">🔊 あなたの音を聴く</button>
+            <button id="hearJustBtn" class="ab-btn just" type="button">✨ 正解（純正律）を聴く</button>
+          </div>
+        </div>
+        <button id="nextBtn" class="btn-dark" type="button">次の問題へ →</button>
+      </div>
+    </section>
+
+    <!-- ==================== RESULT SCREEN ==================== -->
+    <section id="resultScreen" class="panel hidden">
+      <div class="res-hero">
+        <div class="rank-circle mono" id="resRank">S</div>
+        <div class="res-title" id="resTitle">黄金コラールの守護神</div>
+        <div class="res-stats">
+          <div class="stat-pill"><span>平均誤差（5問）</span><strong class="mono" id="resAvg">±2.4¢</strong></div>
+          <div class="stat-pill"><span>最小誤差（ベスト）</span><strong class="mono" id="resBest">±0.5¢</strong></div>
+        </div>
+        <div class="diag-tag" id="resDiag">長3度のハモり感覚が抜群！</div>
+      </div>
+
+      <div class="score-list" id="scoreList"></div>
+
+      <div class="share-grid">
+        <button id="shareXBtn" class="btn-x" type="button">𝕏 結果をポスト</button>
+        <button id="savePngBtn" class="btn-png" type="button">📸 結果カードを保存</button>
+      </div>
+      <button id="retryBtn" class="btn-outline" type="button">↻ もう1回チャレンジする</button>
+
+      <div class="promo-box">
+        <strong>🎺 もっと「ハモり」と「倍音」を極めたい方へ（kazumuse）</strong>
+        チューナーでは見えない「自然倍音の傾向」や「スライド補正（mm）」を練習できる教材をBOOTHで公開中です。
+        <div class="promo-links">
+          <a class="promo-link" href="https://kazukuro0606-lgtm.github.io/" target="_blank" rel="noopener">🌐 kazumuse 公式HP・BOOTH一覧</a>
+          <a class="promo-link" href="https://x.com/KazuMuseTrb" target="_blank" rel="noopener">𝕏 @KazuMuseTrb</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hidden canvas for 1200x630 share card PNG export -->
+  <canvas id="shareCanvas" width="1200" height="630" class="hidden"></canvas>
+
+  <!-- ==================== HELP MODAL ==================== -->
+  <div id="helpModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-label="詳しいルールと音響学解説">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>詳しいルール＆純正律のポイント</h2>
+        <button id="closeHelpBtn" class="close-btn" type="button">閉じる ✕</button>
+      </div>
+      <div class="modal-body">
+        <h3>遊び方（チューナー禁止！）</h3>
+        <ul>
+          <li>和音が鳴ったら、スライダーを動かして<strong>「ワワワ…」といううなり（波の揺れ）がピタッと止まる場所</strong>を探します。</li>
+          <li>演奏中はセント数値（チューナー）が封印されています。耳だけを頼りに決定してください。</li>
+          <li>全5問の平均誤差から <strong>SS〜Cランク</strong> を判定します。</li>
+        </ul>
+        <h3>なぜ「0¢（平均律）」だと唸るの？</h3>
+        <p>チューナーが示す0¢は「平均律」の基準です。和音が最も澄んで響く整数比（純正律）とは、役割ごとに次のズレがあります：</p>
+        <ul>
+          <li><strong>長3度（5:4）</strong>：平均律より <strong>-13.7¢</strong>（少し低め）※トロンボーン第5倍音D4の自然倍音とほぼ一致</li>
+          <li><strong>完全5度（3:2）</strong>：平均律より <strong>+2.0¢</strong>（ごくわずかに高め）</li>
+          <li><strong>短3度（6:5）</strong>：平均律より <strong>+15.6¢</strong>（やや高め）</li>
+          <li><strong>自然短7度（7:4）</strong>：平均律より <strong>-31.2¢</strong>（かなり低め）※自然倍音の第7倍音と一致</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        level: "Q1 / 基本の長3度",
+        chordName: "B♭ 長三和音",
+        roleLabel: "動かす音：長3度 D4",
+        fixedMidi: [46, 53, 58],
+        fixedCents: [0, 2.0, 0],
+        targetMidi: 62,
+        targetCent: -13.7,
+        noteText: "D4",
+        staffStep: 3, // bass clef top line = A3 (0), B3 (1), C4 (2), D4 (3)
+        acc: "",
+        tip: "長三和音の第3音は純正律で -13.7¢（やや低め）。トロンボーンの第5倍音（自然倍音）D4は構造上もともと約 -14¢ なので、1Posのまま綺麗にハモります。"
+      },
+      {
+        level: "Q2 / 完全5度の土台",
+        chordName: "F 長三和音",
+        roleLabel: "動かす音：完全5度 C4",
+        fixedMidi: [41, 53, 57],
+        fixedCents: [0, 0, -13.7],
+        targetMidi: 60,
+        targetCent: 2.0,
+        noteText: "C4",
+        staffStep: 2,
+        acc: "",
+        tip: "完全5度（比率 3:2）は平均律より +2.0¢ だけ高め。ほとんど0¢に近いですが、ほんの少し上へ寄せると響きに芯が出ます。"
+      },
+      {
+        level: "Q3 / 短3度のワナ",
+        chordName: "B♭ 短三和音",
+        roleLabel: "動かす音：短3度 D♭4",
+        fixedMidi: [46, 53, 58],
+        fixedCents: [0, 2.0, 0],
+        targetMidi: 61,
+        targetCent: 15.6,
+        noteText: "D♭4",
+        staffStep: 3,
+        acc: "♭",
+        tip: "短三和音の第3音（比率 6:5）は長3度と逆で、平均律より +15.6¢ 高め！低く取りすぎると暗く濁るため、思い切って高めに置くと澄み渡ります。"
+      },
+      {
+        level: "Q4 / 高音域の長3度",
+        chordName: "E♭ 長三和音",
+        roleLabel: "動かす音：長3度 G4",
+        fixedMidi: [51, 58, 63],
+        fixedCents: [0, 2.0, 0],
+        targetMidi: 67,
+        targetCent: -13.7,
+        noteText: "G4",
+        staffStep: 6,
+        acc: "",
+        tip: "音域が上がると同じズレ幅でも1秒あたりの「うなり」が速くなります。第3音 G4 を -13.7¢ へスッと収めると高次倍音が一気に揃います。"
+      },
+      {
+        level: "Q5 / 最終ボス：自然短7度",
+        chordName: "B♭7（属七和音）",
+        roleLabel: "動かす音：第7音 A♭4",
+        fixedMidi: [46, 53, 62],
+        fixedCents: [0, 2.0, -13.7],
+        targetMidi: 68,
+        targetCent: -31.2,
+        noteText: "A♭4",
+        staffStep: 7,
+        acc: "♭",
+        tip: "自然短7度（比率 7:4）は -31.2¢ と驚くほど低め！実はトロンボーンの1Posで鳴る自然倍音の第7倍音 A♭4 がそのままこの音程（-31¢）になります。"
+      }
+    ];
+
+    let ctx = null, masterGain = null;
+    let activeOscs = [], movingOscs = [], isPlaying = false;
+    let qIdx = 0, results = [], currentSlide = 0, answered = false;
+
+    function midiToHz(midi, cents = 0) {
+      return 440 * Math.pow(2, (midi - 69 + cents / 100) / 12);
+    }
+
+    function ensureAudio() {
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = ctx.createGain();
+        masterGain.gain.value = 0.28;
+        masterGain.connect(ctx.destination);
+      }
+      if (ctx.state === "suspended") ctx.resume();
+    }
+
+    let brassWave = null;
+    function getBrassWave() {
+      if (!brassWave) {
+        const real = new Float32Array(10);
+        const imag = new Float32Array([0, 1.0, 0.72, 0.50, 0.34, 0.22, 0.14, 0.08, 0.04, 0.02]);
+        brassWave = ctx.createPeriodicWave(real, imag, { disableNormalization: false });
+      }
+      return brassWave;
+    }
+
+    function stopChord() {
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      activeOscs.forEach(({ osc, gain }) => {
+        try {
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setTargetAtTime(0.0001, now, 0.03);
+          osc.stop(now + 0.14);
+        } catch (e) {}
+      });
+      activeOscs = [];
+      movingOscs = [];
+      isPlaying = false;
+      updatePlayBtn();
+    }
+
+    function startChord(overrideCent = null) {
+      ensureAudio();
+      stopChord();
+      const q = QUESTIONS[qIdx];
+      const wave = getBrassWave();
+      const now = ctx.currentTime;
+      const movCent = (overrideCent !== null) ? overrideCent : currentSlide;
+
+      const spawnVoice = (midi, cents, vol, isMoving) => {
+        const osc = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc.setPeriodicWave(wave);
+        osc.frequency.setValueAtTime(midiToHz(midi, cents), now);
+        filt.type = "lowpass";
+        filt.frequency.setValueAtTime(isMoving ? 1950 : 1550, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.07);
+        osc.connect(filt); filt.connect(gain); gain.connect(masterGain);
+        osc.start(now);
+        const entry = { osc, gain, midi };
+        activeOscs.push(entry);
+        if (isMoving) movingOscs.push(entry);
+      };
+
+      q.fixedMidi.forEach((m, i) => spawnVoice(m, q.fixedCents[i], i === 0 ? 0.34 : 0.24, false));
+      spawnVoice(q.targetMidi, movCent, 0.32, true);
+      isPlaying = true;
+      updatePlayBtn();
+    }
+
+    function updateMovingPitch(cent) {
+      currentSlide = Math.max(-50, Math.min(50, Math.round(cent * 2) / 2));
+      document.getElementById("pitchSlider").value = currentSlide;
+      if (isPlaying && ctx && movingOscs.length) {
+        const now = ctx.currentTime;
+        movingOscs.forEach(v => {
+          v.osc.frequency.setTargetAtTime(midiToHz(v.midi, currentSlide), now, 0.012);
+        });
+      }
+    }
+
+    function updatePlayBtn() {
+      const btn = document.getElementById("playToggleBtn");
+      btn.classList.toggle("on", isPlaying);
+      btn.textContent = isPlaying ? "■ 音を止める（再生中）" : "🔊 和音を鳴らす";
+    }
+
+    function renderMiniStaff(q) {
+      // Bass clef 5 lines at y = 38, 45, 52, 59, 66 (top line = A3, 3.5px per diatonic step)
+      const noteY = 38 - q.staffStep * 3.5;
+      let ledgers = "";
+      for (let ly = 31; ly >= noteY - 0.5; ly -= 7) {
+        ledgers += `<line x1="62" y1="${ly}" x2="88" y2="${ly}" stroke="#5d646f" stroke-width="1.2"/>`;
+      }
+      document.getElementById("staffBox").innerHTML = `
+        <svg viewBox="0 0 112 76" width="100%" style="display:block;">
+          <line x1="8" y1="38" x2="104" y2="38" stroke="#9aa1ab" stroke-width="1"/>
+          <line x1="8" y1="45" x2="104" y2="45" stroke="#9aa1ab" stroke-width="1"/>
+          <line x1="8" y1="52" x2="104" y2="52" stroke="#9aa1ab" stroke-width="1"/>
+          <line x1="8" y1="59" x2="104" y2="59" stroke="#9aa1ab" stroke-width="1"/>
+          <line x1="8" y1="66" x2="104" y2="66" stroke="#9aa1ab" stroke-width="1"/>
+          <text x="11" y="59" font-size="25" fill="#3a414c" font-family="serif">𝄢</text>
+          ${ledgers}
+          ${q.acc ? `<text x="56" y="${noteY + 4}" font-size="13" font-weight="800" fill="#b8651b">${q.acc}</text>` : ""}
+          <ellipse cx="75" cy="${noteY}" rx="5.5" ry="3.8" transform="rotate(-18 75 ${noteY})" fill="#b8651b"/>
+          <line x1="70" y1="${noteY + 1}" x2="70" y2="${noteY + 21}" stroke="#b8651b" stroke-width="1.5"/>
+          <text x="102" y="74" text-anchor="end" font-size="9.5" font-weight="800" fill="#b8651b" font-family="monospace">${q.noteText}</text>
+        </svg>
+      `;
+    }
+
+    function renderDots() {
+      const wrap = document.getElementById("progDots");
+      wrap.innerHTML = "";
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const d = document.createElement("div");
+        d.className = "dot";
+        if (i < results.length) {
+          const e = Math.abs(results[i].err);
+          d.classList.add(e <= 3.5 ? "done-s" : e <= 8.0 ? "done-a" : "done-c");
+        } else if (i === qIdx) {
+          d.classList.add("active");
+        }
+        wrap.appendChild(d);
+      }
+      document.getElementById("qCounter").textContent = `Q ${qIdx + 1} / ${QUESTIONS.length}`;
+    }
+
+    function loadQuestion(idx) {
+      qIdx = idx;
+      answered = false;
+      const q = QUESTIONS[idx];
+
+      const candidates = [-36, -28, -22, 18, 24, 32, 38].filter(c => Math.abs(c - q.targetCent) >= 18);
+      currentSlide = candidates[Math.floor(Math.random() * candidates.length)];
+
+      document.getElementById("qBadge").textContent = q.level;
+      document.getElementById("qTitle").textContent = q.chordName;
+      document.getElementById("qRole").textContent = q.roleLabel;
+      document.getElementById("tunerLock").textContent = "🔒 チューナー封印中";
+      document.getElementById("pitchSlider").value = currentSlide;
+
+      document.getElementById("tuningArea").classList.remove("hidden");
+      document.getElementById("revealArea").classList.add("hidden");
+      renderMiniStaff(q);
+      renderDots();
+      startChord();
+    }
+
+    function drawRevealMeter(userC, targetC) {
+      const mapX = c => 230 + Math.max(-50, Math.min(50, c)) * 4;
+      const xZero = mapX(0);
+      const xTarget = mapX(targetC);
+      const xUser = mapX(userC);
+      const svg = document.getElementById("meterSvg");
+      svg.innerHTML = `
+        <rect x="20" y="34" width="420" height="10" rx="5" fill="#e8e1d3"/>
+        <rect x="${xTarget - 14}" y="31" width="28" height="16" rx="6" fill="rgba(29,122,74,0.22)" stroke="#1d7a4a" stroke-width="1.2"/>
+        <line x1="${xZero}" y1="24" x2="${xZero}" y2="54" stroke="#8a929e" stroke-width="1.6" stroke-dasharray="3,2"/>
+        <text x="${xZero}" y="69" text-anchor="middle" font-size="10.5" fill="#6d7582" font-weight="700">平均律 0¢</text>
+        <line x1="${xTarget}" y1="20" x2="${xTarget}" y2="52" stroke="#1d7a4a" stroke-width="2.5"/>
+        <text x="${xTarget}" y="15" text-anchor="middle" font-size="11" fill="#1d7a4a" font-weight="900">正解 ${targetC > 0 ? "+" : ""}${targetC.toFixed(1)}¢</text>
+        <circle cx="${xUser}" cy="39" r="8" fill="#b8651b" stroke="#1c212b" stroke-width="2.2"/>
+        <text x="${xUser}" y="${Math.abs(xUser - xZero) < 42 ? 26 : 69}" text-anchor="middle" font-size="11" fill="#9c4e0e" font-weight="900">あなた ${userC > 0 ? "+" : ""}${userC.toFixed(1)}¢</text>
+      `;
+    }
+
+    function submitAnswer() {
+      if (answered) return;
+      answered = true;
+      stopChord();
+
+      const q = QUESTIONS[qIdx];
+      const err = currentSlide - q.targetCent;
+      const absErr = Math.abs(err);
+      const hitTunerTrap = (Math.abs(q.targetCent) >= 10 && Math.abs(currentSlide) <= 3.5);
+
+      results.push({ q, userC: currentSlide, err, absErr, hitTunerTrap });
+      renderDots();
+
+      const box = document.getElementById("revealBox");
+      box.className = "reveal-box";
+      let verdict = "";
+      if (absErr <= 2.0) { verdict = "✨ 神ハモり！ピタッと一致"; box.classList.add("great"); }
+      else if (absErr <= 4.5) { verdict = "🎯 バッチリ！澄んだ響き"; box.classList.add("great"); }
+      else if (absErr <= 9.0) { verdict = "👍 おしい！もう一歩"; box.classList.add("good"); }
+      else { verdict = "🌀 うなり残り！耳で確認"; box.classList.add("trap"); }
+
+      document.getElementById("trapPill").classList.toggle("hidden", !hitTunerTrap);
+      document.getElementById("revVerdict").textContent = verdict;
+      document.getElementById("revErr").textContent = `誤差 ${err >= 0 ? "+" : ""}${err.toFixed(1)}¢`;
+      document.getElementById("revTip").textContent = q.tip;
+      document.getElementById("tunerLock").textContent = "🔓 セント表示を解禁";
+      document.getElementById("nextBtn").textContent =
+        (qIdx < QUESTIONS.length - 1) ? "次の問題へ →" : "結果カードを見る 🏆";
+
+      drawRevealMeter(currentSlide, q.targetCent);
+      document.getElementById("tuningArea").classList.add("hidden");
+      document.getElementById("revealArea").classList.remove("hidden");
+    }
+
+    function computeSummary() {
+      const avg = results.reduce((s, r) => s + r.absErr, 0) / results.length;
+      const best = Math.min(...results.map(r => r.absErr));
+      const signedMean = results.reduce((s, r) => s + r.err, 0) / results.length;
+      const traps = results.filter(r => r.hitTunerTrap).length;
+
+      let rank = "C", title = "平均律の呪いにかかり中…";
+      if (avg <= 2.0) { rank = "SS"; title = "純正律マスター（プロ級アンサンブル耳）"; }
+      else if (avg <= 4.0) { rank = "S"; title = "黄金コラールの守護神"; }
+      else if (avg <= 7.0) { rank = "A"; title = "頼れるパートリーダー耳"; }
+      else if (avg <= 12.0) { rank = "B"; title = "チューナー卒業まであと一歩！"; }
+
+      let diag = "バランスよく純正律を聴き取れています！";
+      if (traps >= 2) diag = "⚡ チューナー0¢（平均律）に引っ張られがち！";
+      else if (results[4].absErr <= 3.0) diag = "🔥 難関・自然第7倍音（-31.2¢）の達人！";
+      else if (results[0].absErr <= 2.5 && results[3].absErr <= 2.5) diag = "✨ 長3度（-13.7¢）のハモり感覚が抜群！";
+      else if (signedMean > 3.5) diag = "📈 全体的にやや高めに取る傾向あり";
+      else if (signedMean < -3.5) diag = "📉 全体的にやや低めに取る傾向あり";
+
+      return { avg, best, rank, title, diag, traps };
+    }
+
+    function showResult() {
+      stopChord();
+      const s = computeSummary();
+      document.getElementById("resRank").textContent = s.rank;
+      document.getElementById("resTitle").textContent = s.title;
+      document.getElementById("resAvg").textContent = `±${s.avg.toFixed(1)}¢`;
+      document.getElementById("resBest").textContent = `±${s.best.toFixed(1)}¢`;
+      document.getElementById("resDiag").textContent = s.diag;
+
+      const list = document.getElementById("scoreList");
+      list.innerHTML = "";
+      results.forEach((r, i) => {
+        const cls = r.absErr <= 3.5 ? "g" : r.absErr <= 8.5 ? "y" : "r";
+        const row = document.createElement("div");
+        row.className = "sc-row";
+        row.innerHTML = `
+          <span class="sc-name">Q${i + 1}. ${r.q.roleLabel.replace("動かす音：", "")}${r.hitTunerTrap ? " ⚡0¢のワナ" : ""}</span>
+          <span class="sc-val mono ${cls}">誤差 ${r.err >= 0 ? "+" : ""}${r.err.toFixed(1)}¢</span>
+        `;
+        list.appendChild(row);
+      });
+
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+    }
+
+    function renderSharePng() {
+      const s = computeSummary();
+      const c = document.getElementById("shareCanvas");
+      const g = c.getContext("2d");
+
+      // Background gradient
+      const bg = g.createLinearGradient(0, 0, 1200, 630);
+      bg.addColorStop(0, "#191e27");
+      bg.addColorStop(0.58, "#252d3b");
+      bg.addColorStop(1, "#3e2b1a");
+      g.fillStyle = bg;
+      g.fillRect(0, 0, 1200, 630);
+
+      // Subtle border frame
+      g.strokeStyle = "rgba(242,180,98,0.45)";
+      g.lineWidth = 4;
+      g.strokeRect(24, 24, 1152, 582);
+
+      // Header kicker
+      g.fillStyle = "#f2b462";
+      g.font = "800 22px 'Noto Sans CJK JP', sans-serif";
+      g.fillText("チューナー禁止！うなり消し・ハモり耳チャレンジ｜kazumuse", 64, 84);
+
+      // Rank circle
+      g.beginPath();
+      g.arc(178, 250, 96, 0, Math.PI * 2);
+      const rg = g.createLinearGradient(82, 154, 274, 346);
+      rg.addColorStop(0, "#f8cc7f");
+      rg.addColorStop(1, "#c46b1a");
+      g.fillStyle = rg;
+      g.fill();
+      g.fillStyle = "#1a1209";
+      g.font = "900 84px 'Noto Sans CJK JP', sans-serif";
+      g.textAlign = "center";
+      g.fillText(s.rank, 178, 280);
+
+      // Title & stats
+      g.textAlign = "left";
+      g.fillStyle = "#ffffff";
+      g.font = "900 40px 'Noto Sans CJK JP', sans-serif";
+      g.fillText(s.title, 316, 214);
+
+      g.fillStyle = "#f4cb95";
+      g.font = "800 28px 'Noto Sans CJK JP', monospace";
+      g.fillText(`平均誤差：±${s.avg.toFixed(1)}¢   ／   ベスト誤差：±${s.best.toFixed(1)}¢`, 316, 272);
+
+      g.fillStyle = "#d4dce8";
+      g.font = "700 23px 'Noto Sans CJK JP', sans-serif";
+      g.fillText(s.diag, 316, 322);
+
+      // 5-question strip
+      results.forEach((r, i) => {
+        const bx = 64 + i * 218;
+        const by = 390;
+        g.fillStyle = "rgba(255,255,255,0.08)";
+        g.fillRect(bx, by, 200, 126);
+        g.strokeStyle = r.absErr <= 3.5 ? "#5ed49a" : r.absErr <= 8.5 ? "#f2b462" : "#ef7676";
+        g.lineWidth = 3;
+        g.strokeRect(bx, by, 200, 126);
+
+        g.fillStyle = "#cfd7e2";
+        g.font = "800 19px 'Noto Sans CJK JP', sans-serif";
+        g.fillText(`Q${i + 1} ${r.q.noteText}`, bx + 16, by + 36);
+
+        g.fillStyle = "#ffffff";
+        g.font = "900 30px monospace";
+        g.fillText(`${r.err >= 0 ? "+" : ""}${r.err.toFixed(1)}¢`, bx + 16, by + 84);
+
+        g.fillStyle = r.absErr <= 3.5 ? "#8be5b9" : r.absErr <= 8.5 ? "#f6cd8d" : "#f6a2a2";
+        g.font = "700 16px 'Noto Sans CJK JP', sans-serif";
+        g.fillText(r.hitTunerTrap ? "⚡0¢のワナ" : r.absErr <= 3.5 ? "神ハモり！" : r.absErr <= 8.5 ? "おしい！" : "要リベンジ", bx + 16, by + 112);
+      });
+
+      // Footer
+      g.fillStyle = "#b9c3d1";
+      g.font = "700 20px 'Noto Sans CJK JP', sans-serif";
+      g.fillText("#うなり消しチャレンジ  #吹奏楽  #トロンボーン  #kazumuse   ｜   制作：黒川和輝 (@KazuMuseTrb)", 64, 574);
+
+      const url = c.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `hamori_challenge_rank_${s.rank}.png`;
+      a.click();
+    }
+
+    function openXShare() {
+      const s = computeSummary();
+      const dots = results.map(r => r.absErr <= 3.5 ? "🟢" : r.absErr <= 8.5 ? "🟡" : "🔴").join("");
+      const shareUrl = location.href.startsWith("http") ? location.href : "https://kazukuro0606-lgtm.github.io/hamori/";
+      const text = [
+        `チューナー禁止！『うなり消し・ハモり耳チャレンジ』`,
+        `結果：【${s.rank}ランク】${s.title}`,
+        `平均誤差 ±${s.avg.toFixed(1)}¢（${dots}）`,
+        `${s.diag}`,
+        ``,
+        `挑戦はこちら ▶ ${shareUrl}`,
+        `#うなり消しチャレンジ #吹奏楽 #トロンボーン #kazumuse`
+      ].join("\n");
+      const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    // Event bindings
+    document.getElementById("startBtn").addEventListener("click", () => {
+      results = [];
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
+      loadQuestion(0);
+    });
+    document.getElementById("playToggleBtn").addEventListener("click", () => {
+      if (isPlaying) stopChord();
+      else startChord();
+    });
+    document.getElementById("pitchSlider").addEventListener("input", (e) => {
+      if (!answered) updateMovingPitch(parseFloat(e.target.value));
+    });
+    document.getElementById("nudgeDown").addEventListener("click", () => {
+      if (!answered) { if (!isPlaying) startChord(); updateMovingPitch(currentSlide - 1.5); }
+    });
+    document.getElementById("nudgeUp").addEventListener("click", () => {
+      if (!answered) { if (!isPlaying) startChord(); updateMovingPitch(currentSlide + 1.5); }
+    });
+    document.getElementById("submitBtn").addEventListener("click", submitAnswer);
+    document.getElementById("hearMineBtn").addEventListener("click", () => startChord(currentSlide));
+    document.getElementById("hearJustBtn").addEventListener("click", () => startChord(QUESTIONS[qIdx].targetCent));
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (qIdx < QUESTIONS.length - 1) loadQuestion(qIdx + 1);
+      else showResult();
+    });
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      results = [];
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
+      loadQuestion(0);
+    });
+    document.getElementById("savePngBtn").addEventListener("click", renderSharePng);
+    document.getElementById("shareXBtn").addEventListener("click", openXShare);
+
+    const helpModal = document.getElementById("helpModal");
+    document.getElementById("openHelpBtn").addEventListener("click", () => helpModal.classList.remove("hidden"));
+    document.getElementById("closeHelpBtn").addEventListener("click", () => helpModal.classList.add("hidden"));
+    helpModal.addEventListener("click", (e) => { if (e.target === helpModal) helpModal.classList.add("hidden"); });
+  </script>
+  <div class="km-ad-wrap" data-ad-slot="hamori_bottom"></div>
+  <footer class="km-footer">
+    <div class="km-footer-links">
+      <a href="../tools/index.html">ツール＆コラム一覧</a>
+      <a href="../hamori/index.html">うなり消しチャレンジ</a>
+      <a href="../trainer/index.html">純正律＆スライドトレーナー</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../about.html">運営者情報・お問い合わせ</a>
+    </div>
+    <div>© 2026 kazumuse（黒川和輝 / @KazuMuseTrb）</div>
+  </footer>
+  <script src="../ads-config.js"></script>
+</body>
+</html>

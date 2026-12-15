@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>無料Web練習ツール＆トロンボーン音響学ポータル｜kazumuse</title>
+  <meta name="description" content="吹奏楽・金管奏者のための無料Webツール（うなり消しゲーム・純正律＆スライドトレーナー）と、検証済み一次ソースに基づくトロンボーン音響学コラム集（運営：黒川和輝 / kazumuse）" />
+  <link rel="stylesheet" href="../site-common.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, sans-serif; background: #fbf9f4; color: #1b2028; line-height: 1.6; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 20px 14px 12px; }
+    .hero {
+      background: linear-gradient(145deg, #1b2029 0%, #262e3c 58%, #3c2a1a 100%);
+      color: #f8f5ef; border-radius: 18px; padding: 28px 24px; margin-bottom: 22px;
+      box-shadow: 0 14px 32px rgba(20, 24, 32, 0.14);
+    }
+    .kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: #f4cd95; font-family: ui-monospace, monospace; }
+    .hero h1 { font-size: 25px; font-weight: 900; margin-top: 8px; line-height: 1.3; }
+    .hero p { font-size: 13.5px; color: #cfd7e3; margin-top: 8px; }
+    h2.sec { font-size: 17px; font-weight: 900; color: #9c5010; margin: 20px 0 12px; padding-left: 10px; border-left: 4px solid #b8651b; }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 680px) { .tool-grid { grid-template-columns: 1fr; } }
+    .t-card {
+      background: #fff; border: 1.5px solid #dfd8ca; border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      box-shadow: 0 8px 20px rgba(27,32,40,0.05);
+    }
+    .t-tag { display: inline-block; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 6px; background: #fdf4e7; color: #9c5010; border: 1px solid #e7c9a3; margin-bottom: 8px; }
+    .t-card h3 { font-size: 18px; font-weight: 900; line-height: 1.3; }
+    .t-card p { font-size: 13px; color: #4b5461; margin-top: 6px; }
+    .t-btn { display: block; text-align: center; text-decoration: none; background: #b8651b; color: #fff; font-weight: 900; font-size: 14px; padding: 11px 16px; border-radius: 10px; }
+    .t-btn.dark { background: #1c212b; }
+    .art-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 760px) { .art-list { grid-template-columns: 1fr; } }
+    .a-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      text-decoration: none; background: #fff; border: 1.5px solid #dfd8ca; border-radius: 14px; padding: 16px; color: #1b2028;
+    }
+    .a-card:hover { border-color: #b8651b; }
+    .a-num { font-size: 11px; font-weight: 900; color: #225a9c; font-family: ui-monospace, monospace; }
+    .a-card h3 { font-size: 15px; font-weight: 900; line-height: 1.4; margin-top: 4px; }
+    .a-card p { font-size: 12.5px; color: #565f6c; }
+    .a-more { font-size: 12px; font-weight: 800; color: #b8651b; }
+  </style>
+</head>
+<body>
+  <nav class="km-nav">
+    <div class="km-nav-inner">
+      <a class="km-nav-brand" href="index.html"><span class="km-nav-dot"></span>kazumuse 練習ツール＆音響学</a>
+      <div class="km-nav-links">
+        <a href="index.html" class="active">ツール一覧</a>
+        <a href="../hamori/index.html">うなり消しゲーム</a>
+        <a href="../trainer/index.html">スライドトレーナー</a>
+        <a href="../about.html">運営者・お問合せ</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">KAZUMUSE FREE WEB TOOLS &amp; BRASS ACOUSTICS</div>
+      <h1>「感覚」と「科学」をつなぐ<br />吹奏楽・トロンボーン無料Webツール</h1>
+      <p>スマホ・PCのブラウザだけで今すぐ使える純正律トレーニング＆音響学コラム集。インストール不要・完全無料でお使いいただけます。</p>
+    </header>
+
+    <h2 class="sec">無料Webアプリ（ブラウザで即スタート）</h2>
+    <div class="tool-grid">
+      <div class="t-card">
+        <div>
+          <span class="t-tag">30秒ゲーム・診断</span>
+          <h3>うなり消し・ハモり耳チャレンジ</h3>
+          <p>チューナー禁止！耳だけで長3度（-13.7¢）〜自然短7度（-31.2¢）のうなりを消せるか試す全5問ゲーム。SS〜Cランク判定＆結果カード画像保存つき。</p>
+        </div>
+        <a class="t-btn" href="../hamori/index.html">▶ 30秒チャレンジを始める</a>
+      </div>
+
+      <div class="t-card">
+        <div>
+          <span class="t-tag">毎日使える基礎練アプリ</span>
+          <h3>純正律＆スライドトレーナー（Web無料版）</h3>
+          <p>4パート自由編集できる和音ハモり再生と、ペダルB♭1〜ハイB♭4全37音の自然倍音マップ＆スライド補正（mm）を搭載。合奏前の耳作りに最適。</p>
+        </div>
+        <a class="t-btn dark" href="../trainer/index.html">▶ スライドトレーナーを開く</a>
+      </div>
+    </div>
+
+    <h2 class="sec" id="columns">一次ソースで読むトロンボーン音響学コラム</h2>
+    <div class="art-list">
+      <a class="a-card" href="../articles/just-intonation.html">
+        <div>
+          <div class="a-num">COLUMN 01</div>
+          <h3>チューナー0¢なのに合奏が濁る理由——第5倍音と純正律『-13.7¢』</h3>
+          <p>平均律と純正律のズレ、トロンボーン1PosのD4が構造上ハモる仕組みと部室練習法。</p>
+        </div>
+        <span class="a-more">記事を読む →</span>
+      </a>
+      <a class="a-card" href="../articles/brassiness-shockwave.html">
+        <div>
+          <div class="a-num">COLUMN 02</div>
+          <h3>ffで音が「割れる」正体は金属じゃない？管内の衝撃波とブラッシネス</h3>
+          <p>約150dBの管内音圧で起きる波形急峻化と、ユーフォ・ホルンとの構造差を解説。</p>
+        </div>
+        <span class="a-more">記事を読む →</span>
+      </a>
+      <a class="a-card" href="../articles/bell-directivity.html">
+        <div>
+          <div class="a-num">COLUMN 03</div>
+          <h3>「自分の音」と「客席の音」は違う——ベルの指向性と材質の科学</h3>
+          <p>高次倍音の正面放射と聴覚フィードバックの補正作用、試奏で役立つ正面3m録音法。</p>
+        </div>
+        <span class="a-more">記事を読む →</span>
+      </a>
+      <a class="a-card" href="../articles/slide-positions.html">
+        <div>
+          <div class="a-num">COLUMN 04</div>
+          <h3>スライドの7ポジションは、なぜ下に行くほど間隔が広がるのか</h3>
+          <p>1→2は約8cm、6→7は約11cm。半音の比率と「二重管」から、ポジション間隔と補正mmの考え方を解説。</p>
+        </div>
+        <span class="a-more">記事を読む →</span>
+      </a>
+      <a class="a-card" href="../articles/pedal-tone.html">
+        <div>
+          <div class="a-num">COLUMN 05</div>
+          <h3>ペダルB♭の正体──管の共鳴が「ない」場所で鳴る不思議な低音</h3>
+          <p>ペダルB♭（約58Hz）の位置には、管の共鳴がほとんどない。上の倍音たちが協力して支える仕組み。</p>
+        </div>
+        <span class="a-more">記事を読む →</span>
+      </a>
+      <a class="a-card" href="../articles/harmonic-series.html">
+        <div>
+          <div class="a-num">COLUMN 06</div>
+          <h3>ただの管が、なぜきれいな倍音列で鳴るのか──ベルとマウスピースの音響設計</h3>
+          <p>片側が閉じた円筒管は奇数倍音だけ。ベルが低い共鳴を、マウスピースが高い共鳴を動かして倍音列に整える。</p>
+        </div>
+        <span class="a-more">記事を読む →</span>
+      </a>
+      <a class="a-card" href="../articles/lip-buzz.html">
+        <div>
+          <div class="a-num">COLUMN 07</div>
+          <h3>唇は「息で押し開かれるドア」？──バズィングの物理とマウスピース練習の注意点</h3>
+          <p>低い音では「息で押し開かれるドア」、高い音では声帯に近い動き。唇の振動を測った研究から練習法を考える。</p>
+        </div>
+        <span class="a-more">記事を読む →</span>
+      </a>
+      <a class="a-card" href="../articles/temperature-pitch.html">
+        <div>
+          <div class="a-num">COLUMN 08</div>
+          <h3>冬の部室で音程が下がる理由──気温1℃で約3セント</h3>
+          <p>原因は金属ではなく「管の中の空気」。音速と温度の関係から、1℃≒3セントとチューニングのタイミングを解説。</p>
+        </div>
+        <span class="a-more">記事を読む →</span>
+      </a>
+      <a class="a-card" href="../articles/difference-tone.html">
+        <div>
+          <div class="a-num">COLUMN 09</div>
+          <h3>純正な3度で「下にもう1音」が聞こえる？──差音で和音の澄み具合をチェック</h3>
+          <p>B♭とDを純正に合わせると、差音がB♭とぴったり重なる。聞こえ方の個人差（Plomp 1965）も正直に解説。</p>
+        </div>
+        <span class="a-more">記事を読む →</span>
+      </a>
+      <a class="a-card" href="../articles/beats-consonance.html">
+        <div>
+          <div class="a-num">COLUMN 10</div>
+          <h3>「うなり」はなぜ気持ち悪いのか──臨界帯域と協和の科学</h3>
+          <p>平均律の3度では倍音どうしが毎秒約4.6回うなる。Plomp & Levelt の協和理論から合わせ方のコツまで。</p>
+        </div>
+        <span class="a-more">記事を読む →</span>
+      </a>
+    </div>
+
+    <div class="km-ad-wrap" data-ad-slot="portal_bottom"></div>
+  </div>
+
+  <footer class="km-footer">
+    <div class="km-footer-links">
+      <a href="index.html">ツール＆コラム一覧</a>
+      <a href="../hamori/index.html">うなり消しチャレンジ</a>
+      <a href="../trainer/index.html">純正律＆スライドトレーナー</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../about.html">運営者情報・お問い合わせ</a>
+    </div>
+    <div>© 2026 kazumuse（黒川和輝 / @KazuMuseTrb）</div>
+  </footer>
+  <script src="../ads-config.js"></script>
+</body>
+</html>
