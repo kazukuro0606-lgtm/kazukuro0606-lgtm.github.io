@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <title>喜歌劇《メリー・ウィドウ》セレクション（鈴木英史 編曲）楽曲データベース</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f4efe8;
+      --text: #262220;
+      --text-muted: #645c56;
+      --accent: #8b1e3f;
+      --accent-dark: #63132b;
+      --accent-soft: #f8ebef;
+      --gold: #b5893a;
+      --gold-soft: #fbf5e8;
+      --border: #e5ddd3;
+      --shadow: 0 4px 18px rgba(38, 34, 32, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #4b1024 0%, #7a1c3b 55%, #9c2b4e 100%);
+      color: #fff;
+      padding: 3.2rem 1.25rem 2.6rem;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f4dfb8;
+      border: 1px solid rgba(244, 223, 184, 0.45);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.45rem, 3.2vw, 2.25rem);
+      line-height: 1.35;
+      margin: 0 0 0.7rem;
+      font-weight: 700;
+    }
+    .hero-sub {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.95rem;
+      max-width: 760px;
+    }
+
+    /* Sticky Nav */
+    .toc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .toc-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 68px;
+    }
+    h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.4rem;
+      color: var(--accent-dark);
+      margin: 0 0 1.15rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 1.4rem 0 0.65rem;
+    }
+
+    /* Cards & Callouts */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+    .callout {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1rem 1.2rem;
+      margin: 1.15rem 0;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: #7c5817;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+    .callout ul {
+      margin: 0.3rem 0 0;
+      padding-left: 1.2rem;
+    }
+    .callout li { margin-bottom: 0.3rem; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 620px;
+    }
+    table.compact { min-width: 0; }
+    th, td {
+      padding: 0.72rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--surface-alt);
+      color: var(--accent-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fcfaf7; }
+
+    /* Badges & Buttons */
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .badge-adopted {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(139, 30, 63, 0.22);
+    }
+    .badge-none {
+      background: #f0ece7;
+      color: #887e76;
+    }
+    .badge-meta {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+    .video-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(139, 30, 63, 0.22);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin: 0.15rem 0.25rem 0.15rem 0;
+      transition: all 0.15s ease;
+    }
+    .video-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Section Detail Cards */
+    .movement-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+    .movement-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .movement-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin: 0;
+    }
+    .movement-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .movement-card p { margin: 0.45rem 0; }
+    .movement-card ol, .movement-card ul {
+      margin: 0.4rem 0 0.6rem;
+      padding-left: 1.3rem;
+    }
+    .quote-box {
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 0.7rem 0.95rem;
+      font-size: 0.87rem;
+      margin: 0.6rem 0;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Diagram */
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .diagram-box svg {
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist label { cursor: pointer; }
+    .checklist input:checked + label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .sources-list {
+      padding-left: 1.2rem;
+      margin: 0.5rem 0 0;
+    }
+    .sources-list li { margin-bottom: 0.25rem; }
+    .sources-list a { color: var(--accent); text-decoration: none; }
+    .sources-list a:hover { text-decoration: underline; }
+
+    code {
+      background: var(--surface-alt);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.86em;
+      font-family: Consolas, Menlo, monospace;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 2.2rem 1rem 1.8rem; }
+      main { padding: 1.4rem 0.9rem 3rem; }
+      .card, .movement-card { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">Operetta &amp; Wind Band Study Database</div>
+    <h1>喜歌劇《メリー・ウィドウ》セレクション<br>（鈴木英史 編曲）楽曲データベース</h1>
+    <p class="hero-sub">フランツ・レハール作曲のウィンナ・オペレッタ《メリー・ウィドウ》と、鈴木英史編曲による吹奏楽版セレクションについて、原曲のストーリー・登場人物・各ナンバーの対応関係・参考動画・演奏上の留意事項をまとめた資料です。</p>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="目次">
+  <div class="toc-inner">
+    <a class="toc-link" href="#basic">1. 基本データ</a>
+    <a class="toc-link" href="#characters">2. 登場人物・相関図</a>
+    <a class="toc-link" href="#selection">3. セレクション構成</a>
+    <a class="toc-link" href="#all-numbers">4. 全3幕・全16曲対照表</a>
+    <a class="toc-link" href="#arrangement">5. 編曲の特徴・留意事項</a>
+    <a class="toc-link" href="#productions">6. 舞台・踊り参考動画</a>
+    <a class="toc-link" href="#checklist">7. 合奏チェックリスト</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 1. 基本データ -->
+  <section id="basic">
+    <h2><span class="sec-num">1</span>基本データシート（原曲 ＆ 鈴木英史アレンジ）</h2>
+
+    <div class="grid-2">
+      <div class="table-wrap">
+        <table class="compact">
+          <thead>
+            <tr><th colspan="2">原曲《メリー・ウィドウ》基本情報</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>邦題 / 原題</th><td>喜歌劇《メリー・ウィドウ》（陽気な未亡人）<br><em>Die lustige Witwe</em>（独）</td></tr>
+            <tr><th>作曲</th><td>フランツ・レハール（Franz Lehár, 1870–1948）</td></tr>
+            <tr><th>台本 / 原作</th><td>台本：ヴィクトル・レオン、レオ・シュタイン<br>原作：アンリ・メイヤック《大使館付随員》（1861）</td></tr>
+            <tr><th>初演</th><td>1905年12月30日、ウィーン「アン・デア・ウィーン劇場」</td></tr>
+            <tr><th>構成</th><td>全3幕・全16曲＋小間奏曲（No.12a ヴィリアの間奏、No.12b 間奏曲、No.14a 回想 など）</td></tr>
+            <tr><th>時代・舞台</th><td>20世紀初頭のパリ（架空のバルカン小国「ポンテヴェドロ公国」の駐パリ公使館、ハンナの邸宅、キャバレー「マキシム」風の広間）</td></tr>
+            <tr><th>音楽史的位置</th><td>ヨハン・シュトラウス2世らの「黄金時代」に続く、<strong>「銀の時代」のウィンナ・オペレッタ</strong>最大の傑作。スラブ・バルカン風の民族色、パリの洒脱なシャンソン、甘美なウィーン風ワルツが融合。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compact">
+          <thead>
+            <tr><th colspan="2">鈴木英史 編曲《セレクション》基本情報</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>編曲</th><td>鈴木 英史（Eiji Suzuki）</td></tr>
+            <tr><th>委嘱・制作年</th><td>1998年委嘱（1999年とする資料あり／スコア著作権表示は1999年）。石川県辰口町立辰口中学校（現・能美市立辰口中学校）吹奏楽部・北山義隆氏の委嘱。</td></tr>
+            <tr><th>出版</th><td>ブレーン株式会社（小編成版 <code>YDAL-A01</code> が先に制作され、大編成版 <code>YDAL-A02</code> は後から制作）</td></tr>
+            <tr><th>編成</th><td><strong>小編成版</strong>（最少31名〜）／ <strong>大編成版</strong>（43パート以上）</td></tr>
+            <tr><th>グレード / 時間</th><td>グレード <strong>4</strong>（米国販売元はグレード5）／ 約 <strong>8分20秒</strong>（海外表記は9分）</td></tr>
+            <tr><th>スコア上の構成<br>（小編成版）</th><td>① 導入曲（No.1）→ ② 登場の歌（No.3）→ ③ 舞踏音楽（No.3a）→ ④ ヴィリアの歌（No.7）→ ⑤ 行進曲・⑥ 終曲（No.9 + No.18［原曲No.16相当］）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">重要ポイント：「メリー・ウィドウ・ワルツ（No.15 唇は語らずとも）」の扱い</div>
+      <ul>
+        <li>このセレクションには、最も有名な <strong>No.15《メリー・ウィドウ・ワルツ》は含まれていません</strong>（公式解説によると、3拍子の難しさ以上に「全体の構成に合わなかったこと」が大きな理由とされています）。</li>
+        <li>※「セレクションに3拍子がない」というわけではなく、スコア内には 3/4 拍子の箇所（②③と④冒頭）があります。</li>
+        <li>ワルツ単独の吹奏楽版は『バンドジャーナル』2000年12月号の付録として初出（当時の編集長・川本氏の発案）。のちに《眠りの精》（同誌2001年12月号付録）と合わせ、2014年にブレーンから再出版されました（<code>COMS-85086</code>、ワルツ約4分）。なお、同編曲者によるクラリネット5重奏版・サクソフォン4重奏版・バリ・テューバ4重奏版にはワルツが入っています。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. 登場人物・相関図 -->
+  <section id="characters">
+    <h2><span class="sec-num">2</span>登場人物データベース ＆ 相関図</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>役名</th>
+            <th>声種</th>
+            <th>立場・属性</th>
+            <th>性格・物語上の役割</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ハンナ・グラヴァリ</strong><br><small><em>Hanna Glawari</em></small></td>
+            <td>ソプラノ</td>
+            <td>ポンテヴェドロ出身の大富豪未亡人<br>（タイトルロール＝陽気な未亡人）</td>
+            <td>元は平民の娘。年老いた銀行家と結婚し、わずか8日後（※新婚の夜とする資料もある）に夫が急逝して<strong>2,000万フラン</strong>の遺産を相続。元恋人ダニロを今も愛しており、彼のプライドを崩して本心を引き出そうとする賢く機知に富んだ女性。</td>
+          </tr>
+          <tr>
+            <td><strong>ダニロ・ダニロヴィッチ伯爵</strong><br><small><em>Graf Danilo Danilowitsch</em></small></td>
+            <td>バリトン<br>（またはテノール）</td>
+            <td>ポンテヴェドロ公使館の一等書記官</td>
+            <td>ハンナの元恋人。かつて一族の反対でハンナと別れた過去を持つ。「財産目当てだと思われたくない」というプライドから素直になれず、パリの高級キャバレー<strong>「マキシム」</strong>に入り浸って現実逃避している。</td>
+          </tr>
+          <tr>
+            <td><strong>ミルコ・ツェータ男爵</strong><br><small><em>Baron Mirko Zeta</em></small></td>
+            <td>バリトン<br>（ブッフォ）</td>
+            <td>駐パリ・ポンテヴェドロ公使</td>
+            <td>国家の財政破綻（ハンナの遺産流出）を防ぐため、ダニロとハンナを結婚させようと奔走する。妻ヴァランシエンヌの浮気を疑いつつも振り回されるお人好し。</td>
+          </tr>
+          <tr>
+            <td><strong>ヴァランシエンヌ</strong><br><small><em>Valencienne</em></small></td>
+            <td>ソプラノ</td>
+            <td>ツェータ男爵の若い妻</td>
+            <td>「私は貞淑な人妻」が口癖だが、フランス貴族カミーユの熱烈な求愛に心が揺れている。第3幕では踊り子（グリゼット）に扮してカンカンを踊るお茶目な一面も。</td>
+          </tr>
+          <tr>
+            <td><strong>カミーユ・ド・ロシヨン</strong><br><small><em>Camille de Rosillon</em></small></td>
+            <td>テノール</td>
+            <td>フランスの若き貴族</td>
+            <td>ヴァランシエンヌに恋い焦がれ、彼女の扇子に「愛しています（<em>Ich liebe dich</em>）」と書いてしまう情熱的な男。</td>
+          </tr>
+          <tr>
+            <td><strong>ニェーグシュ</strong><br><small><em>Njegus</em></small></td>
+            <td>台詞役</td>
+            <td>公使館の書記</td>
+            <td>狂言回し的存在。騒動を収めたり、逆にややこしくしたりするコメディ・リリーフ。</td>
+          </tr>
+          <tr>
+            <td><strong>カスカダ子爵 / サン・ブリオッシュ</strong><br><small><em>Cascada / St. Brioche</em></small></td>
+            <td>バリトン / テノール<br><small>（両方テノールとする資料あり）</small></td>
+            <td>パリの伊達男たち</td>
+            <td>ハンナの莫大な財産を狙って群がる求婚者コンビ。</td>
+          </tr>
+          <tr>
+            <td><strong>グリゼットたち</strong><br><small><em>Grisetten</em></small></td>
+            <td>女声アンサンブル</td>
+            <td>キャバレー「マキシム」の踊り子たち</td>
+            <td>ロロ、ドド、ジュジュ、フルフル、クロクロ、マルゴの6人。ダニロのお気に入りで、第3幕を華やかに彩る。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>登場人物の相関図</h3>
+    <div class="diagram-box">
+      <svg viewBox="0 0 860 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="メリー・ウィドウ登場人物相関図">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b1e3f"/>
+          </marker>
+          <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#887e76"/>
+          </marker>
+        </defs>
+
+        <!-- Center Pair: Hanna & Danilo -->
+        <rect x="40" y="135" width="210" height="72" rx="12" fill="#f8ebef" stroke="#8b1e3f" stroke-width="2"/>
+        <text x="145" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#63132b">ハンナ・グラヴァリ</text>
+        <text x="145" y="187" text-anchor="middle" font-size="11.5" fill="#645c56">2,000万フランの未亡人</text>
+
+        <rect x="405" y="135" width="210" height="72" rx="12" fill="#f8ebef" stroke="#8b1e3f" stroke-width="2"/>
+        <text x="510" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#63132b">ダニロ伯爵</text>
+        <text x="510" y="187" text-anchor="middle" font-size="11.5" fill="#645c56">公使館一等書記官</text>
+
+        <!-- Hanna <-> Danilo -->
+        <line x1="255" y1="171" x2="400" y2="171" stroke="#8b1e3f" stroke-width="2.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+        <rect x="266" y="142" width="124" height="22" rx="4" fill="#faf8f5"/>
+        <text x="328" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="#8b1e3f">元恋人・相思相愛</text>
+        <text x="328" y="191" text-anchor="middle" font-size="10.5" fill="#645c56">プライドですれ違い</text>
+
+        <!-- Suitors -->
+        <rect x="40" y="20" width="210" height="58" rx="10" fill="#ffffff" stroke="#d5cabd" stroke-width="1.5"/>
+        <text x="145" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#262220">カスカダ ＆ サン・ブリオッシュ</text>
+        <text x="145" y="64" text-anchor="middle" font-size="11" fill="#645c56">パリの伊達男たち</text>
+        <line x1="145" y1="78" x2="145" y2="130" stroke="#887e76" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+        <text x="155" y="110" font-size="10.5" fill="#645c56">遺産目当てで求婚</text>
+
+        <!-- Maxims -->
+        <rect x="655" y="135" width="180" height="72" rx="10" fill="#fbf5e8" stroke="#b5893a" stroke-width="1.5"/>
+        <text x="745" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#7c5817">マキシムの踊り子</text>
+        <text x="745" y="187" text-anchor="middle" font-size="11" fill="#645c56">グリゼット（6人）</text>
+        <line x1="615" y1="171" x2="650" y2="171" stroke="#887e76" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+        <text x="633" y="130" text-anchor="middle" font-size="10" fill="#645c56">現実逃避</text>
+
+        <!-- Zeta -->
+        <rect x="405" y="268" width="210" height="62" rx="10" fill="#ffffff" stroke="#d5cabd" stroke-width="1.5"/>
+        <text x="510" y="294" text-anchor="middle" font-size="13.5" font-weight="700" fill="#262220">ツェータ男爵</text>
+        <text x="510" y="314" text-anchor="middle" font-size="11" fill="#645c56">駐パリ・ポンテヴェドロ公使</text>
+        <line x1="510" y1="268" x2="510" y2="212" stroke="#887e76" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+        <text x="520" y="244" font-size="10.5" fill="#645c56">ハンナと結婚せよと命令</text>
+
+        <!-- Valencienne & Camille -->
+        <rect x="40" y="268" width="165" height="62" rx="10" fill="#ffffff" stroke="#d5cabd" stroke-width="1.5"/>
+        <text x="122" y="294" text-anchor="middle" font-size="13" font-weight="700" fill="#262220">カミーユ</text>
+        <text x="122" y="314" text-anchor="middle" font-size="11" fill="#645c56">フランスの若き貴族</text>
+
+        <rect x="225" y="268" width="150" height="62" rx="10" fill="#ffffff" stroke="#d5cabd" stroke-width="1.5"/>
+        <text x="300" y="294" text-anchor="middle" font-size="13" font-weight="700" fill="#262220">ヴァランシエンヌ</text>
+        <text x="300" y="314" text-anchor="middle" font-size="11" fill="#645c56">公使の若い妻</text>
+
+        <line x1="375" y1="299" x2="405" y2="299" stroke="#887e76" stroke-width="1.6"/>
+        <text x="390" y="291" text-anchor="middle" font-size="10" fill="#645c56">夫婦</text>
+
+        <line x1="205" y1="292" x2="222" y2="292" stroke="#8b1e3f" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="225" y1="306" x2="208" y2="306" stroke="#887e76" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#arrow-muted)"/>
+        <text x="155" y="258" text-anchor="middle" font-size="10" fill="#8b1e3f">扇子に愛の言葉／揺れる心</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3. セレクション構成 -->
+  <section id="selection">
+    <h2><span class="sec-num">3</span>鈴木英史セレクション構成 × 原曲 × ストーリー連動データベース</h2>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">※見出し・練習番号・ページ数はブレーン公式小編成版プレビュースコア（<code>YDAL-A01.pdf</code>・全39ページ）に基づいています。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>順</th>
+            <th>公式構成名</th>
+            <th>スコア見出し（小編成版）</th>
+            <th>練習番号・頁</th>
+            <th>拍子・テンポ</th>
+            <th>対応原曲ナンバー</th>
+            <th>参考動画</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><strong>導入曲</strong></td>
+            <td><code>No.1 : Opening Chorus</code></td>
+            <td>冒頭〜（p.1）<br><code>[3]</code> から Marcia</td>
+            <td>2/4 Prestissimo<br>→ Marcia</td>
+            <td>第1幕 No.1<br><em>Verehrteste Damen und Herren</em></td>
+            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Verehrteste+Damen+und+Herren">▶ 原曲・舞台</a></td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><strong>登場の歌</strong></td>
+            <td><code>No.3 : Entrance</code></td>
+            <td><code>[4]</code>（p.7）</td>
+            <td>3/4 Allegro</td>
+            <td>第1幕 No.3（ハンナ登場）<br><em>Bitte, meine Herr'n</em></td>
+            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Bitte+meine+Herrn">▶ ハンナ登場</a></td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><strong>舞踏音楽</strong></td>
+            <td><code>No.3a : Ball-Music</code></td>
+            <td><code>[6]</code>（p.10）</td>
+            <td>3/4 Walzer</td>
+            <td>第1幕 No.3a<br><em>Ballmusik</em></td>
+            <td>
+              <a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Ballmusik+Act+1">▶ 舞踏音楽</a>
+              <a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=The+Merry+Widow+ballet+Ronald+Hynd+waltz">▶ バレエ版</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><strong>ヴィリアの歌</strong></td>
+            <td><code>No.7 : Opening Chorus</code><br>→ <code>No.7 : VILIA</code></td>
+            <td><code>[7]</code>（p.14）<br>→ <code>[10]</code>（p.19）</td>
+            <td>3/4 → <code>[8]</code> から 2/4</td>
+            <td>第2幕 No.7（ポロネーズ＋ヴィリア）<br><em>Es lebt' eine Vilja</em></td>
+            <td>
+              <a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Vilja+Lied+Lucia+Popp+OR+Moerbisch">▶ ヴィリア名唱</a>
+              <a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Act+2+Introduction+Polonaise">▶ 冒頭ポロネーズ</a>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>5・6</strong></td>
+            <td><strong>行進曲・終曲</strong></td>
+            <td><code>No.9 : March ~ Trio + No.18 : Finale</code></td>
+            <td><code>[14]</code>（p.27）<br><code>[20]</code> Presto（p.35）</td>
+            <td>2/4 Tempo di Marcia<br>→ Presto → Più mosso</td>
+            <td>第2幕 No.9（女・女・女のマーチ）<br>＋ 第3幕 No.16（スコア表記 <code>No.18</code>）</td>
+            <td>
+              <a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Ja+das+Studium+der+Weiber+ist+schwer+Marsch+Septett">▶ 女・女・女</a>
+              <a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Finale+Act+3+Ja+das+Studium+der+Weiber">▶ 第3幕終曲</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Detail Cards -->
+    <article class="movement-card">
+      <div class="movement-header">
+        <h3 class="movement-title">① 導入曲 — No.1 : Opening Chorus</h3>
+        <div class="movement-meta">
+          <span class="badge badge-meta">冒頭〜 p.1 / [3] Marcia</span>
+          <span class="badge badge-meta">2/4 Prestissimo → Marcia</span>
+        </div>
+      </div>
+      <p><strong>ストーリー背景：</strong>舞台はパリのポンテヴェドロ公使館。公国の<strong>君主（侯、<em>Fürst</em>）の誕生日</strong>を祝う華やかな夜会が開かれている（※公国のため国王ではない）。ツェータ男爵の頭の中は「2,000万フランの資産を持つ未亡人ハンナがフランス人と再婚したら、我が国は破産してしまう！」という国家の一大事でいっぱい。</p>
+      <p><strong>演奏の核：</strong>2/4 Prestissimo で勢いよく幕を開け、<code>[3]</code> から Marcia へ。パリの社交界らしい気品と華やかさを出す。</p>
+    </article>
+
+    <article class="movement-card">
+      <div class="movement-header">
+        <h3 class="movement-title">② 登場の歌 — No.3 : Entrance</h3>
+        <div class="movement-meta">
+          <span class="badge badge-meta">[4] p.7</span>
+          <span class="badge badge-meta">3/4 Allegro</span>
+        </div>
+      </div>
+      <p><strong>ストーリー背景：</strong>大富豪未亡人ハンナが、財産目当てのパリの伊達男たち（カスカダ子爵、サン・ブリオッシュら）に囲まれて華麗に登場。「私、まだパリの生活に慣れていないの（殿方のご親切は財産目当てでしょう？）」と余裕たっぷりにいなす場面。※第1幕のダニロ登場（No.4 マキシムへ行こう）はこのセレクションには含まれていない。</p>
+      <p><strong>演奏の核：</strong>鈴木氏の公式解説では、原曲の歌手のような過度なルバートは想定せず、<strong>器楽的な発想</strong>で作るとされている。歌のニュアンスは参考にしつつ、テンポを崩しすぎず軽快な 3/4 Allegro を保つ。</p>
+    </article>
+
+    <article class="movement-card">
+      <div class="movement-header">
+        <h3 class="movement-title">③ 舞踏音楽 — No.3a : Ball-Music</h3>
+        <div class="movement-meta">
+          <span class="badge badge-meta">[6] p.10</span>
+          <span class="badge badge-meta">3/4 Walzer</span>
+        </div>
+      </div>
+      <p><strong>ストーリー背景：</strong>ハンナの華やかな登場に続いて公使館の大広間で流れる、優雅な舞踏会のワルツ。</p>
+      <p><strong>演奏の核：</strong>3/4 の Walzer として1拍目の芯と2・3拍目の軽やかさが活きる場面。ただし小編成版ではトロンボーン・低音木管・ユーフォニアムに <em>ff marcato</em> の力強い対旋律が書かれているため、単なる伴奏として抜くだけでなく対旋律としての輪郭をしっかり出す。</p>
+    </article>
+
+    <article class="movement-card">
+      <div class="movement-header">
+        <h3 class="movement-title">④ ヴィリアの歌 — No.7 : Opening Chorus → No.7 : VILIA</h3>
+        <div class="movement-meta">
+          <span class="badge badge-meta">[7] p.14 → [10] p.19</span>
+          <span class="badge badge-meta">3/4 → [8] から 2/4</span>
+        </div>
+      </div>
+      <p><strong>ストーリー背景：</strong>翌日、ハンナの豪邸の庭園で開かれたポンテヴェドロ風のパーティー。第2幕冒頭の華やかな<strong>ポロネーズ</strong>に続いて、民族衣装をまとったハンナが故郷の古い民謡を歌う。</p>
+      <div class="quote-box"><strong>歌詞のあらすじ：</strong>森に住む美しい精霊「ヴィリア」に恋をした若い狩人。ヴィリアは若者を愛し熱いキスを交わすが、やがて霧のように消えてしまい、若者は愛の痛みと憧れを抱えたまま森をさまよい続ける——。素直になれないダニロへのハンナの切ない想いを投影した歌でもある。</div>
+      <p><strong>スコア上の展開（小編成版）：</strong></p>
+      <ol>
+        <li><code>[7]</code>（p.14）：3/4 拍子で第2幕冒頭（Tp. と Tb. 3本でファンファーレ風の音型）→ <code>[8]</code> から 2/4 拍子へ。</li>
+        <li><code>[10]</code>（p.19）：<code>VILIA</code> — 木管・金管による歌い出し。</li>
+        <li><code>[11]</code>：マレット中心の繊細な音色（オルゴール風の響き）。</li>
+        <li><code>[12]</code>：木管とトランペット1番の旋律。</li>
+        <li><code>[13]</code>：Broadly の全合奏へ大きく広がるクライマックス。</li>
+      </ol>
+    </article>
+
+    <article class="movement-card">
+      <div class="movement-header">
+        <h3 class="movement-title">⑤ 行進曲・⑥ 終曲 — No.9 : March ~ Trio + No.18 : Finale</h3>
+        <div class="movement-meta">
+          <span class="badge badge-meta">[14] p.27 / [20] Presto p.35</span>
+          <span class="badge badge-meta">2/4 Tempo di Marcia → Presto → Più mosso</span>
+        </div>
+      </div>
+      <p><strong>ストーリー背景：</strong>スコア上はひと続きで書かれている（<code>No.18</code> は標準曲番の <strong>No.16</strong> 相当）。前半（No.9）はダニロ、ツェータ男爵ら7人の男たちが「女心はどう扱えばいいのか分からない、本当に<strong>女の研究は難しい</strong>（<em>Ja, das Studium der Weiber ist schwer</em>）！」とコミカルに行進しながら愚痴り合う場面。後半（No.16）は第3幕の大団円——すべての誤解が解け、ハンナが「再婚すると亡き夫の遺言で遺産を失う」と告げるとダニロが喜んで「愛している！」と告白、直後にハンナが「私が失った遺産は全額が新しい夫のものになるのよ！」と種明かしをし、全員の大合唱でハッピーエンドを迎える。</p>
+      <p><strong>演奏の核：</strong>軍楽隊のように重くせず、喜劇の行進らしい軽快さとキレを出し、<code>[20]</code> の Presto から一気にフィナーレへ駆け上がる。</p>
+      <p><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%E9%88%B4%E6%9C%A8%E8%8B%B1%E5%8F%B2+%E3%83%A1%E3%83%AA%E3%83%BC%E3%83%BB%E3%82%A6%E3%82%A3%E3%83%89%E3%82%A6+%E3%82%BB%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3">▶ 吹奏楽参考音源（鈴木英史編曲版）を検索</a></p>
+    </article>
+  </section>
+
+  <!-- 4. 全3幕・全16曲対照表 -->
+  <section id="all-numbers">
+    <h2><span class="sec-num">4</span>オペレッタ全3幕ストーリー ＆ 全16ナンバー対照表</h2>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">セレクション採用曲（●）と不採用曲（—）を一覧化。下のボタンで絞り込めます。</p>
+
+    <div class="filter-bar" role="group" aria-label="ナンバー絞り込み">
+      <button class="filter-btn active" data-filter="all">すべて表示</button>
+      <button class="filter-btn" data-filter="adopted">セレクション採用曲のみ（●）</button>
+      <button class="filter-btn" data-filter="act1">第1幕</button>
+      <button class="filter-btn" data-filter="act2">第2幕</button>
+      <button class="filter-btn" data-filter="act3">第3幕</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="numbers-table">
+        <thead>
+          <tr>
+            <th>幕</th>
+            <th>曲番</th>
+            <th>原題（独） / 邦題・通称</th>
+            <th>歌唱・演奏</th>
+            <th>採用</th>
+            <th>ストーリー上の出来事</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-act="act1" data-adopted="yes">
+            <td>第1幕</td><td><strong>No.1</strong></td>
+            <td><em>Verehrteste Damen und Herren</em><br>序奏と合唱</td>
+            <td>ツェータ、ヴァランシエンヌ、カミーユ、合唱ほか</td>
+            <td><span class="badge badge-adopted">● 導入曲</span></td>
+            <td>君主（侯）の誕生日の夜会。大富豪未亡人ハンナの再婚問題が話題に。</td>
+          </tr>
+          <tr data-act="act1" data-adopted="no">
+            <td>第1幕</td><td><strong>No.2</strong></td>
+            <td><em>So kommen Sie! 's ist niemand hier!</em><br>二重唱「私は貞淑な人妻」</td>
+            <td>ヴァランシエンヌ、カミーユ</td>
+            <td><span class="badge badge-none">—</span></td>
+            <td>カミーユがヴァランシエンヌに迫り、扇子に「愛しています」と書く。</td>
+          </tr>
+          <tr data-act="act1" data-adopted="yes">
+            <td>第1幕</td><td><strong>No.3</strong></td>
+            <td><em>Bitte, meine Herr'n</em><br>ハンナの登場の歌</td>
+            <td>ハンナ、男声合唱</td>
+            <td><span class="badge badge-adopted">● 登場の歌</span></td>
+            <td>パリの伊達男たちに囲まれてハンナが華麗に登場。</td>
+          </tr>
+          <tr data-act="act1" data-adopted="yes">
+            <td>第1幕</td><td><strong>No.3a</strong></td>
+            <td><em>Ballmusik</em><br>舞踏音楽</td>
+            <td>管弦楽</td>
+            <td><span class="badge badge-adopted">● 舞踏音楽</span></td>
+            <td>ハンナの登場に続いて流れる華やかな舞踏会のワルツ。</td>
+          </tr>
+          <tr data-act="act1" data-adopted="no">
+            <td>第1幕</td><td><strong>No.4</strong></td>
+            <td><em>O Vaterland / Da geh' ich zu Maxim</em><br>ダニロの登場の歌（マキシムへ行こう）</td>
+            <td>ダニロ</td>
+            <td><span class="badge badge-none">—</span></td>
+            <td>マキシム帰りでほろ酔いのダニロが登場。仕事より「マキシム」が最高だと歌う。<a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Da+geh+ich+zu+Maxim+Seefestspiele+Moerbisch">▶ 参考</a></td>
+          </tr>
+          <tr data-act="act1" data-adopted="no">
+            <td>第1幕</td><td><strong>No.5</strong></td>
+            <td><em>Ja, was? … Ein trautes Zimmerlein</em><br>二重唱（親密な小部屋）</td>
+            <td>ヴァランシエンヌ、カミーユ</td>
+            <td><span class="badge badge-none">—</span></td>
+            <td>カミーユとヴァランシエンヌの甘い語らい。</td>
+          </tr>
+          <tr data-act="act1" data-adopted="no">
+            <td>第1幕</td><td><strong>No.6</strong></td>
+            <td><em>Damenwahl!</em><br>第1幕フィナーレ（レディーズ・チョイス）</td>
+            <td>全員</td>
+            <td><span class="badge badge-none">—</span></td>
+            <td>ハンナがダニロをダンスに指名。反発してダンスの権利を競売にかけると言いつつ、2人きりになると踊り出してしまう。</td>
+          </tr>
+          <tr data-act="act2" data-adopted="yes">
+            <td>第2幕</td><td><strong>No.7</strong></td>
+            <td><em>Ich bitte, hier jetzt zu verweilen / Es lebt' eine Vilja</em><br>序奏（ポロネーズ）・舞踏と<strong>ヴィリアの歌</strong></td>
+            <td>ハンナ、合唱</td>
+            <td><span class="badge badge-adopted">● ヴィリア</span></td>
+            <td>ポンテヴェドロ風のパーティー。冒頭のポロネーズに続き、ハンナが森の精ヴィリアの切ない恋を歌う。</td>
+          </tr>
+          <tr data-act="act2" data-adopted="no">
+            <td>第2幕</td><td><strong>No.8</strong></td>
+            <td><em>Heia, Mädel, aufgeschaut</em><br>二重唱「まぬけな騎手（兵隊さん）」</td>
+            <td>ハンナ、ダニロ</td>
+            <td><span class="badge badge-none">—</span></td>
+            <td>ハンナとダニロの軽快な掛け合い。お互いに意地を張り合う。</td>
+          </tr>
+          <tr data-act="act2" data-adopted="yes">
+            <td>第2幕</td><td><strong>No.9</strong></td>
+            <td><em>Wie die Weiber man behandelt</em><br><strong>マーチ・七重唱（女・女・女のマーチ）</strong></td>
+            <td>ダニロ、ツェータ男爵ら男声7名</td>
+            <td><span class="badge badge-adopted">● 行進曲</span></td>
+            <td>男たちが「女心はさっぱり分からない、女の研究は難しい！」と行進しながら歌う。</td>
+          </tr>
+          <tr data-act="act2" data-adopted="no">
+            <td>第2幕</td><td><strong>No.10</strong></td>
+            <td><em>Spielszene und Tanzduett</em><br>演技の場と踊りの二重唱（<em>Kolo</em> の指示あり）</td>
+            <td>ハンナ、ダニロ</td>
+            <td><span class="badge badge-none">—</span></td>
+            <td>バルカン民族舞踊「コロ（Kolo）」等に乗せて踊るうちに2人の心が近づく。<a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+No+10+Tanzduett+Kolo">▶ コロ参考</a></td>
+          </tr>
+          <tr data-act="act2" data-adopted="no">
+            <td>第2幕</td><td><strong>No.11</strong></td>
+            <td><em>Mein Freund, Vernunft! / Wie eine Rosenknospe</em><br>二重唱とロマンス「小さな東屋へ」</td>
+            <td>ヴァランシエンヌ、カミーユ</td>
+            <td><span class="badge badge-none">—</span></td>
+            <td>カミーユの熱意に押され、ヴァランシエンヌは別れのキスのため庭園の東屋（パヴィリオン）へ入ってしまう。</td>
+          </tr>
+          <tr data-act="act2" data-adopted="no">
+            <td>第2幕</td><td><strong>No.12</strong></td>
+            <td><em>Ha! Ha! Wir fragen, was man von uns will?!</em><br>第2幕フィナーレ（東屋の騒動）</td>
+            <td>全員</td>
+            <td><span class="badge badge-none">—</span></td>
+            <td>ツェータ男爵に密会を見つかりそうになり、ハンナがヴァランシエンヌと入れ替わりカミーユとの婚約を宣言。怒ったダニロは「王子の物語」を語ってマキシムへ去る。</td>
+          </tr>
+          <tr data-act="act2" data-adopted="no">
+            <td>幕間</td><td><strong>No.12a / 12b</strong></td>
+            <td><em>Vilja-Intermezzo / Zwischenspiel</em><br>ヴィリアの間奏 / 間奏曲</td>
+            <td>管弦楽</td>
+            <td><span class="badge badge-none">—</span></td>
+            <td>第2幕と第3幕のあいだの管弦楽間奏曲。</td>
+          </tr>
+          <tr data-act="act3" data-adopted="no">
+            <td>第3幕</td><td><strong>No.13</strong></td>
+            <td><em>Tanz-Szene</em><br>ダンスの場（ケークウォーク）</td>
+            <td>管弦楽</td>
+            <td><span class="badge badge-none">—</span></td>
+            <td>ハンナ邸の大広間をキャバレー「マキシム」風に改装した華やかな幕開け（ケークウォークの舞踏場面）。</td>
+          </tr>
+          <tr data-act="act3" data-adopted="no">
+            <td>第3幕</td><td><strong>No.14</strong></td>
+            <td><em>Ja, wir sind es, die Grisetten</em><br>シャンソン「グリゼットの歌（カンカン）」</td>
+            <td>ヴァランシエンヌ、踊り子たち、合唱</td>
+            <td><span class="badge badge-none">—</span></td>
+            <td>パリの踊り子たちと踊り子に扮したヴァランシエンヌが陽気に歌い踊る（※No.14a「回想」が続く）。</td>
+          </tr>
+          <tr data-act="act3" data-adopted="no">
+            <td>第3幕</td><td><strong>No.15</strong></td>
+            <td><em>Lippen schweigen</em><br>二重唱「唇は語らずとも」（<strong>メリー・ウィドウ・ワルツ</strong>）</td>
+            <td>ハンナ、ダニロ</td>
+            <td><span class="badge badge-none">— (意図的不採用)</span></td>
+            <td>東屋の誤解が解け、2人がワルツを踊る名場面。<a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Lippen+schweigen+waltz">▶ ワルツ参考</a></td>
+          </tr>
+          <tr data-act="act3" data-adopted="yes">
+            <td>第3幕</td><td><strong>No.16</strong><br><small>(鈴木版: No.18)</small></td>
+            <td><em>Ja, das Studium der Weiber ist schwer</em><br><strong>大詰の合唱（終曲）</strong></td>
+            <td>全員</td>
+            <td><span class="badge badge-adopted">● 終曲</span></td>
+            <td>直前に「再婚すると遺産を失う→全額が新しい夫のものになる」という遺言のオチとダニロの告白があり、「女の研究は難しい！」で大団円。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. 編曲の特徴・留意事項 -->
+  <section id="arrangement">
+    <h2><span class="sec-num">5</span>鈴木英史編曲の特徴 ＆ 演奏上の留意事項</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--accent-dark);">① 編曲者本人の公式解説・注意点</h3>
+        <ul style="padding-left:1.2rem; margin:0;">
+          <li style="margin-bottom:0.5rem;"><strong>器楽的な発想で作る：</strong>原曲のオペレッタ歌手のような自由なルバートや極端な崩しは想定されておらず、引き締まった器楽的なテンポ感で構築する。</li>
+          <li style="margin-bottom:0.5rem;"><strong>極端なテンポ設定に注意：</strong>速い部分は速すぎ、遅い部分は遅すぎになりやすいため、全体のテンポバランスを冷静に設計する。</li>
+          <li style="margin-bottom:0.5rem;"><strong>弱奏は「音色の表現」：</strong>ただ音量を絞って痩せるのではなく、音色の変化・繊細な色彩感としてコントロールする。</li>
+          <li><strong>「音を混ぜ合わせる」書法：</strong>複数楽器のブレンドで響きを作る書き方のため、<strong>1パートだけ目立たせると響きが不安定になる</strong>。ブレンドとバランスを最優先にする。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--accent-dark);">② 楽譜・オーケストレーションの傾向</h3>
+        <ul style="padding-left:1.2rem; margin:0;">
+          <li style="margin-bottom:0.5rem;"><strong>吹奏楽への高度な「意訳」：</strong>オーケストラの直訳ではなく、吹奏楽で最も鳴る調性・音域・指使いへ最適化する傾向が見られる。</li>
+          <li style="margin-bottom:0.5rem;"><strong>細密なアーティキュレーション：</strong>一見同じ音型でも小節ごとにテヌート／スタッカート／アクセントが変わる箇所が多いため、雑に統一せず意図を読み解く。</li>
+          <li style="margin-bottom:0.5rem;"><strong>3拍子と2拍子の対比：</strong>③の Walzer（3/4）では1拍目の芯と2・3拍目の軽やかさが活きる。④の <code>[8]</code> 以降と⑤⑥は 2/4 拍子として軽快な推進力へ切り替える。</li>
+          <li><strong>小編成版と大編成版：</strong>小編成版（31名〜）は少人数でも響きが薄くならないよう補強が入っているため、大所帯で吹く場合はダブリング過多のバランス調整に留意する。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>低音金管・トロンボーンの注目箇所（小編成版スコア <code>YDAL-A01</code> より）</h3>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead>
+          <tr>
+            <th>練習番号</th>
+            <th>セクション</th>
+            <th>スコア上の役割・演奏のポイント</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>[6]</code></td><td>③ 舞踏音楽（Walzer）</td><td>低音木管・ユーフォニアムとともに <strong><em>ff marcato</em> の対旋律</strong>を担当。単なるワルツ伴奏として軽く抜くだけでは不十分で、力強い対旋律としての存在感と輪郭が必要。</td></tr>
+          <tr><td><code>[7]</code> 冒頭</td><td>④ ヴィリアの歌 冒頭（第2幕序奏）</td><td>トランペットとともに<strong>3本でファンファーレ風の音型</strong>。華やかで輝かしいアタックと和声の揃えが決め手。</td></tr>
+          <tr><td><code>[14]</code></td><td>⑤ 行進曲（女・女・女のマーチ）</td><td><strong>裏拍の刻み</strong>を担当。重くならず、軽さと縦のそろいが決め手。</td></tr>
+          <tr><td><code>[20]</code></td><td>⑥ 終曲（Presto）</td><td><strong>3本とも主旋律側に回る</strong>。スピード感のある Presto でバンドを牽引する華やかな見せ場。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. 舞台・踊り参考動画 -->
+  <section id="productions">
+    <h2><span class="sec-num">6</span>舞台・踊りの参考プロダクション一覧</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>プロダクション / ジャンル</th>
+            <th>特徴・見どころ・注意点</th>
+            <th>参考リンク</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>メルビッシュ湖上音楽祭</strong><br><small><em>Seefestspiele Mörbisch</em></small></td>
+            <td><strong>2005年上演</strong>（指揮：ルドルフ・ビーブル、演出：ヘルムート・ローナー）の映像・CDあり。オーストリア本場の華麗なワルツや群舞、ウィーン風の粋な「間」がわかりやすい。</td>
+            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Seefestspiele+Moerbisch+2005">▶ YouTube検索</a></td>
+          </tr>
+          <tr>
+            <td><strong>メトロポリタン歌劇場（MET）</strong><br><small>スーザン・ストローマン演出・振付</small></td>
+            <td><strong>2014年12月31日初演</strong>。豪華絢爛な舞台で第3幕カンカン等のダンスのキレが抜群。<strong>※ジェレミー・サムズによる英語版のため、ドイツ語の歌い回しの参考には不向き</strong>。</td>
+            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=The+Merry+Widow+Metropolitan+Opera+Susan+Stroman">▶ YouTube検索</a></td>
+          </tr>
+          <tr>
+            <td><strong>バレエ版《メリー・ウィドウ》</strong><br><small>ロナルド・ハインド振付</small></td>
+            <td><strong>1975年11月13日、オーストラリア・バレエ団初演</strong>（編曲：ジョン・ランチベリー、アラン・アボット）。歌なしの全幕バレエ版で、音楽と身体の動き・ステップの連動を視覚的に学ぶのに最適。</td>
+            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=The+Merry+Widow+ballet+Ronald+Hynd">▶ YouTube検索</a></td>
+          </tr>
+          <tr>
+            <td><strong>鈴木英史氏ご本人の解説動画</strong></td>
+            <td>「スコア＝取扱説明書」という考え方など、鈴木氏自身のスコア読解・合奏指導の視点を直接学べる。</td>
+            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%E9%88%B4%E6%9C%A8%E8%8B%B1%E5%8F%B2+%E3%82%B9%E3%82%B3%E3%82%A2+%E8%A7%A3%E8%AA%AC">▶ YouTube検索</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. チェックリスト -->
+  <section id="checklist">
+    <h2><span class="sec-num">7</span>合奏・スコア読み込み用チェックリスト</h2>
+    <div class="card">
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">チェック状態はこのブラウザに自動保存されます。</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1"><strong>使用版の確認：</strong>小編成版（<code>YDAL-A01</code>）か、大編成版（<code>YDAL-A02</code>）か（大編成版の場合は練習番号・見出しの差異を照合）</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2"><strong>カットの確認：</strong>約8分20秒の全曲演奏か、コンクール等でのカットがあるか</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3"><strong>テンポ設計：</strong>速い部分が走りすぎていないか／遅い部分が重くなりすぎていないか</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4"><strong>弱奏の質：</strong>音が痩せた小音量ではなく、「音色の表現」になっているか</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5"><strong>ブレンドとバランス：</strong>音を混ぜ合わせる書法を崩す、突出したパートがないか</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6"><strong>器楽的なまとまり：</strong>②③等で歌手的な過度なルバートにならず、引き締まったテンポ感を保てているか</label></li>
+        <li><input type="checkbox" id="c7"><label for="c7"><strong>低音金管・トロンボーン重点確認：</strong><code>[6]</code> <em>ff marcato</em> 対旋律 ／ <code>[7]</code> ファンファーレ ／ <code>[14]</code> 裏拍刻み ／ <code>[20]</code> Presto 主旋律</label></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>主な出典・参照資料</strong>
+  <ul class="sources-list">
+    <li>ブレーン株式会社：<a target="_blank" rel="noopener" href="https://www.brain-music.com/www/score/YDAL-A01.pdf">小編成版プレビュースコア (YDAL-A01.pdf)</a> / <a target="_blank" rel="noopener" href="https://www.brain-shop.net/shop/g/gYDAL-A01/">小編成版 (YDAL-A01)</a> / <a target="_blank" rel="noopener" href="https://www.brain-shop.net/shop/g/gYDAL-A02/">大編成版 (YDAL-A02)</a> / <a target="_blank" rel="noopener" href="https://www.brain-shop.net/shop/g/gCOMS-85086/">《メリー・ウィドウ》ワルツ・眠りの精 (COMS-85086)</a></li>
+    <li>フォスターミュージック：<a target="_blank" rel="noopener" href="https://www.fostermusic.jp/products/detail/2982">バリ・テューバ4重奏版 楽曲解説</a></li>
+    <li>原曲ヴォーカルスコア（ドブリンガー版 / <a target="_blank" rel="noopener" href="https://s9.imslp.org/files/imglnks/usimg/0/0d/IMSLP116585-PMLP25139-Lehar_-_Die_lustige_Witwe_VSDe_UNC.pdf">IMSLP</a>）</li>
+    <li>楽曲・舞台資料：<a target="_blank" rel="noopener" href="https://de.wikipedia.org/wiki/Die_lustige_Witwe">de.wikipedia.org</a> / <a target="_blank" rel="noopener" href="https://planet-vienna.com/die-lustige-witwe/">planet-vienna.com</a> / <a target="_blank" rel="noopener" href="https://www.operaonvideo.com/die-lustige-witwe-morbisch-2005-de-arellano-hausmann-serafin/">Opera on Video (メルビッシュ2005)</a> / <a target="_blank" rel="noopener" href="https://bachtrack.com/review-merry-widow-fleming-metropolitan-opera-new-york-december-2014">Bachtrack (MET 2014)</a> / <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/The_Merry_Widow_(ballet)">en.wikipedia.org (バレエ版)</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Filter for All 16 Numbers table
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('#numbers-table tbody tr');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      rows.forEach(row => {
+        const match =
+          f === 'all' ||
+          (f === 'adopted' && row.dataset.adopted === 'yes') ||
+          row.dataset.act === f;
+        row.style.display = match ? '' : 'none';
+      });
+    });
+  });
+
+  // Persistent Checklist
+  const storageKey = 'merry_widow_db_checks_v1';
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  document.querySelectorAll('.checklist input[type="checkbox"]').forEach(cb => {
+    if (saved[cb.id]) cb.checked = true;
+    cb.addEventListener('change', () => {
+      saved[cb.id] = cb.checked;
+      localStorage.setItem(storageKey, JSON.stringify(saved));
+    });
+  });
+</script>
+</body>
+</html>
