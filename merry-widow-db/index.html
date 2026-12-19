@@ -341,6 +341,74 @@
       margin: 0 auto;
     }
 
+    /* Instrument Tabs */
+    .inst-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .inst-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .inst-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .inst-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .inst-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow);
+    }
+    .inst-panel.active { display: block; }
+    .inst-panel h3 {
+      margin: 0 0 0.7rem;
+      font-family: 'Noto Serif JP', serif;
+      color: var(--accent-dark);
+      font-size: 1.12rem;
+    }
+    .inst-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    .inst-subbox {
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+    }
+    .inst-subbox strong.box-label {
+      display: block;
+      color: var(--accent-dark);
+      margin-bottom: 0.35rem;
+      font-size: 0.84rem;
+    }
+    .inst-subbox ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+    .inst-subbox li { margin-bottom: 0.35rem; }
+
     /* Checklist */
     .checklist {
       list-style: none;
@@ -417,9 +485,10 @@
     <a class="toc-link" href="#characters">2. 登場人物・相関図</a>
     <a class="toc-link" href="#selection">3. セレクション構成</a>
     <a class="toc-link" href="#all-numbers">4. 全3幕・全16曲対照表</a>
-    <a class="toc-link" href="#arrangement">5. 編曲の特徴・留意事項</a>
-    <a class="toc-link" href="#productions">6. 舞台・踊り参考動画</a>
-    <a class="toc-link" href="#checklist">7. 合奏チェックリスト</a>
+    <a class="toc-link" href="#arrangement">5. 編曲の特徴</a>
+    <a class="toc-link" href="#instruments">6. 楽器別の注意点</a>
+    <a class="toc-link" href="#productions">7. 舞台・踊り参考動画</a>
+    <a class="toc-link" href="#checklist">8. 合奏チェックリスト</a>
   </div>
 </nav>
 
@@ -959,9 +1028,224 @@
     </div>
   </section>
 
-  <!-- 6. 舞台・踊り参考動画 -->
+  <!-- 6. 楽器別の注意点 -->
+  <section id="instruments">
+    <h2><span class="sec-num">6</span>楽器別・演奏上の注意点</h2>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">パートを選択すると、この曲と鈴木英史編曲（小編成版スコア <code>YDAL-A01</code> および公式解説準拠）における役割・注意点が表示されます。</p>
+
+    <div class="inst-tabs" role="tablist" aria-label="楽器選択">
+      <button class="inst-tab active" data-inst="flute" role="tab" aria-selected="true">フルート・ピッコロ</button>
+      <button class="inst-tab" data-inst="double-reed" role="tab" aria-selected="false">オーボエ・ファゴット</button>
+      <button class="inst-tab" data-inst="clarinet" role="tab" aria-selected="false">クラリネット</button>
+      <button class="inst-tab" data-inst="sax" role="tab" aria-selected="false">サックス</button>
+      <button class="inst-tab" data-inst="trumpet" role="tab" aria-selected="false">トランペット</button>
+      <button class="inst-tab" data-inst="horn" role="tab" aria-selected="false">ホルン</button>
+      <button class="inst-tab" data-inst="trombone" role="tab" aria-selected="false">トロンボーン</button>
+      <button class="inst-tab" data-inst="low-brass" role="tab" aria-selected="false">ユーフォ・チューバ・Cb</button>
+      <button class="inst-tab" data-inst="percussion" role="tab" aria-selected="false">打楽器・マレット</button>
+    </div>
+
+    <div class="inst-panel active" id="inst-flute" role="tabpanel">
+      <h3>フルート・ピッコロ（Flute / Piccolo）</h3>
+      <p>華やかな高音域の装飾パッセージや、木管セクションの色彩を明るく縁取る旋律を担います。特に <code>[10]</code>・<code>[12]</code> の「ヴィリアの歌」周辺では、透明感のある音色づくりが鍵になります。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
+          <ul>
+            <li><strong>① 冒頭（2/4 Prestissimo）＆ ⑥ <code>[20]</code> Presto：</strong>速い装飾パッセージが連続。指回しだけでなく、タンギングの粒立ちと軽やかさを揃える。</li>
+            <li><strong>④ <code>[10]</code>・<code>[12]</code> ヴィリアの歌：</strong>木管群・トランペット1番との旋律受け渡し。高音域で硬くピーキーにならず、温かい音色で溶け合わせる。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">鈴木編曲ならではの留意事項</strong>
+          <ul>
+            <li>「音を混ぜ合わせる」書法のため、高音域だけ浮いて突出しないようクラリネットやオーボエとの音程・音色を徹底的にブレンドする。</li>
+            <li>弱奏は息を抜きすぎて音程が下がらないよう、「繊細な音色の表現」として息のスピードを保つ。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-double-reed" role="tabpanel">
+      <h3>オーボエ・ファゴット（Oboe / Bassoon）</h3>
+      <p>ウィーンのオペレッタらしい艶やかな木管の色彩（オーボエ）と、中低音の芯・対旋律（ファゴット）を支える重要なパートです。小編成版では他楽器とのダブリング・受け渡しが多く配置されています。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
+          <ul>
+            <li><strong>③ <code>[6]</code> Walzer（ファゴット）：</strong>低音木管・ユーフォニアム・トロンボーンとともに <em>ff marcato</em> の力強い対旋律。輪郭をはっきり出す。</li>
+            <li><strong>④ <code>[10]</code>〜<code>[12]</code> ヴィリアの歌（オーボエ）：</strong>哀愁を帯びた歌い出しや木管の掛け合い。過度なルバートにせず、引き締まった器楽的なフレージングで歌う。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">鈴木編曲ならではの留意事項</strong>
+          <ul>
+            <li>小編成版では他パートとユニゾンになる箇所も多いため、ダブルリード特有の音色が悪目立ちしないよう、同じ動きの仲間（クラリネット・サックス等）と音量を合わせる。</li>
+            <li>アーティキュレーション（テヌートとスタッカートの違い）を小節ごとに正確に吹き分ける。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-clarinet" role="tabpanel">
+      <h3>クラリネット群（E♭ / B♭ / Bass Clarinet）</h3>
+      <p>オーケストラにおける弦楽器群の役割を一手に担うバンドの中核。流麗なパッセージ、ワルツの軽快な伴奏、甘美な主旋律、そしてバスクラリネットによる対旋律・低音の支えまで、全編にわたって活躍します。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
+          <ul>
+            <li><strong>① 冒頭・② <code>[4]</code>・⑥ <code>[20]</code> Presto：</strong>細かい連符や跳躍が頻出。ゆっくりしたテンポから指とタンギングを完全に揃え、機械的にならずフレーズの方向性を保つ。</li>
+            <li><strong>③ <code>[6]</code> Walzer：</strong>上声部はワルツの優雅な流れ、バスクラリネットは <em>ff marcato</em> の対旋律として力強く支える。</li>
+            <li><strong>④ <code>[10]</code>〜<code>[13]</code> ヴィリアの歌：</strong>木管の豊かな中音域でハーモニーと旋律を包み込む。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">鈴木編曲ならではの留意事項</strong>
+          <ul>
+            <li>パート間の音色の均一さ（1st〜3rdのブレンド）がそのままバンド全体の品格に直結する。</li>
+            <li>3/4（②③・④冒頭）と 2/4（①・④<code>[8]</code>以降・⑤⑥）の拍子転換で、伴奏の刻みの重さを瞬時に切り替える。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-sax" role="tabpanel">
+      <h3>サックス群（Alto / Tenor / Baritone Saxophone）</h3>
+      <p>木管と金管の橋渡し役として、サウンドに豊かな厚みと艶を与えます。対旋律や内声のハーモニー、バリトンサックスによる低音推進力など、おいしい役割が随所に散りばめられています。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
+          <ul>
+            <li><strong>③ <code>[6]</code> Walzer（テナー／バリトン）：</strong>低音木管・金管と一体になった <em>ff marcato</em> の対旋律やハーモニーの厚みを作る。</li>
+            <li><strong>④ <code>[10]</code>〜<code>[13]</code> ヴィリアの歌：</strong><code>[13]</code> の Broadly に向かう豊かな響きの中核。</li>
+            <li><strong>⑤ <code>[14]</code> 行進曲：</strong>ウィットに富んだ 2/4 の軽快なアーティキュレーションを、木管・金管の仲間と揃える。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">鈴木編曲ならではの留意事項</strong>
+          <ul>
+            <li>鈴木氏の「音を混ぜ合わせる」書法では、サックスの押し出しが強すぎると木管やホルンの繊細な響きを覆ってしまう。<strong>「溶け込ませる艶」</strong>を意識する。</li>
+            <li>レガートとスタッカートの切り替え、語尾の処理を丁寧に行い、ジャズやポップス調に崩れすぎないウィーン風の上品さを保つ。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-trumpet" role="tabpanel">
+      <h3>トランペット（Trumpet）</h3>
+      <p>祝祭的なファンファーレ、行進曲の歯切れよいリズム、そして「ヴィリアの歌」での印象的な旋律など、曲全体の華やかさと輪郭を決める花形パートです。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
+          <ul>
+            <li><strong>④ <code>[7]</code> 冒頭（第2幕序奏）：</strong>トロンボーン3本とともに<strong>ファンファーレ風の音型</strong>。輝かしいアタックと和声の縦をバシッと揃える。</li>
+            <li><strong>④ <code>[12]</code> ヴィリアの歌：</strong><strong>トランペット1番が木管とともに旋律を担当</strong>。力まず、木管の音色に溶け込むような柔らかく美しい歌い方を心がける。</li>
+            <li><strong>⑤ <code>[14]</code> 行進曲・⑥ <code>[20]</code> Presto：</strong>軽快なタンギングとスピード感。重く押しつぶさず、明るく抜けの良い音色で引っ張る。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">鈴木編曲ならではの留意事項</strong>
+          <ul>
+            <li>1パートだけ目立たせると響きが不安定になるため、フォルテでも張り上げすぎず、全体のハーモニーに乗る「丸みのある輝かしさ」を保つ。</li>
+            <li>速いパッセージ（Prestissimo / Presto）で走りすぎないよう、テンポの舵取りを冷静に行う。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-horn" role="tabpanel">
+      <h3>ホルン（Horn）</h3>
+      <p>ウィーン風ワルツの心地よい裏打ち、豊かな中声部ハーモニー、そして劇的なクライマックスの厚みを支える屋台骨です。小編成では特にスタミナと音程の安定が求められます。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
+          <ul>
+            <li><strong>② <code>[4]</code>・③ <code>[6]</code>（3/4 拍子）：</strong>ワルツの 2・3 拍目の裏打ち。音量が大きすぎると旋律を潰し、重すぎると踊りが止まってしまうため、軽く弾むタッチで揃える。</li>
+            <li><strong>④ <code>[13]</code> ヴィリアの歌（Broadly）：</strong>全合奏の豊かな中音域を包み込むように支える。</li>
+            <li><strong>⑤ <code>[14]</code> 行進曲：</strong>トロンボーン等と連携する軽快な刻み。短さと縦のタイミングを統一する。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">鈴木編曲ならではの留意事項</strong>
+          <ul>
+            <li>弱奏は「小さく吹く」のではなく「柔らかく温かい音色」で支える意識を持つ。</li>
+            <li>メロディと伴奏が小節単位で入れ替わる箇所を見落とさず、役割を瞬時に切り替える。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-trombone" role="tabpanel">
+      <h3>トロンボーン（Trombone）</h3>
+      <p>伴奏の刻みだけでなく、ワルツでの力強い対旋律、ファンファーレ、そしてフィナーレの主旋律まで、場面ごとに役割が劇的に変わるやりがいの大きいパートです。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">スコアで確認済みの注目箇所（小編成版 <code>YDAL-A01</code>）</strong>
+          <ul>
+            <li><strong>③ <code>[6]</code> Walzer：</strong>低音木管・ユーフォニアムとともに <strong><em>ff marcato</em> の対旋律</strong>。単なるワルツ伴奏として軽く抜くだけでは足りず、明確な輪郭と存在感を出す。</li>
+            <li><strong>④ <code>[7]</code> 冒頭：</strong>トランペットとともに<strong>3本でファンファーレ風の音型</strong>。輝かしい発音と3本の和声バランスが決め手。</li>
+            <li><strong>⑤ <code>[14]</code> 行進曲：</strong><strong>裏拍の刻み</strong>。重くならず、軽さと縦のそろいが勝負。</li>
+            <li><strong>⑥ <code>[20]</code> Presto：</strong><strong>3本とも主旋律側に回る</strong>。スピード感あふれるフィナーレを牽引する見せ場。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">鈴木編曲ならではの留意事項</strong>
+          <ul>
+            <li>「伴奏（裏拍）の軽さ」と「対旋律・主旋律（<code>[6]</code>・<code>[20]</code>）の堂々たる歌い上げ」の切り替えを明確にする。</li>
+            <li>バストロンボーン（3rd）はチューバや低音木管と密着し、重苦しくベタッと吹かずに弾力のある響きを作る。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-low-brass" role="tabpanel">
+      <h3>ユーフォニアム・チューバ・コントラバス（Euph. / Tuba / String Bass）</h3>
+      <p>アンサンブル全体の和声の土台と、ワルツ・行進曲の「ステップの推進力」を握る最重要セクション。ユーフォニアムは対旋律での歌い上げでも大きく活躍します。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
+          <ul>
+            <li><strong>③ <code>[6]</code> Walzer（ユーフォニアム）：</strong>低音木管・トロンボーンとともに <strong><em>ff marcato</em> の対旋律</strong>。芯のある朗々とした響きで音楽を押し上げる。</li>
+            <li><strong>② <code>[4]</code>・③ <code>[6]</code>（チューバ・Cb）：</strong>3/4 の 1 拍目に温かみと弾力を与え、音を引きずらず 2・3 拍目へ心地よく送り出す。</li>
+            <li><strong>⑤ <code>[14]</code> 行進曲・⑥ <code>[20]</code> Presto：</strong>2/4 の軽快なベースライン。重たい軍楽隊にならず、テンポの土台をスマートに保つ。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">鈴木編曲ならではの留意事項</strong>
+          <ul>
+            <li>「速い部分は速すぎ、遅い部分は遅すぎになりやすい」という鈴木氏の注意点を最もコントロールできるのが低音群。テンポのアンカー役を冷静に担う。</li>
+            <li>弱奏時も芯を失わず、豊かな倍音でバンドの底を支える。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-percussion" role="tabpanel">
+      <h3>打楽器・鍵盤打楽器（Percussion / Mallets）</h3>
+      <p>リズムの推進力にとどまらず、社交界の華やかさ、オルゴールのような幻想美、喜劇のコミカルさといった「場面の色彩」を決定づけるソリスト的なセクションです。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
+          <ul>
+            <li><strong>④ <code>[11]</code> ヴィリアの歌：</strong><strong>マレット中心のセクション</strong>。オルゴールのように可憐で粒の揃った繊細なタッチで、幻想的な空気感を作る。</li>
+            <li><strong>① 冒頭・⑤ <code>[14]</code> 行進曲・⑥ <code>[20]</code> Presto：</strong>スネア・バスドラム・シンバル・ティンパニ等のキレの良いリズム。特に <code>[20]</code> の Presto〜Più mosso で走りすぎないよう冷静に推進する。</li>
+            <li><strong>②③（3/4 拍子）：</strong>ワルツの 1 拍目を叩き潰さず、上品で軽やかなステップ感を支える。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">鈴木編曲ならではの留意事項</strong>
+          <ul>
+            <li>小編成版では打楽器の音量バランスがバンド全体を圧倒しやすいため、管楽器の響きに「混ぜ合わせる」音量設定（マレットの硬さ・バチ選び含む）を丁寧に調整する。</li>
+            <li>テンポ転換の継ぎ目で次の拍子・テンポ感を先読みし、バンド全体のギアチェンジをリードする。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 舞台・踊り参考動画 -->
   <section id="productions">
-    <h2><span class="sec-num">6</span>舞台・踊りの参考プロダクション一覧</h2>
+    <h2><span class="sec-num">7</span>舞台・踊りの参考プロダクション一覧</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -997,9 +1281,9 @@
     </div>
   </section>
 
-  <!-- 7. チェックリスト -->
+  <!-- 8. チェックリスト -->
   <section id="checklist">
-    <h2><span class="sec-num">7</span>合奏・スコア読み込み用チェックリスト</h2>
+    <h2><span class="sec-num">8</span>合奏・スコア読み込み用チェックリスト</h2>
     <div class="card">
       <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">チェック状態はこのブラウザに自動保存されます。</p>
       <ul class="checklist">
@@ -1042,6 +1326,23 @@
           row.dataset.act === f;
         row.style.display = match ? '' : 'none';
       });
+    });
+  });
+
+  // Instrument Tabs
+  const instTabs = document.querySelectorAll('.inst-tab');
+  const instPanels = document.querySelectorAll('.inst-panel');
+  instTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      instTabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      instPanels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const target = document.getElementById('inst-' + tab.dataset.inst);
+      if (target) target.classList.add('active');
     });
   });
 
