@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="和泉宏隆（THE SQUARE）作曲・真島俊夫編曲《オーメンズ・オブ・ラブ》（ニュー・サウンズ・イン・ブラス第14集）の原曲背景、吹奏楽編曲の特徴、B♭→C転調構成、楽器別演奏注意点をまとめた楽曲研究データベース。">
+  <link rel="canonical" href="https://kazukuro0606-lgtm.github.io/omens-of-love-db/">
+  <title>《オーメンズ・オブ・ラブ》（真島俊夫 編曲）楽曲データベース</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f9fc;
+      --surface: #ffffff;
+      --surface-alt: #edf4fa;
+      --text: #1e293b;
+      --text-muted: #526277;
+      --accent: #0f6292;
+      --accent-dark: #0a4266;
+      --accent-soft: #e6f3fb;
+      --gold: #d9822b;
+      --gold-soft: #fef6eb;
+      --border: #d8e4ef;
+      --shadow: 0 4px 18px rgba(15, 52, 96, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #083358 0%, #0f6292 55%, #1985a1 100%);
+      color: #fff;
+      padding: 3.2rem 1.25rem 2.6rem;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffe3b8;
+      border: 1px solid rgba(255, 227, 184, 0.45);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.45rem, 3.2vw, 2.25rem);
+      line-height: 1.35;
+      margin: 0 0 0.7rem;
+      font-weight: 700;
+    }
+    .hero-sub {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+      max-width: 780px;
+    }
+
+    /* Sticky Nav */
+    .toc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toc-inner::-webkit-scrollbar { display: none; }
+    .toc-link {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .toc-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 68px;
+    }
+    h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.4rem;
+      color: var(--accent-dark);
+      margin: 0 0 1.15rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    h2 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 1.4rem 0 0.65rem;
+    }
+
+    /* Cards & Callouts */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+    .callout {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1rem 1.2rem;
+      margin: 1.15rem 0;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: #9a5713;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+    .callout ul {
+      margin: 0.3rem 0 0;
+      padding-left: 1.2rem;
+    }
+    .callout li { margin-bottom: 0.3rem; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 620px;
+    }
+    table.compact { min-width: 0; }
+    th, td {
+      padding: 0.72rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    thead th {
+      background: var(--surface-alt);
+      color: var(--accent-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f9fcff; }
+
+    /* Badges & Buttons */
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .badge-key-bb {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(15, 98, 146, 0.25);
+    }
+    .badge-key-c {
+      background: var(--gold-soft);
+      color: #9a5713;
+      border: 1px solid rgba(217, 130, 43, 0.35);
+    }
+    .badge-meta {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+    .video-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(15, 98, 146, 0.22);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin: 0.15rem 0.25rem 0.15rem 0;
+      transition: all 0.15s ease;
+    }
+    .video-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Section Detail Cards */
+    .movement-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+    .movement-card.modulation {
+      border-left-color: var(--gold);
+    }
+    .movement-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .movement-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin: 0;
+    }
+    .movement-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .movement-card p { margin: 0.45rem 0; }
+
+    /* Diagram */
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .diagram-box svg {
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Instrument Tabs */
+    .inst-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .inst-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .inst-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .inst-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .inst-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow);
+    }
+    .inst-panel.active { display: block; }
+    .inst-panel h3 {
+      margin: 0 0 0.7rem;
+      font-family: 'Noto Serif JP', serif;
+      color: var(--accent-dark);
+      font-size: 1.12rem;
+    }
+    .inst-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    .inst-subbox {
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+    }
+    .inst-subbox strong.box-label {
+      display: block;
+      color: var(--accent-dark);
+      margin-bottom: 0.35rem;
+      font-size: 0.84rem;
+    }
+    .inst-subbox ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+    .inst-subbox li { margin-bottom: 0.35rem; }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist label { cursor: pointer; }
+    .checklist input:checked + label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .sources-list {
+      padding-left: 1.2rem;
+      margin: 0.5rem 0 0;
+    }
+    .sources-list li { margin-bottom: 0.25rem; }
+    .sources-list a { color: var(--accent); text-decoration: none; }
+    .sources-list a:hover { text-decoration: underline; }
+
+    code {
+      background: var(--surface-alt);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.86em;
+      font-family: Consolas, Menlo, monospace;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 2.2rem 1rem 1.8rem; }
+      main { padding: 1.4rem 0.9rem 3rem; }
+      .card, .movement-card { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">J-Fusion &amp; Symphonic Pops Database</div>
+    <h1>《オーメンズ・オブ・ラブ》（OMENS OF LOVE）<br>（真島俊夫 編曲）楽曲データベース</h1>
+    <p class="hero-sub">THE SQUARE（現 T-SQUARE）の和泉宏隆作曲による名曲《OMENS OF LOVE》と、真島俊夫編曲による吹奏楽版（ニュー・サウンズ・イン・ブラス 第14集）について、原曲の誕生背景・編曲の仕組み・移調と構成・楽器別の演奏注意点をまとめた資料です。</p>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="目次">
+  <div class="toc-inner">
+    <a class="toc-link" href="#basic">1. 基本データ</a>
+    <a class="toc-link" href="#background">2. 誕生背景・サウンド変換図</a>
+    <a class="toc-link" href="#structure">3. 楽曲構成 ＆ 原曲比較</a>
+    <a class="toc-link" href="#arrangement">4. 真島編曲の癖・留意事項</a>
+    <a class="toc-link" href="#instruments">5. 楽器別の注意点</a>
+    <a class="toc-link" href="#videos">6. 参考音源・映像</a>
+    <a class="toc-link" href="#checklist">7. 合奏チェックリスト</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 1. 基本データ -->
+  <section id="basic">
+    <h2><span class="sec-num">1</span>基本データシート（原曲 ＆ 真島俊夫アレンジ）</h2>
+
+    <div class="grid-2">
+      <div class="table-wrap">
+        <table class="compact">
+          <thead>
+            <tr><th colspan="2">原曲《OMENS OF LOVE》基本情報</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>曲名 / 意味</th><td><strong>OMENS OF LOVE</strong>（オーメンズ・オブ・ラブ）<br>直訳：「愛の兆し」「恋の予感」</td></tr>
+            <tr><th>作曲</th><td>和泉 宏隆（いずみ ひろたか, 1958–2021）</td></tr>
+            <tr><th>演奏・発表</th><td>THE SQUARE（現 T-SQUARE）</td></tr>
+            <tr><th>収録アルバム</th><td>10thアルバム<strong>『R・E・S・O・R・T』</strong>1曲目（1985年発売／ハワイ録音）</td></tr>
+            <tr><th>原曲メンバー</th><td>伊東たけし（リリコン／Sax）、和泉宏隆（Key）、安藤正容（Gt）、田中豊雪（Bs）、長谷部徹（Dr）</td></tr>
+            <tr><th>原曲キー / BPM</th><td><strong>C長調（ハ長調）</strong> ／ 4/4拍子・BPM ≒ 160〜161（疾走感のある8ビート）</td></tr>
+            <tr><th>音楽史的位置</th><td>1980年代J-フュージョン黄金期を代表するキラーチューン。翌年発表の《宝島》（1986年『S・P・O・R・T・S』収録）と並び、和泉宏隆のメロディセンスが結晶化した不朽の名曲。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compact">
+          <thead>
+            <tr><th colspan="2">真島俊夫 編曲（NSB版）基本情報</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>編曲</th><td>真島 俊夫（ましま としお, 1949–2016）</td></tr>
+            <tr><th>初出シリーズ</th><td><strong>ニュー・サウンズ・イン・ブラス 第14集</strong>（NSB '86／1986年発表）</td></tr>
+            <tr><th>出版</th><td>ヤマハミュージックエンタテインメントホールディングス（復刻版あり）</td></tr>
+            <tr><th>グレード / 時間</th><td>グレード <strong>4</strong>（中上級向け）／ 約 <strong>4分20秒</strong></td></tr>
+            <tr><th>調性（移調）</th><td><strong>B♭長調</strong>でスタート → 終盤のサビで原曲と同じ<strong>C長調</strong>へ転調</td></tr>
+            <tr><th>標準編成</th><td>Picc., Fl.1-2, Ob., Bsn., E♭Cl., B♭Cl.1-3, A.Cl., B.Cl., S.Sax., A.Sax.1-2, T.Sax.1-2, B.Sax., Trp.1-4, Hrn.1-4, Trb.1-3, B.Trb., Euph., Tuba, <strong>Elec.Bass, Elec.Guitar, Piano, Drums, Timp., Perc.</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">重要ポイント：原曲との最大の2つの違い（イントロ ＆ 転調）</div>
+      <ul>
+        <li><strong>シンフォニックなオリジナル・イントロ：</strong>原曲はキーボードとギターの都会的なフュージョン・グルーヴから始まりますが、真島版は<strong>チャイム（管鐘）・ティンパニ・高音木管・金管ファンファーレ</strong>によるスケールの大きな導入部を追加し、ドラムのフィルインで一気に本編へ雪崩れ込むコンサート仕様に昇華させています。</li>
+        <li><strong>B♭長調 → C長調へのダイナミックな転調：</strong>原曲は全編 C長調ですが、真島版は管楽器がもっとも鳴りやすい<strong>全音下の B♭長調</strong>で開始し、最後のサビで<strong>原曲と同じ C長調へ駆け上がる</strong>ことで、吹奏楽ならではの劇的な高揚感を生み出しています。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. 誕生背景・サウンド変換図 -->
+  <section id="background">
+    <h2><span class="sec-num">2</span>誕生背景 ＆ フュージョン→吹奏楽 サウンド変換図</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--accent-dark);">ハワイ録音『R・E・S・O・R・T』の開放感</h3>
+        <p style="margin-bottom:0;">1985年のアルバム『R・E・S・O・R・T』はハワイでレコーディングされ、それまでの都会的でクールなフュージョン路線に、抜けるような青空と爽やかな海風の開放感が融合しました。その幕開けを飾ったのが和泉宏隆作曲の《OMENS OF LOVE》です。伊東たけしが吹くウインド・シンセサイザー<strong>「リリコン（のちにEWI）」</strong>の伸びやかで表情豊かな音色と、誰もが口ずさめるキャッチーな旋律・洗練されたコードワーク（例：C → Em7 → Gm7 → A7 → Dm → D♭aug 等）が、ジャンルを超えて愛される理由になっています。</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--accent-dark);">編曲者・真島俊夫のバックグラウンド</h3>
+        <p style="margin-bottom:0;">山形県鶴岡市出身の真島俊夫氏（1949–2016）は、神奈川大学吹奏楽部で<strong>トロンボーン</strong>を担当しながらジャズに傾倒。ヤマハ・バンド・ディレクターズ・コース（BDC）で故・兼田敏氏に和声法・作編曲法を師事しました。クラシックの管弦楽法とビッグバンド／フュージョンの語法を自在に融合させる手腕は、NSBでの《オーメンズ・オブ・ラブ》（1986）や《宝島》（1987）で不動の地位を確立しました。</p>
+      </div>
+    </div>
+
+    <h3>原曲（5人編成バンド）から真島版（吹奏楽）へのサウンド変換図</h3>
+    <div class="diagram-box">
+      <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="原曲から吹奏楽版へのサウンド変換図">
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f6292"/>
+          </marker>
+          <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#d9822b"/>
+          </marker>
+        </defs>
+
+        <!-- Column Headers -->
+        <text x="140" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0a4266">原曲（THE SQUARE / 5人編成）</text>
+        <text x="660" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0a4266">真島俊夫 吹奏楽版（NSB '86）</text>
+
+        <!-- Row 1: Lyricon / Sax -->
+        <rect x="30" y="42" width="220" height="50" rx="10" fill="#e6f3fb" stroke="#0f6292" stroke-width="1.8"/>
+        <text x="140" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">リリコン（EWI）＆ Sax</text>
+        <text x="140" y="81" text-anchor="middle" font-size="10.5" fill="#526277">伊東たけし（リード旋律・ソロ）</text>
+
+        <line x1="255" y1="67" x2="455" y2="67" stroke="#0f6292" stroke-width="2" marker-end="url(#arr-blue)"/>
+        <text x="355" y="59" text-anchor="middle" font-size="10.5" fill="#0f6292" font-weight="600">主旋律・ソリを色彩豊かに分担</text>
+
+        <rect x="465" y="42" width="365" height="50" rx="10" fill="#ffffff" stroke="#0f6292" stroke-width="1.8"/>
+        <text x="647" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">サックス群・トランペット・木管高音</text>
+        <text x="647" y="81" text-anchor="middle" font-size="10.5" fill="#526277">A.Sax / Trp. の華やかな旋律・ソロ、Fl. / Cl. のきらびやかな装飾</text>
+
+        <!-- Row 2: Keyboard & Guitar -->
+        <rect x="30" y="112" width="220" height="50" rx="10" fill="#e6f3fb" stroke="#0f6292" stroke-width="1.8"/>
+        <text x="140" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">キーボード ＆ ギター</text>
+        <text x="140" y="151" text-anchor="middle" font-size="10.5" fill="#526277">和泉宏隆・安藤正容（コード・対旋律）</text>
+
+        <line x1="255" y1="137" x2="455" y2="137" stroke="#0f6292" stroke-width="2" marker-end="url(#arr-blue)"/>
+        <text x="355" y="129" text-anchor="middle" font-size="10.5" fill="#0f6292" font-weight="600">洗練されたボイシング ＆ 歌うオブリガード</text>
+
+        <rect x="465" y="112" width="365" height="50" rx="10" fill="#ffffff" stroke="#0f6292" stroke-width="1.8"/>
+        <text x="647" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">ホルン・トロンボーン・ユーフォ・木管内声＋Pf/Gt</text>
+        <text x="647" y="151" text-anchor="middle" font-size="10.5" fill="#526277">濁らないテンション和音、中低音の合いの手、キレのある刻み</text>
+
+        <!-- Row 3: Bass & Drums -->
+        <rect x="30" y="182" width="220" height="50" rx="10" fill="#e6f3fb" stroke="#0f6292" stroke-width="1.8"/>
+        <text x="140" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">ベース ＆ ドラムス</text>
+        <text x="140" y="221" text-anchor="middle" font-size="10.5" fill="#526277">田中豊雪・長谷部徹（8ビート推進力）</text>
+
+        <line x1="255" y1="207" x2="455" y2="207" stroke="#0f6292" stroke-width="2" marker-end="url(#arr-blue)"/>
+        <text x="355" y="199" text-anchor="middle" font-size="10.5" fill="#0f6292" font-weight="600">グルーヴの核＋低音管楽器との一体化</text>
+
+        <rect x="465" y="182" width="365" height="50" rx="10" fill="#ffffff" stroke="#0f6292" stroke-width="1.8"/>
+        <text x="647" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">Drums・Elec.Bass・Tuba・B.Sax・B.Cl.・B.Trb.</text>
+        <text x="647" y="221" text-anchor="middle" font-size="10.5" fill="#526277">タイトな音の処理と前向きなビート感でバンド全体を牽引</text>
+
+        <!-- Row 4: Added Symphonic Elements -->
+        <rect x="30" y="252" width="220" height="50" rx="10" fill="#fef6eb" stroke="#d9822b" stroke-width="1.8"/>
+        <text x="140" y="274" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a5713">真島版のオリジナル演出</text>
+        <text x="140" y="291" text-anchor="middle" font-size="10.5" fill="#526277">コンサートホール向けのドラマ性</text>
+
+        <line x1="255" y1="277" x2="455" y2="277" stroke="#d9822b" stroke-width="2" marker-end="url(#arr-gold)"/>
+        <text x="355" y="269" text-anchor="middle" font-size="10.5" fill="#9a5713" font-weight="600">シンフォニックな開幕 ＆ B♭→C転調</text>
+
+        <rect x="465" y="252" width="365" height="50" rx="10" fill="#fef6eb" stroke="#d9822b" stroke-width="1.8"/>
+        <text x="647" y="274" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a5713">チャイム・ティンパニ・金管ファンファーレ</text>
+        <text x="647" y="291" text-anchor="middle" font-size="10.5" fill="#526277">冒頭の壮大な導入と、終盤 C長調への劇的な転調フィナーレ</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3. 楽曲構成 ＆ 原曲比較 -->
+  <section id="structure">
+    <h2><span class="sec-num">3</span>楽曲構成 × 原曲比較 × 演奏の核</h2>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">※手元の NSB スコアの練習番号・小節番号と照らし合わせながら確認してください。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>順</th>
+            <th>セクション</th>
+            <th>調性（真島版）</th>
+            <th>原曲（THE SQUARE）との違い</th>
+            <th>演奏・グルーヴの核</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><strong>シンフォニック・イントロ</strong></td>
+            <td><span class="badge badge-key-bb">B♭長調系</span></td>
+            <td>原曲にはない真島氏オリジナルの壮大な導入部。チャイム・ティンパニ・金管ファンファーレで開幕。</td>
+            <td>ゆったりした響きの広がりから、ドラムのフィルインで迷いなく本編テンポへギアチェンジ。</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><strong>テーマ（Aメロ・Bメロ）</strong></td>
+            <td><span class="badge badge-key-bb">B♭長調</span></td>
+            <td>原曲（C長調）より全音下。リリコンの主旋律を木管・サックス・金管が色彩豊かに受け渡す。</td>
+            <td>爽快な8ビートの疾走感。中低音の伴奏を重く引きずらず、タイトな音の処理でグルーヴを作る。</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><strong>サビ（メインテーマ）</strong></td>
+            <td><span class="badge badge-key-bb">B♭長調</span></td>
+            <td>おしゃれなテンションコードと伸びやかな旋律を、吹奏楽の全合奏と木管高音のオブリガードで彩る。</td>
+            <td>大音量で押し切らず、和泉宏隆ならではの美しいコード進行の色彩感を味わう。</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><strong>間奏・ソロ／ソリ</strong></td>
+            <td><span class="badge badge-key-bb">B♭長調周辺</span></td>
+            <td>原曲のアドリブ・ソロや掛け合いを、アルトサックス・トランペット・木管連符・ブラスソリへ再構築。</td>
+            <td>リズム隊の安定したビートの上で、ソリストや木管連符が埋もれないよう伴奏側の音量を整理。</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td><strong>転調・大サビ</strong></td>
+            <td><span class="badge badge-key-c">C長調へ転調</span></td>
+            <td>ここで<strong>原曲と同じ C長調</strong>に到達！全音上がることで一気に視界が開ける劇的なクライマックス。</td>
+            <td>転調直後の音程（特にシャープ・ナチュラルの変化音）をぶらさず、明るく抜けの良い響きへ解放。</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td><strong>アウトロ・エンディング</strong></td>
+            <td><span class="badge badge-key-c">C長調</span></td>
+            <td>原曲の爽やかな余韻を、吹奏楽のコンサートに映える華やかな全合奏のキメで鮮やかに締めくくる。</td>
+            <td>最後までテンポが垂れず、シンコペーションや最後の和音の縦をピシッと揃えて爽快に終わる。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <article class="movement-card">
+      <div class="movement-header">
+        <h3 class="movement-title">① シンフォニック・イントロ ＆ テンポイン</h3>
+        <div class="movement-meta">
+          <span class="badge badge-key-bb">B♭長調系</span>
+          <span class="badge badge-meta">チャイム・ティンパニ・ファンファーレ</span>
+        </div>
+      </div>
+      <p><strong>聴きどころ：</strong>チャイムの澄んだ響きやティンパニ、きらびやかな木管・金管のファンファーレで「これから楽しいショーが始まる」という期待感を演出。直後のドラム・フィルインが本編のスピード感を決めるスイッチになる。</p>
+      <p><strong>注意点：</strong>イントロを重厚なクラシック曲のように引きずりすぎないこと。ドラムが入った瞬間にバンド全員が同じ 8 ビートの脈拍に飛び乗れるよう、フィルインの前から頭の中でテンポを刻んでおく。</p>
+    </article>
+
+    <article class="movement-card">
+      <div class="movement-header">
+        <h3 class="movement-title">② テーマ（A〜Bメロ）＆ ③ サビ</h3>
+        <div class="movement-meta">
+          <span class="badge badge-key-bb">B♭長調</span>
+          <span class="badge badge-meta">疾走感のある8ビート</span>
+        </div>
+      </div>
+      <p><strong>聴きどころ：</strong>「恋の予感」を思わせる瑞々しく開放的なメロディと、真島アレンジならではの歌うオブリガード（ホルン・サックス・ユーフォニアム・高音木管）の掛け合い。</p>
+      <p><strong>注意点：</strong>クラシック風の「全部つなげるレガート」になると一気にモッサリしてしまう。シンコペーションのアタックを鮮明にし、フレーズ終わりの音の切り方（リリース）をセクション全員で揃えるとプロっぽいキレが出る。</p>
+    </article>
+
+    <article class="movement-card">
+      <div class="movement-header">
+        <h3 class="movement-title">④ 間奏・ソロ ＆ 木管のきらびやかな連符</h3>
+        <div class="movement-meta">
+          <span class="badge badge-meta">ソロ・ソリ・木管パッセージ</span>
+        </div>
+      </div>
+      <p><strong>聴きどころ：</strong>フュージョンらしいリズム隊のグルーヴに乗せて、アルトサックスやトランペット、金管の掛け合い、フルート・E♭クラリネット等の華やかな連符が次々と場面を彩る。</p>
+      <p><strong>注意点：</strong>木管高音の細かい連符は「音を並べる」だけでなく、フレーズの波（クレッシェンド／デクレッシェンド）をつけて聴かせる見せ場。伴奏側（特に中低音とドラム）が音量を抑えて隙間を作ると、ソロや連符が一気に映える。</p>
+    </article>
+
+    <article class="movement-card modulation">
+      <div class="movement-header">
+        <h3 class="movement-title">⑤ 転調・大サビ（C長調）＆ ⑥ エンディング</h3>
+        <div class="movement-meta">
+          <span class="badge badge-key-c">C長調へ転調（原曲キー）</span>
+          <span class="badge badge-meta">全合奏クライマックス</span>
+        </div>
+      </div>
+      <p><strong>聴きどころ：</strong>全音上の C長調（原曲キー）へ転調する瞬間の突き抜けるような開放感。B♭管（クラリネット・トランペット・テナーサックス等）はシャープ2つ（D長調）、E♭管（アルトサックス等）はシャープ3つ（A長調）になるため、運指と音程の精度が試される。</p>
+      <p><strong>注意点：</strong>盛り上がりのあまり金管が張り上げて音色が割れたり、テンポが走りすぎたりしないよう注意。最後のキメまでリズム隊と低音管楽器がタイトに締め切ることで、最高の爽快感が生まれる。</p>
+    </article>
+  </section>
+
+  <!-- 4. 真島俊夫編曲の癖・留意事項 -->
+  <section id="arrangement">
+    <h2><span class="sec-num">4</span>真島俊夫先生の「書き方の癖」 ＆ 演奏上の留意事項</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--accent-dark);">① 真島俊夫アレンジの 4 つの特徴（癖）</h3>
+        <ul style="padding-left:1.2rem; margin:0;">
+          <li style="margin-bottom:0.5rem;"><strong>歌うオブリガード（対旋律）：</strong>ホルン・サックス・ユーフォニアム等に、単なる裏拍の刻みではない「もう一つの美しい歌」を巧みに仕込む。</li>
+          <li style="margin-bottom:0.5rem;"><strong>都会的で濁らないボイシング：</strong>フュージョンのテンションコード（7th, 9th, 13th 等）を吹奏楽の大編成でも濁らせず色彩豊かに響かせる独自の和音配置。</li>
+          <li style="margin-bottom:0.5rem;"><strong>木管高音のきらびやかなパッセージ：</strong>フルートや E♭クラリネットに流れるような連符・装飾を配置し、疾走感と輝きを演出する。</li>
+          <li><strong>ベース ＆ ドラムス起点のグルーヴ設計：</strong>真島氏自身が「リズムのノリを生み出すのはベースとドラム」と強調しており、リズム隊と管楽器のキメが一体化するよう書かれている。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--accent-dark);">② 「モッサリ・ダサい」を防ぐ 5 つの鉄則</h3>
+        <ul style="padding-left:1.2rem; margin:0;">
+          <li style="margin-bottom:0.5rem;"><strong>中低音の「音の切り方」をタイトにする：</strong>テナー／バリトンサックス、トロンボーン、ユーフォ、チューバの音の処理が伸びてズレると途端に重くなる。短くキレよく揃える。</li>
+          <li style="margin-bottom:0.5rem;"><strong>縦合わせだけでなく「横のドライブ感」を共有：</strong>拍の頭を重く叩かず、シンコペーションや裏拍で音楽を前へ転がす。</li>
+          <li style="margin-bottom:0.5rem;"><strong>アーティキュレーションの徹底：</strong>アクセント（<code>&gt;</code>）、マルカート（<code>^</code>）、テヌート（<code>-</code>）、スタッカートの吹き分けをシビアに統一する。</li>
+          <li style="margin-bottom:0.5rem;"><strong>転調（B♭→C）での音程維持：</strong>シャープ系に移った瞬間に音程がぶら下がらないよう、特に第3音・第7音を明るめに保つ。</li>
+          <li><strong>爆音ではなく「おしゃれな色彩感」：</strong>和泉宏隆の美しいハーモニーが聴こえるバランスを保つことで、一段上の演奏になる。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 楽器別の注意点 -->
+  <section id="instruments">
+    <h2><span class="sec-num">5</span>楽器別・演奏上の注意点</h2>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">パートを選択すると、真島俊夫編曲（NSB 第14集）における役割と演奏・練習の注意点が表示されます。</p>
+
+    <div class="inst-tabs" role="tablist" aria-label="楽器選択">
+      <button class="inst-tab active" data-inst="flute" role="tab" aria-selected="true">フルート・ピッコロ</button>
+      <button class="inst-tab" data-inst="double-reed" role="tab" aria-selected="false">オーボエ・ファゴット</button>
+      <button class="inst-tab" data-inst="clarinet" role="tab" aria-selected="false">クラリネット</button>
+      <button class="inst-tab" data-inst="sax" role="tab" aria-selected="false">サックス</button>
+      <button class="inst-tab" data-inst="trumpet" role="tab" aria-selected="false">トランペット</button>
+      <button class="inst-tab" data-inst="horn" role="tab" aria-selected="false">ホルン</button>
+      <button class="inst-tab" data-inst="trombone" role="tab" aria-selected="false">トロンボーン</button>
+      <button class="inst-tab" data-inst="low-brass" role="tab" aria-selected="false">ユーフォ・チューバ</button>
+      <button class="inst-tab" data-inst="rhythm" role="tab" aria-selected="false">リズム隊・打楽器</button>
+    </div>
+
+    <div class="inst-panel active" id="inst-flute" role="tabpanel">
+      <h3>フルート・ピッコロ（Flute 1-2 / Piccolo）</h3>
+      <p>真島アレンジの華やかさと爽快感を象徴する高音パート。冒頭のきらめき、テーマの軽やかな受け渡し、中間部の流れるような連符で曲全体に光を与えます。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">役割・見せ場</strong>
+          <ul>
+            <li>イントロのきらびやかな高音域の響きと、中間部の細かい装飾パッセージ。</li>
+            <li>終盤 C長調への転調後の明るく突き抜ける高音ライン。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">演奏・練習の注意点</strong>
+          <ul>
+            <li>速い連符は「指を回すだけ」にならず、フレーズの頂点へ向かう息の方向性を明確にする。</li>
+            <li>金管の大音量に負けて力むと音程が上ずりやすいため、息のスピードと澄んだ音色で抜けるように吹く。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-double-reed" role="tabpanel">
+      <h3>オーボエ・ファゴット（Oboe / Bassoon）</h3>
+      <p>ポップス編成の中でもシンフォニックな品の良さを保つ重要な色彩パート。オーボエは旋律の艶を、ファゴットは中低音の芯とリズムの締まりを支えます。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">役割・見せ場</strong>
+          <ul>
+            <li>オーボエ：イントロの叙情的な響き、木管高音との旋律ユニゾン・ハモリ。</li>
+            <li>ファゴット：低音木管・ベースラインとの連携、中低音のオブリガード。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">演奏・練習の注意点</strong>
+          <ul>
+            <li>ポップス特有のシンコペーションや休符前の短い音を、クラシック的な重いタンギングにせず軽快に切る。</li>
+            <li>C長調への転調時の運指（特に半音階的な経過音）を事前にゆっくりさらっておく。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-clarinet" role="tabpanel">
+      <h3>クラリネット群（E♭ / B♭ 1-3 / Alto / Bass Clarinet）</h3>
+      <p>E♭クラリネットのきらびやかな装飾から、B♭クラリネットの主旋律・内声ハーモニー、バスクラリネットのタイトなベースラインまで、バンド全体の推進力と透明感を担います。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">役割・見せ場</strong>
+          <ul>
+            <li>E♭Cl. ＆ 1st Cl.：フルートと連動した華やかな連符・高音オブリガード。</li>
+            <li>2nd・3rd Cl.：テンションコードの繊細な内声ハーモニー。</li>
+            <li>Bass Cl.：エレキベースやチューバと密着した8ビートの土台。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">演奏・練習の注意点</strong>
+          <ul>
+            <li>C長調への転調後、B♭管は <strong>D長調（♯2つ）</strong> になるため、連符の運指と音程を重点的に確認する。</li>
+            <li>内声の刻みがベタッと繋がらないよう、発音のキレと音の終わりのタイミングを揃える。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-sax" role="tabpanel">
+      <h3>サックス群（Soprano / Alto 1-2 / Tenor 1-2 / Baritone Sax）</h3>
+      <p>T-SQUARE（伊東たけし）の音楽性を最もダイレクトに体現する花形セクション。NSB版ではソプラノサックスも含むフル編成で、ソロ・ソリ・歌うオブリガード・グルーヴの要まで大活躍します。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">役割・見せ場</strong>
+          <ul>
+            <li><strong>アルトサックス：</strong>原曲のリリコン／サックスの魂を引き継ぐ主旋律・ソロ・ソリの主役。</li>
+            <li><strong>テナー／バリトン：</strong>グルーヴの核となる中低音の合いの手とタイトなベース推進力。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">演奏・練習の注意点</strong>
+          <ul>
+            <li>原曲の伊東たけしのニュアンス（軽いしゃくり・ビブラートの掛け方・息のスピード）を研究すると一気にフュージョンらしくなる。</li>
+            <li>C長調転調後、E♭管（Alto / Bari）は <strong>A長調（♯3つ）</strong> になるため、G♯・C♯ の音程と指使いに注意。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-trumpet" role="tabpanel">
+      <h3>トランペット（Trumpet 1-4）</h3>
+      <p>NSB特有の<strong>4本編成</strong>を活かしたビッグバンド的な分厚いハーモニー、冒頭の輝かしいファンファーレ、サビの抜けの良いメロディ、キレのあるキメ（ホーンセクション）でバンドを引っ張ります。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">役割・見せ場</strong>
+          <ul>
+            <li>イントロの堂々たるファンファーレと、サビ・大サビでの明るく突き抜ける主旋律。</li>
+            <li>4本で積まれる都会的なテンションコードのブラス・ヒット（キメ）。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">演奏・練習の注意点</strong>
+          <ul>
+            <li>4本の音色と発音・切り際（リリース）をピシッと揃えると、真島アレンジ特有の「プロっぽいブラスセクション」の響きになる。</li>
+            <li>終盤の C長調（B♭管は D長調）の高音域までバテずに明るく鳴らせるよう、前半の息の配分と音量バランスを計画的に保つ。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-horn" role="tabpanel">
+      <h3>ホルン（Horn 1-4）</h3>
+      <p>真島俊夫アレンジで最も「おいしいオブリガード」が書き込まれるパートの一つ。イントロの壮大な響きから、テーマ裏の歌う対旋律、サビの厚いハーモニーまで大活躍します。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">役割・見せ場</strong>
+          <ul>
+            <li>イントロのシンフォニックな広がりと、テーマ・サビの裏で歌う流麗なオブリガード。</li>
+            <li>サックスやトロンボーンと連携した中音域の豊かなコード感。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">演奏・練習の注意点</strong>
+          <ul>
+            <li>ホルンの音色がこもって遅れると曲全体が重くなる。少し前向きなアタックと、抜ける明るい響きを意識する。</li>
+            <li>オブリガードでは遠慮せずしっかり歌い、伴奏の刻みに回った瞬間にスッと引くメリハリをつける。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-trombone" role="tabpanel">
+      <h3>トロンボーン（Trombone 1-3 / Bass Trombone）</h3>
+      <p>トロンボーン奏者出身である真島俊夫氏のこだわりが凝縮されたセクション。NSB版は<strong>テナートロンボーン3本＋バストロンボーン</strong>の4本編成で、ビッグバンド顔負けのカッコいいハーモニーと合いの手が味わえます。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">役割・見せ場</strong>
+          <ul>
+            <li>4本で鳴らす洗練されたテンション和音と、フュージョンらしいキレのある合いの手（リフ／キメ）。</li>
+            <li>バストロンボーンはベースラインと一体化した鋭いアクセントで推進力を生む。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">演奏・練習の注意点</strong>
+          <ul>
+            <li><strong>音の切り方（リリース）とタンギングのキレ</strong>が最重要。スライド移動が甘くなって音が繋がると一気にモッサリするため、タイトに処理する。</li>
+            <li>トランペット4本との縦のタイミング（特にシンコペーション）を完全に揃えると、ブラスセクション全体が一段格上げされる。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-low-brass" role="tabpanel">
+      <h3>ユーフォニアム・チューバ（Euphonium / Tuba）</h3>
+      <p>ユーフォニアムはホルンやサックスと並ぶ「歌うオブリガード」の主役。チューバはエレキベースとタッグを組んで、8ビートの弾む低音と温かみのあるボトムを支えます。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">役割・見せ場</strong>
+          <ul>
+            <li><strong>ユーフォニアム：</strong>中低音の美しい対旋律と、ブラス・木管をつなぐ豊かな内声。</li>
+            <li><strong>チューバ：</strong>エレキベースと一体化した8ビートのベースライン（エレキベース不在時は主役）。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">演奏・練習の注意点</strong>
+          <ul>
+            <li>チューバは音を長く引きずらず、エレキベースの指弾きのような「粒立ちと弾力」をイメージして吹く。</li>
+            <li>エレキベースがいる場合は、低域が濁らないよう発音のタイミング（特に頭のアタック）を完全に同期させる。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="inst-panel" id="inst-rhythm" role="tabpanel">
+      <h3>リズム隊・打楽器（Drums / Elec.Bass / Elec.Guitar / Piano / Timp. / Perc.）</h3>
+      <p>真島俊夫氏が「ノリの核」と位置づける最重要セクション。イントロのチャイム＆ティンパニのシンフォニックな演出から、本編のタイトな8ビート・グルーヴまで、曲の成否を握ります。</p>
+      <div class="inst-grid">
+        <div class="inst-subbox">
+          <strong class="box-label">役割・見せ場</strong>
+          <ul>
+            <li><strong>チャイム・ティンパニ：</strong>冒頭のシンフォニック・イントロの主役。</li>
+            <li><strong>ドラムス：</strong>イントロから本編テンポへ導くフィルインと、BPM 160前後の爽快な8ビート。</li>
+            <li><strong>エレキベース・ギター・ピアノ：</strong>原曲のフュージョン・グルーヴとコード感をダイレクトに注入。</li>
+            <li><strong>小物打楽器（Tamb. / Trgl. / Glock. 等）：</strong>曲にきらめきとスピード感を足すスパイス。</li>
+          </ul>
+        </div>
+        <div class="inst-subbox">
+          <strong class="box-label">演奏・練習の注意点</strong>
+          <ul>
+            <li>ドラムとエレキベースの「バスドラムとベース音の縦」がズレるとバンド全体が揺れる。まずはリズム隊だけでグルーヴを固めるのが最短ルート。</li>
+            <li>ドラムが力んで走りすぎたり、シンバルで管楽器のメロディを塗りつぶしたりしないよう、軽快で抜けの良い音量を保つ。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 参考音源・映像 -->
+  <section id="videos">
+    <h2><span class="sec-num">6</span>参考音源・ライブ映像一覧</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>音源・映像</th>
+            <th>注目ポイント</th>
+            <th>参考リンク</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>原曲：THE SQUARE『R・E・S・O・R・T』</strong><br><small>（1985年・ハワイ録音）</small></td>
+            <td>和泉宏隆の原曲アレンジ、伊東たけしのリリコンの歌い回し、BPM 160前後の爽快でタイトな8ビート・グルーヴの原点を体感できる。</td>
+            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=T-SQUARE+OMENS+OF+LOVE+RESORT+1985">▶ YouTube検索</a></td>
+          </tr>
+          <tr>
+            <td><strong>T-SQUARE ライブ映像</strong><br><small>（EWI / Sax ライブ演奏）</small></td>
+            <td>ライブならではのドライブ感、ソロのフレージング、ベースとドラムの掛け合いを視覚的に学べる。</td>
+            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=T-SQUARE+OMENS+OF+LOVE+live">▶ YouTube検索</a></td>
+          </tr>
+          <tr>
+            <td><strong>ニュー・サウンズ・イン・ブラス '86</strong><br><small>（真島俊夫編曲／東京佼成ウインドオーケストラ）</small></td>
+            <td>吹奏楽版の原典となる公式録音。イントロの響き、B♭→C転調の迫力、ブラスのキレとオブリガードのバランスのお手本。</td>
+            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%E3%82%AA%E3%83%BC%E3%83%A1%E3%83%B3%E3%82%BA%E3%83%BB%E3%82%AA%E3%83%96%E3%83%BB%E3%83%A9%E3%83%96+%E7%9C%9F%E5%B3%B6%E4%BF%8A%E5%A4%AB+%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%BB%E3%82%B5%E3%82%A6%E3%83%B3%E3%82%BA%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%BB%E3%83%96%E3%83%A9%E3%82%B9">▶ YouTube検索</a></td>
+          </tr>
+          <tr>
+            <td><strong>真島俊夫氏のポップス解説・関連映像</strong></td>
+            <td>「ベースとドラムがノリを作る」など、ポップス吹奏楽の演奏法・指揮のヒントを学べる。</td>
+            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%E7%9C%9F%E5%B3%B6%E4%BF%8A%E5%A4%AB+%E3%83%9D%E3%83%83%E3%83%97%E3%82%B9+%E5%90%B9%E5%A5%8F%E6%A5%BD+%E8%A7%A3%E8%AA%AC">▶ YouTube検索</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. チェックリスト -->
+  <section id="checklist">
+    <h2><span class="sec-num">7</span>合奏・スコア読み込み用チェックリスト</h2>
+    <div class="card">
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">チェック状態はこのブラウザに自動保存されます。</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="o1"><label for="o1"><strong>イントロ→本編の切り替え：</strong>チャイム・ティンパニ・ファンファーレの広がりから、ドラム・フィルインで迷わず8ビートに乗れているか</label></li>
+        <li><input type="checkbox" id="o2"><label for="o2"><strong>リズム隊の結束：</strong>ドラムのバスドラムとエレキベース（＋チューバ）の縦が噛み合い、軽快な推進力が出ているか</label></li>
+        <li><input type="checkbox" id="o3"><label for="o3"><strong>中低音のキレ：</strong>テナー／バリトンサックス、トロンボーン、ユーフォ、チューバの音の切り方が重く伸びていないか</label></li>
+        <li><input type="checkbox" id="o4"><label for="o4"><strong>オブリガードの歌わせ方：</strong>ホルン・サックス・ユーフォ・高音木管の対旋律が伴奏に埋もれず、かつ主旋律を邪魔していないか</label></li>
+        <li><input type="checkbox" id="o5"><label for="o5"><strong>木管連符のバランス：</strong>中間部などの細かい木管パッセージが伴奏に潰されず、フレーズの波として聴こえているか</label></li>
+        <li><input type="checkbox" id="o6"><label for="o6"><strong>B♭→C転調の精度：</strong>終盤の C長調（B♭管＝D長調、E♭管＝A長調）への転調で音程や運指が崩れず、明るく開放できているか</label></li>
+        <li><input type="checkbox" id="o7"><label for="o7"><strong>原曲の試聴共有：</strong>バンド全員で THE SQUARE の原曲（1985年『R・E・S・O・R・T』）を聴き、フュージョン特有のノリを共有したか</label></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p style="margin:0 0 1rem; padding:0.75rem 0.95rem; background:var(--surface-alt); border-radius:8px; color:var(--text-muted);">
+    ※本ページは公開情報および楽曲分析をもとにまとめた非公式の学習資料です。正確な練習番号・演奏指示・記号等は、必ず正規購入されたスコアおよびパート譜をご確認ください。
+  </p>
+  <strong>主な出典・参照資料</strong>
+  <ul class="sources-list">
+    <li>ヤマハミュージックエンタテインメントホールディングス：ニュー・サウンズ・イン・ブラス 第14集（復刻版）《オーメンズ・オブ・ラブ》商品・編成情報</li>
+    <li>真島俊夫 公式サイト：<a target="_blank" rel="noopener" href="https://www.toshiomashima.com/">toshiomashima.com</a></li>
+    <li>原曲情報：THE SQUARE 10thアルバム『R・E・S・O・R・T』（1985年、作曲：和泉宏隆）</li>
+  </ul>
+</footer>
+
+<script>
+  // Instrument Tabs
+  const instTabs = document.querySelectorAll('.inst-tab');
+  const instPanels = document.querySelectorAll('.inst-panel');
+  instTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      instTabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      instPanels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const target = document.getElementById('inst-' + tab.dataset.inst);
+      if (target) target.classList.add('active');
+    });
+  });
+
+  // Persistent Checklist
+  const storageKey = 'omens_of_love_db_checks_v1';
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  document.querySelectorAll('.checklist input[type="checkbox"]').forEach(cb => {
+    if (saved[cb.id]) cb.checked = true;
+    cb.addEventListener('change', () => {
+      saved[cb.id] = cb.checked;
+      localStorage.setItem(storageKey, JSON.stringify(saved));
+    });
+  });
+</script>
+</body>
+</html>
