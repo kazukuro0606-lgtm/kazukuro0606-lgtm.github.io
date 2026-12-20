@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="和泉宏隆（THE SQUARE）作曲・真島俊夫編曲《オーメンズ・オブ・ラブ》（ニュー・サウンズ・イン・ブラス第14集）の原曲背景、吹奏楽編曲の特徴、B♭→C転調構成、楽器別演奏注意点をまとめた楽曲研究データベース。">
+  <meta name="description" content="和泉宏隆（THE SQUARE）作曲・真島俊夫編曲《オーメンズ・オブ・ラブ》（ニュー・サウンズ・イン・ブラス第14集）の原曲背景、吹奏楽編曲の構成（練習記号・B♭→C転調・Maestoso）、楽器別演奏注意点をまとめた楽曲学習データベース。">
   <link rel="canonical" href="https://kazukuro0606-lgtm.github.io/omens-of-love-db/">
   <title>《オーメンズ・オブ・ラブ》（真島俊夫 編曲）楽曲データベース</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -147,6 +147,12 @@
       color: var(--text);
       margin: 1.4rem 0 0.65rem;
     }
+    sup.ref {
+      font-size: 0.72em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-left: 1px;
+    }
 
     /* Cards & Callouts */
     .card {
@@ -237,7 +243,7 @@
       border: 1px solid var(--border);
       font-weight: 500;
     }
-    .video-btn {
+    .ext-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
@@ -252,7 +258,7 @@
       margin: 0.15rem 0.25rem 0.15rem 0;
       transition: all 0.15s ease;
     }
-    .video-btn:hover {
+    .ext-btn:hover {
       background: var(--accent);
       color: #fff;
     }
@@ -415,10 +421,10 @@
       margin: 0 auto;
     }
     .sources-list {
-      padding-left: 1.2rem;
+      padding-left: 1.4rem;
       margin: 0.5rem 0 0;
     }
-    .sources-list li { margin-bottom: 0.25rem; }
+    .sources-list li { margin-bottom: 0.28rem; }
     .sources-list a { color: var(--accent); text-decoration: none; }
     .sources-list a:hover { text-decoration: underline; }
 
@@ -443,7 +449,7 @@
   <div class="hero-inner">
     <div class="hero-kicker">J-Fusion &amp; Symphonic Pops Database</div>
     <h1>《オーメンズ・オブ・ラブ》（OMENS OF LOVE）<br>（真島俊夫 編曲）楽曲データベース</h1>
-    <p class="hero-sub">THE SQUARE（現 T-SQUARE）の和泉宏隆作曲による名曲《OMENS OF LOVE》と、真島俊夫編曲による吹奏楽版（ニュー・サウンズ・イン・ブラス 第14集）について、原曲の誕生背景・編曲の仕組み・移調と構成・楽器別の演奏注意点をまとめた資料です。</p>
+    <p class="hero-sub">THE SQUARE（現 T-SQUARE）の和泉宏隆作曲による《OMENS OF LOVE》と、真島俊夫編曲による吹奏楽版（ニュー・サウンズ・イン・ブラス 第14集）について、原曲の背景・編曲の構成・移調・楽器別の演奏注意点をまとめた学習資料です。</p>
   </div>
 </header>
 
@@ -452,9 +458,9 @@
     <a class="toc-link" href="#basic">1. 基本データ</a>
     <a class="toc-link" href="#background">2. 誕生背景・サウンド変換図</a>
     <a class="toc-link" href="#structure">3. 楽曲構成 ＆ 原曲比較</a>
-    <a class="toc-link" href="#arrangement">4. 真島編曲の癖・留意事項</a>
+    <a class="toc-link" href="#arrangement">4. この編曲で見られる特徴</a>
     <a class="toc-link" href="#instruments">5. 楽器別の注意点</a>
-    <a class="toc-link" href="#videos">6. 参考音源・映像</a>
+    <a class="toc-link" href="#resources">6. 公式音源・楽譜情報</a>
     <a class="toc-link" href="#checklist">7. 合奏チェックリスト</a>
   </div>
 </nav>
@@ -473,12 +479,12 @@
           </thead>
           <tbody>
             <tr><th>曲名 / 意味</th><td><strong>OMENS OF LOVE</strong>（オーメンズ・オブ・ラブ）<br>直訳：「愛の兆し」「恋の予感」</td></tr>
-            <tr><th>作曲</th><td>和泉 宏隆（いずみ ひろたか, 1958–2021）</td></tr>
-            <tr><th>演奏・発表</th><td>THE SQUARE（現 T-SQUARE）</td></tr>
-            <tr><th>収録アルバム</th><td>10thアルバム<strong>『R・E・S・O・R・T』</strong>1曲目（1985年発売／ハワイ録音）</td></tr>
-            <tr><th>原曲メンバー</th><td>伊東たけし（リリコン／Sax）、和泉宏隆（Key）、安藤正容（Gt）、田中豊雪（Bs）、長谷部徹（Dr）</td></tr>
-            <tr><th>原曲キー / BPM</th><td><strong>C長調（ハ長調）</strong> ／ 4/4拍子・BPM ≒ 160〜161（疾走感のある8ビート）</td></tr>
-            <tr><th>音楽史的位置</th><td>1980年代J-フュージョン黄金期を代表するキラーチューン。翌年発表の《宝島》（1986年『S・P・O・R・T・S』収録）と並び、和泉宏隆のメロディセンスが結晶化した不朽の名曲。</td></tr>
+            <tr><th>作曲</th><td>和泉 宏隆（いずみ ひろたか）</td></tr>
+            <tr><th>演奏・発表</th><td>THE SQUARE（現 T-SQUARE）<sup class="ref">[4]</sup></td></tr>
+            <tr><th>収録アルバム</th><td>10thアルバム<strong>『R・E・S・O・R・T』</strong>1曲目（1985年発売／初の海外・ハワイ録音）<sup class="ref">[4]</sup></td></tr>
+            <tr><th>メンバー</th><td>伊東たけし（リリコン／Sax）、和泉宏隆（Key）、安藤正容（Gt）、田中豊雪（Bs）、長谷部徹（Dr）<br><small>※アルバムにはジェリー・ヘイ、ゲイリー・グラント（Tp）、ラリー・ウィリアムス（Ts）、ビル・ライケンバック（Tb）がゲスト参加（本曲への参加は未確認）</small></td></tr>
+            <tr><th>原曲キー / BPM</th><td><strong>C長調（ハ長調）</strong> ／ 4/4拍子・BPM 約161（採譜サイトによる）<sup class="ref">[7]</sup></td></tr>
+            <tr><th>音楽史的位置</th><td>1980年代J-フュージョンを代表する楽曲の一つ。翌年発表の《宝島》（1986年『S・P・O・R・T・S』収録）と並び、吹奏楽でも長く演奏されている。</td></tr>
           </tbody>
         </table>
       </div>
@@ -489,22 +495,21 @@
             <tr><th colspan="2">真島俊夫 編曲（NSB版）基本情報</th></tr>
           </thead>
           <tbody>
-            <tr><th>編曲</th><td>真島 俊夫（ましま としお, 1949–2016）</td></tr>
-            <tr><th>初出シリーズ</th><td><strong>ニュー・サウンズ・イン・ブラス 第14集</strong>（NSB '86／1986年発表）</td></tr>
-            <tr><th>出版</th><td>ヤマハミュージックエンタテインメントホールディングス（復刻版あり）</td></tr>
-            <tr><th>グレード / 時間</th><td>グレード <strong>4</strong>（中上級向け）／ 約 <strong>4分20秒</strong></td></tr>
-            <tr><th>調性（移調）</th><td><strong>B♭長調</strong>でスタート → 終盤のサビで原曲と同じ<strong>C長調</strong>へ転調</td></tr>
-            <tr><th>標準編成</th><td>Picc., Fl.1-2, Ob., Bsn., E♭Cl., B♭Cl.1-3, A.Cl., B.Cl., S.Sax., A.Sax.1-2, T.Sax.1-2, B.Sax., Trp.1-4, Hrn.1-4, Trb.1-3, B.Trb., Euph., Tuba, <strong>Elec.Bass, Elec.Guitar, Piano, Drums, Timp., Perc.</strong></td></tr>
+            <tr><th>編曲</th><td>真島 俊夫（ましま としお, 1949–2016）<sup class="ref">[5]</sup></td></tr>
+            <tr><th>初出・出版</th><td><strong>ニュー・サウンズ・イン・ブラス 第14集</strong>（1986年発表）<sup class="ref">[8]</sup><br>ヤマハ復刻版：2002年11月1日発売（<code>GTW656061</code>）<sup class="ref">[2]</sup><br>De Haske 版（NSB 逆輸入版）：1993年<sup class="ref">[1][3]</sup></td></tr>
+            <tr><th>難易度 / 時間</th><td>ヤマハ復刻版：<strong>☆☆☆（初中級）</strong><sup class="ref">[2]</sup> ／ De Haske 版：<strong>グレード 4</strong><sup class="ref">[3]</sup><br>演奏時間：どちらも約 <strong>4分20秒</strong><sup class="ref">[2][3]</sup></td></tr>
+            <tr><th>調性（移調）</th><td><strong>B♭長調</strong>でスタート → Coda の終わり（<code>[K]</code> の直前）で原曲と同じ<strong>C長調</strong>へ転調<sup class="ref">[1]</sup></td></tr>
+            <tr><th>編成</th><td>管楽器：Picc., Fl.1-2, Ob., Bsn., E♭Cl., B♭Cl.1-3, A.Cl., B.Cl., S.Sax., A.Sax.1-2, T.Sax.1-2, B.Sax., Trp.1-4, Hrn.1-4, Trb.1-3, B.Trb., Euph., Tuba<sup class="ref">[1][3]</sup><br>打楽器：Drums, Timp., Glock., Chime, Sus.Cym., Cym.&amp;B.D., Trgl.&amp;Tamb.<sup class="ref">[1]</sup><br><small>※De Haske 版スコア見本には Piano / Elec.Guitar / Elec.Bass の段はありません（ヤマハ版の編成は手元の譜面でご確認ください）。</small></td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
     <div class="callout">
-      <div class="callout-title">重要ポイント：原曲との最大の2つの違い（イントロ ＆ 転調）</div>
+      <div class="callout-title">重要ポイント：原曲と吹奏楽版のつながり（導入部 ＆ 転調）</div>
       <ul>
-        <li><strong>シンフォニックなオリジナル・イントロ：</strong>原曲はキーボードとギターの都会的なフュージョン・グルーヴから始まりますが、真島版は<strong>チャイム（管鐘）・ティンパニ・高音木管・金管ファンファーレ</strong>によるスケールの大きな導入部を追加し、ドラムのフィルインで一気に本編へ雪崩れ込むコンサート仕様に昇華させています。</li>
-        <li><strong>B♭長調 → C長調へのダイナミックな転調：</strong>原曲は全編 C長調ですが、真島版は管楽器がもっとも鳴りやすい<strong>全音下の B♭長調</strong>で開始し、最後のサビで<strong>原曲と同じ C長調へ駆け上がる</strong>ことで、吹奏楽ならではの劇的な高揚感を生み出しています。</li>
+        <li><strong>原曲の導入部を土台に広げた冒頭：</strong>原曲にも導入部があり、原曲のバス進行（C–H–A–As–G–Fis–F–G）を全音下げた進行（B–A–G–Ges–F–E–Es–F）を土台に、<em>Andante maestoso</em>（♩≒80）の吹奏楽らしい響きへ広げています。練習記号 <code>[A]</code> から <em>Fast</em>（♩≒160）になり、タムのフィルインを合図に 8 ビートへ入ります<sup class="ref">[1]</sup>。</li>
+        <li><strong>B♭長調 → C長調への転調：</strong>原曲は C長調ですが、吹奏楽版は管楽器が響きやすい全音下の B♭長調で始まり、Coda の終わり（<code>[K]</code> の直前）で原曲と同じ C長調へ転調します<sup class="ref">[1]</sup>。</li>
       </ul>
     </div>
   </section>
@@ -515,17 +520,17 @@
 
     <div class="grid-2">
       <div class="card">
-        <h3 style="margin-top:0; color:var(--accent-dark);">ハワイ録音『R・E・S・O・R・T』の開放感</h3>
-        <p style="margin-bottom:0;">1985年のアルバム『R・E・S・O・R・T』はハワイでレコーディングされ、それまでの都会的でクールなフュージョン路線に、抜けるような青空と爽やかな海風の開放感が融合しました。その幕開けを飾ったのが和泉宏隆作曲の《OMENS OF LOVE》です。伊東たけしが吹くウインド・シンセサイザー<strong>「リリコン（のちにEWI）」</strong>の伸びやかで表情豊かな音色と、誰もが口ずさめるキャッチーな旋律・洗練されたコードワーク（例：C → Em7 → Gm7 → A7 → Dm → D♭aug 等）が、ジャンルを超えて愛される理由になっています。</p>
+        <h3 style="margin-top:0; color:var(--accent-dark);">ハワイ録音『R・E・S・O・R・T』と原曲の特徴</h3>
+        <p style="margin-bottom:0;">1985年発売の『R・E・S・O・R・T』は THE SQUARE にとって初の海外（ハワイ）録音アルバムで、その1曲目が和泉宏隆作曲の《OMENS OF LOVE》です<sup class="ref">[4]</sup>。伊東たけしが演奏するウインド・シンセサイザー<strong>「リリコン」（後年のライブでは EWI）</strong>の伸びやかな音色と、親しみやすい旋律・コード進行（採譜例：サビ冒頭 <code>C → Em7 → Gm7 → A7 → Dm</code>、続いて <code>Dm → A/D → Dm → Aaug/C♯</code> の流れ<sup class="ref">[7]</sup>）が大きな魅力になっています。</p>
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0; color:var(--accent-dark);">編曲者・真島俊夫のバックグラウンド</h3>
-        <p style="margin-bottom:0;">山形県鶴岡市出身の真島俊夫氏（1949–2016）は、神奈川大学吹奏楽部で<strong>トロンボーン</strong>を担当しながらジャズに傾倒。ヤマハ・バンド・ディレクターズ・コース（BDC）で故・兼田敏氏に和声法・作編曲法を師事しました。クラシックの管弦楽法とビッグバンド／フュージョンの語法を自在に融合させる手腕は、NSBでの《オーメンズ・オブ・ラブ》（1986）や《宝島》（1987）で不動の地位を確立しました。</p>
+        <h3 style="margin-top:0; color:var(--accent-dark);">編曲者・真島俊夫の経歴</h3>
+        <p style="margin-bottom:0;">真島俊夫氏（1949年2月21日–2016年4月21日、山形県鶴岡市出身）は、中学時代にトロンボーンを始め、神奈川大学でも吹奏楽部に在籍しました<sup class="ref">[5][6]</sup>。同大学工学部を中退後、ヤマハ・バンドディレクターズ・コースに編入し、兼田敏氏に和声法と作・編曲法を師事<sup class="ref">[5]</sup>。ニュー・サウンズ・イン・ブラスにおける《オーメンズ・オブ・ラブ》（1986）や《宝島》（1987）をはじめ、数々の吹奏楽編曲・オリジナル作品が長く演奏されています<sup class="ref">[5][8]</sup>。</p>
       </div>
     </div>
 
-    <h3>原曲（5人編成バンド）から真島版（吹奏楽）へのサウンド変換図</h3>
+    <h3>原曲（5人編成バンド）から吹奏楽版へのサウンド変換イメージ</h3>
     <div class="diagram-box">
       <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="原曲から吹奏楽版へのサウンド変換図">
         <defs>
@@ -537,119 +542,119 @@
           </marker>
         </defs>
 
-        <!-- Column Headers -->
         <text x="140" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0a4266">原曲（THE SQUARE / 5人編成）</text>
         <text x="660" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0a4266">真島俊夫 吹奏楽版（NSB '86）</text>
 
-        <!-- Row 1: Lyricon / Sax -->
+        <!-- Row 1 -->
         <rect x="30" y="42" width="220" height="50" rx="10" fill="#e6f3fb" stroke="#0f6292" stroke-width="1.8"/>
-        <text x="140" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">リリコン（EWI）＆ Sax</text>
-        <text x="140" y="81" text-anchor="middle" font-size="10.5" fill="#526277">伊東たけし（リード旋律・ソロ）</text>
+        <text x="140" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">リリコン（後年は EWI）</text>
+        <text x="140" y="81" text-anchor="middle" font-size="10.5" fill="#526277">伊東たけし（リード旋律）</text>
 
         <line x1="255" y1="67" x2="455" y2="67" stroke="#0f6292" stroke-width="2" marker-end="url(#arr-blue)"/>
-        <text x="355" y="59" text-anchor="middle" font-size="10.5" fill="#0f6292" font-weight="600">主旋律・ソリを色彩豊かに分担</text>
+        <text x="355" y="59" text-anchor="middle" font-size="10.5" fill="#0f6292" font-weight="600">セクションごとに旋律を受け渡し</text>
 
         <rect x="465" y="42" width="365" height="50" rx="10" fill="#ffffff" stroke="#0f6292" stroke-width="1.8"/>
-        <text x="647" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">サックス群・トランペット・木管高音</text>
-        <text x="647" y="81" text-anchor="middle" font-size="10.5" fill="#526277">A.Sax / Trp. の華やかな旋律・ソロ、Fl. / Cl. のきらびやかな装飾</text>
+        <text x="647" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">木管・サックス群・トランペット</text>
+        <text x="647" y="81" text-anchor="middle" font-size="10.5" fill="#526277">B〜G・K〜L の主旋律、F の Trp.+S.Sax、G の木管+A.Sax</text>
 
-        <!-- Row 2: Keyboard & Guitar -->
+        <!-- Row 2 -->
         <rect x="30" y="112" width="220" height="50" rx="10" fill="#e6f3fb" stroke="#0f6292" stroke-width="1.8"/>
-        <text x="140" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">キーボード ＆ ギター</text>
-        <text x="140" y="151" text-anchor="middle" font-size="10.5" fill="#526277">和泉宏隆・安藤正容（コード・対旋律）</text>
+        <text x="140" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">ギター ＆ キーボード</text>
+        <text x="140" y="151" text-anchor="middle" font-size="10.5" fill="#526277">安藤正容・和泉宏隆（ソロ・和声）</text>
 
         <line x1="255" y1="137" x2="455" y2="137" stroke="#0f6292" stroke-width="2" marker-end="url(#arr-blue)"/>
-        <text x="355" y="129" text-anchor="middle" font-size="10.5" fill="#0f6292" font-weight="600">洗練されたボイシング ＆ 歌うオブリガード</text>
+        <text x="355" y="129" text-anchor="middle" font-size="10.5" fill="#0f6292" font-weight="600">ギターソロ→木管ユニゾン＋対旋律</text>
 
         <rect x="465" y="112" width="365" height="50" rx="10" fill="#ffffff" stroke="#0f6292" stroke-width="1.8"/>
-        <text x="647" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">ホルン・トロンボーン・ユーフォ・木管内声＋Pf/Gt</text>
-        <text x="647" y="151" text-anchor="middle" font-size="10.5" fill="#526277">濁らないテンション和音、中低音の合いの手、キレのある刻み</text>
+        <text x="647" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">I〜J の木管ユニゾン ＆ 中低音の対旋律</text>
+        <text x="647" y="151" text-anchor="middle" font-size="10.5" fill="#526277">Fl/Cl/S.Sax/A.Sax ユニゾン、C・E・J のホルン／金管対旋律</text>
 
-        <!-- Row 3: Bass & Drums -->
+        <!-- Row 3 -->
         <rect x="30" y="182" width="220" height="50" rx="10" fill="#e6f3fb" stroke="#0f6292" stroke-width="1.8"/>
         <text x="140" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">ベース ＆ ドラムス</text>
         <text x="140" y="221" text-anchor="middle" font-size="10.5" fill="#526277">田中豊雪・長谷部徹（8ビート推進力）</text>
 
         <line x1="255" y1="207" x2="455" y2="207" stroke="#0f6292" stroke-width="2" marker-end="url(#arr-blue)"/>
-        <text x="355" y="199" text-anchor="middle" font-size="10.5" fill="#0f6292" font-weight="600">グルーヴの核＋低音管楽器との一体化</text>
+        <text x="355" y="199" text-anchor="middle" font-size="10.5" fill="#0f6292" font-weight="600">8ビートの土台＋ティンパニのリズム</text>
 
         <rect x="465" y="182" width="365" height="50" rx="10" fill="#ffffff" stroke="#0f6292" stroke-width="1.8"/>
-        <text x="647" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">Drums・Elec.Bass・Tuba・B.Sax・B.Cl.・B.Trb.</text>
-        <text x="647" y="221" text-anchor="middle" font-size="10.5" fill="#526277">タイトな音の処理と前向きなビート感でバンド全体を牽引</text>
+        <text x="647" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4266">Drums・Tuba・B.Sax・B.Cl.・B.Trb.・Timp.</text>
+        <text x="647" y="221" text-anchor="middle" font-size="10.5" fill="#526277">A のタム・フィルイン、H のティンパニ16分音符、低音の一体感</text>
 
-        <!-- Row 4: Added Symphonic Elements -->
+        <!-- Row 4 -->
         <rect x="30" y="252" width="220" height="50" rx="10" fill="#fef6eb" stroke="#d9822b" stroke-width="1.8"/>
-        <text x="140" y="274" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a5713">真島版のオリジナル演出</text>
-        <text x="140" y="291" text-anchor="middle" font-size="10.5" fill="#526277">コンサートホール向けのドラマ性</text>
+        <text x="140" y="274" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a5713">吹奏楽ならではの構成演出</text>
+        <text x="140" y="291" text-anchor="middle" font-size="10.5" fill="#526277">導入部の拡張 ＆ 終盤の Maestoso</text>
 
         <line x1="255" y1="277" x2="455" y2="277" stroke="#d9822b" stroke-width="2" marker-end="url(#arr-gold)"/>
-        <text x="355" y="269" text-anchor="middle" font-size="10.5" fill="#9a5713" font-weight="600">シンフォニックな開幕 ＆ B♭→C転調</text>
+        <text x="355" y="269" text-anchor="middle" font-size="10.5" fill="#9a5713" font-weight="600">B♭→C転調 ＆ 冒頭主題の堂々たる回帰</text>
 
         <rect x="465" y="252" width="365" height="50" rx="10" fill="#fef6eb" stroke="#d9822b" stroke-width="1.8"/>
-        <text x="647" y="274" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a5713">チャイム・ティンパニ・金管ファンファーレ</text>
-        <text x="647" y="291" text-anchor="middle" font-size="10.5" fill="#526277">冒頭の壮大な導入と、終盤 C長調への劇的な転調フィナーレ</text>
+        <text x="647" y="274" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a5713">冒頭 Andante maestoso ＆ M の Maestoso</text>
+        <text x="647" y="291" text-anchor="middle" font-size="10.5" fill="#526277">チャイム・グロッケン、M の Tb.+Euph.→Hrn.→Tp. の受け渡し</text>
       </svg>
     </div>
   </section>
 
   <!-- 3. 楽曲構成 ＆ 原曲比較 -->
   <section id="structure">
-    <h2><span class="sec-num">3</span>楽曲構成 × 原曲比較 × 演奏の核</h2>
-    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">※手元の NSB スコアの練習番号・小節番号と照らし合わせながら確認してください。</p>
+    <h2><span class="sec-num">3</span>楽曲構成 × 練習記号 × 見どころ</h2>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">※以下の練習記号・テンポ表記は De Haske 版スコア見本（1993年）<sup class="ref">[1]</sup>に基づいています。ヤマハ版（第14集／復刻版）とは表記が異なる場合があるため、手元のスコアと照合してください。</p>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>順</th>
-            <th>セクション</th>
-            <th>調性（真島版）</th>
-            <th>原曲（THE SQUARE）との違い</th>
-            <th>演奏・グルーヴの核</th>
+            <th>練習記号</th>
+            <th>内容・テンポ・調性</th>
+            <th>旋律・見どころ</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>1</strong></td>
-            <td><strong>シンフォニック・イントロ</strong></td>
-            <td><span class="badge badge-key-bb">B♭長調系</span></td>
-            <td>原曲にはない真島氏オリジナルの壮大な導入部。チャイム・ティンパニ・金管ファンファーレで開幕。</td>
-            <td>ゆったりした響きの広がりから、ドラムのフィルインで迷いなく本編テンポへギアチェンジ。</td>
+            <td><strong>冒頭</strong></td>
+            <td><span class="badge badge-key-bb">B♭長調</span> <em>Andante maestoso</em> ♩≒80</td>
+            <td>原曲導入部の和声進行を全音下げた土台の上で、主題がホルン・アルト／テナーサックス・ユーフォニアム・ファゴットから始まり、トランペットと高音木管が重なる。チャイムとグロッケンが響きを彩る。</td>
           </tr>
           <tr>
-            <td><strong>2</strong></td>
-            <td><strong>テーマ（Aメロ・Bメロ）</strong></td>
-            <td><span class="badge badge-key-bb">B♭長調</span></td>
-            <td>原曲（C長調）より全音下。リリコンの主旋律を木管・サックス・金管が色彩豊かに受け渡す。</td>
-            <td>爽快な8ビートの疾走感。中低音の伴奏を重く引きずらず、タイトな音の処理でグルーヴを作る。</td>
+            <td><strong><code>[A]</code></strong></td>
+            <td><em>Fast</em> ♩≒160</td>
+            <td>2小節の伸ばし、タムのフィルインのあと 8 ビートへ入る。</td>
           </tr>
           <tr>
-            <td><strong>3</strong></td>
-            <td><strong>サビ（メインテーマ）</strong></td>
-            <td><span class="badge badge-key-bb">B♭長調</span></td>
-            <td>おしゃれなテンションコードと伸びやかな旋律を、吹奏楽の全合奏と木管高音のオブリガードで彩る。</td>
-            <td>大音量で押し切らず、和泉宏隆ならではの美しいコード進行の色彩感を味わう。</td>
+            <td><strong><code>[B]</code>・<code>[C]</code></strong></td>
+            <td>テーマ（B♭長調）</td>
+            <td><code>[B]</code> は木管とサックス、<code>[C]</code> はトランペットも加わる。<code>[C]</code> ではホルンとアルトサックスの対旋律が聴きどころ。</td>
           </tr>
           <tr>
-            <td><strong>4</strong></td>
-            <td><strong>間奏・ソロ／ソリ</strong></td>
-            <td><span class="badge badge-key-bb">B♭長調周辺</span></td>
-            <td>原曲のアドリブ・ソロや掛け合いを、アルトサックス・トランペット・木管連符・ブラスソリへ再構築。</td>
-            <td>リズム隊の安定したビートの上で、ソリストや木管連符が埋もれないよう伴奏側の音量を整理。</td>
+            <td><strong><code>[D]</code>・<code>[E]</code></strong></td>
+            <td>つなぎの部分（<code>[D]</code> にセーニョ）</td>
+            <td><code>[D]</code> はトランペットの旋律と木管の 16 分音符、<code>[E]</code> はクラリネットの旋律とホルン・ユーフォニアム・ファゴットの対旋律。</td>
           </tr>
           <tr>
-            <td><strong>5</strong></td>
-            <td><strong>転調・大サビ</strong></td>
-            <td><span class="badge badge-key-c">C長調へ転調</span></td>
-            <td>ここで<strong>原曲と同じ C長調</strong>に到達！全音上がることで一気に視界が開ける劇的なクライマックス。</td>
-            <td>転調直後の音程（特にシャープ・ナチュラルの変化音）をぶらさず、明るく抜けの良い響きへ解放。</td>
+            <td><strong><code>[F]</code>・<code>[G]</code></strong></td>
+            <td>サビ（<code>[F]</code> は繰り返し）</td>
+            <td><code>[F]</code> はトランペットとソプラノサックス、<code>[G]</code> は木管とアルトサックスが旋律を担う。</td>
           </tr>
           <tr>
-            <td><strong>6</strong></td>
-            <td><strong>アウトロ・エンディング</strong></td>
-            <td><span class="badge badge-key-c">C長調</span></td>
-            <td>原曲の爽やかな余韻を、吹奏楽のコンサートに映える華やかな全合奏のキメで鮮やかに締めくくる。</td>
-            <td>最後までテンポが垂れず、シンコペーションや最後の和音の縦をピシッと揃えて爽快に終わる。</td>
+            <td><strong><code>[H]</code></strong></td>
+            <td>間奏</td>
+            <td><code>[A]</code> の再現。直前 2 小節でトロンボーン全員・ユーフォ・バスクラ・ティンパニが低い F を <em>ff</em> でユニゾンし、<code>[H]</code> ではティンパニの 16 分音符のリズムが加わる。</td>
+          </tr>
+          <tr>
+            <td><strong><code>[I]</code>・<code>[J]</code></strong></td>
+            <td>原曲のギターソロにあたる部分</td>
+            <td>フルート・クラリネット・ソプラノ／アルトサックスの木管ユニゾンに置き換えられている。<code>[J]</code> の 2 小節目からトランペットとトロンボーン（4本ユニゾン・<em>mf</em>）が対旋律で加わる。終わりで D.S. して <code>[D]</code> へ戻り、Coda へ進む。</td>
+          </tr>
+          <tr>
+            <td><strong><code>[K]</code>・<code>[L]</code></strong></td>
+            <td><span class="badge badge-key-c">C長調へ転調</span> サビ（<code>[K]</code> は繰り返し）</td>
+            <td>Coda の終わり（<code>[K]</code> の直前）で原曲と同じ C長調へ転調。トランペットとサックスが旋律、高音木管はトリルと装飾で華やかに彩る。</td>
+          </tr>
+          <tr>
+            <td><strong><code>[M]</code>〜最後</strong></td>
+            <td><em>rit.</em> → <em>Maestoso</em> → <em>accel.</em> → <em>Fast</em></td>
+            <td><code>[L]</code> のあと <em>rit.</em> を経て <code>[M]</code> の <em>Maestoso</em> で冒頭の主題が堂々と戻る。主題はトロンボーン（1〜3番）とユーフォニアムのユニゾンから始まり、ホルン、トランペットへ受け渡され、<em>accel.</em> から <em>Fast</em> になって締めくくる。</td>
           </tr>
         </tbody>
       </table>
@@ -657,75 +662,61 @@
 
     <article class="movement-card">
       <div class="movement-header">
-        <h3 class="movement-title">① シンフォニック・イントロ ＆ テンポイン</h3>
-        <div class="movement-meta">
-          <span class="badge badge-key-bb">B♭長調系</span>
-          <span class="badge badge-meta">チャイム・ティンパニ・ファンファーレ</span>
-        </div>
-      </div>
-      <p><strong>聴きどころ：</strong>チャイムの澄んだ響きやティンパニ、きらびやかな木管・金管のファンファーレで「これから楽しいショーが始まる」という期待感を演出。直後のドラム・フィルインが本編のスピード感を決めるスイッチになる。</p>
-      <p><strong>注意点：</strong>イントロを重厚なクラシック曲のように引きずりすぎないこと。ドラムが入った瞬間にバンド全員が同じ 8 ビートの脈拍に飛び乗れるよう、フィルインの前から頭の中でテンポを刻んでおく。</p>
-    </article>
-
-    <article class="movement-card">
-      <div class="movement-header">
-        <h3 class="movement-title">② テーマ（A〜Bメロ）＆ ③ サビ</h3>
+        <h3 class="movement-title">冒頭〜<code>[A]</code>：原曲導入部の拡張 ＆ 8ビート突入</h3>
         <div class="movement-meta">
           <span class="badge badge-key-bb">B♭長調</span>
-          <span class="badge badge-meta">疾走感のある8ビート</span>
+          <span class="badge badge-meta">Andante maestoso ♩≒80 → Fast ♩≒160</span>
         </div>
       </div>
-      <p><strong>聴きどころ：</strong>「恋の予感」を思わせる瑞々しく開放的なメロディと、真島アレンジならではの歌うオブリガード（ホルン・サックス・ユーフォニアム・高音木管）の掛け合い。</p>
-      <p><strong>注意点：</strong>クラシック風の「全部つなげるレガート」になると一気にモッサリしてしまう。シンコペーションのアタックを鮮明にし、フレーズ終わりの音の切り方（リリース）をセクション全員で揃えるとプロっぽいキレが出る。</p>
+      <p><strong>構造：</strong>原曲導入部のバス進行（C–H–A–As–G–Fis–F–G）を全音下げた B–A–G–Ges–F–E–Es–F の上で、チャイムとグロッケンが響きを広げます。<code>[A]</code> で <em>Fast</em>（♩≒160）へ切り替わり、2小節の伸ばしとタムのフィルインを合図に 8 ビートへ入ります。</p>
     </article>
 
     <article class="movement-card">
       <div class="movement-header">
-        <h3 class="movement-title">④ 間奏・ソロ ＆ 木管のきらびやかな連符</h3>
+        <h3 class="movement-title"><code>[B]</code>〜<code>[J]</code>：テーマ・サビ・間奏・木管ユニゾン</h3>
         <div class="movement-meta">
-          <span class="badge badge-meta">ソロ・ソリ・木管パッセージ</span>
+          <span class="badge badge-key-bb">B♭長調</span>
+          <span class="badge badge-meta">D にセーニョ / J 終わりで D.S.</span>
         </div>
       </div>
-      <p><strong>聴きどころ：</strong>フュージョンらしいリズム隊のグルーヴに乗せて、アルトサックスやトランペット、金管の掛け合い、フルート・E♭クラリネット等の華やかな連符が次々と場面を彩る。</p>
-      <p><strong>注意点：</strong>木管高音の細かい連符は「音を並べる」だけでなく、フレーズの波（クレッシェンド／デクレッシェンド）をつけて聴かせる見せ場。伴奏側（特に中低音とドラム）が音量を抑えて隙間を作ると、ソロや連符が一気に映える。</p>
+      <p><strong>構造：</strong><code>[B]</code>・<code>[C]</code> のテーマ、<code>[D]</code>・<code>[E]</code> のつなぎ、<code>[F]</code>・<code>[G]</code> のサビと色彩を変えながら展開。<code>[H]</code> の間奏を経て、原曲のギターソロにあたる <code>[I]</code>・<code>[J]</code> では木管ユニゾン（Fl./Cl./S.Sax./A.Sax.）が軽快に駆け抜け、<code>[J]</code> からはトランペットとトロンボーンが対旋律で重なります。</p>
     </article>
 
     <article class="movement-card modulation">
       <div class="movement-header">
-        <h3 class="movement-title">⑤ 転調・大サビ（C長調）＆ ⑥ エンディング</h3>
+        <h3 class="movement-title"><code>[K]</code>〜<code>[M]</code>〜最後：C長調転調 ＆ <em>Maestoso</em> フィナーレ</h3>
         <div class="movement-meta">
-          <span class="badge badge-key-c">C長調へ転調（原曲キー）</span>
-          <span class="badge badge-meta">全合奏クライマックス</span>
+          <span class="badge badge-key-c">C長調（原曲キー）</span>
+          <span class="badge badge-meta">rit. → Maestoso → accel. → Fast</span>
         </div>
       </div>
-      <p><strong>聴きどころ：</strong>全音上の C長調（原曲キー）へ転調する瞬間の突き抜けるような開放感。B♭管（クラリネット・トランペット・テナーサックス等）はシャープ2つ（D長調）、E♭管（アルトサックス等）はシャープ3つ（A長調）になるため、運指と音程の精度が試される。</p>
-      <p><strong>注意点：</strong>盛り上がりのあまり金管が張り上げて音色が割れたり、テンポが走りすぎたりしないよう注意。最後のキメまでリズム隊と低音管楽器がタイトに締め切ることで、最高の爽快感が生まれる。</p>
+      <p><strong>構造：</strong>Coda 終わり（<code>[K]</code> 直前）で C長調へ転調（記譜は B♭管＝ニ長調 ♯2つ、E♭管＝イ長調 ♯3つ、F管ホルン＝ト長調 ♯1つ）。<code>[L]</code> のあと <em>rit.</em> で大きくテンポを落とし、<code>[M]</code> の <em>Maestoso</em> で冒頭主題がトロンボーン 1〜3 番＋ユーフォニアムから堂々と回帰。ホルン→トランペットへと受け渡されたのち、<em>accel.</em> から <em>Fast</em> に戻って締めくくります。</p>
     </article>
   </section>
 
-  <!-- 4. 真島俊夫編曲の癖・留意事項 -->
+  <!-- 4. この編曲で見られる特徴・留意事項 -->
   <section id="arrangement">
-    <h2><span class="sec-num">4</span>真島俊夫先生の「書き方の癖」 ＆ 演奏上の留意事項</h2>
+    <h2><span class="sec-num">4</span>この編曲で見られる特徴 ＆ 演奏上の留意事項</h2>
 
     <div class="grid-2">
       <div class="card">
-        <h3 style="margin-top:0; color:var(--accent-dark);">① 真島俊夫アレンジの 4 つの特徴（癖）</h3>
+        <h3 style="margin-top:0; color:var(--accent-dark);">① スコアから確認できる編曲上の特徴<sup class="ref">[1]</sup></h3>
         <ul style="padding-left:1.2rem; margin:0;">
-          <li style="margin-bottom:0.5rem;"><strong>歌うオブリガード（対旋律）：</strong>ホルン・サックス・ユーフォニアム等に、単なる裏拍の刻みではない「もう一つの美しい歌」を巧みに仕込む。</li>
-          <li style="margin-bottom:0.5rem;"><strong>都会的で濁らないボイシング：</strong>フュージョンのテンションコード（7th, 9th, 13th 等）を吹奏楽の大編成でも濁らせず色彩豊かに響かせる独自の和音配置。</li>
-          <li style="margin-bottom:0.5rem;"><strong>木管高音のきらびやかなパッセージ：</strong>フルートや E♭クラリネットに流れるような連符・装飾を配置し、疾走感と輝きを演出する。</li>
-          <li><strong>ベース ＆ ドラムス起点のグルーヴ設計：</strong>真島氏自身が「リズムのノリを生み出すのはベースとドラム」と強調しており、リズム隊と管楽器のキメが一体化するよう書かれている。</li>
+          <li style="margin-bottom:0.5rem;"><strong>中音域の対旋律の配置：</strong><code>[C]</code> のホルンとアルトサックス、<code>[E]</code> のホルン・ユーフォニアム・ファゴットなど、主旋律の裏で歌う対旋律が随所に置かれている。</li>
+          <li style="margin-bottom:0.5rem;"><strong>高音木管の速い動き：</strong><code>[D]</code> の 16 分音符、<code>[I]</code>・<code>[J]</code> の木管ユニゾン、<code>[K]</code>・<code>[L]</code> のトリルと装飾、<code>[M]</code> の動きなど、高音木管に機敏なパッセージが多い。</li>
+          <li style="margin-bottom:0.5rem;"><strong>金管セクション間の受け渡し：</strong><code>[M]</code>（<em>Maestoso</em>）では、冒頭主題がトロンボーン（＋ユーフォ）→ ホルン → トランペットへと段階的に受け渡される。</li>
+          <li><strong>リズム隊と低音の連動：</strong>この曲では、ベースとドラムのかみ合いがノリの土台になり、<code>[H]</code> 直前の低音ユニゾンや <code>[H]</code> のティンパニ 16 分音符など、低音管楽器と打楽器が一体となって推進力を作る。</li>
         </ul>
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0; color:var(--accent-dark);">② 「モッサリ・ダサい」を防ぐ 5 つの鉄則</h3>
+        <h3 style="margin-top:0; color:var(--accent-dark);">② 重たく聞こえるのを防ぐ 5 つの留意点</h3>
         <ul style="padding-left:1.2rem; margin:0;">
-          <li style="margin-bottom:0.5rem;"><strong>中低音の「音の切り方」をタイトにする：</strong>テナー／バリトンサックス、トロンボーン、ユーフォ、チューバの音の処理が伸びてズレると途端に重くなる。短くキレよく揃える。</li>
-          <li style="margin-bottom:0.5rem;"><strong>縦合わせだけでなく「横のドライブ感」を共有：</strong>拍の頭を重く叩かず、シンコペーションや裏拍で音楽を前へ転がす。</li>
-          <li style="margin-bottom:0.5rem;"><strong>アーティキュレーションの徹底：</strong>アクセント（<code>&gt;</code>）、マルカート（<code>^</code>）、テヌート（<code>-</code>）、スタッカートの吹き分けをシビアに統一する。</li>
-          <li style="margin-bottom:0.5rem;"><strong>転調（B♭→C）での音程維持：</strong>シャープ系に移った瞬間に音程がぶら下がらないよう、特に第3音・第7音を明るめに保つ。</li>
-          <li><strong>爆音ではなく「おしゃれな色彩感」：</strong>和泉宏隆の美しいハーモニーが聴こえるバランスを保つことで、一段上の演奏になる。</li>
+          <li style="margin-bottom:0.5rem;"><strong>中低音の音の切り方をタイトに：</strong>テナー／バリトンサックス、トロンボーン、ユーフォ、チューバの音の処理が伸びてズレると重たく聞こえやすい。短くキレよく揃える。</li>
+          <li style="margin-bottom:0.5rem;"><strong>横のドライブ感を共有する：</strong>拍の頭を重く叩きすぎず、シンコペーションや裏拍で音楽を前へ進める。</li>
+          <li style="margin-bottom:0.5rem;"><strong>アーティキュレーションの統一：</strong>アクセント（<code>&gt;</code>）、マルカート（<code>^</code>）、テヌート（<code>-</code>）、スタッカートの吹き分けをセクション内で揃える。</li>
+          <li style="margin-bottom:0.5rem;"><strong>転調（B♭→C）後の音程管理：</strong>転調後に音程が上ずりやすいため、特に<strong>長和音の第 3 音は高くなりすぎないように合わせる</strong>。</li>
+          <li><strong>終盤のテンポ変化を共有する：</strong><code>[L]</code> 後の <em>rit.</em> → <code>[M]</code> <em>Maestoso</em> → <em>accel.</em> → <em>Fast</em> の大きなテンポ変化を、全員で呼吸を合わせて移行する。</li>
         </ul>
       </div>
     </div>
@@ -734,7 +725,7 @@
   <!-- 5. 楽器別の注意点 -->
   <section id="instruments">
     <h2><span class="sec-num">5</span>楽器別・演奏上の注意点</h2>
-    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">パートを選択すると、真島俊夫編曲（NSB 第14集）における役割と演奏・練習の注意点が表示されます。</p>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">パートを選択すると、De Haske 版スコア見本<sup class="ref">[1]</sup>から確認できた箇所と演奏上の注意点が表示されます。</p>
 
     <div class="inst-tabs" role="tablist" aria-label="楽器選択">
       <button class="inst-tab active" data-inst="flute" role="tab" aria-selected="true">フルート・ピッコロ</button>
@@ -750,20 +741,20 @@
 
     <div class="inst-panel active" id="inst-flute" role="tabpanel">
       <h3>フルート・ピッコロ（Flute 1-2 / Piccolo）</h3>
-      <p>真島アレンジの華やかさと爽快感を象徴する高音パート。冒頭のきらめき、テーマの軽やかな受け渡し、中間部の流れるような連符で曲全体に光を与えます。</p>
+      <p>冒頭の重ね、<code>[D]</code> の 16 分音符、原曲のギターソロにあたる <code>[I]</code>・<code>[J]</code> の木管ユニゾン、そして <code>[K]</code>・<code>[L]</code> のトリルと装飾など、高音域の華やかな動きを多く担います。</p>
       <div class="inst-grid">
         <div class="inst-subbox">
-          <strong class="box-label">役割・見せ場</strong>
+          <strong class="box-label">スコア上の注目箇所</strong>
           <ul>
-            <li>イントロのきらびやかな高音域の響きと、中間部の細かい装飾パッセージ。</li>
-            <li>終盤 C長調への転調後の明るく突き抜ける高音ライン。</li>
+            <li><strong><code>[D]</code>・<code>[I]</code>・<code>[J]</code>・<code>[M]</code>：</strong>速いパッセージや木管ユニゾンが連続。クラリネット・サックスと粒立ちとニュアンスを揃える。</li>
+            <li><strong><code>[K]</code>・<code>[L]</code>（C長調）：</strong>トリルと装飾音でサビを華やかに彩る。</li>
           </ul>
         </div>
         <div class="inst-subbox">
           <strong class="box-label">演奏・練習の注意点</strong>
           <ul>
-            <li>速い連符は「指を回すだけ」にならず、フレーズの頂点へ向かう息の方向性を明確にする。</li>
-            <li>金管の大音量に負けて力むと音程が上ずりやすいため、息のスピードと澄んだ音色で抜けるように吹く。</li>
+            <li>速い動きで力むと音程が上ずりやすいため、息のスピードと澄んだ音色で抜けるように吹く。</li>
+            <li><code>[I]</code>・<code>[J]</code> はソロではなく木管全体のユニゾンなので、発音とフレージングを統一する。</li>
           </ul>
         </div>
       </div>
@@ -771,20 +762,21 @@
 
     <div class="inst-panel" id="inst-double-reed" role="tabpanel">
       <h3>オーボエ・ファゴット（Oboe / Bassoon）</h3>
-      <p>ポップス編成の中でもシンフォニックな品の良さを保つ重要な色彩パート。オーボエは旋律の艶を、ファゴットは中低音の芯とリズムの締まりを支えます。</p>
+      <p>オーボエは木管上声部の色彩を、ファゴットは冒頭主題や <code>[E]</code> の対旋律など中低音の芯を支える重要な役割を担います。</p>
       <div class="inst-grid">
         <div class="inst-subbox">
-          <strong class="box-label">役割・見せ場</strong>
+          <strong class="box-label">スコア上の注目箇所</strong>
           <ul>
-            <li>オーボエ：イントロの叙情的な響き、木管高音との旋律ユニゾン・ハモリ。</li>
-            <li>ファゴット：低音木管・ベースラインとの連携、中低音のオブリガード。</li>
+            <li><strong>冒頭（ファゴット）：</strong>ホルン・サックス・ユーフォニアムとともに冒頭主題の歌い出しに参加。</li>
+            <li><strong><code>[E]</code>（ファゴット）：</strong>ホルン・ユーフォニアムとともに対旋律を担当。</li>
+            <li><strong><code>[B]</code>・<code>[G]</code> 等（オーボエ）：</strong>木管セクションの主旋律に艶を加える。</li>
           </ul>
         </div>
         <div class="inst-subbox">
           <strong class="box-label">演奏・練習の注意点</strong>
           <ul>
-            <li>ポップス特有のシンコペーションや休符前の短い音を、クラシック的な重いタンギングにせず軽快に切る。</li>
-            <li>C長調への転調時の運指（特に半音階的な経過音）を事前にゆっくりさらっておく。</li>
+            <li>ポップス特有のシンコペーションや休符前の短い音を重くしすぎず、軽快に切る。</li>
+            <li><code>[K]</code> 以降の C長調転調箇所の運指と音程を事前に確認しておく。</li>
           </ul>
         </div>
       </div>
@@ -792,21 +784,21 @@
 
     <div class="inst-panel" id="inst-clarinet" role="tabpanel">
       <h3>クラリネット群（E♭ / B♭ 1-3 / Alto / Bass Clarinet）</h3>
-      <p>E♭クラリネットのきらびやかな装飾から、B♭クラリネットの主旋律・内声ハーモニー、バスクラリネットのタイトなベースラインまで、バンド全体の推進力と透明感を担います。</p>
+      <p>テーマ（<code>[B]</code>・<code>[E]</code>・<code>[G]</code>）の主旋律から、<code>[D]</code> の 16 分音符、<code>[I]</code>・<code>[J]</code> の木管ユニゾン、さらにバスクラリネットによる <code>[H]</code> 直前の低音ユニゾンまで幅広く活躍します。</p>
       <div class="inst-grid">
         <div class="inst-subbox">
-          <strong class="box-label">役割・見せ場</strong>
+          <strong class="box-label">スコア上の注目箇所</strong>
           <ul>
-            <li>E♭Cl. ＆ 1st Cl.：フルートと連動した華やかな連符・高音オブリガード。</li>
-            <li>2nd・3rd Cl.：テンションコードの繊細な内声ハーモニー。</li>
-            <li>Bass Cl.：エレキベースやチューバと密着した8ビートの土台。</li>
+            <li><strong><code>[E]</code>：</strong>クラリネットが主旋律を担当（裏でホルン・ユーフォ・ファゴットが対旋律）。</li>
+            <li><strong><code>[I]</code>・<code>[J]</code>：</strong>原曲ギターソロに相当する木管ユニゾン（Fl./Cl./S.Sax./A.Sax.）。</li>
+            <li><strong><code>[H]</code> 直前 2 小節（Bass Cl.）：</strong>トロンボーン全員・ユーフォ・ティンパニと同じ低い F の <em>ff</em> ユニゾン。</li>
           </ul>
         </div>
         <div class="inst-subbox">
           <strong class="box-label">演奏・練習の注意点</strong>
           <ul>
-            <li>C長調への転調後、B♭管は <strong>D長調（♯2つ）</strong> になるため、連符の運指と音程を重点的に確認する。</li>
-            <li>内声の刻みがベタッと繋がらないよう、発音のキレと音の終わりのタイミングを揃える。</li>
+            <li><code>[K]</code> の C長調転調後、B♭管の記譜は<strong>ニ長調（♯2つ）</strong>になるため、連符の運指と長 3 音の音程（高くなりすぎないよう）に注意。</li>
+            <li>内声の刻みがベタッと繋がらないよう、発音のキレとリリースを揃える。</li>
           </ul>
         </div>
       </div>
@@ -814,20 +806,21 @@
 
     <div class="inst-panel" id="inst-sax" role="tabpanel">
       <h3>サックス群（Soprano / Alto 1-2 / Tenor 1-2 / Baritone Sax）</h3>
-      <p>T-SQUARE（伊東たけし）の音楽性を最もダイレクトに体現する花形セクション。NSB版ではソプラノサックスも含むフル編成で、ソロ・ソリ・歌うオブリガード・グルーヴの要まで大活躍します。</p>
+      <p>ソプラノサックスを含む 4 種フル編成。冒頭主題から <code>[B]</code>・<code>[F]</code>・<code>[G]</code>・<code>[K]</code>・<code>[L]</code> の主旋律、<code>[C]</code> の対旋律、<code>[I]</code>・<code>[J]</code> の木管ユニゾンまで全編の中核を担います。</p>
       <div class="inst-grid">
         <div class="inst-subbox">
-          <strong class="box-label">役割・見せ場</strong>
+          <strong class="box-label">スコア上の注目箇所</strong>
           <ul>
-            <li><strong>アルトサックス：</strong>原曲のリリコン／サックスの魂を引き継ぐ主旋律・ソロ・ソリの主役。</li>
-            <li><strong>テナー／バリトン：</strong>グルーヴの核となる中低音の合いの手とタイトなベース推進力。</li>
+            <li><strong>冒頭（A.Sax / T.Sax）：</strong>ホルン・ユーフォ・ファゴットとともに主題を提示。</li>
+            <li><strong><code>[C]</code>（A.Sax）：</strong>ホルンとともに対旋律。</li>
+            <li><strong><code>[F]</code>（S.Sax）・<code>[G]</code>（A.Sax）・<code>[I]</code>〜<code>[J]</code>（S.Sax / A.Sax）：</strong><code>[F]</code> はトランペットと、<code>[G]</code>・<code>[I]</code>〜<code>[J]</code> は木管と一体になって旋律を担当。</li>
           </ul>
         </div>
         <div class="inst-subbox">
           <strong class="box-label">演奏・練習の注意点</strong>
           <ul>
-            <li>原曲の伊東たけしのニュアンス（軽いしゃくり・ビブラートの掛け方・息のスピード）を研究すると一気にフュージョンらしくなる。</li>
-            <li>C長調転調後、E♭管（Alto / Bari）は <strong>A長調（♯3つ）</strong> になるため、G♯・C♯ の音程と指使いに注意。</li>
+            <li><code>[K]</code> の C長調転調後、E♭管（Alto / Bari）の記譜は<strong>イ長調（♯3つ）</strong>になるため、G♯・C♯ の音程と指使いに注意。</li>
+            <li>テナー・バリトンは低音のリズムのキレを意識し、音が伸びて重たくならないようにする。</li>
           </ul>
         </div>
       </div>
@@ -835,20 +828,21 @@
 
     <div class="inst-panel" id="inst-trumpet" role="tabpanel">
       <h3>トランペット（Trumpet 1-4）</h3>
-      <p>NSB特有の<strong>4本編成</strong>を活かしたビッグバンド的な分厚いハーモニー、冒頭の輝かしいファンファーレ、サビの抜けの良いメロディ、キレのあるキメ（ホーンセクション）でバンドを引っ張ります。</p>
+      <p>4 本編成で、冒頭の重ね、<code>[C]</code>・<code>[D]</code>・<code>[F]</code>・<code>[K]</code>・<code>[L]</code> の主旋律、<code>[J]</code> の対旋律、そして <code>[M]</code> の <em>Maestoso</em> で主題を引き継ぐクライマックスまで重要な役割を担います。</p>
       <div class="inst-grid">
         <div class="inst-subbox">
-          <strong class="box-label">役割・見せ場</strong>
+          <strong class="box-label">スコア上の注目箇所</strong>
           <ul>
-            <li>イントロの堂々たるファンファーレと、サビ・大サビでの明るく突き抜ける主旋律。</li>
-            <li>4本で積まれる都会的なテンションコードのブラス・ヒット（キメ）。</li>
+            <li><strong><code>[C]</code>・<code>[D]</code>・<code>[F]</code>：</strong><code>[D]</code> の旋律（裏で木管が 16 分音符）、<code>[F]</code> はソプラノサックスとともにサビの旋律。</li>
+            <li><strong><code>[J]</code> の 2 小節目から：</strong>トロンボーン 4 本と同じ動きで対旋律（<em>mf</em>）に加わる。</li>
+            <li><strong><code>[K]</code>・<code>[L]</code>（C長調）＆ <code>[M]</code>（<em>Maestoso</em>）：</strong>サビの旋律ののち、<code>[M]</code> ではトロンボーン→ホルンから主題を受け渡されてクライマックスを作る。</li>
           </ul>
         </div>
         <div class="inst-subbox">
           <strong class="box-label">演奏・練習の注意点</strong>
           <ul>
-            <li>4本の音色と発音・切り際（リリース）をピシッと揃えると、真島アレンジ特有の「プロっぽいブラスセクション」の響きになる。</li>
-            <li>終盤の C長調（B♭管は D長調）の高音域までバテずに明るく鳴らせるよう、前半の息の配分と音量バランスを計画的に保つ。</li>
+            <li>4 本の発音と切り際（リリース）を揃えることで、ブラスセクションのまとまりが出る。</li>
+            <li><code>[K]</code> 以降は記譜がニ長調（♯2つ）になり高音域も増えるため、前半の息の配分と長 3 音の音程に気を配る。</li>
           </ul>
         </div>
       </div>
@@ -856,20 +850,21 @@
 
     <div class="inst-panel" id="inst-horn" role="tabpanel">
       <h3>ホルン（Horn 1-4）</h3>
-      <p>真島俊夫アレンジで最も「おいしいオブリガード」が書き込まれるパートの一つ。イントロの壮大な響きから、テーマ裏の歌う対旋律、サビの厚いハーモニーまで大活躍します。</p>
+      <p>冒頭の主題提示から、<code>[C]</code>・<code>[E]</code> の対旋律、<code>[M]</code>（<em>Maestoso</em>）でのトロンボーンからトランペットへの橋渡しまで、歌う場面が非常に多いパートです。</p>
       <div class="inst-grid">
         <div class="inst-subbox">
-          <strong class="box-label">役割・見せ場</strong>
+          <strong class="box-label">スコア上の注目箇所</strong>
           <ul>
-            <li>イントロのシンフォニックな広がりと、テーマ・サビの裏で歌う流麗なオブリガード。</li>
-            <li>サックスやトロンボーンと連携した中音域の豊かなコード感。</li>
+            <li><strong>冒頭：</strong>アルト／テナーサックス・ユーフォニアム・ファゴットとともに主題を提示。</li>
+            <li><strong><code>[C]</code>・<code>[E]</code>：</strong><code>[C]</code> はアルトサックスと、<code>[E]</code> はユーフォニアム・ファゴットとともに対旋律を担当。</li>
+            <li><strong><code>[M]</code>（<em>Maestoso</em>）：</strong>トロンボーン（＋ユーフォ）から主題を受け取り、トランペットへ繋ぐ。</li>
           </ul>
         </div>
         <div class="inst-subbox">
           <strong class="box-label">演奏・練習の注意点</strong>
           <ul>
-            <li>ホルンの音色がこもって遅れると曲全体が重くなる。少し前向きなアタックと、抜ける明るい響きを意識する。</li>
-            <li>オブリガードでは遠慮せずしっかり歌い、伴奏の刻みに回った瞬間にスッと引くメリハリをつける。</li>
+            <li><code>[K]</code> の C長調転調後、F 管ホルンの記譜は<strong>ト長調（♯1つ）</strong>になる。</li>
+            <li>音がこもって遅れると曲全体が重くなるため、前向きなアタックと抜ける響きを意識する。</li>
           </ul>
         </div>
       </div>
@@ -877,20 +872,22 @@
 
     <div class="inst-panel" id="inst-trombone" role="tabpanel">
       <h3>トロンボーン（Trombone 1-3 / Bass Trombone）</h3>
-      <p>トロンボーン奏者出身である真島俊夫氏のこだわりが凝縮されたセクション。NSB版は<strong>テナートロンボーン3本＋バストロンボーン</strong>の4本編成で、ビッグバンド顔負けのカッコいいハーモニーと合いの手が味わえます。</p>
+      <p>テナートロンボーン 3 本＋バストロンボーンの 4 本編成。伴奏だけでなく、低音ユニゾン・対旋律、そして <code>[M]</code> の <em>Maestoso</em> で主題を最初に出す最大の見せ場が用意されています。</p>
       <div class="inst-grid">
         <div class="inst-subbox">
-          <strong class="box-label">役割・見せ場</strong>
+          <strong class="box-label">スコア見本で確認できた注目箇所<sup class="ref">[1]</sup></strong>
           <ul>
-            <li>4本で鳴らす洗練されたテンション和音と、フュージョンらしいキレのある合いの手（リフ／キメ）。</li>
-            <li>バストロンボーンはベースラインと一体化した鋭いアクセントで推進力を生む。</li>
+            <li><strong>冒頭：</strong>1〜3 番は 2 分音符の和音、バストロは半音を含んで下りていくバスライン（B–A–G–Ges–F–E–Es–F）。</li>
+            <li><strong><code>[H]</code> の直前 2 小節：</strong>トロンボーン全員が<strong>低い F のユニゾンを <em>ff</em></strong> で吹く（ユーフォ、バスクラ、ティンパニも同じ動き）。</li>
+            <li><strong><code>[J]</code> の 2 小節目から：</strong><strong>4 本がユニゾンの対旋律（<em>mf</em>）</strong>。トランペットも同じ動き。</li>
+            <li><strong><code>[M]</code>（<em>Maestoso</em>）：</strong><strong>1〜3 番がユーフォとユニゾンで主題を最初に出す</strong>（バストロは低音の支え）。この曲でトロンボーン最大の見せ場！</li>
           </ul>
         </div>
         <div class="inst-subbox">
           <strong class="box-label">演奏・練習の注意点</strong>
           <ul>
-            <li><strong>音の切り方（リリース）とタンギングのキレ</strong>が最重要。スライド移動が甘くなって音が繋がると一気にモッサリするため、タイトに処理する。</li>
-            <li>トランペット4本との縦のタイミング（特にシンコペーション）を完全に揃えると、ブラスセクション全体が一段格上げされる。</li>
+            <li>見本の範囲ではミュート・グリス・フォール・シェイクの指定は見当たらない。ストレートで明快な音色と、タイトな音の切り方（リリース）でキレを作る。</li>
+            <li><code>[J]</code> ではトランペットと縦を揃え、<code>[M]</code> ではユーフォニアムと溶け合って堂々と歌い上げる。</li>
           </ul>
         </div>
       </div>
@@ -898,81 +895,82 @@
 
     <div class="inst-panel" id="inst-low-brass" role="tabpanel">
       <h3>ユーフォニアム・チューバ（Euphonium / Tuba）</h3>
-      <p>ユーフォニアムはホルンやサックスと並ぶ「歌うオブリガード」の主役。チューバはエレキベースとタッグを組んで、8ビートの弾む低音と温かみのあるボトムを支えます。</p>
+      <p>ユーフォニアムは冒頭主題・<code>[E]</code> の対旋律・<code>[M]</code> の <em>Maestoso</em> 主題と大活躍。チューバは 8 ビートの軽快な土台を支えます。</p>
       <div class="inst-grid">
         <div class="inst-subbox">
-          <strong class="box-label">役割・見せ場</strong>
+          <strong class="box-label">スコア上の注目箇所</strong>
           <ul>
-            <li><strong>ユーフォニアム：</strong>中低音の美しい対旋律と、ブラス・木管をつなぐ豊かな内声。</li>
-            <li><strong>チューバ：</strong>エレキベースと一体化した8ビートのベースライン（エレキベース不在時は主役）。</li>
+            <li><strong>冒頭・<code>[E]</code>・<code>[M]</code>（ユーフォニアム）：</strong>冒頭主題、<code>[E]</code> の対旋律（ホルン・ファゴットと）、<code>[M]</code> の <em>Maestoso</em> でトロンボーン 1〜3 番とユニゾンで主題を提示。</li>
+            <li><strong><code>[H]</code> 直前 2 小節（ユーフォニアム）：</strong>トロンボーン全員・バスクラ・ティンパニとともに低い F の <em>ff</em> ユニゾン。</li>
+            <li><strong>全編（チューバ）：</strong>冒頭の半音下降バスラインから、<code>[A]</code> 以降の 8 ビート推進力まで土台を支える。</li>
           </ul>
         </div>
         <div class="inst-subbox">
           <strong class="box-label">演奏・練習の注意点</strong>
           <ul>
-            <li>チューバは音を長く引きずらず、エレキベースの指弾きのような「粒立ちと弾力」をイメージして吹く。</li>
-            <li>エレキベースがいる場合は、低域が濁らないよう発音のタイミング（特に頭のアタック）を完全に同期させる。</li>
+            <li>チューバは音を引きずらず、粒立ちと弾力のある発音で 8 ビートを前へ転がす。</li>
+            <li>ヤマハ版等でエレキベースが入る場合は、バスドラム・エレキベースと頭のアタックを完全に同期させる。</li>
           </ul>
         </div>
       </div>
     </div>
 
     <div class="inst-panel" id="inst-rhythm" role="tabpanel">
-      <h3>リズム隊・打楽器（Drums / Elec.Bass / Elec.Guitar / Piano / Timp. / Perc.）</h3>
-      <p>真島俊夫氏が「ノリの核」と位置づける最重要セクション。イントロのチャイム＆ティンパニのシンフォニックな演出から、本編のタイトな8ビート・グルーヴまで、曲の成否を握ります。</p>
+      <h3>リズム隊・打楽器（Drums / Timp. / Glock. / Chime / Perc. ほか）</h3>
+      <p>この曲のノリの土台となるドラムス、冒頭を彩るチャイムとグロッケン、<code>[H]</code> で見せ場を作るティンパニなど、各打楽器の役割が明確に分かれています。</p>
       <div class="inst-grid">
         <div class="inst-subbox">
-          <strong class="box-label">役割・見せ場</strong>
+          <strong class="box-label">スコア上の注目箇所</strong>
           <ul>
-            <li><strong>チャイム・ティンパニ：</strong>冒頭のシンフォニック・イントロの主役。</li>
-            <li><strong>ドラムス：</strong>イントロから本編テンポへ導くフィルインと、BPM 160前後の爽快な8ビート。</li>
-            <li><strong>エレキベース・ギター・ピアノ：</strong>原曲のフュージョン・グルーヴとコード感をダイレクトに注入。</li>
-            <li><strong>小物打楽器（Tamb. / Trgl. / Glock. 等）：</strong>曲にきらめきとスピード感を足すスパイス。</li>
+            <li><strong>冒頭：</strong><strong>チャイムとグロッケン</strong>が <em>Andante maestoso</em> の華やかな響きの主役。</li>
+            <li><strong><code>[A]</code>：</strong>2 小節の伸ばしのあと、<strong>タムのフィルイン</strong>を合図に <em>Fast</em>（♩≒160）の 8 ビートへ突入。</li>
+            <li><strong><code>[H]</code> 直前 ＆ <code>[H]</code>（ティンパニ）：</strong>直前 2 小節の <em>ff</em> ユニゾンに続き、<strong><code>[H]</code> の 16 分音符のリズム</strong>がティンパニ最大の見せ場。</li>
+            <li><strong><code>[L]</code> 後〜<code>[M]</code>〜最後：</strong><em>rit.</em> → <em>Maestoso</em> → <em>accel.</em> → <em>Fast</em> のテンポ変化をバンド全体と呼吸を合わせて導く。</li>
           </ul>
         </div>
         <div class="inst-subbox">
           <strong class="box-label">演奏・練習の注意点</strong>
           <ul>
-            <li>ドラムとエレキベースの「バスドラムとベース音の縦」がズレるとバンド全体が揺れる。まずはリズム隊だけでグルーヴを固めるのが最短ルート。</li>
-            <li>ドラムが力んで走りすぎたり、シンバルで管楽器のメロディを塗りつぶしたりしないよう、軽快で抜けの良い音量を保つ。</li>
+            <li>この曲ではベースとドラムのかみ合いがノリの土台になるため、バスドラムと低音（チューバ／エレキベース）の縦を最優先で固める。</li>
+            <li>シンバル類で管楽器のメロディや木管の細かい動きを覆いすぎないよう、軽快な音量バランスを保つ。</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. 参考音源・映像 -->
-  <section id="videos">
-    <h2><span class="sec-num">6</span>参考音源・ライブ映像一覧</h2>
+  <!-- 6. 公式音源・楽譜情報 -->
+  <section id="resources">
+    <h2><span class="sec-num">6</span>公式音源・楽譜・関連情報リンク</h2>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>音源・映像</th>
-            <th>注目ポイント</th>
-            <th>参考リンク</th>
+            <th>カテゴリ</th>
+            <th>内容</th>
+            <th>公式リンク</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>原曲：THE SQUARE『R・E・S・O・R・T』</strong><br><small>（1985年・ハワイ録音）</small></td>
-            <td>和泉宏隆の原曲アレンジ、伊東たけしのリリコンの歌い回し、BPM 160前後の爽快でタイトな8ビート・グルーヴの原点を体感できる。</td>
-            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=T-SQUARE+OMENS+OF+LOVE+RESORT+1985">▶ YouTube検索</a></td>
+            <td><strong>原曲アルバム</strong><sup class="ref">[4]</sup></td>
+            <td>THE SQUARE 10th アルバム『R・E・S・O・R・T』（1985年／ハワイ録音、1曲目に収録）</td>
+            <td><a class="ext-btn" target="_blank" rel="noopener" href="https://www.sonymusic.co.jp/artist/T-SQUARE/discography/buy/MHJL-35">ソニーミュージック公式</a></td>
           </tr>
           <tr>
-            <td><strong>T-SQUARE ライブ映像</strong><br><small>（EWI / Sax ライブ演奏）</small></td>
-            <td>ライブならではのドライブ感、ソロのフレージング、ベースとドラムの掛け合いを視覚的に学べる。</td>
-            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=T-SQUARE+OMENS+OF+LOVE+live">▶ YouTube検索</a></td>
+            <td><strong>楽譜（ヤマハ復刻版）</strong><sup class="ref">[2]</sup></td>
+            <td>ニュー・サウンズ・イン・ブラス 復刻版《オーメンズ・オブ・ラブ》（2002年発売／<code>GTW656061</code>／難易度☆☆☆）</td>
+            <td><a class="ext-btn" target="_blank" rel="noopener" href="https://www.ymm.co.jp/p/detail.php?code=GTW656061">ヤマハ公式商品ページ</a></td>
           </tr>
           <tr>
-            <td><strong>ニュー・サウンズ・イン・ブラス '86</strong><br><small>（真島俊夫編曲／東京佼成ウインドオーケストラ）</small></td>
-            <td>吹奏楽版の原典となる公式録音。イントロの響き、B♭→C転調の迫力、ブラスのキレとオブリガードのバランスのお手本。</td>
-            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%E3%82%AA%E3%83%BC%E3%83%A1%E3%83%B3%E3%82%BA%E3%83%BB%E3%82%AA%E3%83%96%E3%83%BB%E3%83%A9%E3%83%96+%E7%9C%9F%E5%B3%B6%E4%BF%8A%E5%A4%AB+%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%BB%E3%82%B5%E3%82%A6%E3%83%B3%E3%82%BA%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%BB%E3%83%96%E3%83%A9%E3%82%B9">▶ YouTube検索</a></td>
+            <td><strong>楽譜（De Haske 版）</strong><sup class="ref">[3]</sup></td>
+            <td>NSB 逆輸入版（1993年／グレード 4／編成・収録情報）</td>
+            <td><a class="ext-btn" target="_blank" rel="noopener" href="https://www.gakufu.co.jp/products/up785">楽譜商品ページ</a></td>
           </tr>
           <tr>
-            <td><strong>真島俊夫氏のポップス解説・関連映像</strong></td>
-            <td>「ベースとドラムがノリを作る」など、ポップス吹奏楽の演奏法・指揮のヒントを学べる。</td>
-            <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%E7%9C%9F%E5%B3%B6%E4%BF%8A%E5%A4%AB+%E3%83%9D%E3%83%83%E3%83%97%E3%82%B9+%E5%90%B9%E5%A5%8F%E6%A5%BD+%E8%A7%A3%E8%AA%AC">▶ YouTube検索</a></td>
+            <td><strong>編曲者公式プロフィール</strong><sup class="ref">[5]</sup></td>
+            <td>真島俊夫 公式サイト（経歴・作品一覧）</td>
+            <td><a class="ext-btn" target="_blank" rel="noopener" href="https://toshiomashima.com/biography/">真島俊夫公式サイト</a></td>
           </tr>
         </tbody>
       </table>
@@ -985,13 +983,13 @@
     <div class="card">
       <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">チェック状態はこのブラウザに自動保存されます。</p>
       <ul class="checklist">
-        <li><input type="checkbox" id="o1"><label for="o1"><strong>イントロ→本編の切り替え：</strong>チャイム・ティンパニ・ファンファーレの広がりから、ドラム・フィルインで迷わず8ビートに乗れているか</label></li>
-        <li><input type="checkbox" id="o2"><label for="o2"><strong>リズム隊の結束：</strong>ドラムのバスドラムとエレキベース（＋チューバ）の縦が噛み合い、軽快な推進力が出ているか</label></li>
-        <li><input type="checkbox" id="o3"><label for="o3"><strong>中低音のキレ：</strong>テナー／バリトンサックス、トロンボーン、ユーフォ、チューバの音の切り方が重く伸びていないか</label></li>
-        <li><input type="checkbox" id="o4"><label for="o4"><strong>オブリガードの歌わせ方：</strong>ホルン・サックス・ユーフォ・高音木管の対旋律が伴奏に埋もれず、かつ主旋律を邪魔していないか</label></li>
-        <li><input type="checkbox" id="o5"><label for="o5"><strong>木管連符のバランス：</strong>中間部などの細かい木管パッセージが伴奏に潰されず、フレーズの波として聴こえているか</label></li>
-        <li><input type="checkbox" id="o6"><label for="o6"><strong>B♭→C転調の精度：</strong>終盤の C長調（B♭管＝D長調、E♭管＝A長調）への転調で音程や運指が崩れず、明るく開放できているか</label></li>
-        <li><input type="checkbox" id="o7"><label for="o7"><strong>原曲の試聴共有：</strong>バンド全員で THE SQUARE の原曲（1985年『R・E・S・O・R・T』）を聴き、フュージョン特有のノリを共有したか</label></li>
+        <li><input type="checkbox" id="o1"><label for="o1"><strong>使用版の照合：</strong>ヤマハ版（第14集／復刻版）か De Haske 版かを確認し、練習記号・テンポ・ピアノ／ギター／エレキベースの有無を手元のスコアで照合したか</label></li>
+        <li><input type="checkbox" id="o2"><label for="o2"><strong>冒頭→<code>[A]</code> の切り替え：</strong><em>Andante maestoso</em>（♩≒80）から <code>[A]</code> の <em>Fast</em>（♩≒160）・タムのフィルインで迷わず 8 ビートに入れているか</label></li>
+        <li><input type="checkbox" id="o3"><label for="o3"><strong>ベースとドラムの結束：</strong>ドラムと低音（チューバ／エレキベース等）の縦がかみ合い、軽快な推進力が出ているか</label></li>
+        <li><input type="checkbox" id="o4"><label for="o4"><strong>対旋律と木管ユニゾン：</strong><code>[C]</code>・<code>[E]</code> の対旋律、<code>[I]</code>・<code>[J]</code> の木管ユニゾンと <code>[J]</code> の金管対旋律のバランスが整理されているか</label></li>
+        <li><input type="checkbox" id="o5"><label for="o5"><strong><code>[H]</code> 前後のインパクト：</strong><code>[H]</code> 直前 2 小節の低い F（<em>ff</em> ユニゾン）と、<code>[H]</code> のティンパニ 16 分音符が噛み合っているか</label></li>
+        <li><input type="checkbox" id="o6"><label for="o6"><strong><code>[K]</code> 転調後の音程：</strong>C長調転調後（B♭管＝ニ長調、E♭管＝イ長調、F管＝ト長調）、長和音の第 3 音が高くなりすぎないよう合わせられているか</label></li>
+        <li><input type="checkbox" id="o7"><label for="o7"><strong>終盤の <em>Maestoso</em>（<code>[M]</code>）：</strong><code>[L]</code> 後の <em>rit.</em> → <code>[M]</code>（トロンボーン 1〜3 番＋ユーフォ主題 → ホルン → トランペット）→ <em>accel.</em> → <em>Fast</em> の流れを全員で共有できたか</label></li>
       </ul>
     </div>
   </section>
@@ -999,15 +997,20 @@
 </main>
 
 <footer>
-  <p style="margin:0 0 1rem; padding:0.75rem 0.95rem; background:var(--surface-alt); border-radius:8px; color:var(--text-muted);">
-    ※本ページは公開情報および楽曲分析をもとにまとめた非公式の学習資料です。正確な練習番号・演奏指示・記号等は、必ず正規購入されたスコアおよびパート譜をご確認ください。
+  <p style="margin:0 0 1rem; padding:0.85rem 1rem; background:var(--surface-alt); border-radius:8px; color:var(--text-muted); line-height:1.7;">
+    本ページは個人が作成した非公式の学習資料です。作曲者・編曲者・T-SQUARE・出版社とは関係ありません。作成には AI を使用し、公開情報と市販スコアの見本をもとに確認していますが、誤りが含まれる可能性があります。演奏上の助言は作成者の見解です。練習記号・テンポ・演奏指示は版によって異なる場合があるため、正規のスコアとパート譜でご確認ください。誤りに気づかれた方は<a href="https://kazukuro0606-lgtm.github.io/" style="color:var(--accent);">サイトトップ（お問い合わせ先）</a>までお知らせください。最終更新：2026年12月20日
   </p>
-  <strong>主な出典・参照資料</strong>
-  <ul class="sources-list">
-    <li>ヤマハミュージックエンタテインメントホールディングス：ニュー・サウンズ・イン・ブラス 第14集（復刻版）《オーメンズ・オブ・ラブ》商品・編成情報</li>
-    <li>真島俊夫 公式サイト：<a target="_blank" rel="noopener" href="https://www.toshiomashima.com/">toshiomashima.com</a></li>
-    <li>原曲情報：THE SQUARE 10thアルバム『R・E・S・O・R・T』（1985年、作曲：和泉宏隆）</li>
-  </ul>
+  <strong>出典・参照資料</strong>
+  <ol class="sources-list">
+    <li>De Haske 版《Omens of Love》（真島俊夫 編曲・1993年）市販プレビュースコア見本（ブレーン・ミュージック公開見本）</li>
+    <li>ヤマハミュージックエンタテインメントホールディングス：<a target="_blank" rel="noopener" href="https://www.ymm.co.jp/p/detail.php?code=GTW656061">ニュー・サウンズ・イン・ブラス 復刻版《オーメンズ・オブ・ラブ》(GTW656061)</a></li>
+    <li>De Haske 版の編成・グレード情報：<a target="_blank" rel="noopener" href="https://www.gakufu.co.jp/products/up785">gakufu.co.jp (UP785)</a></li>
+    <li>ソニーミュージック：<a target="_blank" rel="noopener" href="https://www.sonymusic.co.jp/artist/T-SQUARE/discography/buy/MHJL-35">THE SQUARE『R・E・S・O・R・T』ディスコグラフィ</a></li>
+    <li>真島俊夫 公式サイト：<a target="_blank" rel="noopener" href="https://toshiomashima.com/biography/">Biography（経歴）</a></li>
+    <li>荘内日報（2017年4月25日）：<a target="_blank" rel="noopener" href="http://www.shonai-nippo.co.jp/cgi/ad/day.cgi?p=2017%3A04%3A25%3A7847">真島俊夫氏関連記事</a></li>
+    <li>原曲コード進行（投稿型採譜サイト）：<a target="_blank" rel="noopener" href="https://ja.chordwiki.org/wiki/Omens+Of+Love">ChordWiki - Omens Of Love</a></li>
+    <li>NSB 第14集（1986年）収録情報：<a target="_blank" rel="noopener" href="https://www.soundhouse.co.jp/contents/column/index?post=2391">サウンドハウス コラム</a></li>
+  </ol>
 </footer>
 
 <script>
@@ -1029,7 +1032,7 @@
   });
 
   // Persistent Checklist
-  const storageKey = 'omens_of_love_db_checks_v1';
+  const storageKey = 'omens_of_love_db_checks_v2';
   const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
   document.querySelectorAll('.checklist input[type="checkbox"]').forEach(cb => {
     if (saved[cb.id]) cb.checked = true;
