@@ -341,6 +341,86 @@
       margin: 0 auto;
     }
 
+    /* Lyrics Bilingual */
+    .lyrics-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .lyrics-block summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.95rem 1.25rem;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .lyrics-block summary::-webkit-details-marker { display: none; }
+    .lyrics-block summary::after {
+      content: "＋ 開く";
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+    }
+    .lyrics-block[open] summary::after { content: "－ 閉じる"; }
+    .lyrics-body {
+      padding: 1.1rem 1.25rem;
+    }
+    .lyrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .lyrics-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .lyrics-row:first-child { padding-top: 0; }
+    .lyrics-speaker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.35rem;
+    }
+    .lyrics-de {
+      font-size: 0.89rem;
+      line-height: 1.7;
+      color: var(--text);
+      white-space: pre-line;
+    }
+    .lyrics-ja {
+      font-size: 0.89rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      white-space: pre-line;
+    }
+    .lyrics-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--gold-soft);
+      border-left: 3px solid var(--gold);
+      padding: 0.55rem 0.85rem;
+      border-radius: 0 6px 6px 0;
+      margin-top: 0.75rem;
+    }
+    @media (max-width: 720px) {
+      .lyrics-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+
     /* Instrument Tabs */
     .inst-tabs {
       display: flex;
@@ -484,11 +564,12 @@
     <a class="toc-link" href="#basic">1. 基本データ</a>
     <a class="toc-link" href="#characters">2. 登場人物・相関図</a>
     <a class="toc-link" href="#selection">3. セレクション構成</a>
-    <a class="toc-link" href="#all-numbers">4. 全3幕・全16曲対照表</a>
-    <a class="toc-link" href="#arrangement">5. 編曲の特徴</a>
-    <a class="toc-link" href="#instruments">6. 楽器別の注意点</a>
-    <a class="toc-link" href="#productions">7. 舞台・踊り参考動画</a>
-    <a class="toc-link" href="#checklist">8. 合奏チェックリスト</a>
+    <a class="toc-link" href="#lyrics">4. 歌詞対訳（独・日）</a>
+    <a class="toc-link" href="#all-numbers">5. 全3幕・全16曲対照表</a>
+    <a class="toc-link" href="#arrangement">6. 編曲の特徴</a>
+    <a class="toc-link" href="#instruments">7. 楽器別の注意点</a>
+    <a class="toc-link" href="#productions">8. 舞台・踊り参考動画</a>
+    <a class="toc-link" href="#checklist">9. 合奏チェックリスト</a>
   </div>
 </nav>
 
@@ -825,9 +906,355 @@
     </article>
   </section>
 
-  <!-- 4. 全3幕・全16曲対照表 -->
+  <!-- 4. 収録曲の歌詞対訳 -->
+  <section id="lyrics">
+    <h2><span class="sec-num">4</span>収録曲の歌詞対訳（ドイツ語原詩 ＆ 日本語訳）</h2>
+    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">鈴木英史編曲セレクションに含まれる歌唱・合唱ナンバーを曲順に並べました。原詩（ヴィクトル・レオン／レオ・シュタイン作、パブリックドメイン）と、演奏イメージをつかむための日本語対訳です。※③ <code>No.3a : Ball-Music</code>（<code>[6]</code>）は器楽の舞踏音楽のため歌詞はありません。</p>
+
+    <!-- ① No.1 -->
+    <details class="lyrics-block" open>
+      <summary>
+        <span>① 導入曲 — No.1 : Opening Chorus（冒頭〜 <code>[3]</code>）</span>
+      </summary>
+      <div class="lyrics-body">
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">カスカダ子爵 / Cascada</span>
+            <div class="lyrics-de">Verehrteste Damen und Herren,
+Ich halt' es für Gastespflicht,
+Den Hausherrn dankend zu feiern,
+Doch Redner – das bin ich nicht!
+Ich sag' darum in aller Kürze,
+Die bekanntlich immer die Würze:
+Der Baron gab heute sein Bestes,
+Wir bringen ihm ein dreifach' Hoch!</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳</span>
+            <div class="lyrics-ja">ご列席の紳士淑女の皆さま、
+招待客の務めとして、
+今夜の主人に感謝の乾杯を捧げたいのですが、
+あいにく私は演説が得意ではありません！
+ですから手短に申し上げます、
+「簡潔こそが最上のスパイス」と申しますから。
+男爵は今宵、最高の宴を催してくださいました。
+彼に万歳三唱を贈りましょう！</div>
+          </div>
+        </div>
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">合唱 / Chor</span>
+            <div class="lyrics-de">Dreimal hoch der Geber des Festes!
+Er lebe dreimal hoch!</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳</span>
+            <div class="lyrics-ja">今宵の宴の主人に三度の万歳を！
+男爵万歳、万歳、万歳！</div>
+          </div>
+        </div>
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">ツェータ男爵 / Baron Zeta</span>
+            <div class="lyrics-de">Wenn Beifall dieser Abend findet,
+Den man mir herzlich dargebracht,
+So hat dies nicht nur mich als Hausherrn,
+Auch als Gesandten stolz gemacht!
+Des Festes höhere Bestimmung
+Ist nicht nur Amüs'ment allein;
+Sie gilt dem Geburtstag des Fürsten,
+Dem patriotisch wir uns weih'n!
+Bin Landesvater per procura,
+Drum rührt mich patriotisch dies,
+Denn ich bin also in figura
+Pontevedro in Paris!</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳</span>
+            <div class="lyrics-ja">この夜会が皆さまの喝采をいただき、
+心からの賛辞を頂戴したことは、
+主人としてだけでなく、
+公使としての私をも誇らしくさせてくれます！
+今宵の宴の崇高な目的は、
+単なる楽しみだけではありません。
+我が公国の君主（侯）のお誕生日を祝い、
+愛国心を捧げるためのものなのです！
+私は代理の国父（君主の代弁者）ゆえ、
+愛国心に胸が熱くなります。
+なぜなら私こそが、この姿そのままに
+「パリにおけるポンテヴェドロ」なのですから！</div>
+          </div>
+        </div>
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">全員 / Alle</span>
+            <div class="lyrics-de">Als Landesvater per procura,
+Da rührt ihn patriotisch dies,
+Denn er ist also in figura
+Pontevedro in Paris!</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳</span>
+            <div class="lyrics-ja">代理の国父として、
+男爵は愛国心に胸を熱くしていらっしゃる！
+なぜなら彼こそが、その姿そのままに
+「パリにおけるポンテヴェドロ」なのだから！</div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ② No.3 -->
+    <details class="lyrics-block">
+      <summary>
+        <span>② 登場の歌 — No.3 : Entrance（<code>[4]</code> ハンナの登場）</span>
+      </summary>
+      <div class="lyrics-body">
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">ハンナ ＆ カスカダ / Hanna &amp; Cascada</span>
+            <div class="lyrics-de">Hanna: Bitte, meine Herrn...
+Cascada: Sie sind der Sterne schönster Stern,
+Der hier strahlend zieh'n...
+Hanna: Welche Galanteri'n!</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳</span>
+            <div class="lyrics-ja">ハンナ：まあ、殿方ったら、どうぞ落ち着いて……
+カスカダ：あなたは星々の中でもっとも美しい星、
+ここをまばゆく照らすお方……
+ハンナ：まあ、なんて歯の浮くお世辞でしょう！</div>
+          </div>
+        </div>
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">ハンナ / Hanna</span>
+            <div class="lyrics-de">Hab' in Paris mich noch nicht ganz so akklimatisiert,
+Daß dieser süße Firlefanz von mir verstanden wird!
+Bin noch Pontevedrinerin ein bißchen allzusehr,
+Ja, wär' ich schon Pariserin, verstünd' ich etwas mehr!
+
+Die Herr'n sind liebenswürdig sehr, gilt das meiner Person?
+Ich fürchte, dies gilt viel mehr meiner vielfachen Million!</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳</span>
+            <div class="lyrics-ja">私、まだパリの空気にすっかり馴染めていなくて、
+そんな甘い飾り文句はよく分からないの！
+まだ少しばかり、ポンテヴェドロの田舎気質が抜けないのね。
+ええ、もうパリジェンヌになっていたら、もっと上手に聞き流せるのでしょうけれど！
+
+殿方がたはとってもご親切ね、でもそれは私自身への気持ち？
+きっとそれよりも、私の何千万もの遺産へのご親切なのでしょう！</div>
+          </div>
+        </div>
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">ハンナ（後半） / Hanna</span>
+            <div class="lyrics-de">Bei mir daheim ist's nicht der Brauch,
+Daß Damen man hofiert,
+Mit Komplimenten wird man auch
+Fast niemals molestiert!
+Geht einer gar ins Zeug so scharf,
+So unverschämt wie Sie,
+Dann weiß man wohl, daß er es darf,
+Denn heucheln wird er nie!</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳</span>
+            <div class="lyrics-ja">私の故郷では、女性にこうも大げさに
+ご機嫌取りをする習慣はないの。
+お世辞攻めで悩まされることも
+ほとんどないわ！
+もし誰かがあなた方みたいに、
+ずうずうしいほど必死に口説いてきたとしても、
+故郷の男なら許されるって分かるのよ——
+だってお世辞や嘘は決してつかないから！</div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ④ No.7 -->
+    <details class="lyrics-block">
+      <summary>
+        <span>④ ヴィリアの歌 — No.7 : Opening Chorus → No.7 : VILIA（<code>[7]</code>〜<code>[13]</code>）</span>
+      </summary>
+      <div class="lyrics-body">
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">前半（[7]〜[9]）：ハンナ / Hanna</span>
+            <div class="lyrics-de">Ich bitte, hier jetzt zu verweilen,
+Wo allsogleich
+Nach heimatlichem Brauch,
+Das Fest des Fürsten so begangen wird,
+Als ob man in Letinje wär' daheim.</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳</span>
+            <div class="lyrics-ja">皆さま、どうぞこのままここにお留まりください。
+これからすぐに、
+故郷のしきたりに倣って、
+君主のお祝いを始めましょう——
+まるで故郷の都にいるかのように。</div>
+          </div>
+        </div>
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">前半：合唱 ＆ ハンナ / Chor &amp; Hanna</span>
+            <div class="lyrics-de">Chor:
+Mi velimo dase, dase Veslimo!
+Mi velimo dase, dase Veslimo!
+Lasst uns jauchzen und lasst uns singen!
+Lasst uns tanzen und lasst uns springen!
+Mi velimo dase, dase Veslimo! Hei!
+
+Hanna:
+Nun lasst uns aber wie daheim,
+Jetzt singen unser'n Ringelreim
+Von einer Fee, die, wie bekannt,
+Daheim die Vilja wird genannt!</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳</span>
+            <div class="lyrics-ja">合唱：
+ミ・ヴェリモ・ダセ、ダセ・ヴェスリモ！（さあ楽しくやろう！）
+ミ・ヴェリモ・ダセ、ダセ・ヴェスリモ！
+歓声を上げて歌おう！
+踊って跳ねよう！
+さあ楽しくやろう！ ヘイ！
+
+ハンナ：
+では故郷にいるときのように、
+みんなで輪舞の歌を歌いましょう——
+故郷で誰もが知っている、
+「ヴィリア」と呼ばれる精霊の物語を！</div>
+          </div>
+        </div>
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">後半（[10]〜[13] ヴィリアの歌・1番）：ハンナ ＆ 合唱</span>
+            <div class="lyrics-de">Es lebt' eine Vilja, ein Waldmägdelein,
+Ein Jäger erschaut' sie im Felsengestein!
+Dem Burschen, dem wurde so eigen zu Sinn,
+Er schaute und schaut' auf das Waldmägdlein hin.
+Und ein niegekannter Schauder
+Faßt den jungen Jägersmann,
+Sehnsuchtsvoll fing er still zu seufzen an:
+
+[Refrain / 合唱と掛け合い]
+Vilja, o Vilja, du Waldmägdelein,
+Fass' mich und lass' mich dein Trautliebster sein!
+Vilja, o Vilja, was tust du mir an?
+Bang fleht ein liebkranker Mann!</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳（1番）</span>
+            <div class="lyrics-ja">かつて森に、ヴィリアという美しい精霊の乙女が住んでいた。
+ひとりの若い狩人が、岩場のあいだにその姿を見つけた！
+若者の胸には、言葉にできない不思議な想いが湧き上がり、
+彼は森の乙女から目を離すことができなかった。
+そして今まで知らなかった震えが
+若い狩人をとらえ、
+憧れに満ちて、彼は静かにため息をつき始めた——
+
+［リフレイン］
+ヴィリアよ、おおヴィリア、森の乙女よ、
+私を捕らえて、あなたのいちばん大切な恋人にしておくれ！
+ヴィリアよ、おおヴィリア、あなたは私に何をしたの？
+恋の病にかかった男が、おののきながら懇願する！</div>
+          </div>
+        </div>
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">ヴィリアの歌・2番：ハンナ ＆ 合唱</span>
+            <div class="lyrics-de">Das Waldmägdlein streckte die Hand nach ihm aus
+Und zog ihn hinein in ihr felsiges Haus.
+Dem Burschen die Sinne vergangen fast sind,
+So liebt und so küsst gar kein irdisches Kind.
+Als sie sich dann sattgeküßt,
+Verschwand sie zu derselben Frist!
+Einmal hat noch der Arme gegrüßt:
+
+[Refrain]
+Vilja, o Vilja, du Waldmägdelein,
+Fass' mich und lass' mich dein Trautliebster sein!
+Vilja, o Vilja, was tust du mir an?
+Bang fleht ein liebkranker Mann!</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳（2番）</span>
+            <div class="lyrics-ja">森の乙女は彼に手を差し伸べ、
+岩の奥の住処へと引き入れた。
+若者はほとんど正気を失うほどに酔いしれた——
+この世のどんな娘も、これほど愛し、これほど口づけはしないから。
+やがて乙女が口づけに満たされると、
+その瞬間に彼女はすっと消えてしまった！
+哀れな若者は、ただ一度だけ呼びかけることができた——
+
+［リフレイン］
+ヴィリアよ、おおヴィリア、森の乙女よ、
+私を捕らえて、あなたのいちばん大切な恋人にしておくれ！
+ヴィリアよ、おおヴィリア、あなたは私に何をしたの？
+恋の病にかかった男が、おののきながら懇願する！</div>
+          </div>
+        </div>
+        <div class="lyrics-note">※「Mi velimo dase Veslimo」は、架空のバルカン小国ポンテヴェドロの言葉として作られたセルビア・クロアチア語風の祝祭フレーズ（「さあみんなで楽しもう」の意）です。</div>
+      </div>
+    </details>
+
+    <!-- ⑤⑥ No.9 + No.16(18) -->
+    <details class="lyrics-block">
+      <summary>
+        <span>⑤ 行進曲・⑥ 終曲 — No.9 : March ~ Trio + No.18 : Finale（<code>[14]</code>〜<code>[22]</code>）</span>
+      </summary>
+      <div class="lyrics-body">
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">第2幕 No.9 冒頭：男声七重唱（ダニロ、ツェータほか）</span>
+            <div class="lyrics-de">Wie die Weiber man behandelt?
+Eine so, die andre anders,
+Da gibt's keinen Feldzugsplan!</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳</span>
+            <div class="lyrics-ja">女ってやつはどう扱えばいいんだ？
+ある女はこう、別の女はああ——
+攻略の作戦計画なんてありゃしない！</div>
+          </div>
+        </div>
+        <div class="lyrics-row">
+          <div>
+            <span class="lyrics-speaker">リフレイン（No.9 ＆ 第3幕終曲 No.16［鈴木版 No.18］全員大合唱）</span>
+            <div class="lyrics-de">Ja, das Studium der Weiber ist schwer,
+Nimmt uns Männer verteufelt auch her!
+Ach, die Weiber, diese Weiber!
+Niemals kennt doch an Seele und Leib
+Man das Weib, Weib, Weib, Weib, Weib!
+
+Mädchen zart, Gretchen-art, blondes Haar,
+Mit dem treuesten Blauäugleinpaar...</div>
+          </div>
+          <div>
+            <span class="lyrics-speaker">日本語訳</span>
+            <div class="lyrics-ja">まったく、女の研究は難しい！
+俺たち男を、悪魔みたいに振り回す！
+ああ、女たちよ、この女たち！
+心も体も、決して見通すことなどできやしない、
+女、女、女、女、女ってやつは！
+
+華奢な娘に、おしとやかなグレートヒェン風、金色の髪、
+この上なく誠実そうな青い瞳をしていても……</div>
+          </div>
+        </div>
+        <div class="lyrics-note">※第3幕の大詰（No.16／鈴木版スコア表記 No.18）では、ハンナとダニロが結ばれ遺産のオチが明かされた直後に、この「Ja, das Studium der Weiber ist schwer（まったく、女の研究は難しい！）」の主題が全員の大合唱で戻ってきて華やかに幕を閉じます。</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 5. 全3幕・全16曲対照表 -->
   <section id="all-numbers">
-    <h2><span class="sec-num">4</span>オペレッタ全3幕ストーリー ＆ 全16ナンバー対照表</h2>
+    <h2><span class="sec-num">5</span>オペレッタ全3幕ストーリー ＆ 全16ナンバー対照表</h2>
     <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">セレクション採用曲（●）と不採用曲（—）を一覧化。下のボタンで絞り込めます。</p>
 
     <div class="filter-bar" role="group" aria-label="ナンバー絞り込み">
@@ -982,9 +1409,9 @@
     </div>
   </section>
 
-  <!-- 5. 編曲の特徴・留意事項 -->
+  <!-- 6. 編曲の特徴・留意事項 -->
   <section id="arrangement">
-    <h2><span class="sec-num">5</span>鈴木英史編曲の特徴 ＆ 演奏上の留意事項</h2>
+    <h2><span class="sec-num">6</span>鈴木英史編曲の特徴 ＆ 演奏上の留意事項</h2>
 
     <div class="grid-2">
       <div class="card">
@@ -1028,9 +1455,9 @@
     </div>
   </section>
 
-  <!-- 6. 楽器別の注意点 -->
+  <!-- 7. 楽器別の注意点 -->
   <section id="instruments">
-    <h2><span class="sec-num">6</span>楽器別・演奏上の注意点</h2>
+    <h2><span class="sec-num">7</span>楽器別・演奏上の注意点</h2>
     <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">パートを選択すると、大編成版（<code>YDAL-A02</code>）・小編成版（<code>YDAL-A01</code>）のプレビュースコアおよび公式解説に基づいた役割・注意点が表示されます。</p>
 
     <div class="inst-tabs" role="tablist" aria-label="楽器選択">
@@ -1246,9 +1673,9 @@
     </div>
   </section>
 
-  <!-- 7. 舞台・踊り参考動画 -->
+  <!-- 8. 舞台・踊り参考動画 -->
   <section id="productions">
-    <h2><span class="sec-num">7</span>舞台・踊りの参考プロダクション一覧</h2>
+    <h2><span class="sec-num">8</span>舞台・踊りの参考プロダクション一覧</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -1284,9 +1711,9 @@
     </div>
   </section>
 
-  <!-- 8. チェックリスト -->
+  <!-- 9. チェックリスト -->
   <section id="checklist">
-    <h2><span class="sec-num">8</span>合奏・スコア読み込み用チェックリスト</h2>
+    <h2><span class="sec-num">9</span>合奏・スコア読み込み用チェックリスト</h2>
     <div class="card">
       <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">チェック状態はこのブラウザに自動保存されます。</p>
       <ul class="checklist">
