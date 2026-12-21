@@ -137,6 +137,33 @@
       border-color: var(--brass);
       color: var(--matcha);
     }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 14px;
+      align-items: center;
+    }
+    .chip-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+    .chip-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      background: var(--foam);
+      color: var(--matcha);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+    }
+    .chip-btn:hover {
+      background: var(--matcha);
+      color: var(--white);
+    }
     .empty-state {
       padding: 28px;
       text-align: center;
@@ -213,6 +240,11 @@
         </div>
       </div>
 
+      <div class="chip-row">
+        <span class="chip-label">人気作曲家クイック検索：</span>
+        <div id="quick-chips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      </div>
+
       <div class="filter-actions">
         <span class="hit-count" id="hit-count">0件ヒット</span>
         <button type="button" class="btn btn-secondary" id="btn-reset">条件をリセット</button>
@@ -247,6 +279,7 @@
     </div>
   </footer>
 
+  <script src="./data.js"></script>
   <script src="./app.js"></script>
   <script src="../../ads-config.js"></script>
 </body>
