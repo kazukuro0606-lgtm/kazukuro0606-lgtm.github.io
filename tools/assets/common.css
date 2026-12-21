@@ -73,7 +73,7 @@ html {
 body {
   margin: 0;
   font: 500 16px/1.9 var(--gothic);
-  background-color: var(--white);
+  background-color: #f7f8f2;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
@@ -198,10 +198,10 @@ a:hover {
   font-size: 0.96rem;
 }
 
-/* Cards（フラット・直角・うすい抹茶背景） */
+/* Cards（くっきり白カード＋細枠＋上端抹茶ラインで視認性アップ） */
 .card {
-  background: var(--foam);
-  border: none;
+  background: var(--white);
+  border: 1px solid rgba(67, 86, 26, 0.22);
   border-top: 3px solid var(--matcha);
   border-radius: 0;
   padding: 26px 24px;

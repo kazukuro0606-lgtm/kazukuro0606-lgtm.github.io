@@ -3,289 +3,547 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>無料Web練習ツール＆トロンボーン音響学ポータル｜kazumuse</title>
-  <meta name="description" content="吹奏楽・金管奏者のための無料Webツール（うなり消しゲーム・純正律＆スライドトレーナー）と、検証済み一次ソースに基づくトロンボーン音響学コラム集（運営：黒川和輝 / kazumuse）" />
+  <title>無料Web練習ツール＆音楽辞典・コラム｜黒川和輝（kurokawakazuki.com）</title>
+  <meta name="description" content="吹奏楽・金管奏者のための無料Webツール（和音判定＆純正律ガイド・音楽用語辞典108語・作曲家ガイド24名・スライドトレーナー・うなり消しゲーム）とトロンボーン音響学＆部活実践コラム集。" />
+  <link rel="canonical" href="https://kurokawakazuki.com/tools/" />
   <link rel="stylesheet" href="../site-common.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font: 500 16px/1.9 var(--gothic); background: var(--white); color: var(--ink); }
-    .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; padding: 32px 0 40px; }
-    .hero {
+    body {
+      font: 500 16px/1.85 var(--gothic);
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    /* 帯セクション（プロフィール本家と同じ白×うすい抹茶のカラーブロック構造） */
+    .band {
+      padding: 44px 0;
+    }
+    .band-white {
+      background: #ffffff;
+    }
+    .band-foam {
+      background: var(--foam);
+      border-top: 1px solid rgba(67, 86, 26, 0.16);
+      border-bottom: 1px solid rgba(67, 86, 26, 0.16);
+    }
+    .band-hero {
       background: var(--matcha);
-      color: var(--white);
-      border-top: 4px solid var(--brass);
-      border-radius: 0;
-      padding: 32px 28px;
-      margin-bottom: 32px;
-      box-shadow: none;
+      color: #ffffff;
+      padding: 48px 0 44px;
+      border-bottom: 4px solid var(--brass);
     }
-    .kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--matcha); background: var(--brass); display: inline-block; padding: 2px 10px; }
-    .hero h1 { font-family: var(--mincho); font-size: clamp(1.5rem, 3.6vw, 2.2rem); font-weight: 800; margin-top: 12px; line-height: 1.35; color: var(--white); }
-    .hero p { font-size: 0.95rem; color: var(--foam); margin-top: 10px; }
-    h2.sec { font-family: var(--mincho); font-size: 1.35rem; font-weight: 800; color: var(--matcha); margin: 32px 0 16px; padding-top: 12px; border-top: 3px solid var(--matcha); border-left: none; padding-left: 0; }
-    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    @media (max-width: 680px) { .tool-grid { grid-template-columns: 1fr; } }
+
+    .wrap {
+      width: min(1080px, 100% - 40px);
+      margin: 0 auto;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--matcha);
+      background: var(--brass);
+      padding: 3px 12px;
+      margin-bottom: 14px;
+    }
+    .band-hero h1 {
+      font-family: var(--mincho);
+      font-size: clamp(1.6rem, 3.6vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.38;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .band-hero p {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 44em;
+    }
+
+    /* クイックジャンプ */
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .jump-bar a {
+      display: inline-block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 7px 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .jump-bar a:hover {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: var(--matcha);
+    }
+
+    /* セクション見出し */
+    .sec-head {
+      margin-bottom: 20px;
+    }
+    .sec-rule {
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: var(--matcha);
+      margin-bottom: 10px;
+    }
+    h2.sec {
+      font-family: var(--mincho);
+      font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+      font-weight: 800;
+      color: var(--matcha);
+      line-height: 1.35;
+    }
+    .sec-sub {
+      font-size: 0.9rem;
+      color: var(--km-muted);
+      margin-top: 4px;
+    }
+
+    h3.sub-cat {
+      font-family: var(--mincho);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--matcha);
+      margin: 28px 0 14px;
+      padding-left: 10px;
+      border-left: 4px solid var(--brass);
+    }
+    h3.sub-cat:first-of-type {
+      margin-top: 0;
+    }
+
+    /* ツールカード（白ベース＋くっきり枠＋上端抹茶ラインで視認性最優先） */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .tool-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 860px) {
+      .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .tool-grid, .tool-grid-2 { grid-template-columns: 1fr; }
+    }
+
     .t-card {
-      background: var(--foam); border: none; border-top: 3px solid var(--matcha); border-radius: 0; padding: 24px 22px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-      box-shadow: none; transition: background-color 0.25s ease;
+      background: #ffffff;
+      border: 1px solid rgba(67, 86, 26, 0.24);
+      border-top: 4px solid var(--matcha);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
-    .t-card:hover { background: var(--brass); }
-    .t-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 0; background: var(--matcha); color: var(--white); border: none; margin-bottom: 10px; }
-    .t-card h3 { font-family: var(--mincho); font-size: 1.2rem; font-weight: 800; line-height: 1.35; color: var(--matcha); }
-    .t-card p { font-size: 0.9rem; color: var(--ink); margin-top: 8px; }
-    .t-btn { display: block; text-align: center; text-decoration: none; background: var(--matcha); color: var(--white); border: 2px solid var(--matcha); font-weight: 700; font-size: 0.9rem; padding: 10px 16px; border-radius: 0; transition: background-color 0.2s ease, color 0.2s ease; }
-    .t-btn:hover { background: var(--white); color: var(--matcha); }
-    .t-btn.dark { background: var(--white); color: var(--matcha); border-color: var(--matcha); }
-    .t-btn.dark:hover { background: var(--matcha); color: var(--white); }
-    .art-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    @media (max-width: 760px) { .art-list { grid-template-columns: 1fr; } }
+    .t-card:hover {
+      border-color: var(--matcha);
+      background: #fcfdf8;
+    }
+    .t-card.is-featured {
+      border-top-color: var(--brass);
+    }
+    .t-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      background: var(--foam);
+      color: var(--matcha);
+      margin-bottom: 10px;
+    }
+    .t-card.is-featured .t-tag {
+      background: var(--brass);
+      color: var(--matcha);
+    }
+    .t-card h4 {
+      font-family: var(--mincho);
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .t-card p {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: #3d4832;
+      margin-top: 8px;
+    }
+    .t-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--matcha);
+      color: #ffffff;
+      border: 2px solid var(--matcha);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .t-btn:hover {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: var(--matcha);
+    }
+    .t-btn.outline {
+      background: #ffffff;
+      color: var(--matcha);
+    }
+    .t-btn.outline:hover {
+      background: var(--matcha);
+      border-color: var(--matcha);
+      color: #ffffff;
+    }
+
+    /* コラム一覧（うすい抹茶背景の上に真っ白な2列カードで見やすく） */
+    .art-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .art-list { grid-template-columns: 1fr; }
+    }
     .a-card {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-      text-decoration: none; background: var(--foam); border: none; border-top: 3px solid var(--matcha); border-radius: 0; padding: 20px 18px; color: var(--ink);
-      transition: background-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      background: #ffffff;
+      border: 1px solid rgba(67, 86, 26, 0.22);
+      border-left: 4px solid var(--matcha);
+      padding: 18px 20px;
+      color: var(--ink);
+      transition: border-left-color 0.18s ease, background-color 0.18s ease;
     }
-    .a-card:hover { background: var(--brass); }
-    .a-num { font-size: 0.75rem; font-weight: 700; color: var(--matcha); letter-spacing: 0.06em; }
-    .a-card h3 { font-family: var(--mincho); font-size: 1.02rem; font-weight: 800; line-height: 1.45; margin-top: 4px; color: var(--matcha); }
-    .a-card p { font-size: 0.86rem; color: var(--ink); }
-    .a-more { font-size: 0.84rem; font-weight: 700; color: var(--matcha); text-decoration: underline; text-underline-offset: 0.25em; }
+    .a-card:hover {
+      border-left-color: var(--brass);
+      background: #fefdf6;
+    }
+    .a-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--matcha);
+      letter-spacing: 0.06em;
+    }
+    .a-card h4 {
+      font-family: var(--mincho);
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+    .a-card p {
+      font-size: 0.86rem;
+      line-height: 1.7;
+      color: #46523a;
+    }
+    .a-more {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--matcha);
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
   </style>
 </head>
 <body>
   <nav class="km-nav">
     <div class="km-nav-inner">
-      <a class="km-nav-brand" href="index.html"><span class="km-nav-dot"></span>kazumuse 練習ツール＆音響学</a>
+      <a class="km-nav-brand" href="../index.html"><span class="km-nav-dot"></span>黒川和輝 — 練習ツール＆辞典</a>
       <div class="km-nav-links">
-        <a href="index.html" class="active">ツール一覧</a>
-        <a href="../hamori/index.html">うなり消しゲーム</a>
-        <a href="../trainer/index.html">スライドトレーナー</a>
-        <a href="../about.html">運営者・お問合せ</a>
+        <a href="../index.html">プロフィール</a>
+        <a href="index.html" class="active">ツール＆コラム一覧</a>
+        <a href="./chord-finder/index.html">和音判定</a>
+        <a href="./music-terms/index.html">音楽用語辞典</a>
+        <a href="./composers/index.html">作曲家ガイド</a>
       </div>
     </div>
   </nav>
 
-  <div class="wrap">
-    <header class="hero">
-      <div class="kicker">KAZUMUSE FREE WEB TOOLS &amp; BRASS ACOUSTICS</div>
-      <h1>「感覚」と「科学」をつなぐ<br />吹奏楽・トロンボーン無料Webツール</h1>
-      <p>スマホ・PCのブラウザだけで今すぐ使える純正律トレーニング＆音響学コラム集。インストール不要・完全無料でお使いいただけます。</p>
-    </header>
-
-    <h2 class="sec">無料Webアプリ（ブラウザで即スタート）</h2>
-    <div class="tool-grid">
-      <div class="t-card">
-        <div>
-          <span class="t-tag">30秒ゲーム・診断</span>
-          <h3>うなり消し・ハモり耳チャレンジ</h3>
-          <p>チューナー禁止！耳だけで長3度（-13.7¢）〜自然短7度（-31.2¢）のうなりを消せるか試す全5問ゲーム。SS〜Cランク判定＆結果カード画像保存つき。</p>
-        </div>
-        <a class="t-btn" href="../hamori/index.html">▶ 30秒チャレンジを始める</a>
-      </div>
-
-      <div class="t-card">
-        <div>
-          <span class="t-tag">毎日使える基礎練アプリ</span>
-          <h3>純正律＆スライドトレーナー（Web無料版）</h3>
-          <p>4パート自由編集できる和音ハモり再生と、ペダルB♭1〜ハイB♭4全37音の自然倍音マップ＆スライド補正（mm）を搭載。合奏前の耳作りに最適。</p>
-        </div>
-        <a class="t-btn dark" href="../trainer/index.html">▶ スライドトレーナーを開く</a>
-      </div>
-
-      <div class="t-card">
-        <div>
-          <span class="t-tag">合奏・移調楽器対応</span>
-          <h3>構成音 → 和音判定＆純正律 音程ガイド</h3>
-          <p>B♭管・E♭管・F管・C管の楽譜の音のままピアノ鍵盤で入力するだけで実音変換＆和音判定。第3音(-14¢)等の音程ガイド・非和声音ヒント・純正律vs平均律試聴付き。</p>
-        </div>
-        <a class="t-btn" href="./chord-finder/index.html">▶ 和音判定＆音程ガイドを開く</a>
-      </div>
-
-      <div class="t-card">
-        <div>
-          <span class="t-tag">全108語・個別ページ＆一次ソース付き</span>
-          <h3>音楽用語「本来の語源＆作曲家別ニュアンス」辞典</h3>
-          <p>AllegroやDolceなど108語を、元のイタリア語・ドイツ語・フランス語の本来の意味と時代・作曲家ごとの違い、吹奏楽演奏ヒント・参考演奏曲まで網羅。</p>
-        </div>
-        <a class="t-btn dark" href="./music-terms/index.html">▶ 音楽用語辞典を開く</a>
-      </div>
-
-      <div class="t-card">
-        <div>
-          <span class="t-tag">クラシック＆吹奏楽 全24名</span>
-          <h3>作曲家プロフィール・作風・演奏上の注意点 辞典</h3>
-          <p>バッハ・モーツァルト・ベートーヴェン・マーラーからホルスト・リード・スパーク・保科洋まで24名。作品の特徴と合奏で気をつけるべきポイントを解説。</p>
-        </div>
-        <a class="t-btn" href="./composers/index.html">▶ 作曲家ガイドを開く</a>
-      </div>
-
-      <div class="t-card">
-        <div>
-          <span class="t-tag">演奏会・アンサンブル幹事向け（試作版）</span>
-          <h3>演奏会・本番の幹事ツール（△なし・曲別重なり判定）</h3>
-          <p>あいまいな「△」を廃止し、遅刻・早退の時間帯と曲ごとの出演メンバーから「何時〜何時にどの曲が通せるか」を自動計算。Googleカレンダー＆LINE連絡連携付き。</p>
-        </div>
-        <a class="t-btn dark" href="./concert-manager/index.html">▶ 演奏会幹事ツールを開く</a>
-      </div>
-
-      <div class="t-card">
-        <div>
-          <span class="t-tag">アンサンブル向け外部アプリ</span>
-          <h3>アンサンブル日程調整アプリ</h3>
-          <p>必要なパートと人数を登録して、パートがそろう練習日時を探せる日程調整Webアプリ（Vercel公開）。</p>
-        </div>
-        <a class="t-btn" href="https://ensemble-scheduler-beta.vercel.app/" target="_blank" rel="noopener noreferrer">▶ 日程調整アプリを開く ↗</a>
-      </div>
-
-      <div class="t-card">
-        <div>
-          <span class="t-tag">楽曲データベース（一次ソース付き）</span>
-          <h3>楽曲解説データベース（メリー・ウィドウ / オーメンズ）</h3>
-          <p>喜歌劇《メリー・ウィドウ》と《オーメンズ・オブ・ラブ》の演奏研究・楽曲データアーカイブ。</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="t-btn dark" style="flex:1;" href="../merry-widow-db/index.html">メリー・ウィドウDB</a>
-          <a class="t-btn dark" style="flex:1;" href="../omens-of-love-db/index.html">オーメンズDB</a>
-        </div>
+  <!-- ヒーロー帯（濃い抹茶） -->
+  <header class="band-hero">
+    <div class="wrap">
+      <div class="kicker">KUROKAWA KAZUKI — FREE WEB TOOLS &amp; ARCHIVE</div>
+      <h1>吹奏楽・トロンボーン無料Webツール＆辞典</h1>
+      <p>合奏やパート練習のその場でスマホからすぐ使える無料ツールと、一次ソースに基づく解説コラムをまとめています。インストール不要でそのまま使えます。</p>
+      <div class="jump-bar">
+        <a href="#practice-tools">練習・合奏ツール</a>
+        <a href="#dictionaries">辞典・楽曲DB</a>
+        <a href="#management-tools">アンサンブル運営</a>
+        <a href="#columns-practical">吹奏楽実践コラム（5本）</a>
+        <a href="#columns-acoustics">音響学コラム（10本）</a>
       </div>
     </div>
+  </header>
 
-    <h2 class="sec" id="columns">一次ソースで読むトロンボーン音響学コラム</h2>
-    <div class="art-list">
-      <a class="a-card" href="../articles/just-intonation.html">
-        <div>
-          <div class="a-num">COLUMN 01</div>
-          <h3>チューナー0¢なのに合奏が濁る理由——第5倍音と純正律『-13.7¢』</h3>
-          <p>平均律と純正律のズレ、トロンボーン1PosのD4が構造上ハモる仕組みと部室練習法。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/brassiness-shockwave.html">
-        <div>
-          <div class="a-num">COLUMN 02</div>
-          <h3>ffで音が「割れる」正体は金属じゃない？管内の衝撃波とブラッシネス</h3>
-          <p>約150dBの管内音圧で起きる波形急峻化と、ユーフォ・ホルンとの構造差を解説。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/bell-directivity.html">
-        <div>
-          <div class="a-num">COLUMN 03</div>
-          <h3>「自分の音」と「客席の音」は違う——ベルの指向性と材質の科学</h3>
-          <p>高次倍音の正面放射と聴覚フィードバックの補正作用、試奏で役立つ正面3m録音法。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/slide-positions.html">
-        <div>
-          <div class="a-num">COLUMN 04</div>
-          <h3>スライドの7ポジションは、なぜ下に行くほど間隔が広がるのか</h3>
-          <p>1→2は約8cm、6→7は約11cm。半音の比率と「二重管」から、ポジション間隔と補正mmの考え方を解説。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/pedal-tone.html">
-        <div>
-          <div class="a-num">COLUMN 05</div>
-          <h3>ペダルB♭の正体──管の共鳴が「ない」場所で鳴る不思議な低音</h3>
-          <p>ペダルB♭（約58Hz）の位置には、管の共鳴がほとんどない。上の倍音たちが協力して支える仕組み。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/harmonic-series.html">
-        <div>
-          <div class="a-num">COLUMN 06</div>
-          <h3>ただの管が、なぜきれいな倍音列で鳴るのか──ベルとマウスピースの音響設計</h3>
-          <p>片側が閉じた円筒管は奇数倍音だけ。ベルが低い共鳴を、マウスピースが高い共鳴を動かして倍音列に整える。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/lip-buzz.html">
-        <div>
-          <div class="a-num">COLUMN 07</div>
-          <h3>唇は「息で押し開かれるドア」？──バズィングの物理とマウスピース練習の注意点</h3>
-          <p>低い音では「息で押し開かれるドア」、高い音では声帯に近い動き。唇の振動を測った研究から練習法を考える。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/temperature-pitch.html">
-        <div>
-          <div class="a-num">COLUMN 08</div>
-          <h3>冬の部室で音程が下がる理由──気温1℃で約3セント</h3>
-          <p>原因は金属ではなく「管の中の空気」。音速と温度の関係から、1℃≒3セントとチューニングのタイミングを解説。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/difference-tone.html">
-        <div>
-          <div class="a-num">COLUMN 09</div>
-          <h3>純正な3度で「下にもう1音」が聞こえる？──差音で和音の澄み具合をチェック</h3>
-          <p>B♭とDを純正に合わせると、差音がB♭とぴったり重なる。聞こえ方の個人差（Plomp 1965）も正直に解説。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/beats-consonance.html">
-        <div>
-          <div class="a-num">COLUMN 10</div>
-          <h3>「うなり」はなぜ気持ち悪いのか──臨界帯域と協和の科学</h3>
-          <p>平均律の3度では倍音どうしが毎秒約4.6回うなる。Plomp & Levelt の協和理論から合わせ方のコツまで。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/transposing-instruments.html">
-        <div>
-          <div class="a-num">COLUMN 11</div>
-          <h3>【合奏】「実音」と楽譜の音名が違うのはなぜ？──移調楽器のしくみ</h3>
-          <p>実音と楽譜の音名が違う理由を、B♭管・E♭管・F管の仕組みからわかりやすく解説。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/tuning-bflat.html">
-        <div>
-          <div class="a-num">COLUMN 12</div>
-          <h3>【吹奏楽】チューニングはなぜB♭なの？──オケが「ラ」で合わせる理由も</h3>
-          <p>吹奏楽がB♭で合わせ、オーケストラがA（ラ）で合わせる理由を楽器の構造から解説。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/trombone-care.html">
-        <div>
-          <div class="a-num">COLUMN 13</div>
-          <h3>【トロンボーン】お手入れは毎日・毎週・ときどき何をする？</h3>
-          <p>毎日・毎週・ときどきやるべきトロンボーンのお手入れ手順を部活生向けに整理。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/ritardando-together.html">
-        <div>
-          <div class="a-num">COLUMN 14</div>
-          <h3>【合奏】rit.がバラバラになるのはなぜ？──遅くする形とそろえ方</h3>
-          <p>曲末のrit.やa tempoがバラバラになる原因と、5分でできる揃え方の練習法。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
-      <a class="a-card" href="../articles/part-leader-correcting.html">
-        <div>
-          <div class="a-num">COLUMN 15</div>
-          <h3>【パートリーダー】後輩への注意、どう伝える？──その場か1対1か</h3>
-          <p>後輩への注意を「その場」か「1対1」かで見極め、気まずくならない伝え方と戻し方を解説。</p>
-        </div>
-        <span class="a-more">記事を読む →</span>
-      </a>
+  <!-- セクション1：Webツール群（白背景＋白カード） -->
+  <section class="band band-white">
+    <div class="wrap">
+      <div class="sec-head" id="practice-tools">
+        <span class="sec-rule"></span>
+        <h2 class="sec">無料Webアプリ・辞典</h2>
+        <p class="sec-sub">目的に合わせて3つのグループに分けています。</p>
+      </div>
+
+      <h3 class="sub-cat">練習・合奏ですぐ使えるツール</h3>
+      <div class="tool-grid">
+        <article class="t-card is-featured">
+          <div>
+            <span class="t-tag">合奏・移調楽器対応</span>
+            <h4>構成音 → 和音判定＆純正律 音程ガイド</h4>
+            <p>B♭・E♭・F・C管の楽譜の音のままピアノ鍵盤で入力すると自動で実音変換＆和音判定。第3音(-14¢)の目安や非和声音ヒント、純正律vs平均律試聴付き。</p>
+          </div>
+          <a class="t-btn" href="./chord-finder/index.html">ツールを開く →</a>
+        </article>
+
+        <article class="t-card">
+          <div>
+            <span class="t-tag">毎日使える基礎練</span>
+            <h4>純正律＆スライドトレーナー</h4>
+            <p>4パート自由編集の和音ハモり再生と、ペダルB♭1〜ハイB♭4全37音の自然倍音マップ＆スライド補正（mm）を搭載。</p>
+          </div>
+          <a class="t-btn" href="../trainer/index.html">トレーナーを開く →</a>
+        </article>
+
+        <article class="t-card">
+          <div>
+            <span class="t-tag">30秒ゲーム・診断</span>
+            <h4>うなり消し・ハモり耳チャレンジ</h4>
+            <p>チューナー禁止！耳だけで長3度(-13.7¢)〜自然短7度(-31.2¢)のうなりを消せるか試す全5問ゲーム。SS〜Cランク判定つき。</p>
+          </div>
+          <a class="t-btn" href="../hamori/index.html">チャレンジを始める →</a>
+        </article>
+      </div>
+
+      <h3 class="sub-cat" id="dictionaries">調べる・学ぶ辞典＆楽曲データベース</h3>
+      <div class="tool-grid">
+        <article class="t-card is-featured">
+          <div>
+            <span class="t-tag">全108語・一次ソース付き</span>
+            <h4>音楽用語「本来の語源＆作曲家別ニュアンス」辞典</h4>
+            <p>AllegroやDolceなど108語を、元のイタリア語・ドイツ語・フランス語の原義と時代・作曲家ごとの違い、参考演奏曲まで各専用ページで解説。</p>
+          </div>
+          <a class="t-btn" href="./music-terms/index.html">辞典を開く →</a>
+        </article>
+
+        <article class="t-card">
+          <div>
+            <span class="t-tag">クラシック＆吹奏楽 全24名</span>
+            <h4>作曲家プロフィール・作風・演奏上の注意点</h4>
+            <p>バッハ・モーツァルト・ベートーヴェン・マーラーからホルスト・リード・スパーク・保科洋まで24名の作風と合奏の注意点を解説。</p>
+          </div>
+          <a class="t-btn" href="./composers/index.html">作曲家ガイドを開く →</a>
+        </article>
+
+        <article class="t-card">
+          <div>
+            <span class="t-tag">楽曲研究アーカイブ</span>
+            <h4>楽曲解説データベース</h4>
+            <p>《メリー・ウィドウ》セレクションと《オーメンズ・オブ・ラブ》の構成・背景・楽器別演奏注意点をまとめています。</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <a class="t-btn outline" style="flex:1;" href="../merry-widow-db/index.html">メリー・ウィドウ</a>
+            <a class="t-btn outline" style="flex:1;" href="../omens-of-love-db/index.html">オーメンズ</a>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sub-cat" id="management-tools">アンサンブル・演奏会運営ツール</h3>
+      <div class="tool-grid tool-grid-2">
+        <article class="t-card">
+          <div>
+            <span class="t-tag">試作版・Googleカレンダー連携</span>
+            <h4>演奏会・本番の幹事ツール（△なし・曲別重なり判定）</h4>
+            <p>あいまいな「△」を廃止し、遅刻・早退の時間帯と曲ごとの出演メンバーから「何時〜何時にどの曲が通せるか」を自動計算。LINE連絡文も1タップ生成。</p>
+          </div>
+          <a class="t-btn" href="./concert-manager/index.html">幹事ツールを開く →</a>
+        </article>
+
+        <article class="t-card">
+          <div>
+            <span class="t-tag">外部Webアプリ（Vercel）</span>
+            <h4>アンサンブル日程調整アプリ</h4>
+            <p>必要なパートと人数を登録して、パートがそろう練習日時を探せる日程調整Webアプリ。</p>
+          </div>
+          <a class="t-btn outline" href="https://ensemble-scheduler-beta.vercel.app/" target="_blank" rel="noopener noreferrer">日程調整アプリを開く ↗</a>
+        </article>
+      </div>
     </div>
+  </section>
 
-    <div class="km-ad-wrap" data-ad-slot="portal_bottom"></div>
-  </div>
+  <!-- セクション2：コラム集（うすい抹茶背景＋白カードでコントラストくっきり） -->
+  <section class="band band-foam" id="columns">
+    <div class="wrap">
+      <div class="sec-head" id="columns-practical">
+        <span class="sec-rule"></span>
+        <h2 class="sec">吹奏楽・合奏・部活の実践コラム</h2>
+        <p class="sec-sub">明日の合奏やパート練習ですぐ試せる実践ガイドです。</p>
+      </div>
+
+      <div class="art-list">
+        <a class="a-card" href="../articles/transposing-instruments.html">
+          <div>
+            <div class="a-num">COLUMN 11 ｜ 移調楽器・音楽理論</div>
+            <h4>【合奏】「実音」と楽譜の音名が違うのはなぜ？──移調楽器のしくみ</h4>
+            <p>実音と楽譜の音名が違う理由を、B♭管・E♭管・F管の仕組みからわかりやすく解説。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/tuning-bflat.html">
+          <div>
+            <div class="a-num">COLUMN 12 ｜ チューニング・基礎合奏</div>
+            <h4>【吹奏楽】チューニングはなぜB♭なの？──オケが「ラ」で合わせる理由も</h4>
+            <p>吹奏楽がB♭で合わせ、オーケストラがA（ラ）で合わせる理由を楽器の構造から解説。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/trombone-care.html">
+          <div>
+            <div class="a-num">COLUMN 13 ｜ お手入れ・メンテナンス</div>
+            <h4>【トロンボーン】お手入れは毎日・毎週・ときどき何をする？</h4>
+            <p>毎日・毎週・ときどきやるべきトロンボーンのお手入れ手順を部活生向けに整理。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/ritardando-together.html">
+          <div>
+            <div class="a-num">COLUMN 14 ｜ 合奏・テンポ変化</div>
+            <h4>【合奏】rit.がバラバラになるのはなぜ？──遅くする形とそろえ方</h4>
+            <p>曲末のrit.やa tempoがバラバラになる原因と、5分でできる揃え方の練習法。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/part-leader-correcting.html">
+          <div>
+            <div class="a-num">COLUMN 15 ｜ パートリーダー・人間関係</div>
+            <h4>【パートリーダー】後輩への注意、どう伝える？──その場か1対1か</h4>
+            <p>後輩への注意を「その場」か「1対1」かで見極め、気まずくならない伝え方と戻し方を解説。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+      </div>
+
+      <div class="sec-head" id="columns-acoustics" style="margin-top: 44px;">
+        <span class="sec-rule"></span>
+        <h2 class="sec">一次ソースで読むトロンボーン音響学コラム</h2>
+        <p class="sec-sub">管楽器の物理・音響学の研究論文や専門書をもとに、演奏の「なぜ？」を解き明かします。</p>
+      </div>
+
+      <div class="art-list">
+        <a class="a-card" href="../articles/just-intonation.html">
+          <div>
+            <div class="a-num">COLUMN 01</div>
+            <h4>チューナー0¢なのに合奏が濁る理由——第5倍音と純正律『-13.7¢』</h4>
+            <p>平均律と純正律のズレ、トロンボーン1PosのD4が構造上ハモる仕組みと部室練習法。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/brassiness-shockwave.html">
+          <div>
+            <div class="a-num">COLUMN 02</div>
+            <h4>ffで音が「割れる」正体は金属じゃない？管内の衝撃波とブラッシネス</h4>
+            <p>約150dBの管内音圧で起きる波形急峻化と、ユーフォ・ホルンとの構造差を解説。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/bell-directivity.html">
+          <div>
+            <div class="a-num">COLUMN 03</div>
+            <h4>「自分の音」と「客席の音」は違う——ベルの指向性と材質の科学</h4>
+            <p>高次倍音の正面放射と聴覚フィードバックの補正作用、試奏で役立つ正面3m録音法。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/slide-positions.html">
+          <div>
+            <div class="a-num">COLUMN 04</div>
+            <h4>スライドの7ポジションは、なぜ下に行くほど間隔が広がるのか</h4>
+            <p>1→2は約8cm、6→7は約11cm。半音の比率と「二重管」から、ポジション間隔と補正mmの考え方を解説。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/pedal-tone.html">
+          <div>
+            <div class="a-num">COLUMN 05</div>
+            <h4>ペダルB♭の正体──管の共鳴が「ない」場所で鳴る不思議な低音</h4>
+            <p>ペダルB♭（約58Hz）の位置には、管の共鳴がほとんどない。上の倍音たちが協力して支える仕組み。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/harmonic-series.html">
+          <div>
+            <div class="a-num">COLUMN 06</div>
+            <h4>ただの管が、なぜきれいな倍音列で鳴るのか──ベルとマウスピースの音響設計</h4>
+            <p>片側が閉じた円筒管は奇数倍音だけ。ベルが低い共鳴を、マウスピースが高い共鳴を動かして倍音列に整える。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/lip-buzz.html">
+          <div>
+            <div class="a-num">COLUMN 07</div>
+            <h4>唇は「息で押し開かれるドア」？──バズィングの物理とマウスピース練習の注意点</h4>
+            <p>低い音では「息で押し開かれるドア」、高い音では声帯に近い動き。唇の振動を測った研究から練習法を考える。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/temperature-pitch.html">
+          <div>
+            <div class="a-num">COLUMN 08</div>
+            <h4>冬の部室で音程が下がる理由──気温1℃で約3セント</h4>
+            <p>原因は金属ではなく「管の中の空気」。音速と温度の関係から、1℃≒3セントとチューニングのタイミングを解説。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/difference-tone.html">
+          <div>
+            <div class="a-num">COLUMN 09</div>
+            <h4>純正な3度で「下にもう1音」が聞こえる？──差音で和音の澄み具合をチェック</h4>
+            <p>B♭とDを純正に合わせると、差音がB♭とぴったり重なる。聞こえ方の個人差（Plomp 1965）も正直に解説。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+        <a class="a-card" href="../articles/beats-consonance.html">
+          <div>
+            <div class="a-num">COLUMN 10</div>
+            <h4>「うなり」はなぜ気持ち悪いのか──臨界帯域と協和の科学</h4>
+            <p>平均律の3度では倍音どうしが毎秒約4.6回うなる。Plomp &amp; Levelt の協和理論から合わせ方のコツまで。</p>
+          </div>
+          <span class="a-more">記事を読む →</span>
+        </a>
+      </div>
+
+      <div class="km-ad-wrap" data-ad-slot="portal_bottom"></div>
+    </div>
+  </section>
 
   <footer class="km-footer">
     <div class="km-footer-links">
+      <a href="../index.html">プロフィール</a>
       <a href="index.html">ツール＆コラム一覧</a>
       <a href="../hamori/index.html">うなり消しチャレンジ</a>
       <a href="../trainer/index.html">純正律＆スライドトレーナー</a>
       <a href="../privacy.html">プライバシーポリシー</a>
       <a href="../about.html">運営者情報・お問い合わせ</a>
     </div>
-    <div>© 2026 kazumuse（黒川和輝 / @KazuMuseTrb）</div>
+    <div>© 2026 Kazuki Kurokawa（kazumuse / @KazuMuseTrb）</div>
   </footer>
   <script src="../ads-config.js"></script>
 </body>
