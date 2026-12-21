@@ -238,6 +238,7 @@ function renderComposerPage(c, termMap) {
       </div>
     </div>
   </footer>
+  <script src="../../../ads-config.js"></script>
 </body>
 </html>
 `;

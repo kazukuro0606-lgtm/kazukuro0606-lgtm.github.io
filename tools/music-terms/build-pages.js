@@ -341,6 +341,7 @@ function renderTermPage(item, termMap) {
       </div>
     </div>
   </footer>
+  <script src="../../../ads-config.js"></script>
 </body>
 </html>
 `;
