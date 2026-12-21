@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>アンサンブルコンテスト曲 探索ツール｜編成・人数・難易度で検索 | kurokawakazuki.com</title>
+  <meta name="description" content="金管・木管・クラリネット・サックス・フルート・打楽器・フレキシブルの編成別、人数（3〜8重奏）、難易度、雰囲気からアンサンブルコンテスト定番曲を探せる無料ツール。" />
+  <link rel="canonical" href="https://kurokawakazuki.com/tools/ensemble-finder/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--matcha);
+      margin-bottom: 4px;
+    }
+    .filter-group select,
+    .filter-group input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 8px 10px;
+      border: 2px solid var(--border-color);
+      background: var(--white);
+      color: var(--ink);
+    }
+    .filter-group select:focus,
+    .filter-group input:focus {
+      outline: none;
+      border-color: var(--matcha);
+    }
+    .filter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+    .hit-count {
+      font-weight: 800;
+      color: var(--matcha);
+      font-size: 0.95rem;
+    }
+    .rep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .rep-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--matcha);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .rep-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .rep-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      background: var(--foam);
+      color: var(--matcha);
+      border: 1px solid var(--border-color);
+    }
+    .rep-badge-gold {
+      background: var(--brass);
+      color: var(--matcha);
+      border-color: var(--brass);
+    }
+    .rep-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 4px;
+      line-height: 1.4;
+    }
+    .rep-composer {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+    .rep-inst {
+      font-size: 0.82rem;
+      background: var(--foam);
+      padding: 6px 10px;
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .rep-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+    .rep-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-color);
+    }
+    .rep-link-btn {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1.5px solid var(--matcha);
+      color: var(--matcha);
+      background: var(--white);
+    }
+    .rep-link-btn:hover {
+      background: var(--matcha);
+      color: var(--white);
+    }
+    .empty-state {
+      padding: 28px;
+      text-align: center;
+      background: var(--foam);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="site-brand">kurokawakazuki.com <span class="brand-badge">無料ツール</span></a>
+      <nav class="site-nav" aria-label="ツールナビゲーション">
+        <a href="../index.html">ツール一覧</a>
+        <a href="../contest-finder/index.html">コンクール自由曲探索</a>
+        <a href="../cut-timer/index.html">制限時間・カット計算</a>
+        <a href="../chord-finder/index.html">和音判定</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>アンサンブルコンテスト曲 探索ツール</h1>
+      <p><strong>編成カテゴリ・人数（3〜8重奏）・難易度目安・曲調</strong>から、アンサンブルコンテスト（アンコン）の定番レパートリーを絞り込めます。チーム編成が決まったら、まずはここから候補探し！</p>
+    </section>
+
+    <section class="card">
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label for="f-group">編成カテゴリ</label>
+          <select id="f-group">
+            <option value="all">すべて</option>
+            <option value="brass">金管アンサンブル</option>
+            <option value="woodwind">木管アンサンブル</option>
+            <option value="clarinet">クラリネット</option>
+            <option value="sax">サクソフォン</option>
+            <option value="flute">フルート</option>
+            <option value="perc">打楽器</option>
+            <option value="flex">管楽・フレキシブル（混成）</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-players">人数</label>
+          <select id="f-players">
+            <option value="all">すべて</option>
+            <option value="3">3重奏</option>
+            <option value="4">4重奏</option>
+            <option value="5">5重奏</option>
+            <option value="6-8">6〜8重奏</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-grade">難易度目安</label>
+          <select id="f-grade">
+            <option value="all">すべて</option>
+            <option value="easy">初〜中級</option>
+            <option value="mid">中〜上級</option>
+            <option value="hard">上級</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-mood">雰囲気</label>
+          <select id="f-mood">
+            <option value="all">すべて</option>
+            <option value="brilliant">華やか・ファンファーレ</option>
+            <option value="lyrical">歌心・叙情・美しい</option>
+            <option value="rhythmic">スリリング・リズム</option>
+            <option value="classic">クラシック名曲</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-keyword">キーワード</label>
+          <input type="text" id="f-keyword" placeholder="例：トロンボーン、エヴァルド…" />
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <span class="hit-count" id="hit-count">0件ヒット</span>
+        <button type="button" class="btn btn-secondary" id="btn-reset">条件をリセット</button>
+      </div>
+
+      <div class="rep-grid" id="rep-grid"></div>
+    </section>
+
+    <article class="card article-section">
+      <h2>アンコン選曲で差がつく3つのチェックポイント</h2>
+      <ul>
+        <li><strong>「5分以内」の制限時間と曲のまとまり：</strong>アンコンは原則5分以内です。長い組曲から抜粋する場合は、冒頭と終盤のコントラストが際立つ組み合わせを選びましょう。<a href="../cut-timer/index.html">制限時間・カットシミュレーター</a>で事前計算しておくと安心です。</li>
+        <li><strong>全員が「主役になる瞬間」があるか：</strong>1stだけずっと吹きっぱなしだとバテやすく、アンサンブルとしての立体感も出にくくなります。掛け合いが豊富な曲ほど、審査でも高評価につながりやすいです。</li>
+        <li><strong>音程（純正律）が映える響きを意識する：</strong>少人数ほど和音の濁りが目立ちます。練習では<a href="../chord-finder/index.html">和音判定＆純正律ガイド</a>で各パートの役割（第3音・第5音など）を確認しながら合わせるのがおすすめです。</li>
+      </ul>
+      <p style="font-size:0.86rem; color:var(--text-muted);">
+        ※編成・難易度は一般的な演奏実態に基づく目安です。正確な楽器指定や楽章構成・制限時間内への抜粋可否は、各出版社の楽譜情報および出場大会の要項をご確認ください。
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>&copy; Kazuki Kurokawa</p>
+      <div class="footer-links">
+        <a href="https://kurokawakazuki.com/">プロフィール</a>
+        <a href="../index.html">ツール一覧</a>
+        <a href="../contest-finder/index.html">コンクール自由曲探索</a>
+        <a href="https://kurokawakazuki.com/about.html">運営者情報</a>
+        <a href="https://kurokawakazuki.com/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script src="../../ads-config.js"></script>
+</body>
+</html>

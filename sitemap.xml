@@ -795,4 +795,34 @@
     <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/instrument-finder/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/contest-finder/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/ensemble-finder/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/transpose-checker/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/cut-timer/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/practice-menu/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>

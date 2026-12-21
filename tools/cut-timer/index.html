@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>コンクール「制限時間・カット」シミュレーター｜演奏時間自動計算 | kurokawakazuki.com</title>
+  <meta name="description" content="小節数・拍子・テンポから吹奏楽コンクールやアンサンブルコンテストの演奏時間を自動計算！「ここをカットしたら何秒縮む？」「テンポを上げたら7分に収まる？」を一発シミュレーション。" />
+  <link rel="canonical" href="https://kurokawakazuki.com/tools/cut-timer/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .top-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .ctrl-box {
+      background: var(--foam);
+      border: 1px solid var(--border-color);
+      padding: 12px 14px;
+    }
+    .ctrl-box label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--matcha);
+      margin-bottom: 6px;
+    }
+    .ctrl-box select,
+    .ctrl-box input[type="number"] {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 7px 9px;
+      border: 1.5px solid var(--border-color);
+      background: var(--white);
+    }
+    .ctrl-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--matcha);
+    }
+
+    .meter-panel {
+      background: var(--matcha);
+      color: var(--white);
+      padding: 20px 22px;
+      border-bottom: 5px solid var(--brass);
+      margin-bottom: 18px;
+    }
+    .meter-numbers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .total-time {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--brass);
+      line-height: 1.1;
+    }
+    .diff-badge {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 5px 12px;
+    }
+    .diff-ok { background: #2e6b27; color: #fff; }
+    .diff-warn { background: #b87300; color: #fff; }
+    .diff-over { background: #b42318; color: #fff; }
+
+    .time-bar-bg {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+    }
+    .time-bar-fill {
+      height: 100%;
+      background: var(--brass);
+      transition: width 0.2s var(--ease);
+    }
+    .time-bar-fill.is-over {
+      background: #ff6b6b;
+    }
+    .meter-sub {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 10px 0 0;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      background: var(--foam);
+      color: var(--matcha);
+      border: 1.5px solid var(--matcha);
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background: var(--matcha);
+      color: var(--white);
+    }
+
+    .sec-table-wrap { overflow-x: auto; }
+    table.sec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.88rem;
+    }
+    table.sec-table th, table.sec-table td {
+      padding: 8px 8px;
+      border: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+    table.sec-table th {
+      background: var(--foam);
+      color: var(--matcha);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    table.sec-table tr.is-cut {
+      background: #f4f4f4;
+      color: #888;
+      text-decoration: line-through;
+    }
+    table.sec-table input[type="text"],
+    table.sec-table input[type="number"],
+    table.sec-table select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 5px 6px;
+      border: 1px solid var(--border-color);
+      background: var(--white);
+    }
+    .del-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      background: var(--white);
+      color: #a82020;
+      border: 1px solid #a82020;
+      cursor: pointer;
+    }
+    .del-btn:hover {
+      background: #a82020;
+      color: #fff;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .copy-msg {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--matcha);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="site-brand">kurokawakazuki.com <span class="brand-badge">無料ツール</span></a>
+      <nav class="site-nav" aria-label="ツールナビゲーション">
+        <a href="../index.html">ツール一覧</a>
+        <a href="../contest-finder/index.html">自由曲探索</a>
+        <a href="../ensemble-finder/index.html">アンコン曲探索</a>
+        <a href="../transpose-checker/index.html">代奏チェッカー</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>コンクール「制限時間・カット」シミュレーター</h1>
+      <p>セクションごとの<strong>小節数・拍子・テンポ</strong>を入力すると、合計演奏時間を自動で計算します。チェックを外すだけで<strong>「ここをカットしたら何秒縮むか」</strong>をリアルタイムに試せるので、選曲・カット検討に大活躍します。</p>
+    </section>
+
+    <section class="card">
+      <div class="preset-row">
+        <button type="button" class="preset-btn" id="btn-sample-contest">サンプル読込：コンクール自由曲（8分超→カット例）</button>
+        <button type="button" class="preset-btn" id="btn-sample-ensemble">サンプル読込：アンコン（5分制限）</button>
+      </div>
+
+      <div class="top-controls">
+        <div class="ctrl-box">
+          <label for="limit-preset">制限時間プリセット</label>
+          <select id="limit-preset">
+            <option value="420">コンクール自由曲（7分00秒）</option>
+            <option value="720">課題曲＋自由曲（12分00秒）</option>
+            <option value="300">アンサンブルコンテスト（5分00秒）</option>
+            <option value="custom">カスタム（下の秒数で指定）</option>
+          </select>
+        </div>
+        <div class="ctrl-box">
+          <label for="limit-sec">制限時間（秒）※例：7分＝420秒</label>
+          <input type="number" id="limit-sec" min="30" max="3600" step="10" value="420" />
+        </div>
+        <div class="ctrl-box">
+          <label for="tempo-scale">全体テンポ倍率：<strong id="tempo-scale-label">100%</strong></label>
+          <input type="range" id="tempo-scale" min="85" max="115" step="1" value="100" />
+        </div>
+      </div>
+
+      <div class="meter-panel" aria-live="polite">
+        <div class="meter-numbers">
+          <div>
+            <div style="font-size:0.82rem; opacity:0.88;">演奏時間（カット反映後）</div>
+            <div class="total-time" id="total-time">0分00秒</div>
+          </div>
+          <div id="diff-badge" class="diff-badge diff-ok">制限時間内</div>
+        </div>
+        <div class="time-bar-bg">
+          <div class="time-bar-fill" id="time-bar-fill" style="width:0%"></div>
+        </div>
+        <p class="meter-sub" id="meter-sub"></p>
+      </div>
+
+      <div class="sec-table-wrap">
+        <table class="sec-table">
+          <thead>
+            <tr>
+              <th style="width:52px;">演奏</th>
+              <th>セクション名（練習番号など）</th>
+              <th style="width:76px;">小節数</th>
+              <th style="width:86px;">拍子</th>
+              <th style="width:94px;">テンポ単位</th>
+              <th style="width:82px;">BPM</th>
+              <th style="width:88px;">所要時間</th>
+              <th style="width:56px;">削除</th>
+            </tr>
+          </thead>
+          <tbody id="sec-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-primary" id="btn-add-row">＋ セクションを追加</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy-summary">計算結果をテキストコピー</button>
+        <span class="copy-msg" id="copy-msg" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <article class="card article-section">
+      <h2>コンクールの時間計算で忘れがちな注意点</h2>
+      <ul>
+        <li><strong>フェルマータ・リタルダンド・曲間の余白を必ず見込む：</strong>計算上の理論値ギリギリ（例：6分58秒）で設計すると、本番のフェルマータや緊張によるテンポ揺れで簡単に失格ラインを超えてしまいます。<strong>制限時間より15〜25秒ほど余裕</strong>を持つのが安全です。</li>
+        <li><strong>全体テンポ倍率スライダーで「本番のブレ」を確認：</strong>本番は緊張で 103〜105% くらい速くなったり、逆に重くなって 95% になったりします。スライダーで ±5% 動かしても安全か確認しておきましょう。</li>
+        <li><strong>データは自動保存されます：</strong>入力したセクション表はこのブラウザに自動保存されるので、選曲会議や合奏の合間にいつでも続きから調整できます。</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>&copy; Kazuki Kurokawa</p>
+      <div class="footer-links">
+        <a href="https://kurokawakazuki.com/">プロフィール</a>
+        <a href="../index.html">ツール一覧</a>
+        <a href="../contest-finder/index.html">自由曲探索</a>
+        <a href="https://kurokawakazuki.com/about.html">運営者情報</a>
+        <a href="https://kurokawakazuki.com/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script src="../../ads-config.js"></script>
+</body>
+</html>

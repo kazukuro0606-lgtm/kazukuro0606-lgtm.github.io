@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>吹奏楽 楽器診断｜性格×部活での役割から向いている楽器がわかる | kurokawakazuki.com</title>
+  <meta name="description" content="10問の質問に答えるだけで、あなたの性格・部活での立ち位置・好みの音色から向いている吹奏楽の楽器トップ3を診断！楽器のリアルな役割や、希望が通らなかったときの向き合い方も解説。" />
+  <link rel="canonical" href="https://kurokawakazuki.com/tools/instrument-finder/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--matcha);
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--foam);
+      border: 1px solid var(--border-color);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--matcha);
+      transition: width 0.25s var(--ease);
+    }
+
+    .q-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.12rem, 2.5vw, 1.38rem);
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+    .q-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .q-opt {
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 14px 16px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+    }
+    .q-opt:hover {
+      background: var(--foam);
+      border-color: var(--matcha);
+    }
+    .q-opt.is-selected {
+      background: var(--matcha);
+      color: var(--white);
+      border-color: var(--matcha);
+    }
+    .q-opt-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      background: var(--brass);
+      color: var(--matcha);
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .q-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+    }
+
+    /* 結果カード */
+    .result-hero {
+      background: var(--matcha);
+      color: var(--white);
+      padding: 26px 24px;
+      border-bottom: 5px solid var(--brass);
+      margin-bottom: 20px;
+    }
+    .result-rank-badge {
+      display: inline-block;
+      background: var(--brass);
+      color: var(--matcha);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+    .result-inst-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: var(--white);
+    }
+    .result-catch {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brass);
+      margin: 0 0 12px;
+    }
+    .result-score-line {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .result-box {
+      background: var(--foam);
+      border: 1px solid var(--border-color);
+      padding: 16px;
+    }
+    .result-box h3 {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: var(--matcha);
+      margin: 0 0 8px;
+      border-left: 4px solid var(--brass);
+      padding-left: 8px;
+    }
+    .result-box p, .result-box ul {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .result-box ul {
+      padding-left: 1.2rem;
+    }
+
+    .sub-ranks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+    .sub-rank-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--matcha);
+      padding: 14px 16px;
+    }
+    .sub-rank-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--matcha);
+      background: var(--foam);
+      display: inline-block;
+      padding: 2px 8px;
+      margin-bottom: 6px;
+    }
+    .sub-rank-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+    .sub-rank-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .copy-feedback {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--matcha);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="site-brand">kurokawakazuki.com <span class="brand-badge">無料ツール</span></a>
+      <nav class="site-nav" aria-label="ツールナビゲーション">
+        <a href="../index.html">ツール一覧</a>
+        <a href="../chord-finder/index.html">和音判定</a>
+        <a href="../music-terms/index.html">音楽用語辞典</a>
+        <a href="../composers/index.html">作曲家ガイド</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>吹奏楽 楽器診断（性格×部活での役割）</h1>
+      <p>10問の質問に答えるだけで、あなたの性格・部活での立ち位置・好みの音色から<strong>向いている吹奏楽の楽器トップ3</strong>を診断します。パート決め前の参考や、部活仲間とのシェアにもどうぞ！</p>
+    </section>
+
+    <!-- 診断カード -->
+    <section class="card" id="quiz-card">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="q-counter">質問 1 / 10</span>
+          <span id="q-percent">10%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <h2 class="q-title" id="q-title">読み込み中...</h2>
+      <div class="q-options" id="q-options"></div>
+
+      <div class="q-nav">
+        <button type="button" class="btn btn-secondary" id="btn-prev" disabled>← 前の質問へ</button>
+        <button type="button" class="btn btn-secondary" id="btn-reset-mid">最初からやり直す</button>
+      </div>
+    </section>
+
+    <!-- 結果表示エリア -->
+    <section class="card hidden" id="result-card" aria-live="polite">
+      <div class="result-hero">
+        <span class="result-rank-badge">あなたに一番おすすめの楽器</span>
+        <h2 class="result-inst-name" id="res-name"></h2>
+        <p class="result-catch" id="res-catch"></p>
+        <p class="result-score-line" id="res-score"></p>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-box">
+          <h3>性格・役割のマッチポイント</h3>
+          <p id="res-why"></p>
+        </div>
+        <div class="result-box">
+          <h3>部活でのリアルな魅力＆大変なところ</h3>
+          <ul id="res-real"></ul>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--font-serif); color:var(--matcha); margin:0 0 6px;">第2位・第3位のおすすめ楽器（第2・第3希望の参考に！）</h3>
+      <div class="sub-ranks" id="res-sub-ranks"></div>
+
+      <div class="share-row">
+        <button type="button" class="btn btn-primary" id="btn-copy-result">結果をコピーして友達・LINEに送る</button>
+        <button type="button" class="btn btn-secondary" id="btn-retry">もう一度診断する</button>
+        <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- 解説・FAQ -->
+    <article class="card article-section">
+      <h2>パート決め前に知っておきたい「楽器選びのリアル」</h2>
+      <p>
+        吹奏楽部のパート決めは、「かっこいいから」「先輩が優しそうだから」で選ぶのも立派なきっかけですが、
+        <strong>「自分が合奏の中でどんな役割だと楽しいか」</strong>を知っておくと、入部してからの満足度がぐっと上がります。
+      </p>
+      <ul>
+        <li><strong>主役・メロディで引っ張りたいタイプ</strong>：フルート、クラリネット、トランペット、アルトサックスなど。目立つぶん責任感も大きいですが、華やかなやりがいがあります。</li>
+        <li><strong>中声部・ハーモニーや対旋律で音楽を豊かにしたいタイプ</strong>：ホルン、トロンボーン、ユーフォニアム、テナーサックスなど。「このパートがないと曲にならない」と言われる通好みな魅力があります。</li>
+        <li><strong>バンドの土台・リズムをどっしり支えたいタイプ</strong>：チューバ、コントラバス、バスクラリネット、バリトンサックス、打楽器など。合奏の安心感と迫力を作る屋台骨です。</li>
+        <li><strong>唯一無二の色彩・職人肌タイプ</strong>：オーボエ、ファゴット、打楽器（鍵盤・小物）など。少人数だからこそ1人ひとりの存在感が際立ちます。</li>
+      </ul>
+
+      <h3>希望の楽器になれなかったときの向き合い方</h3>
+      <p>
+        吹奏楽部はバンド全体のバランス（編成）が必要なため、どうしても第1希望が通らないこともあります。
+        でも実は、<strong>「最初は第2・第3希望だったけど、吹いてみたら一生の相棒になった！」</strong>という先輩や音大生は本当にたくさんいます。
+      </p>
+      <p>
+        診断で出てきた<strong>第2位・第3位の楽器</strong>もぜひ体験会で吹いてみてください。思いがけず「音が出しやすい」「響きが心地いい」と感じる楽器に出会えることがあります。
+      </p>
+
+      <h2>よくある質問（FAQ）</h2>
+      <div class="faq-item">
+        <p class="faq-q">Q. 体力や肺活量に自信がなくても金管楽器や大きな楽器はできますか？</p>
+        <p class="faq-a">A. できます！管楽器は「力いっぱい吹く」のではなく「効率よく息を流す」ことが大切なので、体格や肺活量は練習で十分カバーできます。チューバやバリトンサックスを小柄な中高生が立派に吹きこなす例も珍しくありません。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q. 楽譜が読めなくても大丈夫ですか？</p>
+        <p class="faq-a">A. 大丈夫です。吹奏楽部の多くは初心者からスタートします。楽器ごとに使う音部記号（ト音記号・ヘ音記号）や移調のルールが違うので、当サイトの<a href="../chord-finder/index.html">和音判定ツール</a>や<a href="../music-terms/index.html">音楽用語辞典</a>も活用してみてください。</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>&copy; Kazuki Kurokawa</p>
+      <div class="footer-links">
+        <a href="https://kurokawakazuki.com/">プロフィール</a>
+        <a href="../index.html">ツール一覧</a>
+        <a href="../contest-finder/index.html">コンクール自由曲探索</a>
+        <a href="https://kurokawakazuki.com/about.html">運営者情報</a>
+        <a href="https://kurokawakazuki.com/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script src="../../ads-config.js"></script>
+</body>
+</html>
