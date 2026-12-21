@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>調号（♯・♭）＆移調 一発判定・30秒クイズ｜吹奏楽の楽典攻略 | kurokawakazuki.com</title>
+  <meta name="description" content="五線譜の♯・♭から長調・平行短調・吹奏楽の移調楽器（B♭管・E♭管・F管）の調号を一発変換！さらに30秒タイムアタックの調号暗記クイズ（初級・中級・移調ガチ勢）付き無料Webアプリ。" />
+  <link rel="canonical" href="https://kurokawakazuki.com/tools/key-signature/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      padding: 12px 14px;
+      background: var(--white);
+      color: var(--matcha);
+      border: 2px solid var(--matcha);
+      cursor: pointer;
+    }
+    .tab-btn.is-active {
+      background: var(--matcha);
+      color: var(--white);
+    }
+    .pane { display: none; }
+    .pane.is-active { display: block; }
+
+    /* 調号ピッカー */
+    .key-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .key-chip {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 7px 11px;
+      background: var(--white);
+      color: var(--ink);
+      border: 1.5px solid var(--border-color);
+      cursor: pointer;
+    }
+    .key-chip:hover {
+      background: var(--foam);
+      border-color: var(--matcha);
+    }
+    .key-chip.is-active {
+      background: var(--matcha);
+      color: var(--white);
+      border-color: var(--matcha);
+    }
+
+    .staff-box {
+      background: var(--white);
+      border: 2px solid var(--matcha);
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .staff-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .key-summary {
+      background: var(--matcha);
+      color: var(--white);
+      padding: 18px 20px;
+      border-bottom: 4px solid var(--brass);
+      margin-bottom: 16px;
+    }
+    .key-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .key-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      background: var(--brass);
+      color: var(--matcha);
+      margin-bottom: 4px;
+    }
+    .key-big {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--white);
+      margin: 0 0 2px;
+    }
+    .key-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.trans-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 520px;
+    }
+    table.trans-table th, table.trans-table td {
+      padding: 9px 10px;
+      border: 1px solid var(--border-color);
+      text-align: left;
+    }
+    table.trans-table th {
+      background: var(--foam);
+      color: var(--matcha);
+      font-weight: 800;
+    }
+
+    /* クイズUI */
+    .course-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .course-btn {
+      font-family: inherit;
+      text-align: left;
+      padding: 14px;
+      background: var(--foam);
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+    }
+    .course-btn:hover,
+    .course-btn.is-active {
+      background: var(--matcha);
+      color: var(--white);
+      border-color: var(--matcha);
+    }
+    .course-btn strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .course-btn span {
+      font-size: 0.8rem;
+      opacity: 0.88;
+    }
+
+    .quiz-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--matcha);
+      color: var(--white);
+      padding: 12px 16px;
+      border-bottom: 4px solid var(--brass);
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+    .hud-timer {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--brass);
+    }
+    .quiz-prompt {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .choices-grid { grid-template-columns: 1fr; }
+    }
+    .choice-btn {
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      padding: 14px 12px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+    }
+    .choice-btn:hover {
+      background: var(--foam);
+      border-color: var(--matcha);
+    }
+    .choice-btn.is-correct {
+      background: #2e6b27;
+      color: #fff;
+      border-color: #2e6b27;
+    }
+    .choice-btn.is-wrong {
+      background: #a82020;
+      color: #fff;
+      border-color: #a82020;
+    }
+    .quiz-feedback {
+      min-height: 24px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .result-box {
+      background: var(--foam);
+      border: 2px solid var(--matcha);
+      padding: 20px;
+      text-align: center;
+    }
+    .rank-big {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--matcha);
+      margin: 4px 0;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="site-brand">kurokawakazuki.com <span class="brand-badge">無料ツール</span></a>
+      <nav class="site-nav" aria-label="ツールナビゲーション">
+        <a href="../index.html">ツール一覧</a>
+        <a href="../chord-finder/index.html">和音判定</a>
+        <a href="../transpose-checker/index.html">代奏チェッカー</a>
+        <a href="../music-terms/index.html">音楽用語辞典</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>調号（♯・♭）＆移調 一発判定・30秒クイズ</h1>
+      <p>「♭が4つって何調？」「実音 B♭ Major のとき、アルトサックスの楽譜には♯/♭が何個つく？」を<strong>五線譜つき早見盤</strong>で一発確認！さらに<strong>30秒タイムアタッククイズ</strong>で楽しく暗記できます。</p>
+    </section>
+
+    <section class="card">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn is-active" data-tab="quiz" role="tab" aria-selected="true">30秒タイムアタック・クイズ</button>
+        <button type="button" class="tab-btn" data-tab="lookup" role="tab" aria-selected="false">調号＆移調 一発早見盤</button>
+      </div>
+
+      <!-- タブ1：30秒クイズ -->
+      <div class="pane is-active" id="pane-quiz" role="tabpanel">
+        <div id="quiz-start-view">
+          <p style="font-size:0.88rem; font-weight:700; color:var(--matcha); margin:0 0 10px;">コースを選んでスタート！（制限時間30秒）</p>
+          <div class="course-row" id="course-row">
+            <button type="button" class="course-btn is-active" data-course="beginner">
+              <strong>初級：吹奏楽の定番（長調）</strong>
+              <span>♭4〜♯2（B♭・E♭・F・A♭・C・G・D）から出題</span>
+            </button>
+            <button type="button" class="course-btn" data-course="standard">
+              <strong>中級：全15調（長調＆短調）</strong>
+              <span>♯7〜♭7の長調と平行短調をランダム出題</span>
+            </button>
+            <button type="button" class="course-btn" data-course="transpose">
+              <strong>上級：吹奏楽 移調チャレンジ</strong>
+              <span>実音の調 → B♭管・E♭管・F管の楽譜の調を判定！</span>
+            </button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+            <button type="button" class="btn btn-primary" id="btn-start-quiz">30秒クイズをスタート！</button>
+            <span id="best-score-label" style="font-size:0.88rem; font-weight:700; color:var(--matcha);"></span>
+          </div>
+        </div>
+
+        <div id="quiz-play-view" class="hidden">
+          <div class="quiz-hud">
+            <span>スコア：<span id="hud-score">0</span>問正解（連続 <span id="hud-combo">0</span>）</span>
+            <span class="hud-timer">残り <span id="hud-time">30</span>秒</span>
+          </div>
+          <div class="staff-box" id="quiz-staff"></div>
+          <p class="quiz-prompt" id="quiz-prompt"></p>
+          <div class="choices-grid" id="quiz-choices"></div>
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+        </div>
+
+        <div id="quiz-result-view" class="result-box hidden" aria-live="polite">
+          <div style="font-size:0.86rem; font-weight:800; color:var(--text-muted);">タイムアップ！あなたのランクは…</div>
+          <div class="rank-big" id="res-rank">A</div>
+          <p id="res-detail" style="font-weight:700; margin:6px 0 14px;"></p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+            <button type="button" class="btn btn-primary" id="btn-retry-quiz">もう一度挑戦する</button>
+            <button type="button" class="btn btn-secondary" id="btn-copy-score">結果をコピーして友達と競う</button>
+          </div>
+          <p id="res-copy-msg" style="font-size:0.84rem; font-weight:700; color:var(--matcha); margin:10px 0 0;"></p>
+        </div>
+      </div>
+
+      <!-- タブ2：一発早見盤 -->
+      <div class="pane" id="pane-lookup" role="tabpanel">
+        <p style="font-size:0.86rem; font-weight:700; color:var(--matcha); margin:0 0 8px;">調号の数（♯・♭）を選んでください</p>
+        <div class="key-picker" id="key-picker"></div>
+
+        <div class="staff-box" id="lookup-staff"></div>
+
+        <div class="key-summary">
+          <div class="key-summary-grid">
+            <div>
+              <span class="key-label">長調（Major）</span>
+              <p class="key-big" id="lk-major"></p>
+              <p class="key-sub" id="lk-major-sub"></p>
+            </div>
+            <div>
+              <span class="key-label">平行短調（minor）</span>
+              <p class="key-big" id="lk-minor"></p>
+              <p class="key-sub" id="lk-minor-sub"></p>
+            </div>
+            <div>
+              <span class="key-label">変化する音</span>
+              <p class="key-big" id="lk-acc"></p>
+              <p class="key-sub" id="lk-acc-sub"></p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--font-serif); color:var(--matcha); margin:0 0 8px;">実音がこの調のとき、吹奏楽の各楽器の楽譜は何調？</h3>
+        <div class="table-wrap">
+          <table class="trans-table">
+            <thead>
+              <tr>
+                <th>楽器グループ</th>
+                <th>楽譜の調号</th>
+                <th>長調（記譜）</th>
+                <th>平行短調（記譜）</th>
+              </tr>
+            </thead>
+            <tbody id="lk-trans-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <article class="card article-section">
+      <h2>絶対に忘れない！調号の覚え方 3つの裏ワザ</h2>
+      <ul>
+        <li><strong>♭（フラット）がつく順番：</strong><code>シ・ミ・ラ・レ・ソ・ド・ファ</code>（覚え方：「シミラレソドファ」）。<br>長調の主音は<strong>「最後から2番目の♭の音」</strong>です！（例：♭が3つ＝シ・ミ・ラ → 2番目の「ミ♭」＝変ホ長調 / E♭ Major。♭1つだけ「ファ＝F Major」と暗記！）</li>
+        <li><strong>♯（シャープ）がつく順番：</strong><code>ファ・ド・ソ・レ・ラ・ミ・シ</code>（♭の完全な逆順！）。<br>長調の主音は<strong>「最後の♯の半音上」</strong>です！（例：♯が2つ＝ファ・ド → ド♯の半音上「レ」＝ニ長調 / D Major）</li>
+        <li><strong>移調楽器の調号ルール：</strong>実音に対して、<strong>B♭管は「♯が2つ増える（♭が2つ減る）」</strong>、<strong>E♭管は「♯が3つ増える（♭が3つ減る）」</strong>、<strong>F管は「♯が1つ増える（♭が1つ減る）」</strong>だけ！</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>&copy; Kazuki Kurokawa</p>
+      <div class="footer-links">
+        <a href="https://kurokawakazuki.com/">プロフィール</a>
+        <a href="../index.html">ツール一覧</a>
+        <a href="../transpose-checker/index.html">代奏チェッカー</a>
+        <a href="https://kurokawakazuki.com/about.html">運営者情報</a>
+        <a href="https://kurokawakazuki.com/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script src="../../ads-config.js"></script>
+</body>
+</html>
