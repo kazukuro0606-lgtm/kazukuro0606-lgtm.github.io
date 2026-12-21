@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>吹奏楽部の悩み解決サポート｜伝え方・パートの空気・緊張・モヤモヤ整理 | kurokawakazuki.com</title>
+  <meta name="description" content="吹奏楽部の中高生・パートリーダーのための悩み解決総合ツール。「角が立たない伝え方変換」「パートの空気改善台本」「本番・オーディション緊張対策カード」「辞めたい・続けたいモヤモヤ整理」を1本に集約。" />
+  <link rel="canonical" href="https://kurokawakazuki.com/tools/club-support/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    /* 入口ナビ（4つの悩みボタン） */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .mode-btn {
+      text-align: left;
+      font-family: inherit;
+      padding: 14px 16px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+    }
+    .mode-btn:hover {
+      background: var(--foam);
+      border-color: var(--matcha);
+    }
+    .mode-btn.is-active {
+      background: var(--matcha);
+      color: var(--white);
+      border-color: var(--matcha);
+    }
+    .mode-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      background: var(--brass);
+      color: var(--matcha);
+      align-self: flex-start;
+      margin-bottom: 2px;
+    }
+    .mode-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .mode-sub {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .panel { display: none; }
+    .panel.is-active { display: block; }
+
+    .panel-lead {
+      background: var(--foam);
+      border-left: 4px solid var(--matcha);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin: 0 0 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--matcha);
+      margin-bottom: 5px;
+    }
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 9px 10px;
+      border: 2px solid var(--border-color);
+      background: var(--white);
+      color: var(--ink);
+    }
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--matcha);
+    }
+
+    /* 出力カード */
+    .out-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .out-box {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--matcha);
+      padding: 16px;
+    }
+    .out-box.is-accent {
+      background: var(--foam);
+      border-top-color: var(--brass);
+    }
+    .out-box h3 {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: var(--matcha);
+      margin: 0 0 8px;
+    }
+    .phrase-text {
+      background: var(--foam);
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      line-height: 1.75;
+      margin: 0 0 10px;
+      white-space: pre-wrap;
+      border-left: 3px solid var(--matcha);
+    }
+    .out-box.is-accent .phrase-text {
+      background: var(--white);
+    }
+    .out-box ul, .out-box ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.89rem;
+      line-height: 1.7;
+    }
+    .out-box li { margin-bottom: 6px; }
+
+    /* チェックチップ（緊張タイプ） */
+    .chk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chk-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--foam);
+      border: 1.5px solid var(--border-color);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chk-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--matcha);
+      flex-shrink: 0;
+    }
+
+    /* スライダー（モヤモヤ整理） */
+    .slider-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .slider-item {
+      background: var(--foam);
+      border: 1px solid var(--border-color);
+      padding: 12px 14px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--matcha);
+      margin-bottom: 6px;
+    }
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--matcha);
+    }
+    .bar-row {
+      margin-bottom: 8px;
+    }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e6d5;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--matcha);
+    }
+
+    .copy-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .copy-msg {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--matcha);
+    }
+    .support-note {
+      background: var(--foam);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--brass);
+      padding: 16px;
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="site-brand">kurokawakazuki.com <span class="brand-badge">無料ツール</span></a>
+      <nav class="site-nav" aria-label="ツールナビゲーション">
+        <a href="../index.html">ツール一覧</a>
+        <a href="../instrument-finder/index.html">楽器診断</a>
+        <a href="../practice-menu/index.html">練習メニュー</a>
+        <a href="../chord-finder/index.html">和音判定</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>吹奏楽部の悩み解決サポート（全部まとめ版）</h1>
+      <p>悩んでいるときは「どのツールを使えばいいか」自体が分からなくなりがちです。まずは<strong>いま一番近いモヤモヤ</strong>を下から1つ選ぶだけで、そのまま使える言葉や対策カードが出てきます。</p>
+    </section>
+
+    <section class="card">
+      <p style="font-size:0.86rem; font-weight:800; color:var(--matcha); margin:0 0 10px;">今、いちばん近いモヤモヤはどれ？</p>
+      <div class="mode-grid" role="tablist" aria-label="悩みカテゴリ選択">
+        <button type="button" class="mode-btn is-active" data-mode="phrase" role="tab" aria-selected="true">
+          <span class="mode-tag">人間関係・伝え方</span>
+          <span class="mode-title">言いにくいことを角が立たずに伝えたい</span>
+          <span class="mode-sub">先輩・後輩・同級生・顧問への言い換え文（口頭＆LINE）</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="leader" role="tab" aria-selected="false">
+          <span class="mode-tag">パートリーダー・部長</span>
+          <span class="mode-title">パートの空気・やる気差をなんとかしたい</span>
+          <span class="mode-sub">次の練習で使える声かけ＆5分ミーティング台本</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="nerves" role="tab" aria-selected="false">
+          <span class="mode-tag">本番・オーディション</span>
+          <span class="mode-title">本番の緊張・震え・頭が真っ白を対策したい</span>
+          <span class="mode-sub">症状チェックから専用ルーティンカードを自動生成</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="organize" role="tab" aria-selected="false">
+          <span class="mode-tag">しんどさ・進路整理</span>
+          <span class="mode-title">辞めたい／続けたい…頭の中を整理したい</span>
+          <span class="mode-sub">原因マップの可視化＋親や顧問への相談メモ作成</span>
+        </button>
+      </div>
+
+      <!-- モード1：角が立たない伝え方変換 -->
+      <div class="panel is-active" id="panel-phrase" role="tabpanel">
+        <p class="panel-lead">相手と「本当は言いたいこと」を選ぶと、関係を壊さずに伝わる言い換え文（口頭用・LINE用）を提案します。</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="p-target">伝える相手</label>
+            <select id="p-target">
+              <option value="senior">先輩</option>
+              <option value="peer" selected>同級生</option>
+              <option value="junior">後輩</option>
+              <option value="teacher">顧問・先生</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-topic">伝えたい本音・状況</label>
+            <select id="p-topic">
+              <option value="tempo">テンポが走っている／遅れているのを伝えたい</option>
+              <option value="volume">音が大きすぎる（バランスを下げてほしい）</option>
+              <option value="pitch">音程が合っていないのを伝えたい</option>
+              <option value="rest">体調・家庭・勉強などで練習を休みたい／早退したい</option>
+              <option value="chat">合奏中・パート練中の私語や集中切れが気になる</option>
+              <option value="basics">曲ばかりでなく基礎練の時間を増やしたい</option>
+              <option value="burden">自分の仕事や負担が重すぎて限界に近い</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="out-grid">
+          <div class="out-box">
+            <h3>口頭でそのまま言えるフレーズ</h3>
+            <div class="phrase-text" id="p-spoken"></div>
+            <p id="p-point" style="font-size:0.84rem; color:var(--text-muted); margin:0;"></p>
+          </div>
+          <div class="out-box is-accent">
+            <h3>LINE・チャット用テンプレート</h3>
+            <div class="phrase-text" id="p-line"></div>
+            <p id="p-ng" style="font-size:0.84rem; color:#8a2c2c; margin:0;"></p>
+          </div>
+        </div>
+        <div class="copy-bar">
+          <button type="button" class="btn btn-primary" id="btn-copy-phrase">言い換え文をコピー</button>
+          <span class="copy-msg" id="msg-phrase" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- モード2：パートの空気改善診断 -->
+      <div class="panel" id="panel-leader" role="tabpanel">
+        <p class="panel-lead">パートリーダーや部長が一番悩みやすい「空気づくり」を、具体的な声かけと5分ミーティングの台本に落とします。</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="l-scene">いま一番困っているパートの状況</label>
+            <select id="l-scene">
+              <option value="gap">「本気で上達したい人」と「ゆるく楽しみたい人」のやる気差が大きい</option>
+              <option value="tense">注意すると空気が重くなり、ギスギスしてしまう</option>
+              <option value="wall">先輩と後輩の間に壁があり、質問や意見が出ない</option>
+              <option value="before">本番・コンクール前でみんなピリピリして焦っている</option>
+              <option value="sandwich">顧問・部長とパートメンバーの板挟みで自分が限界</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="out-grid">
+          <div class="out-box">
+            <h3>次のパート練でそのまま使える声かけ</h3>
+            <div class="phrase-text" id="l-voice"></div>
+            <h3 style="margin-top:12px;">やりがちなNG対応 → 代わりの一手</h3>
+            <p id="l-ng" style="font-size:0.88rem; margin:0; line-height:1.7;"></p>
+          </div>
+          <div class="out-box is-accent">
+            <h3>5分ミニミーティング進行台本</h3>
+            <ol id="l-script"></ol>
+          </div>
+        </div>
+        <div class="copy-bar">
+          <button type="button" class="btn btn-primary" id="btn-copy-leader">声かけ＆台本をコピー</button>
+          <span class="copy-msg" id="msg-leader" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- モード3：緊張タイプ別 対策カード -->
+      <div class="panel" id="panel-nerves" role="tabpanel">
+        <p class="panel-lead">本番やオーディションで出やすい症状にチェックを入れてください（複数OK）。あなた専用の「直前対策カード」を作ります。</p>
+        <div class="chk-grid" id="n-checks">
+          <label class="chk-label"><input type="checkbox" value="shake" checked /> 手・指・唇が震えてしまう</label>
+          <label class="chk-label"><input type="checkbox" value="breath" checked /> 息が浅くなって吸えない／続かない</label>
+          <label class="chk-label"><input type="checkbox" value="dry" /> 口や喉がカラカラに乾く</label>
+          <label class="chk-label"><input type="checkbox" value="blank" /> 頭が真っ白になって楽譜・指が飛ぶ</label>
+          <label class="chk-label"><input type="checkbox" value="fear" /> 「失敗したらどうしよう」が止まらない</label>
+        </div>
+
+        <div class="out-grid">
+          <div class="out-box">
+            <h3>本番1週間前〜前日の準備</h3>
+            <ul id="n-prep"></ul>
+          </div>
+          <div class="out-box is-accent">
+            <h3>本番30分前〜直前5分のルーティン</h3>
+            <ul id="n-just"></ul>
+          </div>
+          <div class="out-box">
+            <h3>ステージ上（演奏直前）のお守りフレーズ</h3>
+            <ul id="n-stage"></ul>
+          </div>
+        </div>
+        <div class="copy-bar">
+          <button type="button" class="btn btn-primary" id="btn-copy-nerves">対策カードをコピー（スマホ保存用）</button>
+          <span class="copy-msg" id="msg-nerves" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- モード4：モヤモヤ整理シート -->
+      <div class="panel" id="panel-organize" role="tabpanel">
+        <p class="panel-lead">「部活を辞めたいかも…でも迷う」というときは、原因がごちゃ混ぜになっていることが多いです。スライダーを動かして頭の中を言葉にしてみましょう（入力内容は外部へ送信されません）。</p>
+        <div class="slider-list">
+          <div class="slider-item">
+            <div class="slider-head"><span>① 人間関係・上下関係のしんどさ</span><span id="val-rel">3 / 5</span></div>
+            <input type="range" min="0" max="5" value="3" data-org="rel" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>② 上達しない・技術的なプレッシャー</span><span id="val-tech">2 / 5</span></div>
+            <input type="range" min="0" max="5" value="2" data-org="tech" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>③ 勉強・体力・睡眠・時間的な限界</span><span id="val-time">3 / 5</span></div>
+            <input type="range" min="0" max="5" value="3" data-org="time" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>④ 顧問・部の方針への違和感</span><span id="val-policy">2 / 5</span></div>
+            <input type="range" min="0" max="5" value="2" data-org="policy" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><span>⑤ 「本当は音楽自体は好き／続けたい気持ち」</span><span id="val-love">4 / 5</span></div>
+            <input type="range" min="0" max="5" value="4" data-org="love" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:14px;">
+          <label for="o-memo">ひとこと自由メモ（任意：一番モヤモヤしている出来事など）</label>
+          <textarea id="o-memo" rows="2" placeholder="例：テスト前の練習量と人間関係が重なって少し疲れている…"></textarea>
+        </div>
+
+        <div class="out-grid">
+          <div class="out-box">
+            <h3>あなたのしんどさ原因マップ</h3>
+            <div id="o-bars"></div>
+            <p id="o-advice" style="font-size:0.88rem; margin:12px 0 0; line-height:1.7;"></p>
+          </div>
+          <div class="out-box is-accent">
+            <h3>親や顧問・信頼できる人に見せる相談メモ</h3>
+            <div class="phrase-text" id="o-summary"></div>
+          </div>
+        </div>
+        <div class="copy-bar">
+          <button type="button" class="btn btn-primary" id="btn-copy-org">相談メモをコピー</button>
+          <span class="copy-msg" id="msg-org" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 安心・相談窓口セクション -->
+    <article class="card article-section">
+      <h2>ひとりで抱え込まなくて大丈夫です</h2>
+      <p>
+        吹奏楽部は練習時間が長く、合奏という「みんなで一つのものを作る場」だからこそ、技術以上に<strong>人間関係や立場、本番のプレッシャー</strong>で苦しくなることが本当に多くあります。
+        「自分が弱いからだ」と責める必要はまったくありません。
+      </p>
+      <div class="support-note">
+        <strong>つらくて誰にも言い出せないときの相談先（無料・秘密厳守）</strong><br>
+        ・<strong>24時間子供SOSダイヤル（文部科学省）</strong>：<code>0120-0-78310</code>（24時間・通話無料）<br>
+        ・<strong>チャイルドライン（18歳まで）</strong>：<code>0120-99-7777</code>（毎日16:00〜21:00・チャット相談あり）<br>
+        ・学校のスクールカウンセラーや保健室の先生、保護者の方など、部活の外にいる大人に上の「相談メモ」をそのまま見せるだけでも気持ちはぐっと軽くなります。
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>&copy; Kazuki Kurokawa</p>
+      <div class="footer-links">
+        <a href="https://kurokawakazuki.com/">プロフィール</a>
+        <a href="../index.html">ツール一覧</a>
+        <a href="../practice-menu/index.html">練習メニュー生成</a>
+        <a href="https://kurokawakazuki.com/about.html">運営者情報</a>
+        <a href="https://kurokawakazuki.com/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script src="../../ads-config.js"></script>
+</body>
+</html>
