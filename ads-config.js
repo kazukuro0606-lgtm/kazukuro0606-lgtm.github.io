@@ -20,7 +20,7 @@
  */
 window.KAZUMUSE_MONETIZE = {
   // ▼ GA4 測定ID（発行したら "G-XXXXXXXXXX" を入力。空文字なら無効）
-  GA4_MEASUREMENT_ID: "",
+  GA4_MEASUREMENT_ID: "G-7KJD85GNWF",
 
   // ▼ Google AdSense 設定（独自ドメイン取得＆審査通過後に true へ）
   ADSENSE_ENABLED: false,
