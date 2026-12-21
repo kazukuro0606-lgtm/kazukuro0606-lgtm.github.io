@@ -5,44 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>純正律＆スライドトレーナー｜kazumuse</title>
   <meta name="description" content="トロンボーン・低音金管向けの完全オフライン純正律ハモり＆全音域（ペダルB♭〜ハイB♭）スライド補正トレーナー。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
+    /* プロフィールサイト統一テーマ：抹茶×真ちゅう和モダン */
     :root {
-      --bg: #f6f4ef;
-      --card: #ffffff;
-      --surface: #f1eee7;
-      --border: #ddd7cb;
-      --fg: #1d2127;
-      --muted: #5d646e;
-      --primary: #b5651d;
+      --matcha: #43561a;
+      --brass: #f4c945;
+      --bg: #ffffff;
+      --card: #e9eed0;
+      --surface: #f4f6ea;
+      --border: rgba(67, 86, 26, 0.28);
+      --fg: #1b2410;
+      --muted: #4a5738;
+      --primary: #43561a;
       --primary-fg: #ffffff;
-      --success: #1f7a4c;
-      --warning: #b86b00;
-      --error: #c23b3b;
-      --chart-1: #2b6cb0;
-      --chart-2: #0f766e;
-      --chart-3: #7c5c2e;
-      --shadow: 0 1px 2px rgba(20, 22, 25, 0.05);
-      --modal-bg: rgba(15, 18, 22, 0.56);
+      --success: #2f6b2f;
+      --warning: #8a5a00;
+      --error: #b42318;
+      --chart-1: #43561a;
+      --chart-2: #8a6400;
+      --chart-3: #1d4e89;
+      --shadow: none;
+      --modal-bg: rgba(27, 36, 16, 0.62);
     }
 
     html[data-theme="dark"] {
-      --bg: #141619;
-      --card: #1d2025;
-      --surface: #171a1f;
-      --border: #2f353e;
-      --fg: #eef1f5;
-      --muted: #9aa3ae;
-      --primary: #e09644;
-      --primary-fg: #18120b;
-      --success: #3fb978;
-      --warning: #e5a03c;
-      --error: #ef6b6b;
-      --chart-1: #63a4ff;
-      --chart-2: #2dd4bf;
-      --chart-3: #d4a359;
-      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-      --modal-bg: rgba(0, 0, 0, 0.7);
+      --bg: #141a0c;
+      --card: #1f2814;
+      --surface: #18200f;
+      --border: rgba(233, 238, 208, 0.22);
+      --fg: #f3f5e8;
+      --muted: #b6c09d;
+      --primary: #f4c945;
+      --primary-fg: #1b2410;
+      --success: #7fd17f;
+      --warning: #f4c945;
+      --error: #f28b82;
+      --chart-1: #f4c945;
+      --chart-2: #a9d16b;
+      --chart-3: #8ab4f8;
+      --shadow: none;
+      --modal-bg: rgba(0, 0, 0, 0.72);
     }
+    h1, h2, h3, .brand h1, .panel-title { font-family: "Kaisei Tokumin", "Hiragino Mincho ProN", serif; font-weight: 800; }
+    .card, .panel, .btn, .select-ctrl, .pill, .tab, .badge, .modal-card, input, select { border-radius: 0 !important; box-shadow: none !important; }
 
     *, *::before, *::after { box-sizing: border-box; }
 
