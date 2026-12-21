@@ -1,0 +1,429 @@
+/**
+ * @file chord-engine.js
+ * @description 吹奏楽向け「移調変換・和音判定・純正律音程ガイド」コアエンジン
+ *
+ * 主な責務:
+ * 1. 移調楽器（C管 / B♭管 / E♭管 / F管）の記譜音から実音（コンサートピッチ）への変換
+ * 2. 実音のピッチクラス集合から和音（コード名・転回形・構成音の役割）を判定
+ * 3. 平均律に対する純正律のセント補正値（-14ct, +16ct, +2ct, -31ct 等）を算出
+ */
+
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.ChordEngine = factory();
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  /**
+   * 12音の表記（吹奏楽でよく使うフラット優先表記・シャープ併記・ドレミ表記）
+   * @type {Array<{pc: number, flat: string, sharp: string, solfege: string}>}
+   */
+  const NOTE_NAMES = [
+    { pc: 0, flat: 'C', sharp: 'C', solfege: 'ド' },
+    { pc: 1, flat: 'D♭', sharp: 'C♯', solfege: 'レ♭' },
+    { pc: 2, flat: 'D', sharp: 'D', solfege: 'レ' },
+    { pc: 3, flat: 'E♭', sharp: 'D♯', solfege: 'ミ♭' },
+    { pc: 4, flat: 'E', sharp: 'E', solfege: 'ミ' },
+    { pc: 5, flat: 'F', sharp: 'F', solfege: 'ファ' },
+    { pc: 6, flat: 'G♭', sharp: 'F♯', solfege: 'ソ♭' },
+    { pc: 7, flat: 'G', sharp: 'G', solfege: 'ソ' },
+    { pc: 8, flat: 'A♭', sharp: 'G♯', solfege: 'ラ♭' },
+    { pc: 9, flat: 'A', sharp: 'A', solfege: 'ラ' },
+    { pc: 10, flat: 'B♭', sharp: 'A♯', solfege: 'シ♭' },
+    { pc: 11, flat: 'B', sharp: 'B', solfege: 'シ' }
+  ];
+
+  /**
+   * 吹奏楽の代表的な移調楽器定義
+   * semitoneShift: 記譜音から実音への半音差（例: B♭管は記譜C→実音B♭なので -2）
+   * @type {Record<string, {id: string, name: string, shortName: string, examples: string, semitoneShift: number}>}
+   */
+  const INSTRUMENTS = {
+    C: {
+      id: 'C',
+      name: 'C管（実音）',
+      shortName: 'C管',
+      examples: 'Fl, Ob, Fg, Trb, Euph, Tuba, Perc',
+      semitoneShift: 0
+    },
+    Bb: {
+      id: 'Bb',
+      name: 'B♭管',
+      shortName: 'B♭管',
+      examples: 'Cl, Tp, T.Sax, B.Cl',
+      semitoneShift: -2
+    },
+    Eb: {
+      id: 'Eb',
+      name: 'E♭管',
+      shortName: 'E♭管',
+      examples: 'A.Sax, B.Sax, E♭Cl',
+      semitoneShift: 3
+    },
+    F: {
+      id: 'F',
+      name: 'F管',
+      shortName: 'F管',
+      examples: 'Hr（ホルン）',
+      semitoneShift: 5
+    }
+  };
+
+  /**
+   * ルートからの半音差ごとの純正律補正ガイド
+   * @type {Record<number, {degree: string, roleName: string, cents: number, direction: 'zero'|'flat'|'sharp', advice: string}>}
+   */
+  const INTERVAL_TUNING = {
+    0: {
+      degree: '1 (Root)',
+      roleName: '根音（ルート）',
+      cents: 0,
+      direction: 'zero',
+      advice: '和音の土台。チューナーの0（基準）にまっすぐ合わせる'
+    },
+    1: {
+      degree: '♭9',
+      roleName: '短9度',
+      cents: 12,
+      direction: 'sharp',
+      advice: '緊張感のある音。やや高め（+12ct目安）で響きを確認'
+    },
+    2: {
+      degree: '9 / 2',
+      roleName: '長2度（9th）',
+      cents: 4,
+      direction: 'sharp',
+      advice: 'ほんの少しだけ高め（+4ct目安）。基本は0付近でOK'
+    },
+    3: {
+      degree: 'm3',
+      roleName: '短3度',
+      cents: 16,
+      direction: 'sharp',
+      advice: '暗く濁りやすいので「やや高め（+16ct）」に取ると美しくハモる'
+    },
+    4: {
+      degree: 'M3',
+      roleName: '長3度',
+      cents: -14,
+      direction: 'flat',
+      advice: '最重要！平均律のまま吹くと高すぎるため「低め（-14ct）」に取る'
+    },
+    5: {
+      degree: 'P4',
+      roleName: '完全4度',
+      cents: -2,
+      direction: 'flat',
+      advice: 'ごくわずかに低め（-2ct）。ほぼ0に合わせる感覚でOK'
+    },
+    6: {
+      degree: '♭5 / ♯4',
+      roleName: '減5度・増4度',
+      cents: -10,
+      direction: 'flat',
+      advice: '不安定な響き。次の進行先の音（解決音）を意識して調整'
+    },
+    7: {
+      degree: 'P5',
+      roleName: '完全5度',
+      cents: 2,
+      direction: 'sharp',
+      advice: 'ごくわずかに高め（+2ct）。根音と溶け合うポイントを探す'
+    },
+    8: {
+      degree: '♯5 / m6',
+      roleName: '増5度・短6度',
+      cents: 14,
+      direction: 'sharp',
+      advice: 'やや高め（+14ct目安）で聴き合いながら調整'
+    },
+    9: {
+      degree: '6',
+      roleName: '長6度',
+      cents: -16,
+      direction: 'flat',
+      advice: '長3度と同様に「低め（-16ct）」に取るとクリアに響く'
+    },
+    10: {
+      degree: 'm7',
+      roleName: '短7度（属七）',
+      cents: -31,
+      direction: 'flat',
+      advice: '自然7度の響きでは「かなり低め（-31ct目安）」にするとうなりが消える（※曲脈により調整）'
+    },
+    11: {
+      degree: 'M7',
+      roleName: '長7度',
+      cents: -12,
+      direction: 'flat',
+      advice: 'やや低め（-12ct目安）に取ると透明感のある響きになる'
+    }
+  };
+
+  /**
+   * 判定対象の和音テンプレート（優先度順）
+   * @type {Array<{id: string, suffix: string, jaName: string, intervals: number[], priority: number}>}
+   */
+  const CHORD_TEMPLATES = [
+    { id: 'maj', suffix: '', jaName: '長三和音（メジャー）', intervals: [0, 4, 7], priority: 100 },
+    { id: 'min', suffix: 'm', jaName: '短三和音（マイナー）', intervals: [0, 3, 7], priority: 98 },
+    { id: '7', suffix: '7', jaName: '属七の和音（セブンス）', intervals: [0, 4, 7, 10], priority: 95 },
+    { id: 'maj7', suffix: 'M7', jaName: '長七の和音（メジャーセブンス）', intervals: [0, 4, 7, 11], priority: 94 },
+    { id: 'm7', suffix: 'm7', jaName: '短七の和音（マイナーセブンス）', intervals: [0, 3, 7, 10], priority: 93 },
+    { id: 'sus4', suffix: 'sus4', jaName: 'サスフォー', intervals: [0, 5, 7], priority: 90 },
+    { id: 'dim', suffix: 'dim', jaName: '減三和音（ディミニッシュ）', intervals: [0, 3, 6], priority: 89 },
+    { id: 'aug', suffix: 'aug', jaName: '増三和音（オーギュメント）', intervals: [0, 4, 8], priority: 88 },
+    { id: 'm7b5', suffix: 'm7(♭5)', jaName: '半減七の和音（ハーフディミニッシュ）', intervals: [0, 3, 6, 10], priority: 87 },
+    { id: 'dim7', suffix: 'dim7', jaName: '減七の和音（ディミニッシュセブンス）', intervals: [0, 3, 6, 9], priority: 86 },
+    { id: 'add9', suffix: 'add9', jaName: 'アドナインス', intervals: [0, 2, 4, 7], priority: 84 },
+    { id: 'madd9', suffix: 'm(add9)', jaName: 'マイナーアドナインス', intervals: [0, 2, 3, 7], priority: 83 },
+    { id: '6', suffix: '6', jaName: 'シックス', intervals: [0, 4, 7, 9], priority: 82 },
+    { id: 'm6', suffix: 'm6', jaName: 'マイナーシックス', intervals: [0, 3, 7, 9], priority: 81 },
+    { id: 'sus2', suffix: 'sus2', jaName: 'サスツー', intervals: [0, 2, 7], priority: 80 },
+    { id: '7sus4', suffix: '7sus4', jaName: 'セブンスサスフォー', intervals: [0, 5, 7, 10], priority: 79 },
+    { id: '9', suffix: '9', jaName: 'ナインス', intervals: [0, 2, 4, 7, 10], priority: 76 },
+    { id: 'maj9', suffix: 'M9', jaName: 'メジャーナインス', intervals: [0, 2, 4, 7, 11], priority: 75 },
+    { id: 'm9', suffix: 'm9', jaName: 'マイナーナインス', intervals: [0, 2, 3, 7, 10], priority: 74 },
+    // 2音だけのときの補助判定
+    { id: 'power5', suffix: '5（完全5度）', jaName: '根音＋完全5度（3度省略）', intervals: [0, 7], priority: 60 },
+    { id: 'dyadM3', suffix: '（長3度・5度省略）', jaName: '長三和音の一部（根音＋長3度）', intervals: [0, 4], priority: 58 },
+    { id: 'dyadm3', suffix: 'm（短3度・5度省略）', jaName: '短三和音の一部（根音＋短3度）', intervals: [0, 3], priority: 57 }
+  ];
+
+  /**
+   * 記譜音のピッチクラス (0..11) を指定楽器の実音ピッチクラス (0..11) へ変換する
+   * @param {number} writtenPc 記譜音のピッチクラス (0=C .. 11=B)
+   * @param {string} instrumentId 楽器ID ('C' | 'Bb' | 'Eb' | 'F')
+   * @returns {number} 実音のピッチクラス (0..11)
+   */
+  function writtenToConcertPc(writtenPc, instrumentId) {
+    const inst = INSTRUMENTS[instrumentId] || INSTRUMENTS.C;
+    return (((writtenPc + inst.semitoneShift) % 12) + 12) % 12;
+  }
+
+  /**
+   * ピッチクラスから音名ラベルを取得する
+   * @param {number} pc ピッチクラス (0..11)
+   * @param {boolean} [preferSharp=false] シャープ表記を優先するか
+   * @returns {string} 音名 (例: 'B♭')
+   */
+  function getNoteLabel(pc, preferSharp) {
+    const norm = ((pc % 12) + 12) % 12;
+    return preferSharp ? NOTE_NAMES[norm].sharp : NOTE_NAMES[norm].flat;
+  }
+
+  /**
+   * 実音ピッチクラス配列から和音候補を判定する
+   * @param {number[]} concertPcs 入力された実音ピッチクラス配列
+   * @param {number|null} [bassPc=null] 最低音の実音ピッチクラス（転回形判定用）
+   * @returns {Array<{symbol: string, rootPc: number, rootName: string, template: object, isInversion: boolean, bassPc: number|null, intervals: number[], score: number}>}
+   */
+  function detectChords(concertPcs, bassPc) {
+    const uniquePcs = Array.from(new Set(concertPcs.map(function (pc) {
+      return ((pc % 12) + 12) % 12;
+    }))).sort(function (a, b) { return a - b; });
+
+    if (uniquePcs.length < 2) {
+      return [];
+    }
+
+    const candidates = [];
+
+    for (let i = 0; i < uniquePcs.length; i++) {
+      const rootPc = uniquePcs[i];
+      const relIntervals = uniquePcs
+        .map(function (pc) { return (pc - rootPc + 12) % 12; })
+        .sort(function (a, b) { return a - b; });
+
+      for (let t = 0; t < CHORD_TEMPLATES.length; t++) {
+        const tmpl = CHORD_TEMPLATES[t];
+        if (tmpl.intervals.length !== relIntervals.length) {
+          continue;
+        }
+        let exactMatch = true;
+        for (let k = 0; k < tmpl.intervals.length; k++) {
+          if (tmpl.intervals[k] !== relIntervals[k]) {
+            exactMatch = false;
+            break;
+          }
+        }
+        if (exactMatch) {
+          const isInversion = bassPc !== null && bassPc !== undefined && bassPc !== rootPc;
+          const rootName = getNoteLabel(rootPc, false);
+          const bassName = isInversion ? getNoteLabel(bassPc, false) : '';
+          const symbol = isInversion
+            ? rootName + tmpl.suffix + ' / ' + bassName
+            : rootName + tmpl.suffix;
+
+          // 最低音がルートと一致する場合は大きく加点
+          const bassBonus = !isInversion && bassPc === rootPc ? 20 : 0;
+          candidates.push({
+            symbol: symbol,
+            rootPc: rootPc,
+            rootName: rootName,
+            template: tmpl,
+            isInversion: isInversion,
+            bassPc: bassPc !== undefined ? bassPc : null,
+            intervals: relIntervals,
+            score: tmpl.priority + bassBonus
+          });
+        }
+      }
+    }
+
+    candidates.sort(function (a, b) { return b.score - a.score; });
+    return candidates;
+  }
+
+  /**
+   * 完全一致の和音が見つからないときに、1音だけ除いた「非和声音（経過音・掛留音・刺繍音等）候補」を探す
+   * @param {number[]} concertPcs 入力された実音ピッチクラス配列
+   * @param {number|null} [bassPc=null] 最低音の実音ピッチクラス
+   * @returns {Array<{excludedPc: number, excludedLabel: string, chord: object}>}
+   */
+  function detectNearMatches(concertPcs, bassPc) {
+    const uniquePcs = Array.from(new Set(concertPcs.map(function (pc) {
+      return ((pc % 12) + 12) % 12;
+    })));
+
+    if (uniquePcs.length < 3) {
+      return [];
+    }
+
+    const suggestions = [];
+    const seenKeys = new Set();
+
+    for (let i = 0; i < uniquePcs.length; i++) {
+      const excludedPc = uniquePcs[i];
+      const remaining = uniquePcs.filter(function (pc) { return pc !== excludedPc; });
+      const effectiveBass = bassPc === excludedPc ? remaining[0] : bassPc;
+      const matches = detectChords(remaining, effectiveBass);
+
+      // 3音以上のちゃんとした和音（2音のみの補助判定は除外）を優先提案
+      const solidMatches = matches.filter(function (m) {
+        return m.template.intervals.length >= 3;
+      });
+
+      if (solidMatches.length > 0) {
+        const best = solidMatches[0];
+        const key = excludedPc + ':' + best.symbol;
+        if (!seenKeys.has(key)) {
+          seenKeys.add(key);
+          suggestions.push({
+            excludedPc: excludedPc,
+            excludedLabel: getNoteLabel(excludedPc, false),
+            chord: best
+          });
+        }
+      }
+    }
+
+    suggestions.sort(function (a, b) { return b.chord.score - a.chord.score; });
+    return suggestions.slice(0, 4);
+  }
+
+  /**
+   * パート入力リストに対して、選択された和音ルートに基づく純正律ガイドを付与する
+   * @param {Array<{id: string, partName: string, instrument: string, writtenPc: number, octave: number}>} entries
+   * @param {number} rootPc 基準となる和音のルート実音ピッチクラス
+   * @returns {Array<{id: string, partName: string, instrument: string, writtenPc: number, writtenLabel: string, concertPc: number, concertLabel: string, solfege: string, interval: number, tuning: object, octave: number}>}
+   */
+  function buildTuningGuide(entries, rootPc) {
+    return entries.map(function (entry) {
+      const concertPc = writtenToConcertPc(entry.writtenPc, entry.instrument);
+      const interval = (concertPc - rootPc + 12) % 12;
+      const tuning = INTERVAL_TUNING[interval] || INTERVAL_TUNING[0];
+      return {
+        id: entry.id,
+        partName: entry.partName,
+        instrument: entry.instrument,
+        writtenPc: entry.writtenPc,
+        writtenLabel: getNoteLabel(entry.writtenPc, false),
+        concertPc: concertPc,
+        concertLabel: getNoteLabel(concertPc, false),
+        solfege: NOTE_NAMES[concertPc].solfege,
+        interval: interval,
+        tuning: tuning,
+        octave: entry.octave || 4
+      };
+    });
+  }
+
+  /**
+   * 平均律および純正律の周波数 (Hz, A4=442Hz 吹奏楽標準) を計算する
+   * @param {number} pc 実音ピッチクラス (0..11)
+   * @param {number} octave オクターブ (例: 4 -> C4=261.6Hz前後)
+   * @param {number} [centsOffset=0] 純正律補正セント値
+   * @param {number} [a4Hz=442] 基準ピッチ (吹奏楽標準は 442Hz)
+   * @returns {number} 周波数 (Hz)
+   */
+  function pcToFrequency(pc, octave, centsOffset, a4Hz) {
+    const refA4 = a4Hz || 442;
+    const midi = (octave + 1) * 12 + pc;
+    const eqFreq = refA4 * Math.pow(2, (midi - 69) / 12);
+    const offset = centsOffset || 0;
+    return eqFreq * Math.pow(2, offset / 1200);
+  }
+
+  /**
+   * 吹奏楽部で定番のプリセット和音
+   */
+  const PRESETS = [
+    {
+      id: 'bb-major',
+      name: 'B♭メジャー（吹奏楽の定番）',
+      entries: [
+        { partName: 'Tuba / Trb', instrument: 'C', writtenPc: 10, octave: 3 },
+        { partName: 'Tp / Cl', instrument: 'Bb', writtenPc: 4, octave: 4 }, // 記譜E -> 実音D (長3度)
+        { partName: 'A.Sax', instrument: 'Eb', writtenPc: 2, octave: 4 },   // 記譜D -> 実音F (完全5度)
+        { partName: 'Hr', instrument: 'F', writtenPc: 5, octave: 4 }        // 記譜F -> 実音B♭ (根音)
+      ]
+    },
+    {
+      id: 'eb-major',
+      name: 'E♭メジャー（合奏定番）',
+      entries: [
+        { partName: 'Tuba / Trb', instrument: 'C', writtenPc: 3, octave: 3 },
+        { partName: 'Tp / Cl', instrument: 'Bb', writtenPc: 9, octave: 4 }, // 記譜A -> 実音G (長3度)
+        { partName: 'Hr', instrument: 'F', writtenPc: 5, octave: 4 },       // 記譜F -> 実音B♭ (完全5度)
+        { partName: 'A.Sax', instrument: 'Eb', writtenPc: 0, octave: 4 }    // 記譜C -> 実音E♭ (根音)
+      ]
+    },
+    {
+      id: 'c-minor',
+      name: 'Cm（短三和音・+16ct確認）',
+      entries: [
+        { partName: 'Trb / Euph', instrument: 'C', writtenPc: 0, octave: 3 },
+        { partName: 'A.Sax', instrument: 'Eb', writtenPc: 0, octave: 4 },   // 記譜C -> 実音E♭ (短3度 +16ct)
+        { partName: 'Tp / Cl', instrument: 'Bb', writtenPc: 9, octave: 4 }  // 記譜A -> 実音G (完全5度 +2ct)
+      ]
+    },
+    {
+      id: 'f7',
+      name: 'F7（属七・自然7度 -31ct）',
+      entries: [
+        { partName: 'Tuba / Trb', instrument: 'C', writtenPc: 5, octave: 3 },
+        { partName: 'Tp / Cl', instrument: 'Bb', writtenPc: 11, octave: 4 }, // 記譜B -> 実音A (長3度 -14ct)
+        { partName: 'Hr', instrument: 'F', writtenPc: 7, octave: 4 },        // 記譜G -> 実音C (完全5度 +2ct)
+        { partName: 'A.Sax', instrument: 'Eb', writtenPc: 0, octave: 4 }     // 記譜C -> 実音E♭ (短7度 -31ct)
+      ]
+    }
+  ];
+
+  return {
+    NOTE_NAMES: NOTE_NAMES,
+    INSTRUMENTS: INSTRUMENTS,
+    INTERVAL_TUNING: INTERVAL_TUNING,
+    CHORD_TEMPLATES: CHORD_TEMPLATES,
+    PRESETS: PRESETS,
+    writtenToConcertPc: writtenToConcertPc,
+    getNoteLabel: getNoteLabel,
+    detectChords: detectChords,
+    detectNearMatches: detectNearMatches,
+    buildTuningGuide: buildTuningGuide,
+    pcToFrequency: pcToFrequency
+  };
+});

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>作曲家プロフィール・作風・演奏上の注意点 辞典 | 黒川和輝</title>
+  <meta name="description" content="バッハ・モーツァルト・ベートーヴェン・マーラーからホルスト・リード・スパーク・保科洋まで、クラシック＆吹奏楽の主要作曲家24名のプロフィール・作品の特徴・演奏するうえでの注意点を徹底解説。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      flex: 1;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 10px 14px;
+      border: 1.5px solid var(--matcha);
+      background: var(--white);
+    }
+    .search-input:focus {
+      outline: 2px solid var(--brass);
+      outline-offset: 0;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-tab {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border: 1.5px solid var(--matcha);
+      background: var(--white);
+      color: var(--matcha);
+      cursor: pointer;
+    }
+    .filter-tab.is-active {
+      background: var(--matcha);
+      color: var(--white);
+    }
+    .result-count {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .composer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .composer-name {
+      margin: 0;
+      font-size: 1.4rem;
+      color: var(--matcha);
+    }
+    .composer-orig {
+      font-family: var(--gothic);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+    .composer-meta {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .badge-era {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      background: var(--matcha);
+      color: var(--white);
+    }
+    .composer-profile {
+      margin: 0 0 16px;
+      font-size: 0.94rem;
+    }
+    .composer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .sub-panel {
+      background: var(--white);
+      border-left: 4px solid var(--matcha);
+      padding: 14px 16px;
+    }
+    .sub-panel-tips {
+      border-left-color: var(--brass);
+    }
+    .sub-panel h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--matcha);
+    }
+    .sub-panel ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.88rem;
+    }
+    .sub-panel li {
+      margin-bottom: 6px;
+    }
+    .composer-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .works-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .work-chip {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../index.html">黒川和輝 — Tools</a>
+      <nav class="site-nav" aria-label="ツールナビゲーション">
+        <a href="../index.html">ツール一覧</a>
+        <a href="../chord-finder/index.html">和音判定＆音程ガイド</a>
+        <a href="../music-terms/index.html">音楽用語辞典</a>
+        <a href="./index.html" aria-current="page">作曲家ガイド</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">クラシック＆吹奏楽 演奏研究</span>
+      <h1>作曲家プロフィール・作風・演奏上の注意点 辞典</h1>
+      <p>同じ「f（フォルテ）」や「Allegro」でも、モーツァルトとマーラー、ホルストとリードでは吹き方がまったく違います。作曲家の背景と作風を知って、演奏の説得力を一段引き上げましょう。</p>
+    </section>
+
+    <section class="card" aria-label="作曲家を検索">
+      <div class="search-row">
+        <label for="composer-search" class="sr-only">作曲家や代表曲を検索</label>
+        <input
+          id="composer-search"
+          class="search-input"
+          type="search"
+          placeholder="作曲家名・代表曲・国名で検索（例：ベートーヴェン、新世界、リード、フランス）"
+          autocomplete="off"
+        />
+        <button type="button" id="btn-clear-composer" class="btn btn-secondary">クリア</button>
+      </div>
+      <div class="filter-tabs" id="era-tabs" role="group" aria-label="時代区分フィルタ"></div>
+    </section>
+
+    <p id="composer-count" class="result-count"></p>
+
+    <section id="composer-list" aria-live="polite"></section>
+
+    <article class="card guide-section">
+      <h2>なぜ作曲家を知ると演奏が変わるのか？</h2>
+      <p>
+        楽譜に書かれている音符や記号は、実は音楽の「設計図の半分」にすぎません。
+        たとえば <strong>モーツァルトの f</strong> は室内や古典派オーケストラで上品に輝く音量ですが、<strong>マーラーやワーグナーの f</strong> は100人規模のホールを揺るがす重厚な響きを意味します。
+      </p>
+      <p>
+        コンクールの自由曲や演奏会の曲に取り組むときは、まず「この作曲家はどの時代・国の人で、どんな響きを理想としていたか」を3分だけ確認してみてください。それだけでアーティキュレーション（音の長さ・立ち上がり）や音色の方向性が合奏全体でスッと揃うようになります。
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>&copy; Kazuki Kurokawa</p>
+      <div class="footer-links">
+        <a href="https://kurokawakazuki.com/">プロフィール</a>
+        <a href="../index.html">ツール一覧</a>
+        <a href="../chord-finder/index.html">和音判定＆音程ガイド</a>
+        <a href="../music-terms/index.html">音楽用語辞典</a>
+        <a href="https://kurokawakazuki.com/about.html">運営者情報</a>
+        <a href="https://kurokawakazuki.com/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./composers-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>音楽用語「本来の語源＆作曲家別ニュアンス」辞典 | kurokawakazuki.com</title>
+  <meta name="description" content="Allegro、Andante、Dolce、Subitoなど楽譜の音楽用語を、元のイタリア語・ドイツ語・フランス語の本来の意味から解説。時代や作曲家ごとの使い方の違い、吹奏楽での表現ヒントまで一発検索。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: #ffffff;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .quick-chip {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 0;
+      border: 1.5px solid var(--matcha);
+      background: var(--white);
+      color: var(--matcha);
+      cursor: pointer;
+    }
+    .quick-chip:hover {
+      background: var(--brass);
+      border-color: var(--brass);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-tab {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 0;
+      border: 1.5px solid var(--matcha);
+      background: var(--white);
+      color: var(--matcha);
+      cursor: pointer;
+    }
+    .filter-tab.is-active {
+      background: var(--matcha);
+      color: var(--white);
+      border-color: var(--matcha);
+    }
+    .lang-select {
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 6px 10px;
+      border-radius: 0;
+      border: 1.5px solid var(--matcha);
+      background: var(--white);
+    }
+    .result-count {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .term-card {
+      padding: 24px;
+    }
+    .term-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .term-title {
+      margin: 0;
+      font-size: 1.4rem;
+      color: var(--matcha);
+    }
+    .term-reading {
+      font-family: var(--gothic);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .term-dict {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .term-badges {
+      display: flex;
+      gap: 6px;
+    }
+    .badge-lang,
+    .badge-cat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 0;
+    }
+    .badge-lang {
+      background: var(--matcha);
+      color: var(--white);
+    }
+    .badge-cat {
+      background: var(--brass);
+      color: var(--matcha);
+    }
+    .origin-box {
+      background: var(--white);
+      border-left: 4px solid var(--brass);
+      border-radius: 0;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .origin-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--matcha);
+      margin-bottom: 4px;
+    }
+    .origin-word {
+      margin: 0 0 6px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .origin-desc {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+    .term-section h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--matcha);
+    }
+    .composer-list {
+      margin: 0 0 14px;
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+    }
+    .composer-list li {
+      margin-bottom: 4px;
+    }
+    .tip-box {
+      background: var(--white);
+      border-left: 4px solid var(--matcha);
+      border-radius: 0;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .related-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .related-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 0;
+      border: 1px solid var(--matcha);
+      background: var(--white);
+      color: var(--matcha);
+      cursor: pointer;
+    }
+    .related-btn:hover {
+      background: var(--brass);
+      border-color: var(--brass);
+    }
+    .card-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .az-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .az-btn {
+      font-family: var(--mincho);
+      font-size: 0.82rem;
+      font-weight: 800;
+      min-width: 30px;
+      padding: 4px 7px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--matcha);
+      cursor: pointer;
+    }
+    .az-btn:hover {
+      background: var(--brass);
+      border-color: var(--brass);
+    }
+    .az-btn.is-active {
+      background: var(--matcha);
+      color: var(--white);
+      border-color: var(--matcha);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../index.html">黒川和輝 — Tools</a>
+      <nav class="site-nav" aria-label="ツールナビゲーション">
+        <a href="../index.html">ツール一覧</a>
+        <a href="../chord-finder/index.html">和音判定＆音程ガイド</a>
+        <a href="./index.html" aria-current="page">音楽用語辞典</a>
+        <a href="../composers/index.html">作曲家ガイド</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">楽譜読み・表現研究辞典</span>
+      <h1>音楽用語「本来の語源＆作曲家別ニュアンス」辞典</h1>
+      <p>「Allegro ＝ 速く」だけではもったいない！元のイタリア語・ドイツ語・フランス語の本来の意味と、時代や作曲家ごとの使い方の違いを吹奏楽目線で調べられます。</p>
+    </section>
+
+    <!-- 検索＆フィルタカード -->
+    <section class="card" aria-label="音楽用語を検索">
+      <div class="search-row">
+        <label for="term-search" class="sr-only">音楽用語を検索</label>
+        <input
+          id="term-search"
+          class="search-input"
+          type="search"
+          placeholder="用語・読み・意味で検索（例：allegro、アレグロ、甘い、ベートーヴェン）"
+          autocomplete="off"
+        />
+        <button type="button" id="btn-clear-search" class="btn btn-secondary">クリア</button>
+      </div>
+
+      <div class="quick-row">
+        <span>よく調べられる語：</span>
+        <div id="quick-chips" style="display:inline-flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs" id="category-tabs" role="group" aria-label="カテゴリ絞り込み"></div>
+        <select id="lang-select" class="lang-select" aria-label="言語で絞り込み"></select>
+      </div>
+
+      <div class="az-bar" id="az-bar" role="group" aria-label="アルファベット頭文字索引"></div>
+    </section>
+
+    <p id="result-count" class="result-count"></p>
+
+    <!-- 結果一覧 -->
+    <section id="term-list" aria-live="polite"></section>
+
+    <!-- SEO & AdSense 審査向け 解説＆FAQ セクション -->
+    <article class="card guide-section">
+      <h2>「速く」「弱く」だけで覚えると演奏が単調になる理由</h2>
+      <p>
+        楽譜に出てくる音楽用語の多くは、もともとイタリアの日常会話で使われている言葉です。
+        たとえば <strong>Allegro</strong> は本来「陽気な・ご機嫌な」、<strong>Dolce</strong> はデザートの名前にもなっている「甘い」、<strong>Espressivo</strong> はコーヒーのエスプレッソと同じ「ぎゅっと絞り出す」という言葉が語源です。
+      </p>
+      <p>
+        つまり、作曲家が楽譜に書き込んだ記号の正体は、単なるメトロノームの数値やデシベル（音量）の指示ではなく、
+        <strong>「どんな表情・音色・空気感で吹いてほしいか」</strong>というメッセージなのです。元の言葉のイメージを知るだけで、同じ1音でも息のスピードやタンギングの柔らかさが自然と変わり、演奏の説得力が一気に上がります。
+      </p>
+
+      <h2>よくある質問（FAQ）</h2>
+      <div class="faq-item">
+        <p class="faq-q">Q. なぜ楽譜にはイタリア語が多いのに、ドイツ語やフランス語も出てくるのですか？</p>
+        <p class="faq-a">A. バロック時代にオペラや器楽曲がイタリアを中心に発展したため、イタリア語が音楽の国際共通語になりました。しかし19世紀のロマン派以降、ベートーヴェン・マーラー（ドイツ語）やドビュッシー・ラヴェル（フランス語）のように、「より細かな母国語のニュアンスを直接伝えたい」と考えた作曲家たちが自国語を使うようになり、現代の吹奏楽譜にも受け継がれています。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q. 同じ Allegro でも作曲家によってテンポが違うのはなぜですか？</p>
+        <p class="faq-a">A. メトロノームが普及したのは19世紀初頭（ベートーヴェンの時代）からです。それ以前の Allegro は「明るく弾む性格」が主役で、時代や拍子記号（2/2拍子か4/4拍子か）、書かれている一番細かい音符（16分音符が多いか等）によって適切なテンポが大きく変わります。</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>&copy; Kazuki Kurokawa</p>
+      <div class="footer-links">
+        <a href="https://kurokawakazuki.com/">プロフィール</a>
+        <a href="../index.html">ツール一覧</a>
+        <a href="../chord-finder/index.html">和音判定＆音程ガイド</a>
+        <a href="https://kurokawakazuki.com/about.html">運営者情報</a>
+        <a href="https://kurokawakazuki.com/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./terms-extra.js"></script>
+  <script src="./terms-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

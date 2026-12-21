@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>吹奏楽向け 構成音→和音判定＆純正律音程ガイド | kurokawakazuki.com</title>
+  <meta name="description" content="B♭管・E♭管・F管・C管の楽譜の音をそのまま入力するだけで実音変換・和音（コード）判定！第3音(-14セント)や第5音(+2セント)など、吹奏楽のハーモニーを美しく合わせる純正律ガイド付き無料Webアプリ。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .inst-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .inst-tab {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 0;
+      border: 2px solid var(--matcha);
+      background: var(--white);
+      color: var(--matcha);
+      cursor: pointer;
+    }
+    .inst-tab.is-active {
+      background: var(--matcha);
+      color: var(--white);
+      border-color: var(--matcha);
+    }
+    .inst-hint {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .control-row select {
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+    }
+    .piano-wrap {
+      overflow-x: auto;
+      padding: 6px 2px 10px;
+    }
+    .piano-keyboard {
+      position: relative;
+      display: flex;
+      width: 100%;
+      min-width: 340px;
+      height: 168px;
+      user-select: none;
+      background: var(--matcha);
+      padding: 6px;
+      border-radius: 0;
+    }
+    .piano-white {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 0;
+      margin: 0 1px;
+      padding: 0 2px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.1s var(--ease);
+      z-index: 1;
+    }
+    .piano-white:hover {
+      background: var(--brass);
+    }
+    .piano-white:active,
+    .piano-white.is-pressed {
+      background: var(--brass);
+    }
+    .piano-white .key-written {
+      font-family: var(--mincho);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--matcha);
+      line-height: 1.1;
+    }
+    .piano-white .key-concert {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.1;
+    }
+    .piano-black {
+      position: absolute;
+      top: 6px;
+      width: 9.2%;
+      height: 60%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      padding: 0 2px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.1s var(--ease);
+      z-index: 3;
+    }
+    .piano-black:hover {
+      background: var(--matcha);
+      border-color: var(--brass);
+    }
+    .piano-black:active,
+    .piano-black.is-pressed {
+      background: var(--brass);
+    }
+    .piano-black:active .key-written,
+    .piano-black:active .key-concert {
+      color: var(--matcha);
+    }
+    .piano-black .key-written {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .piano-black .key-concert {
+      font-size: 0.62rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+      line-height: 1.1;
+    }
+    @media (max-width: 520px) {
+      .piano-keyboard {
+        height: 152px;
+      }
+      .piano-black {
+        width: 10.5%;
+      }
+      .piano-black .key-written {
+        font-size: 0.72rem;
+      }
+      .piano-black .key-concert {
+        font-size: 0.56rem;
+      }
+    }
+    .part-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .part-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 0;
+      background: var(--white);
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .part-chip-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35;
+    }
+    .bass-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      background: var(--brass);
+      color: var(--matcha);
+      padding: 1px 6px;
+      border-radius: 0;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .chip-remove {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+    }
+    .chip-remove:hover {
+      color: var(--danger);
+    }
+    .result-box {
+      background: var(--white);
+      border: 2px solid var(--matcha);
+      border-left: 6px solid var(--brass);
+      border-radius: 0;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .result-symbol {
+      font-family: var(--mincho);
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 800;
+      color: var(--matcha);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .result-ja {
+      margin: 4px 0 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .cand-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .cand-tab {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 0;
+      border: 1.5px solid var(--matcha);
+      background: var(--white);
+      color: var(--matcha);
+      cursor: pointer;
+    }
+    .cand-tab.is-active {
+      background: var(--brass);
+      color: var(--matcha);
+      border-color: var(--brass);
+    }
+    .play-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+    .tuning-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .tuning-table th,
+    .tuning-table td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    .tuning-table th {
+      font-size: 0.8rem;
+      color: var(--white);
+      background: var(--matcha);
+      white-space: nowrap;
+    }
+    .tune-badge {
+      display: inline-block;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 0;
+      white-space: nowrap;
+      font-size: 0.86rem;
+    }
+    .tune-zero {
+      background: var(--tune-zero-bg);
+      color: var(--tune-zero);
+    }
+    .tune-flat {
+      background: var(--tune-flat-bg);
+      color: var(--tune-flat);
+    }
+    .tune-sharp {
+      background: var(--tune-sharp-bg);
+      color: var(--tune-sharp);
+    }
+    .advice-cell {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      min-width: 180px;
+    }
+    .muted-text {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 8px 0 0;
+    }
+    .hint-box {
+      background: var(--accent-brass-soft);
+      border: 1px solid #f0d59c;
+      border-left: 4px solid var(--accent-brass);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 8px;
+    }
+    .hint-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: #8a5a08;
+    }
+    .hint-box p {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+    }
+    .near-match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .near-match-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+    .hint-checklist {
+      margin: 6px 0 0;
+      padding-left: 1.3rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+    .hint-checklist li {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../index.html">黒川和輝 — Tools</a>
+      <nav class="site-nav" aria-label="ツールナビゲーション">
+        <a href="../index.html">ツール一覧</a>
+        <a href="./index.html" aria-current="page">和音判定＆音程ガイド</a>
+        <a href="../music-terms/index.html">音楽用語辞典</a>
+        <a href="../composers/index.html">作曲家ガイド</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">吹奏楽・ハーモニー練習ツール</span>
+      <h1>構成音 → 和音判定＆純正律 音程ガイド</h1>
+      <p>B♭管・E♭管・F管・C管の<strong>楽譜に書いてある音のまま</strong>入力するだけ。自動で実音に変換して和音を判定し、「どのパートが第3音（-14セント低め）か」をすぐ確認できます。</p>
+    </section>
+
+    <!-- プリセット & 入力カード -->
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading" class="card-title">1. パートの音を入力（楽譜の記譜音のままOK）</h2>
+
+      <div class="preset-bar" id="preset-buttons" aria-label="定番和音プリセット"></div>
+
+      <div class="inst-tabs" id="instrument-tabs" role="group" aria-label="移調楽器の選択"></div>
+      <p class="inst-hint" id="instrument-hint"></p>
+
+      <div class="control-row">
+        <label>
+          オクターブ（試聴用）:
+          <select id="octave-select">
+            <option value="2">2（超低音・Tuba等）</option>
+            <option value="3">3（低音・Trb/Euph等）</option>
+            <option value="4" selected>4（中音域・標準）</option>
+            <option value="5">5（高音・Fl/Tp等）</option>
+          </select>
+        </label>
+        <label>
+          基準ピッチ:
+          <select id="pitch-select">
+            <option value="440">A = 440Hz</option>
+            <option value="442" selected>A = 442Hz（吹奏楽標準）</option>
+            <option value="443">A = 443Hz</option>
+          </select>
+        </label>
+        <label>
+          自動停止:
+          <select id="duration-select">
+            <option value="2">2秒</option>
+            <option value="3" selected>3秒</option>
+            <option value="5">5秒</option>
+          </select>
+        </label>
+        <button type="button" id="btn-clear-all" class="btn btn-secondary btn-sm">すべてクリア</button>
+      </div>
+
+      <div class="piano-wrap">
+        <div class="piano-keyboard" id="note-grid" role="group" aria-label="ピアノ鍵盤で記譜音を入力"></div>
+      </div>
+
+      <div class="part-list" id="part-list" aria-label="入力済みのパート音"></div>
+    </section>
+
+    <!-- 判定結果 & 音程ガイドカード -->
+    <section class="card" aria-labelledby="result-heading">
+      <h2 id="result-heading" class="card-title">2. 和音判定 ＆ 純正律 音程ガイド</h2>
+
+      <p id="empty-result" class="muted-text">2音以上（異なる実音）を入力すると、和音名と各パートの音程ガイドが表示されます。</p>
+
+      <div id="unmatched-hint" class="hint-box" style="display: none;"></div>
+
+      <div id="chord-result" class="result-box" style="display: none;">
+        <p class="result-symbol" id="result-symbol"></p>
+        <p class="result-ja" id="result-ja"></p>
+        <div class="cand-tabs" id="candidate-tabs" aria-label="他の和音解釈候補"></div>
+        <div class="play-bar">
+          <button type="button" id="btn-play-just" class="btn btn-primary">▶ 純正律で聴く（ハモる響き）</button>
+          <button type="button" id="btn-play-equal" class="btn btn-secondary">▶ 平均律で聴く（チューナー基準）</button>
+          <button type="button" id="btn-stop-sound" class="btn btn-secondary" disabled>■ 停止</button>
+        </div>
+        <p id="play-status" class="muted-text" style="margin-top:8px;min-height:1.4em;" aria-live="polite"></p>
+      </div>
+
+      <div id="tuning-wrapper" class="table-scroll" style="display: none;">
+        <table class="tuning-table">
+          <thead>
+            <tr>
+              <th>パート / 記譜音</th>
+              <th>実音</th>
+              <th>和音での役割</th>
+              <th>純正律の目安</th>
+              <th>吹き方のコツ</th>
+            </tr>
+          </thead>
+          <tbody id="tuning-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEO & AdSense 審査向け 解説＆FAQ セクション -->
+    <article class="card guide-section">
+      <h2>なぜ「第3音は低め（-14セント）」に吹くとハモるの？</h2>
+      <p>
+        合奏で全員がチューナーの針をピッタリ「0」に合わせたのに、なぜか和音がうなって濁ってしまう——。吹奏楽部の練習で誰もが一度はぶつかる現象です。
+        原因は、普段使っているチューナーやピアノが<strong>「平均律」</strong>という仕組みで作られていることにあります。
+      </p>
+      <p>
+        平均律はどの調でも転調できるように1オクターブを均等に12等分した音律ですが、物理的に最も美しく響く<strong>「純正律」</strong>と比べると、
+        <strong>長3度は約14セント高く、短3度は約16セント低く、完全5度は約2セント低く</strong>設定されています。
+        そのため、長三和音（メジャーコード）で第3音を担当するパートがほんの少し低め（-14セント目安）に取るだけで、音のうなり（ビート）がスッと消えて、ホール全体に広がる豊かなハーモニーが生まれます。
+      </p>
+
+      <h3>吹奏楽の移調楽器と「実音」の関係</h3>
+      <ul>
+        <li><strong>C管（フルート・オーボエ・トロンボーン・ユーフォニアム・チューバ等）</strong>：楽譜の「ド」がそのまま実音の「C（ド）」になります。</li>
+        <li><strong>B♭管（クラリネット・トランペット・テナーサックス等）</strong>：楽譜の「ド」を吹くと、実音の「B♭（シ♭）」が出ます（長2度下）。</li>
+        <li><strong>E♭管（アルトサックス・バリトンサックス等）</strong>：楽譜の「ド」を吹くと、実音の「E♭（ミ♭）」が出ます（長6度下）。</li>
+        <li><strong>F管（ホルン）</strong>：楽譜の「ド」を吹くと、実音の「F（ファ）」が出ます（完全5度下）。</li>
+      </ul>
+      <p>
+        このツールでは、合奏中に「自分のパートが和音の第何音なのか分からない！」というときでも、自分の楽器のタブを選んで楽譜の音をそのまま押すだけで、実音変換から音程の目安まで一発で確認できます。
+      </p>
+
+      <h2>よくある質問（FAQ）</h2>
+      <div class="faq-item">
+        <p class="faq-q">Q. 毎回チューナーを見ながら -14セントを狙うべきですか？</p>
+        <p class="faq-a">A. 最初はチューナーで「-14セントってこのくらいの感覚か」と耳と口に覚えさせるのがおすすめです。本番や合奏では画面を見続けず、上の「純正律で聴く」「平均律で聴く」ボタンでうなりが消える響きを聴き比べて、<strong>耳で溶け合うポイントを探す</strong>のが一番上達します。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q. 属七（セブンス）の短7度は本当に -31セントも低くするのですか？</p>
+        <p class="faq-a">A. 吹奏楽や英国式ブラスバンドでよく使われる「自然7度（7:4）」の響きでは、平均律より約31セント低く取るとうなりが完全に消えます。ただし、メロディの流れやピアノとの共演時はそこまで下げないケースもあるため、あくまで「響きの基準」として合奏で聴き合いながら調整してください。</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q. 最初に入力した音に「最低音」マークがつくのはなぜですか？</p>
+        <p class="faq-a">A. 和音は一番低い音（ベース音）によって「基本形」か「転回形（オンコード）」かが変わるため、1番目に入力されたパートを最低音として判定しています。チューバやバストロンボーンなど一番低いパートから先に入力すると、より正確に判定できます。</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>&copy; Kazuki Kurokawa</p>
+      <div class="footer-links">
+        <a href="https://kurokawakazuki.com/">プロフィール</a>
+        <a href="../index.html">ツール一覧</a>
+        <a href="../music-terms/index.html">音楽用語・語源辞典</a>
+        <a href="https://kurokawakazuki.com/about.html">運営者情報</a>
+        <a href="https://kurokawakazuki.com/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./chord-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

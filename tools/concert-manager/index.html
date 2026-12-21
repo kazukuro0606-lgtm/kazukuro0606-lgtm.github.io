@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>演奏会・本番の幹事ツール（試作版） | 黒川和輝</title>
+  <meta name="description" content="あいまいな「△」を廃止し、遅刻・早退の重なり時間から「この日どの曲が練習できるか」を自動判定するアンサンブル・吹奏楽専用の演奏会幹事ツール。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .cm-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .cm-tab {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border: 2px solid var(--matcha);
+      background: var(--white);
+      color: var(--matcha);
+      cursor: pointer;
+    }
+    .cm-tab.is-active {
+      background: var(--matcha);
+      color: var(--white);
+    }
+    .cm-tab:hover:not(.is-active) {
+      background: var(--brass);
+      border-color: var(--brass);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .stat-box {
+      background: var(--white);
+      border-left: 4px solid var(--matcha);
+      padding: 12px 14px;
+    }
+    .stat-box.is-warn {
+      border-left-color: var(--danger);
+    }
+    .stat-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .warn-tag {
+      display: inline-block;
+      background: var(--danger);
+      color: var(--white);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .day-card.is-decided {
+      border-top-color: var(--brass);
+      border-left: 6px solid var(--brass);
+    }
+    .day-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .day-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .decided-tag {
+      font-family: var(--gothic);
+      font-size: 0.76rem;
+      background: var(--brass);
+      color: var(--matcha);
+      padding: 2px 8px;
+      margin-left: 6px;
+    }
+    .muted-small {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .exc-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+    }
+    .exc-chip {
+      padding: 2px 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .exc-partial { background: var(--accent-brass-soft); color: #7a4b00; }
+    .exc-absent { background: #fdecea; color: var(--danger); }
+    .exc-pending { background: #eef1f5; color: var(--ink); }
+    .piece-eval-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .piece-eval-row {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+    }
+    .piece-eval-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .piece-eval-detail {
+      margin-top: 6px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .st-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+    }
+    .st-full { background: var(--matcha); color: var(--white); }
+    .st-partial { background: var(--brass); color: var(--matcha); }
+    .st-almost { background: #fde6c4; color: #7a4b00; }
+    .st-ng { background: #fdecea; color: var(--danger); }
+    .tt-box {
+      margin-top: 12px;
+      background: var(--white);
+      border-left: 4px solid var(--brass);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+    .tt-box ul {
+      margin: 6px 0 0;
+      padding-left: 1.3rem;
+    }
+    .member-select-bar {
+      margin: 14px 0;
+    }
+    .member-select-bar select {
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border: 2px solid var(--matcha);
+      background: var(--white);
+      margin-left: 8px;
+    }
+    .answer-day-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .answer-day-title {
+      margin-bottom: 10px;
+      font-size: 1rem;
+      color: var(--matcha);
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .choice-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .choice-btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 6px;
+      border: 1.5px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      line-height: 1.35;
+    }
+    .choice-btn small {
+      font-weight: 500;
+      font-size: 0.74rem;
+      opacity: 0.85;
+    }
+    .choice-btn.is-selected.is-ok { background: var(--matcha); color: var(--white); border-color: var(--matcha); }
+    .choice-btn.is-selected.is-partial { background: var(--brass); color: var(--matcha); border-color: var(--brass); }
+    .choice-btn.is-selected.is-pending { background: #526075; color: var(--white); border-color: #526075; }
+    .choice-btn.is-selected.is-no { background: var(--danger); color: var(--white); border-color: var(--danger); }
+    .extra-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+    .extra-input-row input {
+      font-family: inherit;
+      padding: 5px 8px;
+      border: 1.5px solid var(--line);
+      background: var(--white);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--matcha);
+    }
+    .form-grid input,
+    .inline-add-row input {
+      font-family: inherit;
+      padding: 8px 10px;
+      border: 1.5px solid var(--line);
+      background: var(--white);
+    }
+    .inline-add-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .setup-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .setup-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      font-size: 0.86rem;
+    }
+    .chip-x {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .chip-x:hover { color: var(--danger); }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .setup-piece-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .setup-piece-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .check-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+    .line-preview {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      margin: 0 0 12px;
+      line-height: 1.65;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--matcha);
+      color: var(--white);
+      border-left: 5px solid var(--brass);
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 100;
+      display: none;
+    }
+
+    /* マトリクス表（日程×曲目・個人一覧） */
+    .matrix-scroll {
+      overflow-x: auto;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 560px;
+    }
+    .matrix-table th,
+    .matrix-table td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .matrix-table thead th {
+      background: var(--matcha);
+      color: var(--white);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .matrix-table thead th.is-decided-col {
+      background: var(--brass);
+      color: var(--matcha);
+    }
+    .matrix-table tbody th {
+      text-align: left;
+      background: var(--foam);
+      color: var(--ink);
+      font-weight: 700;
+      white-space: nowrap;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+    }
+    .matrix-table .section-row td {
+      background: #dce3c0;
+      color: var(--matcha);
+      font-weight: 800;
+      text-align: left;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+    }
+    .cell-ok { background: #eef4dc; color: var(--matcha); font-weight: 700; }
+    .cell-partial { background: var(--accent-brass-soft); color: #7a4b00; font-weight: 700; }
+    .cell-pending { background: #f1f3f5; color: #526075; font-weight: 600; }
+    .cell-no { background: #fdecea; color: var(--danger); font-weight: 700; }
+    .cell-sub { display: block; font-size: 0.72rem; font-weight: 500; opacity: 0.9; margin-top: 2px; }
+
+    /* カレンダーUI */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cal-month-title {
+      font-family: var(--mincho);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--matcha);
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .cal-dow {
+      background: var(--matcha);
+      color: var(--white);
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 2px;
+    }
+    .cal-dow.is-sun { background: #6b2c2c; }
+    .cal-dow.is-sat { background: #26466d; }
+    .cal-cell {
+      background: var(--white);
+      min-height: 62px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.12s var(--ease);
+    }
+    .cal-cell:hover:not(.is-empty) {
+      background: var(--foam);
+    }
+    .cal-cell.is-empty {
+      background: #f6f7f2;
+      cursor: default;
+    }
+    .cal-cell.is-candidate {
+      background: var(--foam);
+      outline: 2px solid var(--matcha);
+      outline-offset: -2px;
+    }
+    .cal-cell.is-decided {
+      background: var(--brass);
+      outline: 2px solid var(--matcha);
+      outline-offset: -2px;
+    }
+    .cal-cell.is-concert {
+      background: var(--matcha);
+      color: var(--white);
+    }
+    .cal-day-num {
+      font-weight: 800;
+      font-size: 0.88rem;
+      line-height: 1;
+    }
+    .cal-day-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.2;
+      word-break: keep-all;
+    }
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      vertical-align: middle;
+      margin-right: 4px;
+      border: 1px solid var(--matcha);
+    }
+    .cal-time-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+    }
+    .cal-time-bar input {
+      font-family: inherit;
+      padding: 5px 8px;
+      border: 1.5px solid var(--line);
+      background: var(--white);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="../index.html">黒川和輝 — Tools</a>
+      <nav class="site-nav" aria-label="ツールナビゲーション">
+        <a href="../index.html">ツール一覧</a>
+        <a href="../chord-finder/index.html">和音判定</a>
+        <a href="../music-terms/index.html">音楽用語辞典</a>
+        <a href="../composers/index.html">作曲家ガイド</a>
+        <a href="./index.html" aria-current="page">演奏会幹事ツール</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge" id="countdown-badge">演奏会・本番 幹事ツール</span>
+      <h1 id="project-title-display">演奏会・本番の幹事ツール</h1>
+      <p>あいまいな「△」を廃止。遅刻・早退の時間帯と曲ごとの出演メンバーから、<strong>「この日の何時〜何時にどの曲が通せるか」</strong>を自動で計算します。</p>
+    </section>
+
+    <div class="cm-tabs" id="main-tabs" role="tablist"></div>
+
+    <div id="tab-view"></div>
+  </main>
+
+  <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>&copy; Kazuki Kurokawa</p>
+      <div class="footer-links">
+        <a href="https://kurokawakazuki.com/">プロフィール</a>
+        <a href="../index.html">ツール一覧</a>
+        <a href="https://kurokawakazuki.com/about.html">運営者情報</a>
+        <a href="https://kurokawakazuki.com/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
