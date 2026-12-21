@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>演奏会「MC・曲紹介」台本ジェネレーター｜定演・依頼演奏・アンコン対応 | kurokawakazuki.com</title>
+  <meta name="description" content="定期演奏会・依頼演奏・アンサンブル発表会でそのまま読める曲紹介MC台本を自動生成！演奏会タイプ・トーン・尺（30秒〜90秒）・聴きどころを選ぶだけで、読み上げ時間と間の目安つき台本が完成します。" />
+  <link rel="canonical" href="https://kurokawakazuki.com/tools/mc-script/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      background: var(--foam);
+      color: var(--matcha);
+      border: 1.5px solid var(--matcha);
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      background: var(--matcha);
+      color: var(--white);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--matcha);
+      margin-bottom: 4px;
+    }
+    .field select,
+    .field input[type="text"],
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 8px 10px;
+      border: 2px solid var(--border-color);
+      background: var(--white);
+      color: var(--ink);
+    }
+    .field select:focus,
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--matcha);
+    }
+
+    .opt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 10px 0 18px;
+      padding: 10px 12px;
+      background: var(--foam);
+      border: 1px solid var(--border-color);
+    }
+    .opt-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .opt-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--matcha);
+    }
+
+    .script-head {
+      background: var(--matcha);
+      color: var(--white);
+      padding: 16px 20px;
+      border-bottom: 4px solid var(--brass);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .script-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--white);
+    }
+    .script-metrics {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .metric-pill {
+      background: var(--brass);
+      color: var(--matcha);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+    }
+
+    .script-body {
+      background: var(--white);
+      border: 2px solid var(--matcha);
+      border-top: none;
+      padding: 20px;
+      font-size: 1.02rem;
+      line-height: 2;
+      white-space: pre-wrap;
+      color: var(--ink);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .copy-msg {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--matcha);
+    }
+
+    .tips-box {
+      background: var(--foam);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--brass);
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="site-brand">kurokawakazuki.com <span class="brand-badge">無料ツール</span></a>
+      <nav class="site-nav" aria-label="ツールナビゲーション">
+        <a href="../index.html">ツール一覧</a>
+        <a href="../club-support/index.html">部活悩みサポート</a>
+        <a href="../cut-timer/index.html">制限時間計算</a>
+        <a href="../contest-finder/index.html">自由曲探索</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>演奏会「MC・曲紹介」台本ジェネレーター</h1>
+      <p>定期演奏会・依頼演奏・アンサンブル発表会で<strong>そのまま読める曲紹介MC台本</strong>を自動生成します。読み上げ時間の目安や、息継ぎ・間のガイド付きで、司会係や部員MCの準備が5分で終わります。</p>
+    </section>
+
+    <section class="card">
+      <p style="font-size:0.82rem; font-weight:800; color:var(--matcha); margin:0 0 8px;">サンプル入力（ワンクリックで試せます）</p>
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-preset="merry">定演：《メリー・ウィドウ》</button>
+        <button type="button" class="preset-btn" data-preset="tanabata">定演：《たなばた》</button>
+        <button type="button" class="preset-btn" data-preset="omens">ポップス：《オーメンズ・オブ・ラブ》</button>
+        <button type="button" class="preset-btn" data-preset="encore">アンコール導入例</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="m-event">演奏会のタイプ</label>
+          <select id="m-event">
+            <option value="teien">定期演奏会（吹奏楽部）</option>
+            <option value="irai">依頼演奏・地域イベント</option>
+            <option value="ensemble">アンサンブル発表会・ロビーコンサート</option>
+            <option value="recital">自主企画・リサイタル</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-tone">話し方のトーン</label>
+          <select id="m-tone">
+            <option value="formal">丁寧・フォーマル（司会アナウンス風）</option>
+            <option value="bright" selected>明るく元気（中高生・ポップス向け）</option>
+            <option value="warm">やわらかく親しみやすい（トーク風）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-length">話す長さ（尺の目安）</label>
+          <select id="m-length">
+            <option value="short">ショート（約25〜35秒）</option>
+            <option value="standard" selected>スタンダード（約45〜60秒）</option>
+            <option value="long">じっくり（約75〜90秒・転換つなぎ向け）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-mood">曲の雰囲気</label>
+          <select id="m-mood">
+            <option value="brilliant">華やか・祝祭的</option>
+            <option value="dramatic">壮大・ドラマチック</option>
+            <option value="lyrical">しっとり・感動的</option>
+            <option value="pop">ノリがよく楽しい・ポップス</option>
+            <option value="story">物語・情景描写</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="m-title">曲名</label>
+          <input type="text" id="m-title" value="喜歌劇《メリー・ウィドウ》セレクション" placeholder="例：たなばた" />
+        </div>
+        <div class="field">
+          <label for="m-composer">作曲家・編曲者（任意）</label>
+          <input type="text" id="m-composer" value="レハール作曲、鈴木英史編曲" placeholder="例：酒井格作曲" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="m-highlight">聴きどころ・ひとことエピソード（任意）</label>
+        <textarea id="m-highlight" rows="2" placeholder="例：中盤の美しいソロや、後半の華やかなフィナーレにご注目ください。">ウィーンの華やかなワルツと、切なく美しい「ヴィリアの歌」の対比にご注目ください。</textarea>
+      </div>
+
+      <div class="opt-row">
+        <label><input type="checkbox" id="opt-clap" /> 手拍子・盛り上げのお願いを入れる</label>
+        <label><input type="checkbox" id="opt-encore" /> アンコール導入トークにする</label>
+        <label><input type="checkbox" id="opt-pause" checked /> 息継ぎ・間のガイド（［間］）を表示</label>
+      </div>
+
+      <div class="script-head">
+        <h2>生成されたMC台本</h2>
+        <div class="script-metrics">
+          <span class="metric-pill" id="m-chars">0文字</span>
+          <span class="metric-pill" id="m-sec">目安 約0秒</span>
+        </div>
+      </div>
+      <div class="script-body" id="script-body" aria-live="polite"></div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-primary" id="btn-copy">台本をコピー</button>
+        <span class="copy-msg" id="copy-msg" aria-live="polite"></span>
+      </div>
+
+      <div class="tips-box">
+        <strong>本番で聞き取りやすいMCの3つのコツ</strong><br>
+        ① <strong>普段の0.8倍のスピードで</strong>：ホールは残響があるため、少しゆっくり・語尾をはっきり読むと最後列までクリアに届きます。<br>
+        ② <strong>曲名の前後で1秒だけ「間」を置く</strong>：曲名の直前で一呼吸おくと、客席の注目がスッと集まります。<br>
+        ③ <strong>マイクは口から握りこぶし1つ分</strong>：近づけすぎると息がボフッと入り、離しすぎると声がこもります。
+      </div>
+    </section>
+
+    <article class="card article-section">
+      <h2>場面転換を自然につなぐMCの組み立て方</h2>
+      <p>
+        定期演奏会や依頼演奏では、打楽器のセッティングや楽器の持ち替えに30〜60秒ほどかかることがあります。
+        そんなときは<strong>「① 挨拶・お礼 → ② 曲の背景や雰囲気 → ③ 聴きどころ（ソロ・場面） → ④ 曲名コール」</strong>の4段構成にしておくと、準備が早く終わっても長引いても柔軟に調整できます。
+      </p>
+      <p>
+        曲の背景や作曲家エピソードを少し足したいときは、当サイトの<a href="../composers/index.html">作曲家ガイド（24名）</a>や<a href="../music-terms/index.html">音楽用語・語源辞典</a>も参考にしてみてください。
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>&copy; Kazuki Kurokawa</p>
+      <div class="footer-links">
+        <a href="https://kurokawakazuki.com/">プロフィール</a>
+        <a href="../index.html">ツール一覧</a>
+        <a href="../club-support/index.html">部活悩みサポート</a>
+        <a href="https://kurokawakazuki.com/about.html">運営者情報</a>
+        <a href="https://kurokawakazuki.com/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script src="../../ads-config.js"></script>
+</body>
+</html>
