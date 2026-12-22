@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>無料Web練習ツール＆音楽辞典・コラム｜黒川和輝（kurokawakazuki.com）</title>
-  <meta name="description" content="吹奏楽・金管奏者のための無料Webツール（和音判定＆純正律ガイド・音楽用語辞典108語・作曲家ガイド24名・スライドトレーナー・うなり消しゲーム）とトロンボーン音響学＆部活実践コラム集。" />
+  <title>吹奏楽の練習ツールと読みもの｜無料 | kurokawakazuki.com</title>
+  <meta name="description" content="吹奏楽部で使える無料のツール集。今日の練習メニュー、和音判定、自由曲・アンコン曲さがし、演奏時間の計算、曲紹介の台本、音楽用語辞典、部活の悩みサポート、練習の質問箱。" />
   <link rel="canonical" href="https://kurokawakazuki.com/tools/" />
   <link rel="stylesheet" href="../site-common.css" />
   <style>
@@ -262,13 +262,19 @@
       text-decoration: underline;
       text-underline-offset: 0.25em;
     }
+    .t-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 8px; }
+    .t-rows a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; height: 100%; min-height: 48px; padding: 11px 34px 11px 14px; background: #ffffff; border: 1.5px solid rgba(67, 86, 26, 0.24); color: var(--ink); text-decoration: none; line-height: 1.6; position: relative; }
+    .t-rows a::after { content: "→"; position: absolute; right: 13px; top: 50%; translate: 0 -50%; color: var(--matcha); }
+    .t-rows a:hover, .t-rows a:focus-visible { border-color: var(--matcha); background: var(--foam); }
+    .t-rows span { font-size: 0.84rem; color: #3d4832; }
+    .t-rows-1 strong { font-size: 0.94rem; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../site-nav.css" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-  <meta property="og:title" content="無料Web練習ツール＆音楽辞典・コラム｜黒川和輝（kurokawakazuki.com）" />
-  <meta property="og:description" content="吹奏楽・金管奏者のための無料Webツール（和音判定＆純正律ガイド・音楽用語辞典108語・作曲家ガイド24名・スライドトレーナー・うなり消しゲーム）とトロンボーン音響学＆部活実践コラム集。" />
+  <meta property="og:title" content="吹奏楽の練習ツールと読みもの｜無料 | kurokawakazuki.com" />
+  <meta property="og:description" content="吹奏楽部で使える無料のツール集。今日の練習メニュー、和音判定、自由曲・アンコン曲さがし、演奏時間の計算、曲紹介の台本、音楽用語辞典、部活の悩みサポート、練習の質問箱。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kurokawakazuki.com/tools/" />
   <meta property="og:site_name" content="kurokawakazuki.com" />
@@ -282,16 +288,13 @@
   <!-- ヒーロー帯（濃い抹茶） -->
   <header class="band-hero">
     <div class="wrap">
-      <div class="kicker">KUROKAWA KAZUKI — FREE WEB TOOLS &amp; ARCHIVE</div>
-      <h1>吹奏楽・トロンボーン無料Webツール＆辞典</h1>
-      <p>合奏やパート練習のその場でスマホからすぐ使える無料ツールと、解説コラムをまとめています。インストール不要でそのまま使えます。</p>
+      <h1>吹奏楽の練習ツールと読みもの</h1>
+      <p>練習メニュー、和音判定、曲さがしなど、部活でそのまま使える無料のツールとコラムです。</p>
       <div class="jump-bar">
-        <a href="#contest-tools">診断・選曲・コンクール支援</a>
-        <a href="#practice-tools">練習・合奏ツール</a>
-        <a href="#dictionaries">辞典・楽曲DB</a>
-        <a href="#management-tools">アンサンブル運営</a>
-        <a href="#columns-practical">吹奏楽実践コラム（6本）</a>
-        <a href="#columns-acoustics">音響学コラム（10本）</a>
+        <a href="#contest-tools">曲・本番</a>
+        <a href="#practice-tools">練習</a>
+        <a href="#dictionaries">調べる</a>
+        <a href="#columns-practical">コラム</a>
       </div>
     </div>
   </header>
@@ -299,10 +302,10 @@
   <!-- セクション1：Webツール群（白背景＋白カード） -->
   <section class="band band-white">
     <div class="wrap">
-      <div class="sec-head" id="contest-tools">
+      <div class="sec-head">
         <span class="sec-rule"></span>
-        <h2 class="sec">無料Webアプリ・辞典</h2>
-        <p class="sec-sub">下に、目的ごとに4つのグループに分けて並べています。</p>
+        <h2 class="sec">無料のツールと辞典</h2>
+        <p class="sec-sub">全部無料です。登録もインストールもいりません。</p>
       </div>
 
       <h3 class="sub-cat">はじめての方は、この4つから</h3>
@@ -310,7 +313,7 @@
         <article class="t-card is-featured">
           <div>
             <span class="t-tag">合奏で和音が濁るとき</span>
-            <h4>和音判定＆純正律 音程ガイド</h4>
+            <h4>和音判定</h4>
             <p>楽譜の音を入れるだけで、和音の名前と、高め・低めの目安が分かります。</p>
           </div>
           <a class="t-btn" href="./chord-finder/index.html">和音を調べる →</a>
@@ -319,7 +322,7 @@
           <div>
             <span class="t-tag">練習で何をするか迷うとき</span>
             <h4>今日の練習メニュー</h4>
-            <p>楽器と持ち時間を選ぶと、ウォームアップから曲の練習まで時間を割り振ります。</p>
+            <p>楽器と時間を選ぶと、何分ずつ何をやるか、タイマーで案内します。</p>
           </div>
           <a class="t-btn" href="./practice-menu/index.html">メニューを作る →</a>
         </article>
@@ -341,155 +344,31 @@
         </article>
       </div>
 
-      <h3 class="sub-cat">吹奏楽の診断・選曲・コンクール支援</h3>
-      <div class="tool-grid">
-        <article class="t-card is-featured">
-          <div>
-            <span class="t-tag">10問診断</span>
-            <h4>吹奏楽 楽器診断（性格×部活での役割）</h4>
-            <p>性格・部活での立ち位置・好みの音色から向いている吹奏楽の楽器トップ3を診断。楽器のリアルな魅力＆大変な所やLINEシェア用コピー付き。</p>
-          </div>
-          <a class="t-btn" href="./instrument-finder/index.html">診断を始める →</a>
-        </article>
+      <h3 class="sub-cat" id="contest-tools">曲を決める、本番の準備をする</h3>
+      <ul class="t-rows">
+        <li><a href="./contest-finder/index.html"><strong>自由曲さがし</strong><span>編成や難しさから297曲</span></a></li>
+        <li><a href="./ensemble-finder/index.html"><strong>アンコン曲さがし</strong><span>楽器と人数から254曲</span></a></li>
+        <li><a href="./cut-timer/index.html"><strong>演奏時間の計算</strong><span>カットしたら何秒縮むか</span></a></li>
+        <li><a href="./mc-script/index.html"><strong>曲紹介の台本づくり</strong><span>読む時間も分かる</span></a></li>
+        <li><a href="https://ensemble-scheduler-beta.vercel.app/" target="_blank" rel="noopener noreferrer"><strong>アンサンブル日程調整</strong><span>パートがそろう日を探す</span></a></li>
+      </ul>
 
-        <article class="t-card is-featured">
-          <div>
-            <span class="t-tag">自由曲探し</span>
-            <h4>吹奏楽コンクール 自由曲 探索ツール</h4>
-            <p>編成規模（小〜大編成）・グレード目安・バンドの強み・曲の雰囲気から自由曲297曲を絞り込み。過去の課題曲・マーチも切り替えて探せます。人気作曲家クイック検索＆参考演奏のYouTubeリンク付き。</p>
-          </div>
-          <a class="t-btn" href="./contest-finder/index.html">自由曲を探す →</a>
-        </article>
+      <h3 class="sub-cat" id="practice-tools">練習する</h3>
+      <ul class="t-rows">
+        <li><a href="../hamori/index.html"><strong>うなり消しチャレンジ</strong><span>耳だけで和音を合わせるゲーム</span></a></li>
+        <li><a href="../trainer/index.html"><strong>純正律＆スライドトレーナー</strong><span>和音を鳴らしながら練習</span></a></li>
+        <li><a href="./key-signature/index.html"><strong>調号クイズ＆早見表</strong><span>♯と♭の数から何調か分かる</span></a></li>
+        <li><a href="./transpose-checker/index.html"><strong>代奏の移調チェック</strong><span>別の楽器の楽譜を吹くとき</span></a></li>
+        <li><a href="./instrument-finder/index.html"><strong>楽器診断</strong><span>10の質問で3つ紹介</span></a></li>
+      </ul>
 
-        <article class="t-card">
-          <div>
-            <span class="t-tag">アンコン曲探し</span>
-            <h4>アンサンブルコンテスト曲 探索ツール</h4>
-            <p>金管・木管・クラ・サックス・フルート・打楽器・フレキシブルまで、人数（3〜8重奏）や難易度から定番アンコン曲254曲を絞り込み。YouTube検索リンク付き。</p>
-          </div>
-          <a class="t-btn" href="./ensemble-finder/index.html">アンコン曲を探す →</a>
-        </article>
-
-        <article class="t-card">
-          <div>
-            <span class="t-tag">小編成の味方</span>
-            <h4>代奏・持ち替え 移調＆音域チェッカー</h4>
-            <p>「オーボエ→ソプラノサックス」「ホルン→アルトサックス」など代奏時の移調幅・調号変化・実用音域の無理さを一発判定。12音早見表付き。</p>
-          </div>
-          <a class="t-btn" href="./transpose-checker/index.html">代奏をチェック →</a>
-        </article>
-
-        <article class="t-card">
-          <div>
-            <span class="t-tag">7分/5分計算</span>
-            <h4>コンクール「制限時間・カット」シミュレーター</h4>
-            <p>小節数・拍子・テンポから演奏時間を自動計算。チェックを外すだけでカット時の短縮秒数や、テンポ倍率±15%の本番ブレを試算できます。</p>
-          </div>
-          <a class="t-btn" href="./cut-timer/index.html">時間を計算する →</a>
-        </article>
-
-        <article class="t-card">
-          <div>
-            <span class="t-tag">お試し版</span>
-            <h4>今日の練習メニュー自動ジェネレーター</h4>
-            <p>楽器グループ×持ち時間（15〜90分）×今日の悩みを選ぶだけで、ウォームアップ〜部分練〜クールダウンの時間配分メニューを自動作成。</p>
-          </div>
-          <a class="t-btn" href="./practice-menu/index.html">メニューを作る →</a>
-        </article>
-      </div>
-
-      <h3 class="sub-cat" id="practice-tools">練習・合奏ですぐ使えるツール</h3>
-      <div class="tool-grid">
-        <article class="t-card is-featured">
-          <div>
-            <span class="t-tag">合奏・移調楽器対応</span>
-            <h4>構成音 → 和音判定＆純正律 音程ガイド</h4>
-            <p>B・Es・F・C管の楽譜の音のままピアノ鍵盤で入力すると自動で実音変換＆和音判定。第3音(-14¢)の目安や非和声音ヒント、純正律vs平均律試聴付き。</p>
-          </div>
-          <a class="t-btn" href="./chord-finder/index.html">ツールを開く →</a>
-        </article>
-
-        <article class="t-card">
-          <div>
-            <span class="t-tag">毎日使える基礎練</span>
-            <h4>純正律＆スライドトレーナー</h4>
-            <p>4パート自由編集の和音ハモり再生と、ペダルB1〜ハイB4全37音の自然倍音マップ＆スライド補正（mm）を搭載。</p>
-          </div>
-          <a class="t-btn" href="../trainer/index.html">トレーナーを開く →</a>
-        </article>
-
-        <article class="t-card">
-          <div>
-            <span class="t-tag">30秒クイズ＆早見盤</span>
-            <h4>調号（♯・♭）＆移調 一発判定・30秒クイズ</h4>
-            <p>五線譜の♯・♭から長調・短調・移調楽器の調号を一発変換！初級・全15調・移調チャレンジの30秒タイムアタッククイズ付き。</p>
-          </div>
-          <a class="t-btn" href="./key-signature/index.html">クイズ＆早見盤を開く →</a>
-        </article>
-
-        <article class="t-card">
-          <div>
-            <span class="t-tag">30秒ゲーム・診断</span>
-            <h4>うなり消し・ハモり耳チャレンジ</h4>
-            <p>チューナー禁止！耳だけで長3度(-13.7¢)〜自然短7度(-31.2¢)のうなりを消せるか試す全5問ゲーム。SS〜Cランク判定つき。</p>
-          </div>
-          <a class="t-btn" href="../hamori/index.html">チャレンジを始める →</a>
-        </article>
-      </div>
-
-      <h3 class="sub-cat" id="dictionaries">調べる・学ぶ辞典＆楽曲データベース</h3>
-      <div class="tool-grid">
-        <article class="t-card is-featured">
-          <div>
-            <span class="t-tag">全108語</span>
-            <h4>音楽用語「本来の語源＆作曲家別ニュアンス」辞典</h4>
-            <p>AllegroやDolceなど108語を、元のイタリア語・ドイツ語・フランス語の原義と時代・作曲家ごとの違い、参考演奏曲まで各専用ページで解説。</p>
-          </div>
-          <a class="t-btn" href="./music-terms/index.html">辞典を開く →</a>
-        </article>
-
-        <article class="t-card">
-          <div>
-            <span class="t-tag">クラシック＆吹奏楽 全24名</span>
-            <h4>作曲家プロフィール・作風・演奏上の注意点</h4>
-            <p>バッハ・モーツァルト・ベートーヴェン・マーラーからホルスト・リード・スパーク・保科洋まで24名の作風と合奏の注意点を解説。</p>
-          </div>
-          <a class="t-btn" href="./composers/index.html">作曲家ガイドを開く →</a>
-        </article>
-
-        <article class="t-card">
-          <div>
-            <span class="t-tag">楽曲研究アーカイブ</span>
-            <h4>楽曲解説データベース</h4>
-            <p>《メリー・ウィドウ》セレクションと《オーメンズ・オブ・ラブ》の構成・背景・楽器別演奏注意点をまとめています。</p>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <a class="t-btn outline" style="flex:1;" href="../merry-widow-db/index.html">メリー・ウィドウ</a>
-            <a class="t-btn outline" style="flex:1;" href="../omens-of-love-db/index.html">オーメンズ</a>
-          </div>
-        </article>
-      </div>
-
-      <h3 class="sub-cat" id="management-tools">アンサンブル・演奏会運営ツール</h3>
-      <div class="tool-grid tool-grid-2">
-        <article class="t-card">
-          <div>
-            <span class="t-tag">定演＆依頼演奏</span>
-            <h4>演奏会「MC・曲紹介」台本ジェネレーター</h4>
-            <p>演奏会タイプ・話し方・尺（30〜90秒）・聴きどころを選ぶだけで、読み上げ時間と間のガイド付きMC台本を自動作成。アンコール対応。</p>
-          </div>
-          <a class="t-btn" href="./mc-script/index.html">台本を作る →</a>
-        </article>
-
-        <article class="t-card">
-          <div>
-            <span class="t-tag">パートがそろう日を探す</span>
-            <h4>アンサンブル日程調整アプリ</h4>
-            <p>必要なパートと人数を登録して、パートがそろう練習日時を探せる日程調整Webアプリ。</p>
-          </div>
-          <a class="t-btn outline" href="https://ensemble-scheduler-beta.vercel.app/" target="_blank" rel="noopener noreferrer">日程調整アプリを開く ↗</a>
-        </article>
-      </div>
+      <h3 class="sub-cat" id="dictionaries">調べる</h3>
+      <ul class="t-rows">
+        <li><a href="./music-terms/index.html"><strong>音楽用語辞典</strong><span>元の意味から108語</span></a></li>
+        <li><a href="./composers/index.html"><strong>作曲家ガイド</strong><span>作風と演奏のヒント、24人</span></a></li>
+        <li><a href="../merry-widow-db/index.html"><strong>《メリー・ウィドウ》</strong><span>構成と楽器別のポイント</span></a></li>
+        <li><a href="../omens-of-love-db/index.html"><strong>《オーメンズ・オブ・ラブ》</strong><span>構成と楽器別のポイント</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -502,56 +381,14 @@
         <p class="sec-sub">明日の合奏やパート練習ですぐ試せる実践ガイドです。</p>
       </div>
 
-      <div class="art-list">
-        <a class="a-card" href="../articles/transposing-instruments.html">
-          <div>
-            <div class="a-num">COLUMN 11 ｜ 移調楽器・音楽理論</div>
-            <h4>【合奏】「実音」と楽譜の音名が違うのはなぜ？──移調楽器のしくみ</h4>
-            <p>実音と楽譜の音名が違う理由を、B管・Es管・F管の仕組みからわかりやすく解説。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/tuning-bflat.html">
-          <div>
-            <div class="a-num">COLUMN 12 ｜ チューニング・基礎合奏</div>
-            <h4>【吹奏楽】チューニングはなぜB（ベー）なの？──オケが「ラ」で合わせる理由も</h4>
-            <p>吹奏楽がB（シ♭）で合わせ、オーケストラがA（ラ）で合わせる理由を楽器の構造から解説。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/trombone-care.html">
-          <div>
-            <div class="a-num">COLUMN 13 ｜ お手入れ・メンテナンス</div>
-            <h4>【トロンボーン】お手入れは毎日・ときどき・たまに何をする？</h4>
-            <p>毎日・ときどき・たまにやるトロンボーンのお手入れ手順を部活生向けに整理。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/ritardando-together.html">
-          <div>
-            <div class="a-num">COLUMN 14 ｜ 合奏・テンポ変化</div>
-            <h4>【合奏】rit.がバラバラになるのはなぜ？──遅くする形とそろえ方</h4>
-            <p>曲末のrit.やa tempoがバラバラになる原因と、5分でできる揃え方の練習法。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/part-leader-correcting.html">
-          <div>
-            <div class="a-num">COLUMN 15 ｜ パートリーダー・人間関係</div>
-            <h4>【パートリーダー】後輩への注意、どう伝える？──その場か1対1か</h4>
-            <p>後輩への注意を「その場」か「1対1」かで見極め、気まずくならない伝え方と戻し方を解説。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/strings-to-woodwinds.html">
-          <div>
-            <div class="a-num">COLUMN 16 ｜ 木管・表現</div>
-            <h4>【木管】弦楽器みたいに吹くには？──《メリー・ウィドウ》で試す6つのコツ</h4>
-            <p>「弦楽器みたいに」と言われたときの、息継ぎ・タンギング・弱奏のコツを紹介。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-      </div>
+      <ul class="t-rows t-rows-1">
+        <li><a href="../articles/transposing-instruments.html"><strong>【合奏】「実音」と楽譜の音名が違うのはなぜ？──移調楽器のしくみ</strong></a></li>
+        <li><a href="../articles/tuning-bflat.html"><strong>【吹奏楽】チューニングはなぜB（ベー）なの？──オケが「ラ」で合わせる理由も</strong></a></li>
+        <li><a href="../articles/trombone-care.html"><strong>【トロンボーン】お手入れは毎日・ときどき・たまに何をする？</strong></a></li>
+        <li><a href="../articles/ritardando-together.html"><strong>【合奏】rit.がバラバラになるのはなぜ？──遅くする形とそろえ方</strong></a></li>
+        <li><a href="../articles/part-leader-correcting.html"><strong>【パートリーダー】後輩への注意、どう伝える？──その場か1対1か</strong></a></li>
+        <li><a href="../articles/strings-to-woodwinds.html"><strong>【木管】弦楽器みたいに吹くには？──《メリー・ウィドウ》で試す6つのコツ</strong></a></li>
+      </ul>
 
       <div class="sec-head" id="columns-acoustics" style="margin-top: 44px;">
         <span class="sec-rule"></span>
@@ -559,88 +396,18 @@
         <p class="sec-sub">管楽器の物理・音響学の研究論文や専門書をもとに、演奏の「なぜ？」を解き明かします。</p>
       </div>
 
-      <div class="art-list">
-        <a class="a-card" href="../articles/just-intonation.html">
-          <div>
-            <div class="a-num">COLUMN 01</div>
-            <h4>チューナー0¢なのに合奏が濁る理由——第5倍音と純正律『-13.7¢』</h4>
-            <p>平均律と純正律のズレ、トロンボーン1PosのD4が構造上ハモる仕組みと部室練習法。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/brassiness-shockwave.html">
-          <div>
-            <div class="a-num">COLUMN 02</div>
-            <h4>ffで音が「割れる」正体は金属じゃない？管内の衝撃波とブラッシネス</h4>
-            <p>約150dBの管内音圧で起きる波形急峻化と、ユーフォ・ホルンとの構造差を解説。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/bell-directivity.html">
-          <div>
-            <div class="a-num">COLUMN 03</div>
-            <h4>「自分の音」と「客席の音」は違う——ベルの指向性と材質の科学</h4>
-            <p>高次倍音の正面放射と聴覚フィードバックの補正作用、試奏で役立つ正面3m録音法。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/slide-positions.html">
-          <div>
-            <div class="a-num">COLUMN 04</div>
-            <h4>スライドの7ポジションは、なぜ下に行くほど間隔が広がるのか</h4>
-            <p>1→2は約8cm、6→7は約11cm。半音の比率と「二重管」から、ポジション間隔と補正mmの考え方を解説。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/pedal-tone.html">
-          <div>
-            <div class="a-num">COLUMN 05</div>
-            <h4>ペダルBの正体──管の共鳴が「ない」場所で鳴る不思議な低音</h4>
-            <p>ペダルB（約58Hz）の位置には、管の共鳴がほとんどない。上の倍音たちが協力して支える仕組み。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/harmonic-series.html">
-          <div>
-            <div class="a-num">COLUMN 06</div>
-            <h4>ただの管が、なぜきれいな倍音列で鳴るのか──ベルとマウスピースの音響設計</h4>
-            <p>片側が閉じた円筒管は奇数倍音だけ。ベルが低い共鳴を、マウスピースが高い共鳴を動かして倍音列に整える。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/lip-buzz.html">
-          <div>
-            <div class="a-num">COLUMN 07</div>
-            <h4>唇は「息で押し開かれるドア」？──バズィングの物理とマウスピース練習の注意点</h4>
-            <p>低い音では「息で押し開かれるドア」、高い音では声帯に近い動き。唇の振動を測った研究から練習法を考える。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/temperature-pitch.html">
-          <div>
-            <div class="a-num">COLUMN 08</div>
-            <h4>冬の部室で音程が下がる理由──気温1℃で約3セント</h4>
-            <p>原因は金属ではなく「管の中の空気」。音速と温度の関係から、1℃≒3セントとチューニングのタイミングを解説。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/difference-tone.html">
-          <div>
-            <div class="a-num">COLUMN 09</div>
-            <h4>純正な3度で「下にもう1音」が聞こえる？──差音で和音の澄み具合をチェック</h4>
-            <p>BとDを純正に合わせると、差音がBとぴったり重なる。聞こえ方の個人差（Plomp 1965）も正直に解説。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-        <a class="a-card" href="../articles/beats-consonance.html">
-          <div>
-            <div class="a-num">COLUMN 10</div>
-            <h4>「うなり」はなぜ気持ち悪いのか──臨界帯域と協和の科学</h4>
-            <p>平均律の3度では倍音どうしが毎秒約4.6回うなる。Plomp &amp; Levelt の協和理論から合わせ方のコツまで。</p>
-          </div>
-          <span class="a-more">記事を読む →</span>
-        </a>
-      </div>
+      <ul class="t-rows t-rows-1">
+        <li><a href="../articles/just-intonation.html"><strong>チューナー0¢なのに合奏が濁る理由——第5倍音と純正律『-13.7¢』</strong></a></li>
+        <li><a href="../articles/brassiness-shockwave.html"><strong>ffで音が「割れる」正体は金属じゃない？管内の衝撃波とブラッシネス</strong></a></li>
+        <li><a href="../articles/bell-directivity.html"><strong>「自分の音」と「客席の音」は違う——ベルの指向性と材質の科学</strong></a></li>
+        <li><a href="../articles/slide-positions.html"><strong>スライドの7ポジションは、なぜ下に行くほど間隔が広がるのか</strong></a></li>
+        <li><a href="../articles/pedal-tone.html"><strong>ペダルBの正体──管の共鳴が「ない」場所で鳴る不思議な低音</strong></a></li>
+        <li><a href="../articles/harmonic-series.html"><strong>ただの管が、なぜきれいな倍音列で鳴るのか──ベルとマウスピースの音響設計</strong></a></li>
+        <li><a href="../articles/lip-buzz.html"><strong>唇は「息で押し開かれるドア」？──バズィングの物理とマウスピース練習の注意点</strong></a></li>
+        <li><a href="../articles/temperature-pitch.html"><strong>冬の部室で音程が下がる理由──気温1℃で約3セント</strong></a></li>
+        <li><a href="../articles/difference-tone.html"><strong>純正な3度で「下にもう1音」が聞こえる？──差音で和音の澄み具合をチェック</strong></a></li>
+        <li><a href="../articles/beats-consonance.html"><strong>「うなり」はなぜ気持ち悪いのか──臨界帯域と協和の科学</strong></a></li>
+      </ul>
 
       <div class="km-ad-wrap" data-ad-slot="portal_bottom"></div>
     </div>

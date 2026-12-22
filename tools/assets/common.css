@@ -408,3 +408,9 @@ a:hover {
     padding: 20px 16px;
   }
 }
+
+/* スマホでは、小さいボタンも指で押しやすい高さにする */
+@media (max-width: 640px) {
+  .btn-sm, .preset-btn, .filter-tab, .chip-btn { min-height: 40px; }
+  a.btn-sm { display: inline-flex; align-items: center; justify-content: center; }
+}

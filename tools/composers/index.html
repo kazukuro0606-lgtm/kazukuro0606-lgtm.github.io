@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>作曲家プロフィール・作風・演奏上の注意点 辞典 | 黒川和輝</title>
+  <title>作曲家ガイド｜吹奏楽とクラシックの24人 | kurokawakazuki.com</title>
   <link rel="canonical" href="https://kurokawakazuki.com/tools/composers/" />
-  <meta name="description" content="バッハ・モーツァルト・ベートーヴェン・マーラーからホルスト・リード・スパーク・保科洋まで、クラシック＆吹奏楽の主要作曲家24名のプロフィール・作品の特徴・演奏するうえでの注意点を徹底解説。" />
+  <meta name="description" content="バッハ、モーツァルト、マーラー、ホルスト、リード、スパークなど24人の作曲家について、作風と、演奏するときに気をつけたいことをまとめています。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -139,13 +139,21 @@
       color: var(--ink);
       font-weight: 600;
     }
+    .era-title { font-family: var(--font-serif); color: var(--matcha); font-size: 1.15rem; margin: 22px 0 8px; }
+    .composer-link { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; margin-bottom: 8px; background: var(--white); border: 1.5px solid var(--line); color: var(--ink); text-decoration: none; }
+    .composer-link::after { content: "→"; color: var(--matcha); }
+    .composer-link:hover, .composer-link:focus-visible { border-color: var(--matcha); background: var(--foam); }
+    .composer-link strong { display: block; font-size: 1.05rem; }
+    .composer-link small { color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+    .search-input { font-size: 16px; min-width: 0; }
+    .filter-tab { min-height: 40px; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../../site-nav.css" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
-  <meta property="og:title" content="作曲家プロフィール・作風・演奏上の注意点 辞典 | 黒川和輝" />
-  <meta property="og:description" content="バッハ・モーツァルト・ベートーヴェン・マーラーからホルスト・リード・スパーク・保科洋まで、クラシック＆吹奏楽の主要作曲家24名のプロフィール・作品の特徴・演奏するうえでの注意点を徹底解説。" />
+  <meta property="og:title" content="作曲家ガイド｜吹奏楽とクラシックの24人 | kurokawakazuki.com" />
+  <meta property="og:description" content="バッハ、モーツァルト、マーラー、ホルスト、リード、スパークなど24人の作曲家について、作風と、演奏するときに気をつけたいことをまとめています。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kurokawakazuki.com/tools/composers/" />
   <meta property="og:site_name" content="kurokawakazuki.com" />
@@ -158,9 +166,8 @@
 
   <main class="container">
     <section class="hero">
-      <span class="hero-badge">クラシック＆吹奏楽 演奏研究</span>
-      <h1>作曲家プロフィール・作風・演奏上の注意点 辞典</h1>
-      <p>同じ「f（フォルテ）」や「Allegro」でも、モーツァルトとマーラー、ホルストとリードでは吹き方がまったく違います。作曲家の背景と作風を知って、演奏の説得力を一段引き上げましょう。</p>
+      <h1>作曲家ガイド</h1>
+      <p>名前を選ぶと、どんな曲を書いた人か、演奏するときに気をつけたいことが読めます。</p>
     </section>
 
     <section class="card" aria-label="作曲家を検索">
@@ -170,7 +177,7 @@
           id="composer-search"
           class="search-input"
           type="search"
-          placeholder="作曲家名・代表曲・国名で検索（例：ベートーヴェン、新世界、リード、フランス）"
+          placeholder="名前、曲名、国で探す"
           autocomplete="off"
         />
         <button type="button" id="btn-clear-composer" class="btn btn-secondary">クリア</button>
@@ -209,7 +216,7 @@
   </footer>
 
   <script src="./composers-data.js"></script>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=10"></script>
   <script src="../../ads-config.js"></script>
 </body>
 </html>

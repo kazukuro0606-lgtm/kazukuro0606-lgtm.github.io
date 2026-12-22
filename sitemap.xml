@@ -7,7 +7,7 @@
   </url>
   <url>
     <loc>https://kurokawakazuki.com/tools/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://kurokawakazuki.com/tools/composers/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -301,6 +301,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://kurokawakazuki.com/tools/ask/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/adagio.html</loc>
     <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
@@ -359,10 +364,5 @@
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/vivace.html</loc>
     <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://kurokawakazuki.com/tools/ask/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <priority>0.8</priority>
   </url>
 </urlset>

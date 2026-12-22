@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>演奏会「MC・曲紹介」台本ジェネレーター｜定演・依頼演奏・アンコン対応 | kurokawakazuki.com</title>
-  <meta name="description" content="定期演奏会・依頼演奏・アンサンブル発表会でそのまま読める曲紹介MC台本を自動生成！演奏会タイプ・トーン・尺（30秒〜90秒）・聴きどころを選ぶだけで、読み上げ時間と間の目安つき台本が完成します。" />
+  <title>曲紹介の台本づくり｜定期演奏会・依頼演奏のMC原稿 | kurokawakazuki.com</title>
+  <meta name="description" content="定期演奏会や依頼演奏で読む、曲紹介のMC原稿を作るページ。どんな曲か、選んだ理由、練習で大変だったところを書くと、読む時間を計算しながら台本にまとめます。" />
   <link rel="canonical" href="https://kurokawakazuki.com/tools/mc-script/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -149,13 +149,22 @@
       font-size: 0.88rem;
       line-height: 1.75;
     }
+    .step { font-family: var(--font-serif); color: var(--matcha); font-size: 1.15rem; margin: 22px 0 8px; }
+    .step:first-child { margin-top: 0; }
+    .hint { font-size: 0.86rem; color: var(--text-muted); margin: 0 0 8px; }
+    .field { margin-bottom: 14px; }
+    .field label { margin-bottom: 2px; }
+    .field input, .field select, .field textarea { font-size: 16px; width: 100%; }
+    .preset-row { align-items: center; }
+    .preset-btn { min-height: 40px; }
+    .advice { font-weight: 800; color: var(--matcha); margin: 10px 0; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../../site-nav.css" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
-  <meta property="og:title" content="演奏会「MC・曲紹介」台本ジェネレーター｜定演・依頼演奏・アンコン対応 | kurokawakazuki.com" />
-  <meta property="og:description" content="定期演奏会・依頼演奏・アンサンブル発表会でそのまま読める曲紹介MC台本を自動生成！演奏会タイプ・トーン・尺（30秒〜90秒）・聴きどころを選ぶだけで、読み上げ時間と間の目安つき台本が完成します。" />
+  <meta property="og:title" content="曲紹介の台本づくり｜定期演奏会・依頼演奏のMC原稿 | kurokawakazuki.com" />
+  <meta property="og:description" content="定期演奏会や依頼演奏で読む、曲紹介のMC原稿を作るページ。どんな曲か、選んだ理由、練習で大変だったところを書くと、読む時間を計算しながら台本にまとめます。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kurokawakazuki.com/tools/mc-script/" />
   <meta property="og:site_name" content="kurokawakazuki.com" />
@@ -168,111 +177,65 @@
 
   <main class="container">
     <section class="page-hero">
-      <h1>演奏会「MC・曲紹介」台本ジェネレーター</h1>
-      <p>定期演奏会・依頼演奏・アンサンブル発表会で<strong>そのまま読める曲紹介MC台本</strong>を自動生成します。読み上げ時間の目安や、息継ぎ・間のガイド付きで、司会係や部員MCの準備が5分で終わります。</p>
+      <h1>曲紹介の台本づくり</h1>
+      <p>曲のことを少し書くと、演奏会でそのまま読める台本にまとまります。みなさんの部だけの話を、1つ入れてみてください。</p>
     </section>
 
     <section class="card">
-      <p style="font-size:0.82rem; font-weight:800; color:var(--matcha); margin:0 0 8px;">サンプル入力（ワンクリックで試せます）</p>
+      <h2 class="step">1. 曲のことを書く</h2>
+      <p class="hint">最初に入っているのは例です。「全部消して書く」を押してから始めてください。</p>
       <div class="preset-row">
-        <button type="button" class="preset-btn" data-preset="merry">定演：《メリー・ウィドウ》</button>
-        <button type="button" class="preset-btn" data-preset="tanabata">定演：《たなばた》</button>
-        <button type="button" class="preset-btn" data-preset="omens">ポップス：《オーメンズ・オブ・ラブ》</button>
-        <button type="button" class="preset-btn" data-preset="encore">アンコール導入例</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-forget">全部消して書く</button>
+        <button type="button" class="preset-btn" data-preset="merry">例：《メリー・ウィドウ》</button>
+        <button type="button" class="preset-btn" data-preset="omens">例：《オーメンズ・オブ・ラブ》</button>
       </div>
-
       <div class="form-grid">
-        <div class="field">
-          <label for="m-event">演奏会のタイプ</label>
-          <select id="m-event">
-            <option value="teien">定期演奏会（吹奏楽部）</option>
-            <option value="irai">依頼演奏・地域イベント</option>
-            <option value="ensemble">アンサンブル発表会・ロビーコンサート</option>
-            <option value="recital">自主企画・リサイタル</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="m-tone">話し方のトーン</label>
-          <select id="m-tone">
-            <option value="formal">丁寧・フォーマル（司会アナウンス風）</option>
-            <option value="bright" selected>明るく元気（中高生・ポップス向け）</option>
-            <option value="warm">やわらかく親しみやすい（トーク風）</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="m-length">話す長さ（尺の目安）</label>
-          <select id="m-length">
-            <option value="short">ショート（約25〜35秒）</option>
-            <option value="standard" selected>スタンダード（約45〜60秒）</option>
-            <option value="long">じっくり（約75〜90秒・転換つなぎ向け）</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="m-mood">曲の雰囲気</label>
-          <select id="m-mood">
-            <option value="brilliant">華やか・祝祭的</option>
-            <option value="dramatic">壮大・ドラマチック</option>
-            <option value="lyrical">しっとり・感動的</option>
-            <option value="pop">ノリがよく楽しい・ポップス</option>
-            <option value="story">物語・情景描写</option>
-          </select>
-        </div>
+        <div class="field"><label for="m-title">曲名</label><input type="text" id="m-title" maxlength="80" placeholder="例：たなばた" /></div>
+        <div class="field"><label for="m-composer">作曲・編曲した人</label><input type="text" id="m-composer" maxlength="80" placeholder="例：酒井格作曲" /></div>
       </div>
+        <div class="field"><label for="m-about">どんな曲？</label><p class="hint">作られた背景や、描いている場面を1文で。</p>
+          <textarea id="m-about" rows="2" maxlength="300" placeholder="例：七夕の夜の、織姫と彦星の物語を描いた曲です。"></textarea></div>
+        <div class="field"><label for="m-reason">この曲を選んだ理由</label><p class="hint">お客さんがいちばん聞きたいところです。</p>
+          <textarea id="m-reason" rows="2" maxlength="300" placeholder="例：3年生が1年生のときに初めて聴いて、いつか吹きたいと話していた曲です。"></textarea></div>
+        <div class="field"><label for="m-hard">練習で大変だったところ</label><p class="hint">具体的に書くと、演奏中にそこを聴いてもらえます。</p>
+          <textarea id="m-hard" rows="2" maxlength="300" placeholder="例：中間のゆっくりしたところで、全員の息をそろえるのに1か月かかりました。"></textarea></div>
+        <div class="field"><label for="m-highlight">聴いてほしいところ</label><p class="hint">楽器や場面を1つにしぼります。</p>
+          <textarea id="m-highlight" rows="2" maxlength="300" placeholder="例：真ん中で、アルトサックスとユーフォニアムが2人だけで歌うところを聴いてください。"></textarea></div>
 
+      <h2 class="step">2. 話し方を選ぶ</h2>
       <div class="form-grid">
-        <div class="field">
-          <label for="m-title">曲名</label>
-          <input type="text" id="m-title" value="喜歌劇《メリー・ウィドウ》セレクション" placeholder="例：たなばた" />
-        </div>
-        <div class="field">
-          <label for="m-composer">作曲家・編曲者（任意）</label>
-          <input type="text" id="m-composer" value="レハール作曲、鈴木英史編曲" placeholder="例：酒井格作曲" />
-        </div>
+        <div class="field"><label for="m-target">話す時間</label><select id="m-target"><option value="30">30秒くらい</option><option value="45" selected>45秒くらい</option><option value="60">1分くらい</option><option value="90">1分半くらい</option></select></div>
+        <div class="field"><label for="m-tone">話し方</label><select id="m-tone"><option value="formal">ていねいに</option><option value="bright">元気に</option><option value="warm">やわらかく</option></select></div>
+        <div class="field"><label for="m-event">どんな演奏会？</label><select id="m-event"><option value="teien">定期演奏会</option><option value="irai">依頼演奏、地域のイベント</option><option value="ensemble">アンサンブル発表会</option><option value="recital">そのほかの演奏会</option></select></div>
       </div>
-
-      <div class="field">
-        <label for="m-highlight">聴きどころ・ひとことエピソード（任意）</label>
-        <textarea id="m-highlight" rows="2" placeholder="例：中盤の美しいソロや、後半の華やかなフィナーレにご注目ください。">ウィーンの華やかなワルツと、切なく美しい「ヴィリアの歌」の対比にご注目ください。</textarea>
-      </div>
-
       <div class="opt-row">
-        <label><input type="checkbox" id="opt-clap" /> 手拍子・盛り上げのお願いを入れる</label>
-        <label><input type="checkbox" id="opt-encore" /> アンコール導入トークにする</label>
-        <label><input type="checkbox" id="opt-pause" checked /> 息継ぎ・間のガイド（［間］）を表示</label>
+        <label><input type="checkbox" id="opt-first" /> 最初のあいさつを入れる</label>
+        <label><input type="checkbox" id="opt-encore" /> アンコールで話す</label>
+        <label><input type="checkbox" id="opt-clap" /> 手拍子をお願いする</label>
+        <label><input type="checkbox" id="opt-pause" checked /> 間を取るところに［間］を付ける</label>
       </div>
 
       <div class="script-head">
-        <h2>生成されたMC台本</h2>
-        <div class="script-metrics">
-          <span class="metric-pill" id="m-chars">0文字</span>
-          <span class="metric-pill" id="m-sec">目安 約0秒</span>
-        </div>
+        <h2>できた台本</h2>
+        <div class="script-metrics"><span class="metric-pill" id="m-chars"></span><span class="metric-pill" id="m-sec"></span></div>
       </div>
-      <div class="script-body" id="script-body" aria-live="polite"></div>
-
+      <p class="advice" id="m-advice" role="status"></p>
+      <div class="script-body" id="script-body"></div>
       <div class="action-bar">
         <button type="button" class="btn btn-primary" id="btn-copy">台本をコピー</button>
-        <button type="button" class="btn btn-secondary" id="btn-forget">入力を消す</button>
         <span class="copy-msg" id="copy-msg" aria-live="polite"></span>
       </div>
-
-      <div class="tips-box">
-        <strong>本番で聞き取りやすいMCの3つのコツ</strong><br>
-        ① <strong>普段の0.8倍のスピードで</strong>：ホールは残響があるため、少しゆっくり・語尾をはっきり読むと最後列までクリアに届きます。<br>
-        ② <strong>曲名の前後で1秒だけ「間」を置く</strong>：曲名の直前で一呼吸おくと、客席の注目がスッと集まります。<br>
-        ③ <strong>マイクは口から握りこぶし1つ分</strong>：近づけすぎると息がボフッと入り、離しすぎると声が小さくなります。
-      </div>
+      <p class="hint">時間は、1秒に約5文字、［間］を1秒として計算した目安です。書いた内容は、このブラウザの中だけに保存します。</p>
     </section>
 
     <article class="card article-section">
-      <h2>場面転換を自然につなぐMCの組み立て方</h2>
-      <p>
-        定期演奏会や依頼演奏では、打楽器のセッティングや楽器の持ち替えに30〜60秒ほどかかることがあります。
-        そんなときは<strong>「① 挨拶・お礼 → ② 曲の背景や雰囲気 → ③ 聴きどころ（ソロ・場面） → ④ 曲名コール」</strong>の4段構成にしておくと、準備が早く終わっても長引いても柔軟に調整できます。
-      </p>
-      <p>
-        曲の背景や作曲家エピソードを少し足したいときは、当サイトの<a href="../composers/index.html">作曲家ガイド（24名）</a>や<a href="../music-terms/index.html">音楽用語・語源辞典</a>も参考にしてみてください。
-      </p>
+      <h2>読む前に</h2>
+      <ul>
+        <li><strong>声に出して時間をはかる。</strong>ホールは声が響くので、ふだんよりゆっくり読みます。</li>
+        <li><strong>曲名の前で、ひと呼吸。</strong>いちばん聞き取ってほしいところです。</li>
+        <li><strong>人の名前と曲名の読み方を確かめる。</strong>台本にふりがなを書いておくと安心です。</li>
+        <li><strong>曲の背景は、楽譜の解説で確かめる。</strong>作曲した人のことは<a href="../composers/index.html">作曲家ガイド</a>にもあります。</li>
+      </ul>
     </article>
   </main>
 
@@ -290,7 +253,7 @@
   </footer>
 
   <script src="../assets/remember.js"></script>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=10"></script>
   <script src="../../ads-config.js"></script>
 </body>
 </html>

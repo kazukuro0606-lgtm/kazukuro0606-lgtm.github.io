@@ -55,7 +55,7 @@
 
   function renderList() {
     const items = CD.filterComposers(currentQuery, currentEra);
-    elCount.textContent = items.length + '名の作曲家が見つかりました（全' + CD.COMPOSERS.length + '名収録）';
+    elCount.textContent = items.length + '人（全部で' + CD.COMPOSERS.length + '人）';
     elList.innerHTML = '';
 
     if (items.length === 0) {
@@ -66,52 +66,21 @@
       return;
     }
 
-    items.forEach(function (c) {
-      const card = document.createElement('article');
-      card.className = 'card composer-card';
-
-      const featuresHtml = c.features.map(function (f) {
-        return '<li>' + richText(f) + '</li>';
-      }).join('');
-
-      const tipsHtml = c.playingTips.map(function (t) {
-        return '<li>' + richText(t) + '</li>';
-      }).join('');
-
-      const worksHtml = c.majorWorks.map(function (w) {
-        return '<span class="work-chip">' + escapeHtml(w) + '</span>';
-      }).join('');
-
-      card.innerHTML =
-        '<div class="composer-header">' +
-          '<div>' +
-            '<h2 class="composer-name"><a href="./pages/' + encodeURIComponent(c.id) + '.html">' + escapeHtml(c.name) + '</a> <span class="composer-orig">' + escapeHtml(c.originalName) + '</span></h2>' +
-            '<p class="composer-meta">' + escapeHtml(c.years) + ' ／ ' + escapeHtml(c.country) + ' — <strong>' + escapeHtml(c.tagline) + '</strong></p>' +
-          '</div>' +
-          '<span class="badge-era">' + escapeHtml(c.era) + '</span>' +
-        '</div>' +
-        '<p class="composer-profile">' + richText(c.profile) + '</p>' +
-        '<div class="composer-grid">' +
-          '<div class="sub-panel">' +
-            '<h3>作品の特徴</h3>' +
-            '<ul>' + featuresHtml + '</ul>' +
-          '</div>' +
-          '<div class="sub-panel sub-panel-tips">' +
-            '<h3>🎺 演奏するうえでの注意点</h3>' +
-            '<ul>' + tipsHtml + '</ul>' +
-          '</div>' +
-        '</div>' +
-        '<div class="composer-footer">' +
-          '<div class="works-row"><span>代表作：</span>' + worksHtml + '</div>' +
-          '<a class="btn btn-primary btn-sm" href="./pages/' + encodeURIComponent(c.id) + '.html">詳細ページへ →</a>' +
-        '</div>';
-
-      elList.appendChild(card);
+    CD.ERAS.forEach(function (era) {
+      const group = items.filter(function (c) { return c.era === era; });
+      if (group.length === 0) return;
+      const title = document.createElement('h2');
+      title.className = 'era-title';
+      title.textContent = era;
+      elList.appendChild(title);
+      group.forEach(function (c) {
+        const a = document.createElement('a');
+        a.className = 'composer-link';
+        a.href = './pages/' + encodeURIComponent(c.id) + '.html';
+        a.innerHTML = '<span><strong>' + escapeHtml(c.name) + '</strong><small>' + escapeHtml(c.years) + ' ／ ' + escapeHtml(c.tagline) + '</small></span>';
+        elList.appendChild(a);
+      });
     });
-  }
-
-  function richText(str) {
-    return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   }
 
   function escapeHtml(str) {

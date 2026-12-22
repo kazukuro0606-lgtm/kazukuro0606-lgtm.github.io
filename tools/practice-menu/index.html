@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>今日の練習メニュー自動ジェネレーター（お試し版）｜時間×楽器×悩み別 | kurokawakazuki.com</title>
-  <meta name="description" content="楽器グループ・持ち時間（15〜90分）・今日の悩みを選ぶだけで、吹奏楽の基礎練〜曲練までの時間配分つき練習メニューを自動生成する無料Webツール。" />
+  <title>今日の練習メニュー｜吹奏楽の楽器と時間から作る（タイマーつき） | kurokawakazuki.com</title>
+  <meta name="description" content="楽器、使える時間、気になることを選ぶと、吹奏楽の個人練習メニューができます。15分から90分まで、タイマーが順番に進めます。練習の中身は毎日入れかわります。" />
   <link rel="canonical" href="https://kurokawakazuki.com/tools/practice-menu/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -153,13 +153,33 @@
       color: var(--matcha);
       font-weight: 700;
     }
+    .gen-set { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .gen-set:disabled { opacity: 0.55; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .gen-field select, .gen-field input { width: 100%; font: inherit; font-size: 16px; padding: 10px; border: 2px solid var(--border-color); background: var(--white); color: var(--ink); }
+    .btn-start { font-size: 1.1rem; padding: 14px 40px; }
+    .btn-start[hidden] { display: none; }
+    .sound { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 0.9rem; }
+    .sound input { width: 20px; height: 20px; accent-color: var(--matcha); }
+    .small { font-size: 0.86rem; color: var(--text-muted); margin: 10px 0 0; }
+    .timer { background: var(--matcha); color: var(--white); padding: 18px; border-bottom: 4px solid var(--brass); scroll-margin-top: 12px; }
+    .timer p { margin: 0 0 8px; color: var(--white); }
+    .timer .t-phase { font-weight: 800; color: var(--brass); }
+    .timer .t-left { font-size: 3.6rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .timer .t-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 800; line-height: 1.5; }
+    .timer .t-next { font-size: 0.9rem; opacity: 0.85; }
+    .t-main { background: var(--brass); color: var(--matcha); }
+    .t-sub { background: transparent; color: var(--white); border: 2px solid var(--white); }
+    .done-msg { font-weight: 800; color: var(--matcha); margin: 0; }
+    .menu-item.is-now { border-left-color: var(--brass); outline: 2px solid var(--brass); }
+    .log { font-weight: 800; color: var(--matcha); margin: 14px 0 0; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../../site-nav.css" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
-  <meta property="og:title" content="今日の練習メニュー自動ジェネレーター（お試し版）｜時間×楽器×悩み別 | kurokawakazuki.com" />
-  <meta property="og:description" content="楽器グループ・持ち時間（15〜90分）・今日の悩みを選ぶだけで、吹奏楽の基礎練〜曲練までの時間配分つき練習メニューを自動生成する無料Webツール。" />
+  <meta property="og:title" content="今日の練習メニュー｜吹奏楽の楽器と時間から作る（タイマーつき） | kurokawakazuki.com" />
+  <meta property="og:description" content="楽器、使える時間、気になることを選ぶと、吹奏楽の個人練習メニューができます。15分から90分まで、タイマーが順番に進めます。練習の中身は毎日入れかわります。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kurokawakazuki.com/tools/practice-menu/" />
   <meta property="og:site_name" content="kurokawakazuki.com" />
@@ -172,67 +192,85 @@
 
   <main class="container">
     <section class="page-hero">
-      <h1>今日の練習メニュー自動ジェネレーター（お試し版）</h1>
-      <p>「今日あと30分しかない！」「何から練習すればいいか迷う…」というときに、<strong>楽器×持ち時間×今日の悩み</strong>を選ぶだけで、すぐ使える時間配分つきメニューを自動作成します。</p>
+      <h1>今日の練習メニュー</h1>
+      <p>楽器と時間を選んで、「始める」を押すだけ。何分ずつ、何をやるかを順番に案内します。</p>
     </section>
 
     <section class="card">
-      <div class="gen-grid">
-        <div class="gen-field">
-          <label for="g-inst">楽器グループ</label>
-          <select id="g-inst">
-            <option value="low-brass">トロンボーン・ユーフォ・チューバ（金管低音）</option>
-            <option value="high-brass">トランペット・ホルン（金管中高音）</option>
-            <option value="woodwind">木管楽器（Fl・Cl・Ob・Bsn・Sax）</option>
-            <option value="perc">打楽器（スネア・マレット・ティンパニ）</option>
-          </select>
+      <fieldset class="gen-set" id="settings">
+        <legend class="sr">メニューの設定</legend>
+        <div class="gen-grid">
+          <div class="gen-field"><label for="g-inst">楽器</label>
+            <select id="g-inst">
+              <option value="low-brass">トロンボーン・ユーフォ・チューバ</option>
+              <option value="high-brass">トランペット・ホルン</option>
+              <option value="woodwind">木管楽器</option>
+              <option value="perc">打楽器</option>
+            </select></div>
+          <div class="gen-field"><label for="g-time">時間</label>
+            <select id="g-time">
+              <option value="15">15分</option>
+              <option value="30" selected>30分</option>
+              <option value="45">45分</option>
+              <option value="60">60分</option>
+              <option value="90">90分</option>
+            </select></div>
+          <div class="gen-field"><label for="g-focus">今日、気になること</label>
+            <select id="g-focus">
+              <option value="balance">特にない（まんべんなく）</option>
+              <option value="tone">音をきれいにしたい</option>
+              <option value="pitch">音程を合わせたい</option>
+              <option value="high">高い音、長い曲がきつい</option>
+              <option value="tech">速いところができない</option>
+              <option value="stage">本番が近い</option>
+            </select></div>
+          <div class="gen-field"><label for="g-piece">今日やる曲と場所（なくてもOK）</label>
+            <input type="text" id="g-piece" maxlength="60" placeholder="例：たなばた　練習番号Cから8小節" /></div>
         </div>
-        <div class="gen-field">
-          <label for="g-time">今日の持ち時間</label>
-          <select id="g-time">
-            <option value="15">15分（超時短・朝練）</option>
-            <option value="30" selected>30分（放課後サクッと）</option>
-            <option value="45">45分（しっかり個人練）</option>
-            <option value="60">60分（標準じっくり）</option>
-            <option value="90">90分（休日・集中強化）</option>
-          </select>
-        </div>
-        <div class="gen-field">
-          <label for="g-focus">今日のメインテーマ</label>
-          <select id="g-focus">
-            <option value="balance">バランス基礎練（迷ったらコレ）</option>
-            <option value="tone">音色・響きを豊かにしたい</option>
-            <option value="pitch">音程・ハモリを合わせたい</option>
-            <option value="high">高音・スタミナ対策</option>
-            <option value="tech">タンギング・連符・指回し</option>
-            <option value="stage">本番・コンクール直前仕上げ</option>
-          </select>
+      </fieldset>
+
+      <div class="timer" id="timer" hidden>
+        <p class="t-phase" id="t-phase"></p>
+        <p class="t-left" id="t-left" role="timer"></p>
+        <p class="t-title" id="t-title" aria-live="polite"></p>
+        <p id="t-tip"></p>
+        <p class="t-next" id="t-next"></p>
+        <div class="action-row">
+          <button type="button" class="btn t-main" id="btn-pause">一時停止</button>
+          <button type="button" class="btn t-sub" id="btn-skip">次へ進む</button>
+          <button type="button" class="btn t-sub" id="btn-stop">やめる</button>
         </div>
       </div>
-
-      <div class="menu-head">
-        <h2 id="menu-title">今日の練習メニュー</h2>
-        <span class="menu-total-badge" id="menu-total">合計 30分</span>
-      </div>
-
-      <ul class="menu-list" id="menu-list"></ul>
+      <p class="done-msg" id="done-msg" role="status"></p>
 
       <div class="action-row">
-        <button type="button" class="btn btn-primary" id="btn-copy">メニューをコピー（メモ・LINE用）</button>
-        <button type="button" class="btn btn-secondary" id="btn-uncheck">チェックをリセット</button>
+        <button type="button" class="btn btn-primary btn-start" id="btn-start">始める</button>
+        <label class="sound"><input type="checkbox" id="t-sound" checked /> 切りかわるときに音を鳴らす</label>
+      </div>
+      <p class="small">スマホのマナーモードでは鳴らないことがあります。練習中は、画面を開いたままにしてください。</p>
+
+      <div class="menu-head">
+        <h2>今日のメニュー</h2>
+        <span class="menu-total-badge" id="menu-total"></span>
+      </div>
+      <ol class="menu-list" id="menu-list"></ol>
+      <div class="action-row">
+        <button type="button" class="btn btn-secondary" id="btn-other">別の練習にする</button>
+        <button type="button" class="btn btn-secondary" id="btn-copy">メニューをコピー</button>
         <span class="copy-msg" id="copy-msg" aria-live="polite"></span>
       </div>
-
-      <div class="related-box" id="related-box"></div>
+      <p class="log" id="log"></p>
+      <p class="small">練習の中身は、日付が変わると入れかわります。設定と練習した日は、このブラウザの中だけに保存します。</p>
     </section>
 
     <article class="card article-section">
-      <h2>限られた時間で上達する練習メニューの組み方</h2>
+      <h2>使うときのコツ</h2>
       <ul>
-        <li><strong>「最初から最後まで通し吹き」は効率が悪い：</strong>曲練の時間は、弾けない・吹けない2〜4小節だけを取り出してゆっくり繰り返す（部分練習）のが一番早く仕上がります。</li>
-        <li><strong>休憩もメニューのうち：</strong>特に金管楽器は吹きっぱなしで唇がバテると悪いクセがつきます。5〜10分ごとに30秒〜1分楽器を下ろして深呼吸するだけで、唇の疲れをためにくくなります。</li>
-        <li><strong>最後の2分は「いい音で終わる」：</strong>疲れたまま終わらず、最後に中音域のロングトーンや好きなフレーズを気持ちよく鳴らして終えると、翌日の吹き出しがぐっと良くなります。</li>
+        <li><strong>休みも練習のうち。</strong>金管楽器は、吹いた時間と同じくらい休みを入れると、最後まで同じ口で吹きやすくなります。</li>
+        <li><strong>曲は、短く区切る。</strong>最初から通すより、吹けない2〜4小節だけを取り出すほうが、直すところがはっきりします。</li>
+        <li><strong>痛いときは、やめる。</strong>唇、手首、あごが痛い日は、録音を聴くだけでも練習になります。</li>
       </ul>
+      <p>どうしても吹けないところがあれば、<a href="../ask/index.html">練習の質問箱</a>へ。鳴らしっぱなしの音は、<a href="../../trainer/index.html">純正律＆スライドトレーナー</a>で出せます。</p>
     </article>
   </main>
 
@@ -250,7 +288,8 @@
   </footer>
 
   <script src="../assets/remember.js"></script>
-  <script src="./app.js"></script>
+  <script src="./drills.js"></script>
+  <script src="./app.js?v=10"></script>
   <script src="../../ads-config.js"></script>
 </body>
 </html>
