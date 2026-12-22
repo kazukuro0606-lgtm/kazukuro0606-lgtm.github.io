@@ -15,7 +15,7 @@
   // ---- 悩みの切り替え（URL の # で決める。スマホの「戻る」も使える） ----
   function route(moveFocus) {
     const id = location.hash.slice(1);
-    if (id === 'soudan') return;
+    if (id === 'soudan' || id === 'okuru') return;
     const open = worries.find((w) => w.id === id) || null;
     worries.forEach((w) => w.classList.toggle('is-open', w === open));
     root.classList.toggle('has-open', !!open);
@@ -146,6 +146,13 @@
   $('yameru').addEventListener('input', updateOrg);
   $('yameru').addEventListener('change', updateOrg);
   updateOrg();
+
+  // ---- 質問フォーム（form-url.js に回答用URLが入っているときだけ出す） ----
+  const formUrl = String(window.KK_FORM_URL || '');
+  if (/^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(formUrl) && !/\/edit(\b|$)/.test(formUrl)) {
+    $('okuru-link').href = formUrl;
+    $('okuru').hidden = false;
+  }
 
   route(false);
 })();
