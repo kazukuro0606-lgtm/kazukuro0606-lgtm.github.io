@@ -12,7 +12,7 @@
     'low-brass': {
       phase: 'ウォームアップ',
       title: 'ブレス＆マウスピース・バズィング〜中音域ロングトーン',
-      tip: '力まず深い息を吸って、B♭〜Fあたりの中音域を豊かな響きで8拍ずつ伸ばす。喉を開けて「ホー」の口で。'
+      tip: '力まず深い息を吸って、B〜Fあたりの中音域を豊かな響きで8拍ずつ伸ばす。喉を開けて「ホー」の口で。'
     },
     'high-brass': {
       phase: 'ウォームアップ',
@@ -36,7 +36,7 @@
     balance: {
       'low-brass': [
         { phase: '基礎①', title: 'リップスラー（倍音移動）＆タンギング基礎', tip: '息のスピードを保ったまま滑らかに移動。スライド・ピストンのタイミングを息と一致させる。' },
-        { phase: '基礎②', title: '長音階（B♭・E♭・F・A♭）スラー＆スタッカート', tip: '各調の響きの違いを感じながら、音程と音色を均一に揃える。' }
+        { phase: '基礎②', title: '長音階（B・Es・F・As）スラー＆スタッカート', tip: '各調の響きの違いを感じながら、音程と音色を均一に揃える。' }
       ],
       'high-brass': [
         { phase: '基礎①', title: 'リップスラー＆柔軟性トレーニング', tip: '口を締めすぎず、舌の位置（アー→イー）と息のスピードで倍音を滑らかにつなぐ。' },
@@ -241,13 +241,20 @@
       links.push('<a href="https://kazumuse.booth.pm/" target="_blank" rel="noopener">BOOTH「kazumuse」トロンボーン練習教材</a>');
       links.push('<a href="../../articles/trombone-care.html">トロンボーン手入れコラム</a>');
     }
-    links.push('<a href="../music-terms/index.html">音楽用語・語源辞典（108語）</a>');
+    links.push('<a href="../music-terms/index.html">音楽用語・語源辞典</a>');
 
     relatedBox.innerHTML = `<strong>あわせて使えるおすすめツール・資料：</strong> ${links.join(' ／ ')}`;
     copyMsg.textContent = '';
   }
 
-  [gInst, gTime, gFocus].forEach((el) => el.addEventListener('change', generate));
+  const SAVE_KEY = 'kk-practice-menu';
+  const fields = [gInst, gTime, gFocus];
+  Remember.restoreForm(SAVE_KEY, fields);
+
+  fields.forEach((el) => el.addEventListener('change', () => {
+    Remember.saveForm(SAVE_KEY, fields);
+    generate();
+  }));
 
   document.getElementById('btn-uncheck').addEventListener('click', () => {
     menuList.querySelectorAll('input[type="checkbox"]').forEach((cb) => {

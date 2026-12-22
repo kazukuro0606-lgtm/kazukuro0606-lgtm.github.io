@@ -201,11 +201,30 @@
     generate();
   }
 
-  [mEvent, mTone, mLength, mMood, optClap, optEncore, optPause].forEach((el) => el.addEventListener('change', generate));
-  [mTitle, mComposer, mHighlight].forEach((el) => el.addEventListener('input', generate));
+  const SAVE_KEY = 'kk-mc-script';
+  const fields = [mEvent, mTone, mLength, mMood, mTitle, mComposer, mHighlight, optClap, optEncore, optPause];
+  Remember.restoreForm(SAVE_KEY, fields);
+
+  fields.forEach((el) => {
+    el.addEventListener(el.matches('select, [type="checkbox"]') ? 'change' : 'input', () => {
+      Remember.saveForm(SAVE_KEY, fields);
+      generate();
+    });
+  });
+
+  document.getElementById('btn-forget').addEventListener('click', () => {
+    Remember.clear(SAVE_KEY);
+    applyPreset('merry');
+    optPause.checked = true;
+    generate();
+    copyMsg.textContent = '保存した入力を消しました。';
+  });
 
   document.querySelectorAll('[data-preset]').forEach((btn) => {
-    btn.addEventListener('click', () => applyPreset(btn.getAttribute('data-preset')));
+    btn.addEventListener('click', () => {
+      applyPreset(btn.getAttribute('data-preset'));
+      Remember.saveForm(SAVE_KEY, fields);
+    });
   });
 
   document.getElementById('btn-copy').addEventListener('click', async () => {

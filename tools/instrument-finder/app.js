@@ -242,6 +242,7 @@
   const btnCopy = document.getElementById('btn-copy-result');
   const copyFeedback = document.getElementById('copy-feedback');
 
+  const SAVE_KEY = 'kk-instrument-finder';
   const LABELS = ['A', 'B', 'C', 'D'];
   let lastResultText = '';
 
@@ -323,6 +324,7 @@
    * 診断結果を描画する
    */
   function showResult() {
+    Remember.save(SAVE_KEY, { answers: answers });
     const ranking = calculateRanking();
     const first = ranking[0];
     const subs = ranking.slice(1, 3);
@@ -369,7 +371,25 @@
     answers = new Array(QUESTIONS.length).fill(null);
     resultCard.classList.add('hidden');
     quizCard.classList.remove('hidden');
+    offerLastResult();
     renderQuestion();
+  }
+
+  /**
+   * 前回の答えが残っていれば「前回の結果を見る」ボタンを出す
+   */
+  function offerLastResult() {
+    const btnLast = document.getElementById('btn-last-result');
+    const saved = Remember.load(SAVE_KEY);
+    const ok = saved && Array.isArray(saved.answers) && saved.answers.length === QUESTIONS.length &&
+      saved.answers.every((a, i) => Number.isInteger(a) && a >= 0 && a < QUESTIONS[i].options.length);
+    btnLast.classList.toggle('hidden', !ok);
+    if (ok) {
+      btnLast.onclick = () => {
+        answers = saved.answers.slice();
+        showResult();
+      };
+    }
   }
 
   btnPrev.addEventListener('click', () => {
@@ -391,5 +411,6 @@
     }
   });
 
+  offerLastResult();
   renderQuestion();
 })();

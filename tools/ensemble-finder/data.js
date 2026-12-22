@@ -300,8 +300,8 @@ window.ENSEMBLE_PIECES = [
     grade: 'easy',
     gradeLabel: '初〜中級',
     moods: ['brilliant', 'classic'],
-    moodLabel: 'ルネサンス・全国定番',
-    desc: 'アンコンの金管八重奏といえばコレというほど全国大会常連の華やかな舞曲集。',
+    moodLabel: 'ルネサンス',
+    desc: '金管八重奏でよく取り上げられる、華やかな舞曲集。',
     ytQuery: 'テレプシコーレ 金管八重奏'
   },
   {
@@ -316,7 +316,7 @@ window.ENSEMBLE_PIECES = [
     gradeLabel: '中〜上級',
     moods: ['lyrical', 'brilliant'],
     moodLabel: '神秘・ドラマチック',
-    desc: '日本のオリジナル金管八重奏として絶大な人気を誇る名作。神秘的な導入と劇的な展開が魅力。',
+    desc: '日本のオリジナル金管八重奏の代表的な作品のひとつ。神秘的な導入と劇的な展開が魅力。',
     ytQuery: '幻影 小長谷宗一 金管八重奏'
   },
   {
@@ -346,7 +346,7 @@ window.ENSEMBLE_PIECES = [
     gradeLabel: '上級',
     moods: ['rhythmic', 'brilliant'],
     moodLabel: '沖縄・熱狂',
-    desc: '沖縄の音階とエネルギッシュなリズムが炸裂する金管八重奏の大人気曲。',
+    desc: '沖縄の音階とエネルギッシュなリズムが炸裂する金管八重奏の人気曲。',
     ytQuery: 'てぃーちてぃーる 高昌帥 金管八重奏'
   },
 
@@ -358,7 +358,7 @@ window.ENSEMBLE_PIECES = [
     groupLabel: '木管',
     players: '3',
     playersLabel: '3重奏',
-    instrumentation: 'Fl, B♭Cl, A.Sax（等）',
+    instrumentation: 'Fl, Cl, A.Sax（等）',
     grade: 'easy',
     gradeLabel: '初〜中級',
     moods: ['lyrical'],
@@ -497,8 +497,8 @@ window.ENSEMBLE_PIECES = [
     grade: 'hard',
     gradeLabel: '上級',
     moods: ['lyrical', 'rhythmic'],
-    moodLabel: '和風・全国大会定番',
-    desc: '能「桜川」に基づく劇的で美しい和のラプソディ。全国大会でも頻繁に演奏される名作。',
+    moodLabel: '和風',
+    desc: '能「桜川」に基づく劇的で美しい和のラプソディ。聴きどころの多い作品。',
     ytQuery: '繚乱 桜川 松下倫士 木管八重奏'
   },
   {
@@ -525,7 +525,7 @@ window.ENSEMBLE_PIECES = [
     groupLabel: 'クラリネット',
     players: '3',
     playersLabel: '3重奏',
-    instrumentation: 'B♭Cl×3（またはB♭Cl×2, B.Cl）',
+    instrumentation: 'Cl×3（またはCl×2, B.Cl）',
     grade: 'easy',
     gradeLabel: '初〜中級',
     moods: ['brilliant', 'lyrical'],
@@ -540,7 +540,7 @@ window.ENSEMBLE_PIECES = [
     groupLabel: 'クラリネット',
     players: '4',
     playersLabel: '4重奏',
-    instrumentation: 'B♭Cl×3, Bass Cl',
+    instrumentation: 'Cl×3, Bass Cl',
     grade: 'hard',
     gradeLabel: '上級',
     moods: ['rhythmic', 'classic'],
@@ -555,7 +555,7 @@ window.ENSEMBLE_PIECES = [
     groupLabel: 'クラリネット',
     players: '4',
     playersLabel: '4重奏',
-    instrumentation: 'B♭Cl×3, Bass Cl',
+    instrumentation: 'Cl×3, Bass Cl',
     grade: 'mid',
     gradeLabel: '中〜上級',
     moods: ['rhythmic', 'brilliant'],
@@ -570,7 +570,7 @@ window.ENSEMBLE_PIECES = [
     groupLabel: 'クラリネット',
     players: '4',
     playersLabel: '4重奏',
-    instrumentation: 'B♭Cl×3, Bass Cl',
+    instrumentation: 'Cl×3, Bass Cl',
     grade: 'easy',
     gradeLabel: '初〜中級',
     moods: ['classic', 'brilliant'],
@@ -585,7 +585,7 @@ window.ENSEMBLE_PIECES = [
     groupLabel: 'クラリネット',
     players: '5',
     playersLabel: '5重奏',
-    instrumentation: 'Cl×5（E♭/B♭/Bass 等）',
+    instrumentation: 'Cl×5（Es / B / Bass 等）',
     grade: 'mid',
     gradeLabel: '中〜上級',
     moods: ['brilliant', 'rhythmic'],
@@ -634,7 +634,7 @@ window.ENSEMBLE_PIECES = [
     grade: 'hard',
     gradeLabel: '上級',
     moods: ['lyrical', 'brilliant'],
-    moodLabel: '荘厳・全国定番',
+    moodLabel: '荘厳',
     desc: '祈りを題材にした荘厳かつ神秘的なクラリネット八重奏の大曲。緩急の対比が強烈です。',
     ytQuery: 'パーテル・ノステル 鈴木英史 クラリネット八重奏'
   },
@@ -650,7 +650,7 @@ window.ENSEMBLE_PIECES = [
     gradeLabel: '中〜上級',
     moods: ['lyrical', 'brilliant'],
     moodLabel: 'パリ・おしゃれ',
-    desc: 'パリのセーヌ川の情景を洗練されたフランス風の響きで描く、クラリネット八重奏の大人気曲。',
+    desc: 'パリのセーヌ川の情景を洗練されたフランス風の響きで描く、クラリネット八重奏の人気曲。',
     ytQuery: 'ラ・セーヌ 真島俊夫 クラリネット八重奏'
   },
   {
@@ -786,8 +786,8 @@ window.ENSEMBLE_PIECES = [
     grade: 'hard',
     gradeLabel: '上級',
     moods: ['rhythmic', 'classic'],
-    moodLabel: '超技巧・全国常連',
-    desc: '深いグラーヴェから猛スピードのプレストへ雪崩れ込む、全国大会常連の勝負曲。',
+    moodLabel: '超技巧',
+    desc: '深いグラーヴェから猛スピードのプレストへ雪崩れ込む、聴きごたえのある曲。',
     ytQuery: 'リヴィエ グラーヴェとプレスト サックス四重奏'
   },
   {
@@ -864,7 +864,7 @@ window.ENSEMBLE_PIECES = [
     gradeLabel: '中〜上級',
     moods: ['rhythmic', 'brilliant'],
     moodLabel: '軽快・掛け合い抜群',
-    desc: 'リズミカルで掛け合いが楽しいフルート四重奏の大人気曲。',
+    desc: 'リズミカルで掛け合いが楽しいフルート四重奏の人気曲。',
     ytQuery: 'ベルトミュー アルカディ フルート四重奏'
   },
   {
@@ -879,7 +879,7 @@ window.ENSEMBLE_PIECES = [
     gradeLabel: '初〜中級',
     moods: ['rhythmic', 'brilliant'],
     moodLabel: 'コミカル・愛らしい',
-    desc: 'さまざまな猫の仕草を描くユーモラスな組曲。中高生のフルート四重奏で大人気。',
+    desc: 'さまざまな猫の仕草を描くユーモラスな組曲。中高生のフルート四重奏で人気。',
     ytQuery: 'ベルトミュー 猫 フルート四重奏'
   },
   {
@@ -926,7 +926,7 @@ window.ENSEMBLE_PIECES = [
     gradeLabel: '中〜上級',
     moods: ['rhythmic', 'brilliant'],
     moodLabel: '超定番・爆発的迫力',
-    desc: '3人の打楽器奏者が圧倒的な熱量で掛け合う、現代アンコン屈指の大ヒット曲。',
+    desc: '3人の打楽器奏者が圧倒的な熱量で掛け合う、勢いのある曲。',
     ytQuery: 'ケルベロス・ドラムス 加藤大輝 打楽器三重奏'
   },
   {
@@ -1031,7 +1031,7 @@ window.ENSEMBLE_PIECES = [
     gradeLabel: '上級',
     moods: ['rhythmic', 'brilliant'],
     moodLabel: '中東旋法・熱狂',
-    desc: 'エキゾチックな旋法と強烈なリズムエネルギーで全国大会でも絶大な人気を誇ります。',
+    desc: 'エキゾチックな旋法と強烈なリズムエネルギーが印象的な作品。',
     ytQuery: 'マカームダンス 片岡寛晶 アンサンブル'
   },
 

@@ -17,6 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const { TERMS } = require('./terms-data.js');
 const REFERENCE_PIECES = require('./reference-pieces.js');
+const CHECKED = require('./checked-sources.js');
 
 const OUT_DIR = path.join(__dirname, 'terms');
 
@@ -69,20 +70,25 @@ function renderReferencePiecesHtml(pieces) {
  * 言語ごとの一次辞典ソース情報を生成する
  * @param {'イタリア語'|'ドイツ語'|'フランス語'} lang
  * @param {string} term
+ * @param {string} id
  * @returns {string}
  */
-function renderTermSourcesHtml(lang, term) {
+function renderTermSourcesHtml(lang, term, id) {
+  if (CHECKED[id]) {
+    return `
+      <li><a href="${CHECKED[id].url}" target="_blank" rel="noopener noreferrer">Treccani イタリア語辞典「${escapeHtml(term)}」</a>（2026年12月22日に確認）<br>${escapeHtml(CHECKED[id].note)}</li>`;
+  }
   const headword = term.split(/[\s(/]/)[0].trim();
   if (lang === 'イタリア語') {
     return `
-      <li><a href="https://www.treccani.it/vocabolario/ricerca/${encodeURIComponent(headword.toLowerCase())}/" target="_blank" rel="noopener noreferrer">Vocabolario Treccani（イタリア百科事典研究所 公式辞典）</a> — 「${escapeHtml(headword)}」の語源・原義の一次参照先</li>`;
+      <li><a href="https://www.treccani.it/vocabolario/ricerca/${encodeURIComponent(headword.toLowerCase())}/" target="_blank" rel="noopener noreferrer">Vocabolario Treccani（イタリア百科事典研究所 公式辞典）</a> — 「${escapeHtml(headword)}」を引く（まだ照合していません）</li>`;
   }
   if (lang === 'ドイツ語') {
     return `
-      <li><a href="https://www.dwds.de/wb/${encodeURIComponent(headword)}" target="_blank" rel="noopener noreferrer">DWDS（ベルリン・ブランデンブルク科学アカデミー ドイツ語辞典）</a> — 「${escapeHtml(headword)}」の語源・原義の一次参照先</li>`;
+      <li><a href="https://www.dwds.de/wb/${encodeURIComponent(headword)}" target="_blank" rel="noopener noreferrer">DWDS（ベルリン・ブランデンブルク科学アカデミー ドイツ語辞典）</a> — 「${escapeHtml(headword)}」を引く（まだ照合していません）</li>`;
   }
   return `
-    <li><a href="https://www.cnrtl.fr/definition/${encodeURIComponent(headword.toLowerCase())}" target="_blank" rel="noopener noreferrer">CNRTL / TLFi（フランス国立言語資源センター 公式辞典）</a> — 「${escapeHtml(headword)}」の語源・原義の一次参照先</li>`;
+    <li><a href="https://www.cnrtl.fr/definition/${encodeURIComponent(headword.toLowerCase())}" target="_blank" rel="noopener noreferrer">CNRTL / TLFi（フランス国立言語資源センター 公式辞典）</a> — 「${escapeHtml(headword)}」を引く（まだ照合していません）</li>`;
 }
 
 /**
@@ -116,7 +122,7 @@ function renderTermPage(item, termMap) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(pageTitle)}</title>
   <link rel="canonical" href="https://kurokawakazuki.com/tools/music-terms/terms/${item.id}.html" />
-  <meta name="description" content="${escapeHtml(metaDesc)}" />
+  <meta name="description" content="${escapeHtml(metaDesc)}" />${CHECKED[item.id] ? '' : '\n  <meta name="robots" content="noindex,follow" />'}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -315,12 +321,12 @@ function renderTermPage(item, termMap) {
     </section>
 
     <section class="card">
-      <h2 class="card-title">5. 一次ソース・辞典参照先</h2>
+      <h2 class="card-title">${CHECKED[item.id] ? '5. 確かめた資料' : '5. 辞書で調べる'}</h2>
       <div class="piece-card">
         <ul class="composer-list" style="margin:0;">
-          ${renderTermSourcesHtml(item.lang, item.term)}
+          ${renderTermSourcesHtml(item.lang, item.term, item.id)}
         </ul>
-        <p style="margin:10px 0 0;font-size:0.84rem;color:var(--muted);">※時代・作曲家ごとの用法の違いおよび吹奏楽での演奏ヒントについては、標準的な音楽事典・演奏習慣をもとに整理しており、個別の歴史的文献出典は随時精査・追記しています。</p>
+        <p style="margin:10px 0 0;font-size:0.84rem;color:var(--muted);">※${CHECKED[item.id] ? '元の意味と語源は、上の辞書で確かめました。' : 'このページの内容は、まだ資料と1つずつ照合していません。'}作曲家ごとの違いと演奏ヒントは、練習の参考としてまとめたものです。</p>
       </div>
     </section>
 
@@ -355,6 +361,20 @@ function renderTermPage(item, termMap) {
 }
 
 /**
+ * サイトマップの用語ページを、資料で確かめた語だけにそろえる
+ */
+function updateSitemap() {
+  const file = path.join(__dirname, '../../sitemap.xml');
+  const base = 'https://kurokawakazuki.com/tools/music-terms/terms/';
+  const xml = fs.readFileSync(file, 'utf8')
+    .replace(/[ \t]*<url>(?:(?!<\/url>)[\s\S])*?music-terms\/terms\/[\s\S]*?<\/url>\r?\n/g, '');
+  const urls = Object.keys(CHECKED).sort().map(function (id) {
+    return `  <url>\n    <loc>${base}${id}.html</loc>\n    <lastmod>2026-12-22</lastmod>\n    <priority>0.6</priority>\n  </url>\n`;
+  }).join('');
+  fs.writeFileSync(file, xml.replace('</urlset>', urls + '</urlset>'), 'utf8');
+}
+
+/**
  * メイン実行処理
  */
 function build() {
@@ -369,6 +389,7 @@ function build() {
     fs.writeFileSync(outPath, html, 'utf8');
   });
 
+  updateSitemap();
   console.log('Generated ' + TERMS.length + ' term pages in ' + OUT_DIR);
 }
 

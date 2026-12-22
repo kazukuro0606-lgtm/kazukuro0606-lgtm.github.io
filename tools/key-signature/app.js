@@ -35,8 +35,8 @@
 
   const BAND_GROUPS = [
     { name: 'C管（Fl・Ob・Trb・Euph・Tuba 等）', offset: 0 },
-    { name: 'B♭管（Cl・Trp・T.Sax・S.Sax 等）', offset: 2 },
-    { name: 'E♭管（A.Sax・B.Sax・E♭Cl 等）', offset: 3 },
+    { name: 'B管（Cl・Trp・T.Sax・S.Sax 等）', offset: 2 },
+    { name: 'Es管（A.Sax・B.Sax・EsCl 等）', offset: 3 },
     { name: 'F管（ホルン）', offset: 1 }
   ];
 
@@ -129,10 +129,10 @@
     });
 
     lookupStaff.innerHTML = renderStaffSvg(fifths);
-    lkMajor.textContent = `${k.majEn}（${k.majJa}）`;
-    lkMajorSub.textContent = `ドイツ語：${k.majDe}`;
-    lkMinor.textContent = `${k.minEn}（${k.minJa}）`;
-    lkMinorSub.textContent = `ドイツ語：${k.minDe}`;
+    lkMajor.textContent = `${k.majDe}（${k.majJa}）`;
+    lkMajorSub.textContent = `英語：${k.majEn}`;
+    lkMinor.textContent = `${k.minDe}（${k.minJa}）`;
+    lkMinorSub.textContent = `英語：${k.minEn}`;
 
     if (fifths === 0) {
       lkAcc.textContent = 'なし';
@@ -152,8 +152,8 @@
         <tr>
           <td><strong>${g.name}</strong></td>
           <td><strong>${tk.label}</strong></td>
-          <td>${tk.majEn}（${tk.majJa}）</td>
-          <td>${tk.minEn}（${tk.minJa}）</td>
+          <td>${tk.majDe}（${tk.majJa}）</td>
+          <td>${tk.minDe}（${tk.minJa}）</td>
         </tr>
       `;
     }).join('');
@@ -237,16 +237,16 @@
       const q = pool[Math.floor(Math.random() * pool.length)];
       staffFifths = q.fifths;
       promptText = `この調号（${q.label}）の【長調】はどれ？`;
-      correctText = `${q.majEn}（${q.majJa}）`;
-      optionPool = pool.map((x) => `${x.majEn}（${x.majJa}）`);
+      correctText = `${q.majDe}（${q.majJa}）`;
+      optionPool = pool.map((x) => `${x.majDe}（${x.majJa}）`);
     } else if (selectedCourse === 'standard') {
       pool = KEYS;
       const q = pool[Math.floor(Math.random() * pool.length)];
       isMinor = Math.random() < 0.5;
       staffFifths = q.fifths;
       promptText = `この調号（${q.label}）の【${isMinor ? '短調' : '長調'}】はどれ？`;
-      correctText = isMinor ? `${q.minEn}（${q.minJa}）` : `${q.majEn}（${q.majJa}）`;
-      optionPool = pool.map((x) => (isMinor ? `${x.minEn}（${x.minJa}）` : `${x.majEn}（${x.majJa}）`));
+      correctText = isMinor ? `${q.minDe}（${q.minJa}）` : `${q.majDe}（${q.majJa}）`;
+      optionPool = pool.map((x) => (isMinor ? `${x.minDe}（${x.minJa}）` : `${x.majDe}（${x.majJa}）`));
     } else {
       // 移調コース
       pool = KEYS.filter((k) => k.fifths >= -4 && k.fifths <= 1);
@@ -255,9 +255,9 @@
       const inst = insts[Math.floor(Math.random() * insts.length)];
       const written = getKeyByFifths(concert.fifths + inst.offset);
       staffFifths = concert.fifths;
-      promptText = `実音が ${concert.majEn}（${concert.label}）のとき、${inst.name.split('（')[0]}の楽譜は？`;
-      correctText = `${written.majEn}（${written.label}）`;
-      optionPool = KEYS.filter((k) => k.fifths >= -3 && k.fifths <= 5).map((x) => `${x.majEn}（${x.label}）`);
+      promptText = `実音が ${concert.majDe}（${concert.label}）のとき、${inst.name.split('（')[0]}の楽譜は？`;
+      correctText = `${written.majDe}（${written.label}）`;
+      optionPool = KEYS.filter((k) => k.fifths >= -3 && k.fifths <= 5).map((x) => `${x.majDe}（${x.label}）`);
     }
 
     currentAnswer = correctText;

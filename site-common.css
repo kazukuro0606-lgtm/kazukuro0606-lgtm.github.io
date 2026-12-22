@@ -325,3 +325,4 @@ h1, h2, h3 {
 
 /* 出典の長いURLで横にはみ出さないようにする */
 .km-article a, .km-article li, .km-article p { overflow-wrap: anywhere; }
+.km-note-names { font-size: 0.84rem; color: var(--km-muted); margin: 8px 0 16px; }

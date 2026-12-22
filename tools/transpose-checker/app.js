@@ -26,21 +26,21 @@
     { id: 'flute', name: 'フルート（C管）', keyLabel: 'in C', writtenToConcert: 0, fifthsOffset: 0, minConcert: 60, maxConcert: 96, comfortMin: 65, comfortMax: 91, defaultLowWritten: [0, 4], defaultHighWritten: [7, 6] },
     { id: 'piccolo', name: 'ピッコロ（C管・1オクターブ上）', keyLabel: 'in C (8va)', writtenToConcert: 12, fifthsOffset: 0, minConcert: 74, maxConcert: 108, comfortMin: 79, comfortMax: 103, defaultLowWritten: [2, 4], defaultHighWritten: [7, 6] },
     { id: 'oboe', name: 'オーボエ（C管）', keyLabel: 'in C', writtenToConcert: 0, fifthsOffset: 0, minConcert: 58, maxConcert: 91, comfortMin: 62, comfortMax: 84, defaultLowWritten: [2, 4], defaultHighWritten: [0, 6] },
-    { id: 'clarinet-bb', name: 'B♭クラリネット', keyLabel: 'in B♭', writtenToConcert: -2, fifthsOffset: 2, minConcert: 50, maxConcert: 91, comfortMin: 53, comfortMax: 82, defaultLowWritten: [4, 3], defaultHighWritten: [0, 6] },
-    { id: 'bass-cl', name: 'バスクラリネット（B♭管・ト音記譜）', keyLabel: 'in B♭ (-8va)', writtenToConcert: -14, fifthsOffset: 2, minConcert: 37, maxConcert: 70, comfortMin: 40, comfortMax: 65, defaultLowWritten: [4, 3], defaultHighWritten: [7, 5] },
+    { id: 'clarinet-bb', name: 'B管クラリネット', keyLabel: 'in B', writtenToConcert: -2, fifthsOffset: 2, minConcert: 50, maxConcert: 91, comfortMin: 53, comfortMax: 82, defaultLowWritten: [4, 3], defaultHighWritten: [0, 6] },
+    { id: 'bass-cl', name: 'バスクラリネット（B管・ト音記譜）', keyLabel: 'in B (-8va)', writtenToConcert: -14, fifthsOffset: 2, minConcert: 37, maxConcert: 70, comfortMin: 40, comfortMax: 65, defaultLowWritten: [4, 3], defaultHighWritten: [7, 5] },
     { id: 'bassoon', name: 'ファゴット（C管・ヘ音）', keyLabel: 'in C', writtenToConcert: 0, fifthsOffset: 0, minConcert: 34, maxConcert: 72, comfortMin: 38, comfortMax: 67, defaultLowWritten: [5, 2], defaultHighWritten: [5, 4] },
-    { id: 'soprano-sax', name: 'ソプラノサックス（B♭管）', keyLabel: 'in B♭', writtenToConcert: -2, fifthsOffset: 2, minConcert: 56, maxConcert: 87, comfortMin: 60, comfortMax: 82, defaultLowWritten: [0, 4], defaultHighWritten: [0, 6] },
-    { id: 'alto-sax', name: 'アルトサックス（E♭管）', keyLabel: 'in E♭', writtenToConcert: -9, fifthsOffset: 3, minConcert: 49, maxConcert: 80, comfortMin: 53, comfortMax: 77, defaultLowWritten: [0, 4], defaultHighWritten: [0, 6] },
-    { id: 'tenor-sax', name: 'テナーサックス（B♭管）', keyLabel: 'in B♭ (-8va)', writtenToConcert: -14, fifthsOffset: 2, minConcert: 44, maxConcert: 75, comfortMin: 48, comfortMax: 72, defaultLowWritten: [0, 4], defaultHighWritten: [0, 6] },
-    { id: 'bari-sax', name: 'バリトンサックス（E♭管）', keyLabel: 'in E♭ (-8va)', writtenToConcert: -21, fifthsOffset: 3, minConcert: 37, maxConcert: 68, comfortMin: 41, comfortMax: 65, defaultLowWritten: [0, 4], defaultHighWritten: [0, 6] },
-    { id: 'trumpet', name: 'B♭トランペット', keyLabel: 'in B♭', writtenToConcert: -2, fifthsOffset: 2, minConcert: 52, maxConcert: 82, comfortMin: 55, comfortMax: 77, defaultLowWritten: [7, 3], defaultHighWritten: [7, 5] },
+    { id: 'soprano-sax', name: 'ソプラノサックス（B管）', keyLabel: 'in B', writtenToConcert: -2, fifthsOffset: 2, minConcert: 56, maxConcert: 87, comfortMin: 60, comfortMax: 82, defaultLowWritten: [0, 4], defaultHighWritten: [0, 6] },
+    { id: 'alto-sax', name: 'アルトサックス（Es管）', keyLabel: 'in Es', writtenToConcert: -9, fifthsOffset: 3, minConcert: 49, maxConcert: 80, comfortMin: 53, comfortMax: 77, defaultLowWritten: [0, 4], defaultHighWritten: [0, 6] },
+    { id: 'tenor-sax', name: 'テナーサックス（B管）', keyLabel: 'in B (-8va)', writtenToConcert: -14, fifthsOffset: 2, minConcert: 44, maxConcert: 75, comfortMin: 48, comfortMax: 72, defaultLowWritten: [0, 4], defaultHighWritten: [0, 6] },
+    { id: 'bari-sax', name: 'バリトンサックス（Es管）', keyLabel: 'in Es (-8va)', writtenToConcert: -21, fifthsOffset: 3, minConcert: 37, maxConcert: 68, comfortMin: 41, comfortMax: 65, defaultLowWritten: [0, 4], defaultHighWritten: [0, 6] },
+    { id: 'trumpet', name: 'B管トランペット', keyLabel: 'in B', writtenToConcert: -2, fifthsOffset: 2, minConcert: 52, maxConcert: 82, comfortMin: 55, comfortMax: 77, defaultLowWritten: [7, 3], defaultHighWritten: [7, 5] },
     { id: 'horn', name: 'Fホルン', keyLabel: 'in F', writtenToConcert: -7, fifthsOffset: 1, minConcert: 35, maxConcert: 77, comfortMin: 43, comfortMax: 72, defaultLowWritten: [7, 3], defaultHighWritten: [7, 5] },
     { id: 'trombone', name: 'トロンボーン（C管・ヘ音）', keyLabel: 'in C', writtenToConcert: 0, fifthsOffset: 0, minConcert: 40, maxConcert: 70, comfortMin: 41, comfortMax: 65, defaultLowWritten: [5, 2], defaultHighWritten: [5, 4] },
     { id: 'euphonium', name: 'ユーフォニアム（C管・ヘ音）', keyLabel: 'in C', writtenToConcert: 0, fifthsOffset: 0, minConcert: 40, maxConcert: 70, comfortMin: 41, comfortMax: 65, defaultLowWritten: [5, 2], defaultHighWritten: [5, 4] },
     { id: 'tuba', name: 'チューバ（C管・ヘ音）', keyLabel: 'in C', writtenToConcert: 0, fifthsOffset: 0, minConcert: 29, maxConcert: 65, comfortMin: 32, comfortMax: 58, defaultLowWritten: [5, 1], defaultHighWritten: [5, 3] }
   ];
 
-  const NOTE_NAMES_FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+  const NOTE_NAMES_FLAT = ['C', 'Des', 'D', 'Es', 'E', 'F', 'Ges', 'G', 'As', 'A', 'B', 'H'];
   const NOTE_NAMES_JA = ['ド', 'レ♭', 'レ', 'ミ♭', 'ミ', 'ファ', 'ソ♭', 'ソ', 'ラ♭', 'ラ', 'シ♭', 'シ'];
 
   /** 半音差(0..11)の日本語音程名 */
@@ -219,14 +219,24 @@
     update();
   }
 
+  const SAVE_KEY = 'kk-transpose-checker';
+  const fields = [origSel, targetSel, lowPcSel, lowOctSel, highPcSel, highOctSel, octShiftSel];
+
   initSelects();
   applyPreset('ob-ssax');
+  if (Remember.restoreForm(SAVE_KEY, fields)) update();
 
-  [origSel, targetSel, lowPcSel, lowOctSel, highPcSel, highOctSel, octShiftSel].forEach((el) => {
-    el.addEventListener('change', update);
+  fields.forEach((el) => {
+    el.addEventListener('change', () => {
+      Remember.saveForm(SAVE_KEY, fields);
+      update();
+    });
   });
 
   document.querySelectorAll('[data-preset]').forEach((btn) => {
-    btn.addEventListener('click', () => applyPreset(btn.getAttribute('data-preset')));
+    btn.addEventListener('click', () => {
+      applyPreset(btn.getAttribute('data-preset'));
+      Remember.saveForm(SAVE_KEY, fields);
+    });
   });
 })();

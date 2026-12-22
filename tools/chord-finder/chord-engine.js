@@ -18,27 +18,27 @@
   'use strict';
 
   /**
-   * 12音の表記（吹奏楽でよく使うフラット優先表記・シャープ併記・ドレミ表記）
+   * 12音の表記（flat / sharp はドイツ音名、chord はコードネーム用の英語表記）
    * @type {Array<{pc: number, flat: string, sharp: string, solfege: string}>}
    */
   const NOTE_NAMES = [
-    { pc: 0, flat: 'C', sharp: 'C', solfege: 'ド' },
-    { pc: 1, flat: 'D♭', sharp: 'C♯', solfege: 'レ♭' },
-    { pc: 2, flat: 'D', sharp: 'D', solfege: 'レ' },
-    { pc: 3, flat: 'E♭', sharp: 'D♯', solfege: 'ミ♭' },
-    { pc: 4, flat: 'E', sharp: 'E', solfege: 'ミ' },
-    { pc: 5, flat: 'F', sharp: 'F', solfege: 'ファ' },
-    { pc: 6, flat: 'G♭', sharp: 'F♯', solfege: 'ソ♭' },
-    { pc: 7, flat: 'G', sharp: 'G', solfege: 'ソ' },
-    { pc: 8, flat: 'A♭', sharp: 'G♯', solfege: 'ラ♭' },
-    { pc: 9, flat: 'A', sharp: 'A', solfege: 'ラ' },
-    { pc: 10, flat: 'B♭', sharp: 'A♯', solfege: 'シ♭' },
-    { pc: 11, flat: 'B', sharp: 'B', solfege: 'シ' }
+    { pc: 0, flat: 'C', sharp: 'C', chord: 'C', solfege: 'ド' },
+    { pc: 1, flat: 'Des', sharp: 'Cis', chord: 'D♭', solfege: 'レ♭' },
+    { pc: 2, flat: 'D', sharp: 'D', chord: 'D', solfege: 'レ' },
+    { pc: 3, flat: 'Es', sharp: 'Dis', chord: 'E♭', solfege: 'ミ♭' },
+    { pc: 4, flat: 'E', sharp: 'E', chord: 'E', solfege: 'ミ' },
+    { pc: 5, flat: 'F', sharp: 'F', chord: 'F', solfege: 'ファ' },
+    { pc: 6, flat: 'Ges', sharp: 'Fis', chord: 'G♭', solfege: 'ソ♭' },
+    { pc: 7, flat: 'G', sharp: 'G', chord: 'G', solfege: 'ソ' },
+    { pc: 8, flat: 'As', sharp: 'Gis', chord: 'A♭', solfege: 'ラ♭' },
+    { pc: 9, flat: 'A', sharp: 'A', chord: 'A', solfege: 'ラ' },
+    { pc: 10, flat: 'B', sharp: 'Ais', chord: 'B♭', solfege: 'シ♭' },
+    { pc: 11, flat: 'H', sharp: 'H', chord: 'B', solfege: 'シ' }
   ];
 
   /**
    * 吹奏楽の代表的な移調楽器定義
-   * semitoneShift: 記譜音から実音への半音差（例: B♭管は記譜C→実音B♭なので -2）
+   * semitoneShift: 記譜音から実音への半音差（例: B♭管は記譜C→実音Bなので -2）
    * @type {Record<string, {id: string, name: string, shortName: string, examples: string, semitoneShift: number}>}
    */
   const INSTRUMENTS = {
@@ -51,16 +51,16 @@
     },
     Bb: {
       id: 'Bb',
-      name: 'B♭管',
-      shortName: 'B♭管',
+      name: 'B管',
+      shortName: 'B管',
       examples: 'Cl, Tp, T.Sax, B.Cl',
       semitoneShift: -2
     },
     Eb: {
       id: 'Eb',
-      name: 'E♭管',
-      shortName: 'E♭管',
-      examples: 'A.Sax, B.Sax, E♭Cl',
+      name: 'Es管',
+      shortName: 'Es管',
+      examples: 'A.Sax, B.Sax, EsCl',
       semitoneShift: 3
     },
     F: {
@@ -229,11 +229,20 @@
    * ピッチクラスから音名ラベルを取得する
    * @param {number} pc ピッチクラス (0..11)
    * @param {boolean} [preferSharp=false] シャープ表記を優先するか
-   * @returns {string} 音名 (例: 'B♭')
+   * @returns {string} 音名 (例: 'B'＝シ♭)
    */
   function getNoteLabel(pc, preferSharp) {
     const norm = ((pc % 12) + 12) % 12;
     return preferSharp ? NOTE_NAMES[norm].sharp : NOTE_NAMES[norm].flat;
+  }
+
+  /**
+   * コードネーム用の根音の表記（コードネームは英語式で書くのが一般的なので、音名とは分ける）
+   * @param {number} pc ピッチクラス (0..11)
+   * @returns {string} 例: 'B♭'（シ♭）、'B'（シ）
+   */
+  function getChordRootLabel(pc) {
+    return NOTE_NAMES[((pc % 12) + 12) % 12].chord;
   }
 
   /**
@@ -273,8 +282,8 @@
         }
         if (exactMatch) {
           const isInversion = bassPc !== null && bassPc !== undefined && bassPc !== rootPc;
-          const rootName = getNoteLabel(rootPc, false);
-          const bassName = isInversion ? getNoteLabel(bassPc, false) : '';
+          const rootName = getChordRootLabel(rootPc);
+          const bassName = isInversion ? getChordRootLabel(bassPc) : '';
           const symbol = isInversion
             ? rootName + tmpl.suffix + ' / ' + bassName
             : rootName + tmpl.suffix;
@@ -397,22 +406,22 @@
   const PRESETS = [
     {
       id: 'bb-major',
-      name: 'B♭メジャー（吹奏楽の定番）',
+      name: 'Bの長三和音（コードネーム B♭・吹奏楽の定番）',
       entries: [
         { partName: 'Tuba / Trb', instrument: 'C', writtenPc: 10, octave: 3 },
         { partName: 'Tp / Cl', instrument: 'Bb', writtenPc: 4, octave: 4 }, // 記譜E -> 実音D (長3度)
         { partName: 'A.Sax', instrument: 'Eb', writtenPc: 2, octave: 4 },   // 記譜D -> 実音F (完全5度)
-        { partName: 'Hr', instrument: 'F', writtenPc: 5, octave: 4 }        // 記譜F -> 実音B♭ (根音)
+        { partName: 'Hr', instrument: 'F', writtenPc: 5, octave: 4 }        // 記譜F -> 実音B (根音)
       ]
     },
     {
       id: 'eb-major',
-      name: 'E♭メジャー（合奏定番）',
+      name: 'Esの長三和音（コードネーム E♭・合奏の定番）',
       entries: [
         { partName: 'Tuba / Trb', instrument: 'C', writtenPc: 3, octave: 3 },
         { partName: 'Tp / Cl', instrument: 'Bb', writtenPc: 9, octave: 4 }, // 記譜A -> 実音G (長3度)
-        { partName: 'Hr', instrument: 'F', writtenPc: 5, octave: 4 },       // 記譜F -> 実音B♭ (完全5度)
-        { partName: 'A.Sax', instrument: 'Eb', writtenPc: 0, octave: 4 }    // 記譜C -> 実音E♭ (根音)
+        { partName: 'Hr', instrument: 'F', writtenPc: 5, octave: 4 },       // 記譜F -> 実音B (完全5度)
+        { partName: 'A.Sax', instrument: 'Eb', writtenPc: 0, octave: 4 }    // 記譜C -> 実音Es (根音)
       ]
     },
     {
@@ -420,7 +429,7 @@
       name: 'Cm（短三和音・+16ct確認）',
       entries: [
         { partName: 'Trb / Euph', instrument: 'C', writtenPc: 0, octave: 3 },
-        { partName: 'A.Sax', instrument: 'Eb', writtenPc: 0, octave: 4 },   // 記譜C -> 実音E♭ (短3度 +16ct)
+        { partName: 'A.Sax', instrument: 'Eb', writtenPc: 0, octave: 4 },   // 記譜C -> 実音Es (短3度 +16ct)
         { partName: 'Tp / Cl', instrument: 'Bb', writtenPc: 9, octave: 4 }  // 記譜A -> 実音G (完全5度 +2ct)
       ]
     },
@@ -431,7 +440,7 @@
         { partName: 'Tuba / Trb', instrument: 'C', writtenPc: 5, octave: 3 },
         { partName: 'Tp / Cl', instrument: 'Bb', writtenPc: 11, octave: 4 }, // 記譜B -> 実音A (長3度 -14ct)
         { partName: 'Hr', instrument: 'F', writtenPc: 7, octave: 4 },        // 記譜G -> 実音C (完全5度 +2ct)
-        { partName: 'A.Sax', instrument: 'Eb', writtenPc: 0, octave: 4 }     // 記譜C -> 実音E♭ (短7度 -31ct)
+        { partName: 'A.Sax', instrument: 'Eb', writtenPc: 0, octave: 4 }     // 記譜C -> 実音Es (短7度 -31ct)
       ]
     }
   ];

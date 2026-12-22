@@ -366,7 +366,7 @@ window.CONTEST_PIECES = [
     strengths: ['brass', 'balance', 'few-perc'],
     moods: ['folk', 'story', 'dramatic'],
     moodLabel: 'ケルト・騎士物語',
-    desc: 'アイルランド神話の騎士団を描く勇壮かつ軽快な作品。ケルト風の哀愁あるメロディと力強いリズムが中高生に大人気。',
+    desc: 'アイルランド神話の騎士団を描く勇壮かつ軽快な作品。ケルト風の哀愁あるメロディと力強いリズムが中高生に人気。',
     ytQuery: 'フィアナの騎士 広瀬勇人 吹奏楽'
   },
   {
@@ -405,7 +405,7 @@ window.CONTEST_PIECES = [
     strengths: ['balance', 'brass'],
     moods: ['folk', 'story', 'dramatic'],
     moodLabel: '日本神話・打楽器映え',
-    desc: '打楽器の多彩な響きと日本神話の荘厳な世界観が融合した大ヒット作。小〜中編成から全国大会まで広く演奏されています。',
+    desc: '打楽器の多彩な響きと日本神話の荘厳な世界観が融合した作品。小〜中編成でも演奏できる版があります。',
     ytQuery: '鳥之石楠船神 片岡寛晶 吹奏楽'
   },
   {
@@ -509,7 +509,7 @@ window.CONTEST_PIECES = [
     strengths: ['brass', 'woodwind', 'balance'],
     moods: ['story', 'dramatic'],
     moodLabel: '超大作・圧倒的迫力',
-    desc: '壮大なファンファーレと緻密でスリリングな展開を誇る大編成の勝負曲。全セクションの高度な技術と表現力を結集できます。',
+    desc: '壮大なファンファーレと緻密でスリリングな展開を誇る大編成向けの曲。全セクションの高度な技術と表現力を結集できます。',
     ytQuery: 'GR シンフォニック・セレクション 天野正道 吹奏楽'
   },
   {
@@ -522,7 +522,7 @@ window.CONTEST_PIECES = [
     strengths: ['brass', 'woodwind', 'balance'],
     moods: ['dramatic'],
     moodLabel: '現代・エネルギー爆発',
-    desc: '全国大会常連校に愛される高昌帥の傑作。鋭いリズムと色彩豊かな響き、圧倒的な推進力でバンドの限界に挑めます。',
+    desc: '高昌帥の代表的な作品。鋭いリズムと色彩豊かな響き、圧倒的な推進力でバンドの限界に挑めます。',
     ytQuery: 'マインドスケープ 高昌帥 吹奏楽'
   },
   {
@@ -574,7 +574,7 @@ window.CONTEST_PIECES = [
     strengths: ['woodwind', 'balance', 'few-perc'],
     moods: ['folk', 'lyrical'],
     moodLabel: '和の抒情・名旋律',
-    desc: '2012年課題曲としても絶大な人気を誇った名曲。桜が舞う情景を繊細な木管の響きと温かいハーモニーで歌い上げます。',
+    desc: '2012年課題曲として知られる名曲。桜が舞う情景を繊細な木管の響きと温かいハーモニーで歌い上げます。',
     ytQuery: 'さくらのうた 福田洋介 吹奏楽'
   },
 
@@ -667,7 +667,7 @@ window.CONTEST_PIECES = [
     strengths: ['brass', 'woodwind', 'balance'],
     moods: ['story', 'dramatic'],
     moodLabel: '宇宙創世・超難曲',
-    desc: 'ビッグバンから宇宙の調和までを描くスパーク渾身の超大作。圧倒的なスケールと高度な技術で全国大会でも語り継がれる名曲。',
+    desc: 'ビッグバンから宇宙の調和までを描くスパーク渾身の超大作。圧倒的なスケールと高度な技術で聴きごたえのある大作。',
     ytQuery: '宇宙の音楽 スパーク 吹奏楽'
   },
   {
@@ -1032,8 +1032,8 @@ window.CONTEST_PIECES = [
     gradeLabel: '上級（Grade 5）',
     strengths: ['brass', 'woodwind', 'balance'],
     moods: ['classic', 'dramatic', 'story'],
-    moodLabel: '圧倒的音圧・全国定番',
-    desc: '「チルチェンセス」「主顕祭」の熱狂と色彩は全国大会の代名詞。圧倒的な金管の馬力と木管の技巧で勝負する最高峰レパートリー。',
+    moodLabel: '圧倒的音圧',
+    desc: '「チルチェンセス」「主顕祭」の熱狂と色彩は聴きどころ。圧倒的な金管の馬力と木管の技巧で勝負する最高峰レパートリー。',
     ytQuery: 'ローマの祭り 吹奏楽 コンクール'
   },
   {
@@ -1111,7 +1111,7 @@ window.CONTEST_PIECES = [
     strengths: ['woodwind', 'brass'],
     moods: ['classic', 'dramatic'],
     moodLabel: '先鋭・超難曲',
-    desc: '強烈な不協和音と変拍子、クラリネットの妖艶なソロが衝撃的な全国大会の勝負曲。圧倒的な集中力と技術で観客を呑み込みます。',
+    desc: '強烈な不協和音と変拍子、クラリネットの妖艶なソロが強い印象を残す曲。圧倒的な集中力と技術で観客を呑み込みます。',
     ytQuery: '中国の不思議な役人 吹奏楽'
   },
   {
@@ -1176,7 +1176,7 @@ window.CONTEST_PIECES = [
     strengths: ['woodwind', 'brass', 'balance'],
     moods: ['classic', 'folk', 'dramatic'],
     moodLabel: 'スペイン・色彩鮮やか',
-    desc: '各楽器の華麗なカデンツァとスペイン舞曲の熱狂が詰まった名曲。ソリスト陣が充実しているバンドの勝負曲として人気。',
+    desc: '各楽器の華麗なカデンツァとスペイン舞曲の熱狂が詰まった名曲。ソリストがそろっているバンドに向く曲。',
     ytQuery: 'スペイン奇想曲 吹奏楽 コンクール'
   }
 ];

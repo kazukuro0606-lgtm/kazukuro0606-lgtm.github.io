@@ -451,7 +451,7 @@
     ul.className = 'hint-checklist';
     ul.innerHTML =
       '<li><strong>非和声音（経過音・掛留音・刺繍音・先取音）</strong>：メロディや対旋律の動く音が含まれていませんか？</li>' +
-      '<li><strong>移調楽器の選択</strong>：B♭管・E♭管・F管・C管のタブが正しいか確認してみてください。</li>' +
+      '<li><strong>移調楽器の選択</strong>：B管・Es管・F管・C管のタブが正しいか確認してみてください。</li>' +
       '<li><strong>調号や臨時記号（♯・♭）</strong>：楽譜の調号による♭・♯を付け忘れていませんか？</li>' +
       '<li><strong>現代曲・特殊な響き</strong>：吹奏楽の現代曲では、意図的なクラスター（隣接音のぶつかり）や複調、テンション和音（11th / 13th）が使われることもあります。</li>';
     elUnmatchedHint.appendChild(ul);
