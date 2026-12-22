@@ -1,9 +1,9 @@
 # 黒川和輝 | Kazuki Kurokawa — Profile Site
 
-洗足学園音楽大学トロンボーン専攻・黒川和輝のプロフィールおよびプライバシーポリシーを公開している静的 Web サイト（GitHub Pages）です。
+洗足学園音楽大学トロンボーン専攻・黒川和輝のプロフィール、無料ツール、辞典、コラムを公開している静的 Web サイト（GitHub Pages）です。
 
-- トップページ: https://kazukuro0606-lgtm.github.io/
-- プライバシーポリシー: https://kazukuro0606-lgtm.github.io/privacy.html
+- トップページ: https://kurokawakazuki.com/
+- プライバシーポリシー: https://kurokawakazuki.com/privacy.html
 
 ## ファイル構成
 
@@ -12,13 +12,11 @@
 - `.nojekyll` — GitHub Pages で Jekyll 処理をスキップし静的ファイルをそのまま配信するための設定ファイル
 - `.gitignore` — 認証情報・macOS・エディタの不要ファイルを Git 管理から除外する設定ファイル
 
+- `tools/` — 無料ツールと辞典。`articles/` — コラム
+- `site-nav.css` / `tools/apply-common.js` — 全ページ共通のメニュー、アイコン、共有用の情報
+
 ## サイトを更新するとき
 
-`index.html` や `privacy.html` を編集したら、以下のコマンドで公開サイトに反映されます。
-
-```bash
-cd /Users/kazukikurokawa/.gemini/antigravity/scratch/kazuki-kurokawa-site
-git add .
-git commit -m "Update site"
-git push
-```
+1. 用語や作曲家のデータを直したら、`node tools/music-terms/build-pages.js` または `node tools/composers/build-pages.js` を実行する
+2. ページを足したり、メニューを変えたりしたら、`node tools/apply-common.js` を実行する
+3. 表示を確認してからコミットし、`main` に push すると公開される

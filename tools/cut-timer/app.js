@@ -178,23 +178,23 @@
       ).join('');
 
       tr.innerHTML = `
-        <td style="text-align:center;">
+        <td data-label="演奏する" style="text-align:center;">
           <input type="checkbox" ${r.active ? 'checked' : ''} aria-label="演奏に含める" />
         </td>
-        <td><input type="text" value="${r.name.replace(/"/g, '&quot;')}" /></td>
-        <td><input type="number" min="1" max="999" value="${r.bars}" /></td>
-        <td><select class="m-sel">${meterOpts}</select></td>
-        <td>
-          <select class="u-sel">
+        <td data-label="セクション名"><input type="text" aria-label="セクション名" value="${r.name.replace(/"/g, '&quot;')}" /></td>
+        <td data-label="小節数"><input type="number" inputmode="numeric" aria-label="小節数" min="1" max="999" value="${r.bars}" /></td>
+        <td data-label="拍子"><select class="m-sel" aria-label="拍子">${meterOpts}</select></td>
+        <td data-label="テンポ単位">
+          <select class="u-sel" aria-label="テンポの単位">
             <option value="q"${r.unit === 'q' ? ' selected' : ''}>♩=</option>
             <option value="dq"${r.unit === 'dq' ? ' selected' : ''}>♩.=</option>
             <option value="h"${r.unit === 'h' ? ' selected' : ''}>𝅗𝅥=</option>
             <option value="e"${r.unit === 'e' ? ' selected' : ''}>♪=</option>
           </select>
         </td>
-        <td><input type="number" min="24" max="300" value="${r.bpm}" /></td>
-        <td id="row-sec-${idx}" style="text-align:right; font-weight:700; white-space:nowrap;">0分00秒</td>
-        <td style="text-align:center;"><button type="button" class="del-btn">削除</button></td>
+        <td data-label="BPM"><input type="number" inputmode="numeric" aria-label="BPM" min="24" max="300" value="${r.bpm}" /></td>
+        <td data-label="時間" id="row-sec-${idx}" style="text-align:right; font-weight:700; white-space:nowrap;">0分00秒</td>
+        <td class="cell-del" style="text-align:center;"><button type="button" class="del-btn">削除</button></td>
       `;
 
       const cb = tr.querySelector('input[type="checkbox"]');

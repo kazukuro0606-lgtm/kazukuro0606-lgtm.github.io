@@ -149,6 +149,30 @@
       border: 1px solid var(--border-color);
       background: var(--white);
     }
+    @media (max-width: 720px) {
+      table.sec-table { min-width: 0; }
+      table.sec-table, table.sec-table tbody { display: block; }
+      table.sec-table thead { display: none; }
+      table.sec-table tr {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        padding: 12px 10px;
+        margin-bottom: 10px;
+        border: 1px solid var(--border-color);
+        border-left: 4px solid var(--matcha);
+      }
+      table.sec-table tr.is-cut { border-left-color: #bbb; }
+      table.sec-table td { display: block; border: 0; padding: 0; text-align: left !important; }
+      table.sec-table td::before { content: attr(data-label); display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+      table.sec-table td:nth-child(2) { grid-column: span 3; }
+      table.sec-table td:nth-child(7) { grid-column: span 3; font-size: 1.05rem; }
+      table.sec-table td.cell-del { text-align: right !important; align-self: end; }
+      table.sec-table td.cell-del::before { content: none; }
+      table.sec-table input[type="text"], table.sec-table input[type="number"], table.sec-table select { font-size: 16px; min-height: 42px; padding: 5px 4px; }
+      table.sec-table input[type="checkbox"] { width: 26px; height: 26px; margin-top: 6px; }
+      .del-btn { min-height: 42px; }
+    }
     .del-btn {
       font-family: inherit;
       font-size: 0.78rem;
@@ -176,19 +200,21 @@
       color: var(--matcha);
     }
   </style>
+  <!-- site-meta -->
+  <link rel="stylesheet" href="../../site-nav.css" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <meta property="og:title" content="コンクール「制限時間・カット」シミュレーター｜演奏時間自動計算 | kurokawakazuki.com" />
+  <meta property="og:description" content="小節数・拍子・テンポから吹奏楽コンクールやアンサンブルコンテストの演奏時間を自動計算！「ここをカットしたら何秒縮む？」「テンポを上げたら7分に収まる？」を一発シミュレーション。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/tools/cut-timer/" />
+  <meta property="og:site_name" content="kurokawakazuki.com" />
+  <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /site-meta -->
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a href="../index.html" class="site-brand">kurokawakazuki.com <span class="brand-badge">無料ツール</span></a>
-      <nav class="site-nav" aria-label="ツールナビゲーション">
-        <a href="../index.html">ツール一覧</a>
-        <a href="../contest-finder/index.html">自由曲探索</a>
-        <a href="../ensemble-finder/index.html">アンコン曲探索</a>
-        <a href="../transpose-checker/index.html">代奏チェッカー</a>
-      </nav>
-    </div>
-  </header>
+  <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../../tools/index.html" aria-current="page">ツール一覧</a><a href="../../tools/chord-finder/index.html">和音判定</a><a href="../../tools/music-terms/index.html">用語辞典</a><a href="../../tools/index.html#columns">コラム</a><a href="../../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
 
   <main class="container">
     <section class="page-hero">

@@ -16,6 +16,11 @@ const { TERMS } = require('../music-terms/terms-data.js');
 
 const OUT_DIR = path.join(__dirname, 'pages');
 
+function richText(str) {
+  // データの **強調** を太字にする
+  return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -26,11 +31,11 @@ function escapeHtml(str) {
 
 function renderComposerPage(c, termMap) {
   const featuresHtml = c.features.map(function (f) {
-    return `<li>${escapeHtml(f)}</li>`;
+    return `<li>${richText(f)}</li>`;
   }).join('\n        ');
 
   const tipsHtml = c.playingTips.map(function (t) {
-    return `<li>${escapeHtml(t)}</li>`;
+    return `<li>${richText(t)}</li>`;
   }).join('\n        ');
 
   const worksHtml = c.majorWorks.map(function (w) {
@@ -172,7 +177,7 @@ function renderComposerPage(c, termMap) {
 
     <section class="card">
       <h2 class="card-title">1. プロフィール</h2>
-      <p style="margin:0;">${escapeHtml(c.profile)}</p>
+      <p style="margin:0;">${richText(c.profile)}</p>
     </section>
 
     <section class="card">
@@ -260,3 +265,4 @@ function build() {
 }
 
 build();
+require('../apply-common.js').run();

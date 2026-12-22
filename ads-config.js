@@ -1,18 +1,18 @@
 /**
  * kazumuse Webスイート 共通 計測（GA4）＆広告（AdSense / PR）設定
- * ここ1ファイルを編集するだけで全9ページに一括反映されます。
+ * ここ1ファイルを編集するだけで全ページに一括反映されます。
  *
  * 【ステップ1：今すぐ使える無料アクセス計測（GA4）】
  *   1. Google Analytics 4 で測定ID（例："G-XXXXXXXXXX"）を発行
- *   2. 下の GA4_MEASUREMENT_ID に貼り付けて push するだけで全9ページ計測ON！
+ *   2. 下の GA4_MEASUREMENT_ID に貼り付けて push するだけで全ページ計測ON！
  *      （※空文字 "" の間は外部通信を一切行いません）
  *
- * 【ステップ2：今は0円運用（github.io のまま）】
+ * 【ステップ2：広告なしの間】
  *   ADSENSE_ENABLED: false のままでOK！
  *   各ツール・コラム下部のスロットには、操作の邪魔にならない
  *   「kazumuse BOOTH教材・おすすめ枠（PR表記つき）」が表示されます。
  *
- * 【ステップ3：月3,000PV目安 → 独自ドメイン接続＆Google AdSense 運用】
+ * 【ステップ3：Google AdSense の審査に通ったあと】
  *   1. ADSENSE_ENABLED を true に変更
  *   2. ADSENSE_CLIENT に発行された "ca-pub-XXXXXXXXXXXXXXXX" を入力
  *   3. SLOTS の各スロットID（例："1234567890"）を入力

@@ -263,20 +263,21 @@
       text-underline-offset: 0.25em;
     }
   </style>
+  <!-- site-meta -->
+  <link rel="stylesheet" href="../site-nav.css" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta property="og:title" content="無料Web練習ツール＆音楽辞典・コラム｜黒川和輝（kurokawakazuki.com）" />
+  <meta property="og:description" content="吹奏楽・金管奏者のための無料Webツール（和音判定＆純正律ガイド・音楽用語辞典108語・作曲家ガイド24名・スライドトレーナー・うなり消しゲーム）とトロンボーン音響学＆部活実践コラム集。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/tools/" />
+  <meta property="og:site_name" content="kurokawakazuki.com" />
+  <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /site-meta -->
 </head>
 <body>
-  <nav class="km-nav">
-    <div class="km-nav-inner">
-      <a class="km-nav-brand" href="../index.html"><span class="km-nav-dot"></span>黒川和輝 — 練習ツール＆辞典</a>
-      <div class="km-nav-links">
-        <a href="../index.html">プロフィール</a>
-        <a href="index.html" class="active">ツール＆コラム一覧</a>
-        <a href="./chord-finder/index.html">和音判定</a>
-        <a href="./music-terms/index.html">音楽用語辞典</a>
-        <a href="./composers/index.html">作曲家ガイド</a>
-      </div>
-    </div>
-  </nav>
+  <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../tools/index.html" aria-current="page">ツール一覧</a><a href="../tools/chord-finder/index.html">和音判定</a><a href="../tools/music-terms/index.html">用語辞典</a><a href="../tools/index.html#columns">コラム</a><a href="../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
 
   <!-- ヒーロー帯（濃い抹茶） -->
   <header class="band-hero">
@@ -285,7 +286,7 @@
       <h1>吹奏楽・トロンボーン無料Webツール＆辞典</h1>
       <p>合奏やパート練習のその場でスマホからすぐ使える無料ツールと、一次ソースに基づく解説コラムをまとめています。インストール不要でそのまま使えます。</p>
       <div class="jump-bar">
-        <a href="#contest-tools">診断・選曲・コンクール支援（NEW）</a>
+        <a href="#contest-tools">診断・選曲・コンクール支援</a>
         <a href="#practice-tools">練習・合奏ツール</a>
         <a href="#dictionaries">辞典・楽曲DB</a>
         <a href="#management-tools">アンサンブル運営</a>
@@ -301,14 +302,42 @@
       <div class="sec-head" id="contest-tools">
         <span class="sec-rule"></span>
         <h2 class="sec">無料Webアプリ・辞典</h2>
-        <p class="sec-sub">目的に合わせて4つのグループに分けています。</p>
+        <p class="sec-sub">下に、目的ごとに4つのグループに分けて並べています。</p>
       </div>
 
-      <h3 class="sub-cat">吹奏楽の診断・選曲・コンクール支援（NEW）</h3>
+      <h3 class="sub-cat">はじめての方は、この3つから</h3>
       <div class="tool-grid">
         <article class="t-card is-featured">
           <div>
-            <span class="t-tag">NEW・悩み全部まとめ</span>
+            <span class="t-tag">合奏で和音が濁るとき</span>
+            <h4>和音判定＆純正律 音程ガイド</h4>
+            <p>楽譜の音を入れるだけで、和音の名前と、高め・低めの目安が分かります。</p>
+          </div>
+          <a class="t-btn" href="./chord-finder/index.html">和音を調べる →</a>
+        </article>
+        <article class="t-card is-featured">
+          <div>
+            <span class="t-tag">練習で何をするか迷うとき</span>
+            <h4>今日の練習メニュー</h4>
+            <p>楽器と持ち時間を選ぶと、ウォームアップから曲の練習まで時間を割り振ります。</p>
+          </div>
+          <a class="t-btn" href="./practice-menu/index.html">メニューを作る →</a>
+        </article>
+        <article class="t-card is-featured">
+          <div>
+            <span class="t-tag">部活のことで悩んだとき</span>
+            <h4>吹奏楽部の悩み解決サポート</h4>
+            <p>言いにくいことの伝え方、パートの空気、本番の緊張を、一緒に整理します。</p>
+          </div>
+          <a class="t-btn" href="./club-support/index.html">悩みを選ぶ →</a>
+        </article>
+      </div>
+
+      <h3 class="sub-cat">吹奏楽の診断・選曲・コンクール支援</h3>
+      <div class="tool-grid">
+        <article class="t-card is-featured">
+          <div>
+            <span class="t-tag">悩み全部まとめ</span>
             <h4>吹奏楽部の悩み解決サポート（伝え方・空気・緊張・モヤモヤ整理）</h4>
             <p>「言いにくいことの角が立たない変換」「パートの空気改善台本」「本番の緊張対策カード」「辞めたい・続けたい整理シート」を1本に集約。</p>
           </div>
@@ -317,7 +346,7 @@
 
         <article class="t-card is-featured">
           <div>
-            <span class="t-tag">NEW・10問診断</span>
+            <span class="t-tag">10問診断</span>
             <h4>吹奏楽 楽器診断（性格×部活での役割）</h4>
             <p>性格・部活での立ち位置・好みの音色から向いている吹奏楽の楽器トップ3を診断。楽器のリアルな魅力＆大変な所やLINEシェア用コピー付き。</p>
           </div>
@@ -326,7 +355,7 @@
 
         <article class="t-card is-featured">
           <div>
-            <span class="t-tag">NEW・自由曲探し</span>
+            <span class="t-tag">自由曲探し</span>
             <h4>吹奏楽コンクール 自由曲 探索ツール</h4>
             <p>編成規模（小〜大編成）・グレード目安・バンドの強み・曲の雰囲気から自由曲297曲を絞り込み。過去の課題曲・マーチも切り替えて探せます。人気作曲家クイック検索＆参考演奏のYouTubeリンク付き。</p>
           </div>
@@ -335,7 +364,7 @@
 
         <article class="t-card">
           <div>
-            <span class="t-tag">NEW・アンコン曲探し</span>
+            <span class="t-tag">アンコン曲探し</span>
             <h4>アンサンブルコンテスト曲 探索ツール</h4>
             <p>金管・木管・クラ・サックス・フルート・打楽器・フレキシブルまで、人数（3〜8重奏）や難易度から定番アンコン曲254曲を絞り込み。YouTube検索リンク付き。</p>
           </div>
@@ -344,7 +373,7 @@
 
         <article class="t-card">
           <div>
-            <span class="t-tag">NEW・小編成の味方</span>
+            <span class="t-tag">小編成の味方</span>
             <h4>代奏・持ち替え 移調＆音域チェッカー</h4>
             <p>「オーボエ→ソプラノサックス」「ホルン→アルトサックス」など代奏時の移調幅・調号変化・実用音域の無理さを一発判定。12音早見表付き。</p>
           </div>
@@ -353,7 +382,7 @@
 
         <article class="t-card">
           <div>
-            <span class="t-tag">NEW・7分/5分計算</span>
+            <span class="t-tag">7分/5分計算</span>
             <h4>コンクール「制限時間・カット」シミュレーター</h4>
             <p>小節数・拍子・テンポから演奏時間を自動計算。チェックを外すだけでカット時の短縮秒数や、テンポ倍率±15%の本番ブレを試算できます。</p>
           </div>
@@ -362,7 +391,7 @@
 
         <article class="t-card">
           <div>
-            <span class="t-tag">NEW・お試し版</span>
+            <span class="t-tag">お試し版</span>
             <h4>今日の練習メニュー自動ジェネレーター</h4>
             <p>楽器グループ×持ち時間（15〜90分）×今日の悩みを選ぶだけで、ウォームアップ〜部分練〜クールダウンの時間配分メニューを自動作成。</p>
           </div>
@@ -392,7 +421,7 @@
 
         <article class="t-card">
           <div>
-            <span class="t-tag">NEW・30秒クイズ＆早見盤</span>
+            <span class="t-tag">30秒クイズ＆早見盤</span>
             <h4>調号（♯・♭）＆移調 一発判定・30秒クイズ</h4>
             <p>五線譜の♯・♭から長調・短調・移調楽器の調号を一発変換！初級・全15調・移調チャレンジの30秒タイムアタッククイズ付き。</p>
           </div>
@@ -446,7 +475,7 @@
       <div class="tool-grid tool-grid-2">
         <article class="t-card">
           <div>
-            <span class="t-tag">NEW・定演＆依頼演奏</span>
+            <span class="t-tag">定演＆依頼演奏</span>
             <h4>演奏会「MC・曲紹介」台本ジェネレーター</h4>
             <p>演奏会タイプ・話し方・尺（30〜90秒）・聴きどころを選ぶだけで、読み上げ時間と間のガイド付きMC台本を自動作成。アンコール対応。</p>
           </div>
@@ -455,16 +484,7 @@
 
         <article class="t-card">
           <div>
-            <span class="t-tag">試作版・Googleカレンダー連携</span>
-            <h4>演奏会・本番の幹事ツール（△なし・曲別重なり判定）</h4>
-            <p>あいまいな「△」を廃止し、遅刻・早退の時間帯と曲ごとの出演メンバーから「何時〜何時にどの曲が通せるか」を自動計算。LINE連絡文も1タップ生成。</p>
-          </div>
-          <a class="t-btn" href="./concert-manager/index.html">幹事ツールを開く →</a>
-        </article>
-
-        <article class="t-card">
-          <div>
-            <span class="t-tag">外部Webアプリ（Vercel）</span>
+            <span class="t-tag">パートがそろう日を探す</span>
             <h4>アンサンブル日程調整アプリ</h4>
             <p>必要なパートと人数を登録して、パートがそろう練習日時を探せる日程調整Webアプリ。</p>
           </div>

@@ -169,6 +169,8 @@
       background: #1f3a5f;
       color: #fff;
     }
+    .btn-more { display: flex; width: 100%; margin-top: 16px; min-height: 48px; }
+    .btn-more[hidden] { display: none; }
     .empty-state {
       padding: 28px;
       text-align: center;
@@ -178,19 +180,21 @@
       font-weight: 700;
     }
   </style>
+  <!-- site-meta -->
+  <link rel="stylesheet" href="../../site-nav.css" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <meta property="og:title" content="吹奏楽コンクール 自由曲 探索ツール｜人数・難易度・強みで絞り込み | kurokawakazuki.com" />
+  <meta property="og:description" content="バンドの人数（小編成〜大編成）・難易度（グレード）・強み（金管強め／木管強め／打楽器少なめ）・雰囲気から吹奏楽コンクール自由曲の定番候補を一発検索できる無料ツール。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/tools/contest-finder/" />
+  <meta property="og:site_name" content="kurokawakazuki.com" />
+  <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /site-meta -->
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a href="../index.html" class="site-brand">kurokawakazuki.com <span class="brand-badge">無料ツール</span></a>
-      <nav class="site-nav" aria-label="ツールナビゲーション">
-        <a href="../index.html">ツール一覧</a>
-        <a href="../ensemble-finder/index.html">アンコン曲探索</a>
-        <a href="../cut-timer/index.html">制限時間・カット計算</a>
-        <a href="../instrument-finder/index.html">楽器診断</a>
-      </nav>
-    </div>
-  </header>
+  <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../../tools/index.html" aria-current="page">ツール一覧</a><a href="../../tools/chord-finder/index.html">和音判定</a><a href="../../tools/music-terms/index.html">用語辞典</a><a href="../../tools/index.html#columns">コラム</a><a href="../../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
 
   <main class="container">
     <section class="page-hero">
@@ -266,6 +270,7 @@
       <button type="button" class="btn btn-secondary" id="kind-hint" style="margin:12px 0 14px;" hidden></button>
 
       <div class="rep-grid" id="rep-grid"></div>
+      <button type="button" class="btn btn-secondary btn-more" id="btn-more" hidden></button>
     </section>
 
     <article class="card article-section">

@@ -1,0 +1,17 @@
+/* 全ページ共通のメニュー（tools/apply-common.js が各ページに差し込む） */
+.kk-nav{background:#43561a;color:#fff;border-bottom:3px solid #f4c945;font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif;line-height:1.5}
+.kk-nav-inner{width:min(1120px,100% - 24px);margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;padding:6px 0}
+.kk-nav a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.kk-nav a:hover{color:#f4c945;opacity:1}
+.kk-nav a:focus-visible{outline:2px solid #f4c945;outline-offset:-2px}
+.kk-brand{font-family:"Kaisei Tokumin","Hiragino Mincho ProN",serif;font-weight:800;font-size:1.05rem;letter-spacing:.02em;padding:0 8px}
+.kk-links{display:flex;flex-wrap:wrap}
+.kk-links a{font-size:.88rem;font-weight:700;padding:0 10px;white-space:nowrap}
+.kk-links a[aria-current]{background:#f4c945;color:#43561a}
+@media (max-width:640px){
+  .kk-nav-inner{padding:2px 0 6px}
+  .kk-links{width:100%;justify-content:space-between}
+  .kk-links a{font-size:.8rem;padding:0 7px;min-height:40px}
+}
+@media (max-width:359px){.kk-links a{font-size:.72rem;padding:0 4px}}
+@media print{.kk-nav{display:none}}

@@ -285,6 +285,13 @@
       background: var(--matcha);
       white-space: nowrap;
     }
+    @media (max-width: 640px) {
+      .tuning-table, .tuning-table tbody { display: block; }
+      .tuning-table thead { display: none; }
+      .tuning-table tr { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.2fr) auto; gap: 4px 8px; align-items: center; padding: 10px; border-bottom: 1px solid var(--line); }
+      .tuning-table td { display: block; border: 0; padding: 0; line-height: 1.5; }
+      .tuning-table td.advice-cell { grid-column: 1 / -1; min-width: 0 !important; }
+    }
     .tune-badge {
       display: inline-block;
       font-weight: 800;
@@ -360,19 +367,21 @@
       margin-bottom: 4px;
     }
   </style>
+  <!-- site-meta -->
+  <link rel="stylesheet" href="../../site-nav.css" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <meta property="og:title" content="吹奏楽向け 構成音→和音判定＆純正律音程ガイド | kurokawakazuki.com" />
+  <meta property="og:description" content="B♭管・E♭管・F管・C管の楽譜の音をそのまま入力するだけで実音変換・和音（コード）判定！第3音(-14セント)や第5音(+2セント)など、吹奏楽のハーモニーを美しく合わせる純正律ガイド付き無料Webアプリ。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/tools/chord-finder/" />
+  <meta property="og:site_name" content="kurokawakazuki.com" />
+  <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /site-meta -->
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="site-brand" href="../index.html">黒川和輝 — Tools</a>
-      <nav class="site-nav" aria-label="ツールナビゲーション">
-        <a href="../index.html">ツール一覧</a>
-        <a href="./index.html" aria-current="page">和音判定＆音程ガイド</a>
-        <a href="../music-terms/index.html">音楽用語辞典</a>
-        <a href="../composers/index.html">作曲家ガイド</a>
-      </nav>
-    </div>
-  </header>
+  <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../../tools/index.html">ツール一覧</a><a href="../../tools/chord-finder/index.html" aria-current="page">和音判定</a><a href="../../tools/music-terms/index.html">用語辞典</a><a href="../../tools/index.html#columns">コラム</a><a href="../../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
 
   <main class="container">
     <section class="hero">

@@ -16,6 +16,7 @@
   const hitCount = document.getElementById('hit-count');
   const repGrid = document.getElementById('rep-grid');
   const kindHint = document.getElementById('kind-hint');
+  const btnMore = document.getElementById('btn-more');
   const btnReset = document.getElementById('btn-reset');
   const quickChips = document.getElementById('quick-chips');
 
@@ -35,10 +36,14 @@
 
   const KIND_NAMES = { free: '自由曲', set: '課題曲・マーチ' };
 
+  const PAGE_SIZE = 20;
+  let shown = PAGE_SIZE;
+
   /**
    * 現在のフィルタ条件で曲一覧を絞り込み描画する
    */
-  function render() {
+  function render(keepShown) {
+    if (keepShown !== true) shown = PAGE_SIZE;
     const kind = fKind.value;
     const size = fSize.value;
     const grade = fGrade.value;
@@ -73,11 +78,12 @@
     }
 
     if (filtered.length === 0) {
+      btnMore.hidden = true;
       repGrid.innerHTML = '<div class="empty-state">条件に合う曲が見つかりませんでした。条件を少し広げて試してみてください！</div>';
       return;
     }
 
-    repGrid.innerHTML = filtered.map((p) => {
+    repGrid.innerHTML = filtered.slice(0, shown).map((p) => {
       const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(p.ytQuery)}`;
       const dbLink = p.dbUrl
         ? `<a class="rep-link-btn rep-link-btn-primary" href="${p.dbUrl}">楽曲データベースを見る</a>`
@@ -102,10 +108,25 @@
         </article>
       `;
     }).join('');
+
+    const rest = filtered.length - shown;
+    btnMore.hidden = rest <= 0;
+    btnMore.textContent = `もっと見る（あと${rest}件）`;
   }
 
-  [fKind, fSize, fGrade, fStrength, fMood].forEach((el) => el.addEventListener('change', render));
-  fKeyword.addEventListener('input', render);
+  btnMore.addEventListener('click', () => {
+    const from = shown;
+    shown += PAGE_SIZE;
+    render(true);
+    const next = repGrid.children[from];
+    if (next) {
+      next.tabIndex = -1;
+      next.focus({ preventScroll: true });
+    }
+  });
+
+  [fKind, fSize, fGrade, fStrength, fMood].forEach((el) => el.addEventListener('change', () => render()));
+  fKeyword.addEventListener('input', () => render());
 
   kindHint.addEventListener('click', () => {
     fKind.value = 'all';

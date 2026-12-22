@@ -25,6 +25,11 @@ const OUT_DIR = path.join(__dirname, 'terms');
  * @param {string} str
  * @returns {string}
  */
+function richText(str) {
+  // データの **強調** を太字にする
+  return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -54,7 +59,7 @@ function renderReferencePiecesHtml(pieces) {
           <strong>${escapeHtml(p.title)}</strong>
           <span class="piece-composer">${escapeHtml(p.composer)}</span>
         </div>
-        <p class="piece-point">${escapeHtml(p.point)}</p>
+        <p class="piece-point">${richText(p.point)}</p>
         ${mediaHtml}
       </div>`;
   }).join('\n');
@@ -89,7 +94,7 @@ function renderTermSourcesHtml(lang, term) {
 function renderTermPage(item, termMap) {
   const pieces = REFERENCE_PIECES[item.id] || item.pieces || [];
   const composerListHtml = item.composerDiffs.map(function (c) {
-    return `<li><strong>${escapeHtml(c.composer)}</strong>：${escapeHtml(c.note)}</li>`;
+    return `<li><strong>${escapeHtml(c.composer)}</strong>：${richText(c.note)}</li>`;
   }).join('\n          ');
 
   const relatedLinksHtml = item.relatedIds
@@ -287,7 +292,7 @@ function renderTermPage(item, termMap) {
       <div class="origin-box">
         <div class="origin-label">元の言葉の意味</div>
         <p class="origin-word">${escapeHtml(item.originalWord)}</p>
-        <p class="origin-desc">${escapeHtml(item.coreNuance)}</p>
+        <p class="origin-desc">${richText(item.coreNuance)}</p>
       </div>
 
       <h2 class="card-title">2. 時代・作曲家による使い方の違い</h2>
@@ -299,7 +304,7 @@ function renderTermPage(item, termMap) {
     <section class="card">
       <h2 class="card-title">3. 吹奏楽での演奏ヒント</h2>
       <div class="tip-box">
-        🎺 ${escapeHtml(item.bandTip)}
+        🎺 ${richText(item.bandTip)}
       </div>
     </section>
 
@@ -368,3 +373,4 @@ function build() {
 }
 
 build();
+require('../apply-common.js').run();

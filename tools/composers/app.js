@@ -71,11 +71,11 @@
       card.className = 'card composer-card';
 
       const featuresHtml = c.features.map(function (f) {
-        return '<li>' + escapeHtml(f) + '</li>';
+        return '<li>' + richText(f) + '</li>';
       }).join('');
 
       const tipsHtml = c.playingTips.map(function (t) {
-        return '<li>' + escapeHtml(t) + '</li>';
+        return '<li>' + richText(t) + '</li>';
       }).join('');
 
       const worksHtml = c.majorWorks.map(function (w) {
@@ -90,7 +90,7 @@
           '</div>' +
           '<span class="badge-era">' + escapeHtml(c.era) + '</span>' +
         '</div>' +
-        '<p class="composer-profile">' + escapeHtml(c.profile) + '</p>' +
+        '<p class="composer-profile">' + richText(c.profile) + '</p>' +
         '<div class="composer-grid">' +
           '<div class="sub-panel">' +
             '<h3>作品の特徴</h3>' +
@@ -108,6 +108,10 @@
 
       elList.appendChild(card);
     });
+  }
+
+  function richText(str) {
+    return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   }
 
   function escapeHtml(str) {

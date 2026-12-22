@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
   <title>演奏会・本番の幹事ツール（試作版） | 黒川和輝</title>
   <link rel="canonical" href="https://kurokawakazuki.com/tools/concert-manager/" />
   <meta name="description" content="あいまいな「△」を廃止し、遅刻・早退の重なり時間から「この日どの曲が練習できるか」を自動判定するアンサンブル・吹奏楽専用の演奏会幹事ツール。" />
@@ -482,26 +483,32 @@
       background: var(--white);
     }
   </style>
+  <!-- site-meta -->
+  <link rel="stylesheet" href="../../site-nav.css" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <meta property="og:title" content="演奏会・本番の幹事ツール（試作版） | 黒川和輝" />
+  <meta property="og:description" content="あいまいな「△」を廃止し、遅刻・早退の重なり時間から「この日どの曲が練習できるか」を自動判定するアンサンブル・吹奏楽専用の演奏会幹事ツール。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/tools/concert-manager/" />
+  <meta property="og:site_name" content="kurokawakazuki.com" />
+  <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /site-meta -->
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="site-brand" href="../index.html">黒川和輝 — Tools</a>
-      <nav class="site-nav" aria-label="ツールナビゲーション">
-        <a href="../index.html">ツール一覧</a>
-        <a href="../chord-finder/index.html">和音判定</a>
-        <a href="../music-terms/index.html">音楽用語辞典</a>
-        <a href="../composers/index.html">作曲家ガイド</a>
-        <a href="./index.html" aria-current="page">演奏会幹事ツール</a>
-      </nav>
-    </div>
-  </header>
+  <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../../tools/index.html" aria-current="page">ツール一覧</a><a href="../../tools/chord-finder/index.html">和音判定</a><a href="../../tools/music-terms/index.html">用語辞典</a><a href="../../tools/index.html#columns">コラム</a><a href="../../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
 
   <main class="container">
     <section class="hero">
       <span class="hero-badge" id="countdown-badge">演奏会・本番 幹事ツール</span>
       <h1 id="project-title-display">演奏会・本番の幹事ツール</h1>
       <p>あいまいな「△」を廃止。遅刻・早退の時間帯と曲ごとの出演メンバーから、<strong>「この日の何時〜何時にどの曲が通せるか」</strong>を自動で計算します。</p>
+    </section>
+
+    <section class="card" style="border-top-color:var(--brass);">
+      <p style="margin:0 0 10px;"><strong>日程調整は「アンサンブル日程調整」に一本化しました。</strong><br />メンバーの回答が幹事に届き、パートがそろう日時を自動で探せます。このページは、以前から使っている方のために残しています。</p>
+      <a class="btn btn-primary" href="https://ensemble-scheduler-beta.vercel.app/">アンサンブル日程調整を開く</a>
     </section>
 
     <div class="cm-tabs" id="main-tabs" role="tablist"></div>

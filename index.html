@@ -76,6 +76,12 @@ h2{font-size:clamp(1.8rem,4.6vw,2.6rem)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{.js *{transform:none!important;opacity:1!important}}
 </style>
+  <!-- site-meta -->
+  <link rel="stylesheet" href="site-nav.css" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <!-- /site-meta -->
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -116,18 +122,7 @@ h1{writing-mode:vertical-rl;font-size:clamp(3.2rem,15vw,4.2rem);line-height:1.1;
   .say{grid-column:auto}
 }
 </style>
-<nav class="gnav" aria-label="サイト全体メニュー"><div class="wrap">
-  <a class="gnav-brand" href="./">kurokawakazuki.com</a>
-  <div class="gnav-links">
-    <a href="tools/">無料ツール一覧</a>
-    <a href="tools/chord-finder/">和音判定</a>
-    <a href="tools/music-terms/">音楽用語辞典</a>
-    <a href="tools/composers/">作曲家ガイド</a>
-    <a href="tools/#columns">コラム</a>
-    <a href="#about">プロフィール</a>
-    <a href="#contact">お問い合わせ</a>
-  </div>
-</div></nav>
+<!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="index.html">kurokawakazuki.com</a><div class="kk-links"><a href="tools/index.html">ツール一覧</a><a href="tools/chord-finder/index.html">和音判定</a><a href="tools/music-terms/index.html">用語辞典</a><a href="tools/index.html#columns">コラム</a><a href="index.html#about" aria-current="page">プロフィール</a></div></div></nav><!-- /site-nav -->
 <header class="hero">
   <div class="wrap">
     <h1>黒川和輝</h1>

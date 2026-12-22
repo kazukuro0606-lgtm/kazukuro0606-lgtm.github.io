@@ -155,7 +155,11 @@
   /**
    * 検索結果カード一覧を描画
    */
-  function renderList() {
+  const PAGE_SIZE = 20;
+  let shown = PAGE_SIZE;
+
+  function renderList(keepShown) {
+    if (keepShown !== true) shown = PAGE_SIZE;
     const items = MTD.filterTerms(currentQuery, currentCategory, currentLang, currentInitial);
     elResultCount.textContent = items.length + '件の用語が見つかりました（全' + MTD.TERMS.length + '語収録）';
     elTermList.innerHTML = '';
@@ -168,13 +172,13 @@
       return;
     }
 
-    items.forEach(function (item) {
+    items.slice(0, shown).forEach(function (item) {
       const card = document.createElement('article');
       card.className = 'card term-card';
       card.id = 'term-' + item.id;
 
       const composerListHtml = item.composerDiffs.map(function (c) {
-        return '<li><strong>' + escapeHtml(c.composer) + '</strong>：' + escapeHtml(c.note) + '</li>';
+        return '<li><strong>' + escapeHtml(c.composer) + '</strong>：' + richText(c.note) + '</li>';
       }).join('');
 
       const relatedHtml = item.relatedIds
@@ -199,14 +203,14 @@
         '<div class="origin-box">' +
           '<div class="origin-label">語源・元の言葉の意味</div>' +
           '<p class="origin-word">' + escapeHtml(item.originalWord) + '</p>' +
-          '<p class="origin-desc">' + escapeHtml(item.coreNuance) + '</p>' +
+          '<p class="origin-desc">' + richText(item.coreNuance) + '</p>' +
         '</div>' +
         '<div class="term-section">' +
           '<h3>時代・作曲家による使い方の違い</h3>' +
           '<ul class="composer-list">' + composerListHtml + '</ul>' +
         '</div>' +
         '<div class="tip-box">' +
-          '<strong>🎺 吹奏楽での演奏ヒント：</strong>' + escapeHtml(item.bandTip) +
+          '<strong>🎺 吹奏楽での演奏ヒント：</strong>' + richText(item.bandTip) +
         '</div>' +
         '<div class="card-footer-row">' +
           (relatedHtml ? '<div class="related-row"><span>関連用語：</span>' + relatedHtml + '</div>' : '<div></div>') +
@@ -231,6 +235,26 @@
 
       elTermList.appendChild(card);
     });
+
+    const rest = items.length - shown;
+    if (rest > 0) {
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'btn btn-secondary';
+      more.style.cssText = 'display:flex;width:100%;min-height:48px;margin-top:16px;';
+      more.textContent = 'もっと見る（あと' + rest + '語）';
+      more.addEventListener('click', function () {
+        const from = shown;
+        shown += PAGE_SIZE;
+        renderList(true);
+        const next = elTermList.children[from];
+        if (next) {
+          next.tabIndex = -1;
+          next.focus({ preventScroll: true });
+        }
+      });
+      elTermList.appendChild(more);
+    }
   }
 
   /**
@@ -238,6 +262,10 @@
    * @param {string} str
    * @returns {string}
    */
+  function richText(str) {
+    return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
