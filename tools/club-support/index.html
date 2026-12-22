@@ -3,243 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>吹奏楽部の悩み解決サポート｜伝え方・パートの空気・緊張・モヤモヤ整理 | kurokawakazuki.com</title>
-  <meta name="description" content="吹奏楽部の中高生・パートリーダーのための悩み解決総合ツール。「角が立たない伝え方変換」「パートの空気改善台本」「本番・オーディション緊張対策カード」「辞めたい・続けたいモヤモヤ整理」を1本に集約。" />
+  <title>吹奏楽部の悩みサポート｜先輩がこわい・休みたい・辞めたい・本番の緊張 | kurokawakazuki.com</title>
+  <meta name="description" content="先輩がこわい、休みたい、うまくならない、辞めたい、本番で緊張する。吹奏楽部でよくある15の悩みから1つ選ぶと、今日できることと、そのまま言える言葉が読めます。" />
   <link rel="canonical" href="https://kurokawakazuki.com/tools/club-support/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/common.css" />
   <style>
-    /* 入口ナビ（4つの悩みボタン） */
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .mode-btn {
-      text-align: left;
-      font-family: inherit;
-      padding: 14px 16px;
-      background: var(--white);
-      color: var(--ink);
-      border: 2px solid var(--border-color);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
-    }
-    .mode-btn:hover {
-      background: var(--foam);
-      border-color: var(--matcha);
-    }
-    .mode-btn.is-active {
-      background: var(--matcha);
-      color: var(--white);
-      border-color: var(--matcha);
-    }
-    .mode-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      background: var(--brass);
-      color: var(--matcha);
-      align-self: flex-start;
-      margin-bottom: 2px;
-    }
-    .mode-title {
-      font-family: var(--font-serif);
-      font-size: 1rem;
-      font-weight: 800;
-      line-height: 1.35;
-    }
-    .mode-sub {
-      font-size: 0.8rem;
-      opacity: 0.85;
-    }
-
-    .panel { display: none; }
-    .panel.is-active { display: block; }
-
-    .panel-lead {
-      background: var(--foam);
-      border-left: 4px solid var(--matcha);
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      margin: 0 0 16px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .field label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--matcha);
-      margin-bottom: 5px;
-    }
-    .field select,
-    .field textarea {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.92rem;
-      padding: 9px 10px;
-      border: 2px solid var(--border-color);
-      background: var(--white);
-      color: var(--ink);
-    }
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--matcha);
-    }
-
-    /* 出力カード */
-    .out-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-    .out-box {
-      background: var(--white);
-      border: 1px solid var(--border-color);
-      border-top: 4px solid var(--matcha);
-      padding: 16px;
-    }
-    .out-box.is-accent {
-      background: var(--foam);
-      border-top-color: var(--brass);
-    }
-    .out-box h3 {
-      font-family: var(--font-serif);
-      font-size: 0.98rem;
-      color: var(--matcha);
-      margin: 0 0 8px;
-    }
-    .phrase-text {
-      background: var(--foam);
-      padding: 12px 14px;
-      font-size: 0.92rem;
-      line-height: 1.75;
-      margin: 0 0 10px;
-      white-space: pre-wrap;
-      border-left: 3px solid var(--matcha);
-    }
-    .out-box.is-accent .phrase-text {
-      background: var(--white);
-    }
-    .out-box ul, .out-box ol {
-      margin: 0;
-      padding-left: 1.2rem;
-      font-size: 0.89rem;
-      line-height: 1.7;
-    }
-    .out-box li { margin-bottom: 6px; }
-
-    /* チェックチップ（緊張タイプ） */
-    .chk-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .chk-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      background: var(--foam);
-      border: 1.5px solid var(--border-color);
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chk-label input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--matcha);
-      flex-shrink: 0;
-    }
-
-    /* スライダー（モヤモヤ整理） */
-    .slider-list {
-      display: grid;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .slider-item {
-      background: var(--foam);
-      border: 1px solid var(--border-color);
-      padding: 12px 14px;
-    }
-    .slider-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--matcha);
-      margin-bottom: 6px;
-    }
-    .slider-item input[type="range"] {
-      width: 100%;
-      accent-color: var(--matcha);
-    }
-    .bar-row {
-      margin-bottom: 8px;
-    }
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .bar-track {
-      width: 100%;
-      height: 10px;
-      background: #e2e6d5;
-    }
-    .bar-fill {
-      height: 100%;
-      background: var(--matcha);
-    }
-
-    .copy-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-top: 14px;
-    }
-    .copy-msg {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--matcha);
-    }
-    .support-note {
-      background: var(--foam);
-      border: 1px solid var(--border-color);
-      border-left: 4px solid var(--brass);
-      padding: 16px;
-      font-size: 0.88rem;
-      line-height: 1.75;
-    }
+    .page-hero h1 { font-size: clamp(1.55rem, 7vw, 2.4rem); line-height: 1.4; }
+    .top-help { border-left: 4px solid var(--brass); padding: 10px 14px; background: var(--foam); font-size: 0.92rem; }
+    .group { font-family: var(--font-serif); font-size: 1.1rem; color: var(--matcha); margin: 22px 0 8px; }
+    .group:first-of-type { margin-top: 0; }
+    .worry-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+    .worry-link { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; background: var(--white); border: 1.5px solid var(--border-color); color: var(--ink); font-weight: 700; line-height: 1.5; text-decoration: none; }
+    .worry-link::after { content: "→"; color: var(--matcha); }
+    .worry-link:hover, .worry-link:focus-visible { border-color: var(--matcha); background: var(--foam); }
+    .js .worry:not(.is-open) { display: none; }
+    .js.has-open #menu { display: none; }
+    .worry { background: var(--white); }
+    .worry > h2 { font-family: var(--font-serif); color: var(--matcha); font-size: 1.35rem; line-height: 1.5; margin: 0 0 8px; outline: none; }
+    .worry h3 { font-family: var(--font-serif); color: var(--matcha); font-size: 1.05rem; margin: 24px 0 8px; }
+    .worry .lead { margin: 0; }
+    .worry ol, .worry ul { margin: 0; padding-left: 1.4rem; }
+    .worry li { margin-bottom: 8px; line-height: 1.75; }
+    .say-list { display: grid; gap: 10px; }
+    .say { background: var(--foam); border-left: 4px solid var(--matcha); padding: 12px 14px; }
+    .say-to { font-size: 0.84rem; font-weight: 800; color: var(--matcha); margin: 0 0 4px; }
+    .say-text { margin: 0 0 10px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .adult { border: 1.5px solid var(--matcha); border-left: 6px solid var(--brass); padding: 12px 14px; margin: 20px 0; line-height: 1.8; }
+    .small { font-size: 0.86rem; color: var(--text-muted); }
+    .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
+    .field { margin: 12px 0; }
+    .field-row .field { margin: 0; }
+    .field label { display: block; font-size: 0.88rem; font-weight: 800; color: var(--matcha); margin-bottom: 5px; }
+    .field select, .field input, .field textarea { width: 100%; font: inherit; font-size: 16px; padding: 10px; border: 2px solid var(--border-color); background: var(--white); color: var(--ink); }
+    .checks { border: 0; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+    .checks legend { font-weight: 800; color: var(--matcha); margin-bottom: 8px; font-size: 0.92rem; }
+    .checks label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; background: var(--foam); font-weight: 700; font-size: 0.92rem; }
+    .checks input { width: 20px; height: 20px; accent-color: var(--matcha); flex-shrink: 0; }
+    .pick { margin: 0 0 12px; border: 0; padding: 0; }
+    .pick legend { font-weight: 700; margin-bottom: 4px; }
+    .pick-row { display: flex; gap: 6px; }
+    .pick-row label { flex: 1; text-align: center; padding: 10px 4px; background: var(--foam); font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+    .pick-row input { position: absolute; opacity: 0; }
+    .pick-row label:has(:checked) { background: var(--matcha); color: var(--white); }
+    .pick-row label:has(:focus-visible) { outline: 3px solid var(--brass); }
+    .lines { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+    .lines li { background: var(--white); border-left: 4px solid var(--brass); padding: 10px 14px; line-height: 1.75; }
+    .lines a { font-weight: 800; overflow-wrap: anywhere; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../../site-nav.css" />
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
-  <meta property="og:title" content="吹奏楽部の悩み解決サポート｜伝え方・パートの空気・緊張・モヤモヤ整理 | kurokawakazuki.com" />
-  <meta property="og:description" content="吹奏楽部の中高生・パートリーダーのための悩み解決総合ツール。「角が立たない伝え方変換」「パートの空気改善台本」「本番・オーディション緊張対策カード」「辞めたい・続けたいモヤモヤ整理」を1本に集約。" />
+  <meta property="og:title" content="吹奏楽部の悩みサポート｜先輩がこわい・休みたい・辞めたい・本番の緊張 | kurokawakazuki.com" />
+  <meta property="og:description" content="先輩がこわい、休みたい、うまくならない、辞めたい、本番で緊張する。吹奏楽部でよくある15の悩みから1つ選ぶと、今日できることと、そのまま言える言葉が読めます。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kurokawakazuki.com/tools/club-support/" />
   <meta property="og:site_name" content="kurokawakazuki.com" />
@@ -250,211 +69,231 @@
 <body>
   <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../../tools/index.html" aria-current="page">ツール一覧</a><a href="../../tools/chord-finder/index.html">和音判定</a><a href="../../tools/music-terms/index.html">用語辞典</a><a href="../../tools/index.html#columns">コラム</a><a href="../../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
 
-  <main class="container">
+  <main class="container" id="top">
     <section class="page-hero">
-      <h1>吹奏楽部の悩み解決サポート（全部まとめ版）</h1>
-      <p>悩んでいるときは「どのツールを使えばいいか」自体が分からなくなりがちです。まずは<strong>いま一番近いモヤモヤ</strong>を下から1つ選ぶだけで、そのまま使える言葉や対策カードが出てきます。</p>
+      <h1>吹奏楽部の悩みサポート</h1>
+      <p>今の気持ちに近いものを1つ選んでください。今日できることと、そのまま言える言葉をまとめています。</p>
+      <p class="top-help">とてもつらいときは、読むより先に話してください。<a href="#soudan">相談先はこちら ↓</a></p>
     </section>
 
-    <section class="card">
-      <p style="font-size:0.86rem; font-weight:800; color:var(--matcha); margin:0 0 10px;">今、いちばん近いモヤモヤはどれ？</p>
-      <div class="mode-grid" role="tablist" aria-label="悩みカテゴリ選択">
-        <button type="button" class="mode-btn is-active" data-mode="phrase" role="tab" aria-selected="true">
-          <span class="mode-tag">人間関係・伝え方</span>
-          <span class="mode-title">言いにくいことを角が立たずに伝えたい</span>
-          <span class="mode-sub">先輩・後輩・同級生・顧問への言い換え文（口頭＆LINE）</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="leader" role="tab" aria-selected="false">
-          <span class="mode-tag">パートリーダー・部長</span>
-          <span class="mode-title">パートの空気・やる気差をなんとかしたい</span>
-          <span class="mode-sub">次の練習で使える声かけ＆5分ミーティング台本</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="nerves" role="tab" aria-selected="false">
-          <span class="mode-tag">本番・オーディション</span>
-          <span class="mode-title">本番の緊張・震え・頭が真っ白を対策したい</span>
-          <span class="mode-sub">症状チェックから専用ルーティンカードを自動生成</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="organize" role="tab" aria-selected="false">
-          <span class="mode-tag">しんどさ・進路整理</span>
-          <span class="mode-title">辞めたい／続けたい…頭の中を整理したい</span>
-          <span class="mode-sub">原因マップの可視化＋親や顧問への相談メモ作成</span>
-        </button>
-      </div>
-
-      <!-- モード1：角が立たない伝え方変換 -->
-      <div class="panel is-active" id="panel-phrase" role="tabpanel">
-        <p class="panel-lead">相手と「本当は言いたいこと」を選ぶと、関係を壊さずに伝わる言い換え文（口頭用・LINE用）を提案します。</p>
-        <div class="form-row">
-          <div class="field">
-            <label for="p-target">伝える相手</label>
-            <select id="p-target">
-              <option value="senior">先輩</option>
-              <option value="peer" selected>同級生</option>
-              <option value="junior">後輩</option>
-              <option value="teacher">顧問・先生</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="p-topic">伝えたい本音・状況</label>
-            <select id="p-topic">
-              <option value="tempo">テンポが走っている／遅れているのを伝えたい</option>
-              <option value="volume">音が大きすぎる（バランスを下げてほしい）</option>
-              <option value="pitch">音程が合っていないのを伝えたい</option>
-              <option value="rest">体調・家庭・勉強などで練習を休みたい／早退したい</option>
-              <option value="chat">合奏中・パート練中の私語や集中切れが気になる</option>
-              <option value="basics">曲ばかりでなく基礎練の時間を増やしたい</option>
-              <option value="burden">自分の仕事や負担が重すぎて限界に近い</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="out-grid">
-          <div class="out-box">
-            <h3>口頭でそのまま言えるフレーズ</h3>
-            <div class="phrase-text" id="p-spoken"></div>
-            <p id="p-point" style="font-size:0.84rem; color:var(--text-muted); margin:0;"></p>
-          </div>
-          <div class="out-box is-accent">
-            <h3>LINE・チャット用テンプレート</h3>
-            <div class="phrase-text" id="p-line"></div>
-            <p id="p-ng" style="font-size:0.84rem; color:#8a2c2c; margin:0;"></p>
-          </div>
-        </div>
-        <div class="copy-bar">
-          <button type="button" class="btn btn-primary" id="btn-copy-phrase">言い換え文をコピー</button>
-          <span class="copy-msg" id="msg-phrase" aria-live="polite"></span>
-        </div>
-      </div>
-
-      <!-- モード2：パートの空気改善診断 -->
-      <div class="panel" id="panel-leader" role="tabpanel">
-        <p class="panel-lead">パートリーダーや部長が一番悩みやすい「空気づくり」を、具体的な声かけと5分ミーティングの台本に落とします。</p>
-        <div class="form-row">
-          <div class="field">
-            <label for="l-scene">いま一番困っているパートの状況</label>
-            <select id="l-scene">
-              <option value="gap">「本気で上達したい人」と「ゆるく楽しみたい人」のやる気差が大きい</option>
-              <option value="tense">注意すると空気が重くなり、ギスギスしてしまう</option>
-              <option value="wall">先輩と後輩の間に壁があり、質問や意見が出ない</option>
-              <option value="before">本番・コンクール前でみんなピリピリして焦っている</option>
-              <option value="sandwich">顧問・部長とパートメンバーの板挟みで自分が限界</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="out-grid">
-          <div class="out-box">
-            <h3>次のパート練でそのまま使える声かけ</h3>
-            <div class="phrase-text" id="l-voice"></div>
-            <h3 style="margin-top:12px;">やりがちなNG対応 → 代わりの一手</h3>
-            <p id="l-ng" style="font-size:0.88rem; margin:0; line-height:1.7;"></p>
-          </div>
-          <div class="out-box is-accent">
-            <h3>5分ミニミーティング進行台本</h3>
-            <ol id="l-script"></ol>
-          </div>
-        </div>
-        <div class="copy-bar">
-          <button type="button" class="btn btn-primary" id="btn-copy-leader">声かけ＆台本をコピー</button>
-          <span class="copy-msg" id="msg-leader" aria-live="polite"></span>
-        </div>
-      </div>
-
-      <!-- モード3：緊張タイプ別 対策カード -->
-      <div class="panel" id="panel-nerves" role="tabpanel">
-        <p class="panel-lead">本番やオーディションで出やすい症状にチェックを入れてください（複数OK）。あなた専用の「直前対策カード」を作ります。</p>
-        <div class="chk-grid" id="n-checks">
-          <label class="chk-label"><input type="checkbox" value="shake" checked /> 手・指・唇が震えてしまう</label>
-          <label class="chk-label"><input type="checkbox" value="breath" checked /> 息が浅くなって吸えない／続かない</label>
-          <label class="chk-label"><input type="checkbox" value="dry" /> 口や喉がカラカラに乾く</label>
-          <label class="chk-label"><input type="checkbox" value="blank" /> 頭が真っ白になって楽譜・指が飛ぶ</label>
-          <label class="chk-label"><input type="checkbox" value="fear" /> 「失敗したらどうしよう」が止まらない</label>
-        </div>
-
-        <div class="out-grid">
-          <div class="out-box">
-            <h3>本番1週間前〜前日の準備</h3>
-            <ul id="n-prep"></ul>
-          </div>
-          <div class="out-box is-accent">
-            <h3>本番30分前〜直前5分のルーティン</h3>
-            <ul id="n-just"></ul>
-          </div>
-          <div class="out-box">
-            <h3>ステージ上（演奏直前）のお守りフレーズ</h3>
-            <ul id="n-stage"></ul>
-          </div>
-        </div>
-        <div class="copy-bar">
-          <button type="button" class="btn btn-primary" id="btn-copy-nerves">対策カードをコピー（スマホ保存用）</button>
-          <span class="copy-msg" id="msg-nerves" aria-live="polite"></span>
-        </div>
-      </div>
-
-      <!-- モード4：モヤモヤ整理シート -->
-      <div class="panel" id="panel-organize" role="tabpanel">
-        <p class="panel-lead">「部活を辞めたいかも…でも迷う」というときは、原因がごちゃ混ぜになっていることが多いです。スライダーを動かして頭の中を言葉にしてみましょう（入力内容は外部へ送信されません）。</p>
-        <div class="slider-list">
-          <div class="slider-item">
-            <div class="slider-head"><span>① 人間関係・上下関係のしんどさ</span><span id="val-rel">3 / 5</span></div>
-            <input type="range" min="0" max="5" value="3" data-org="rel" />
-          </div>
-          <div class="slider-item">
-            <div class="slider-head"><span>② 上達しない・技術的なプレッシャー</span><span id="val-tech">2 / 5</span></div>
-            <input type="range" min="0" max="5" value="2" data-org="tech" />
-          </div>
-          <div class="slider-item">
-            <div class="slider-head"><span>③ 勉強・体力・睡眠・時間的な限界</span><span id="val-time">3 / 5</span></div>
-            <input type="range" min="0" max="5" value="3" data-org="time" />
-          </div>
-          <div class="slider-item">
-            <div class="slider-head"><span>④ 顧問・部の方針への違和感</span><span id="val-policy">2 / 5</span></div>
-            <input type="range" min="0" max="5" value="2" data-org="policy" />
-          </div>
-          <div class="slider-item">
-            <div class="slider-head"><span>⑤ 「本当は音楽自体は好き／続けたい気持ち」</span><span id="val-love">4 / 5</span></div>
-            <input type="range" min="0" max="5" value="4" data-org="love" />
-          </div>
-        </div>
-
-        <div class="field" style="margin-bottom:14px;">
-          <label for="o-memo">ひとこと自由メモ（任意：一番モヤモヤしている出来事など）</label>
-          <textarea id="o-memo" rows="2" placeholder="例：テスト前の練習量と人間関係が重なって少し疲れている…"></textarea>
-        </div>
-
-        <div class="out-grid">
-          <div class="out-box">
-            <h3>あなたのしんどさ原因マップ</h3>
-            <div id="o-bars"></div>
-            <p id="o-advice" style="font-size:0.88rem; margin:12px 0 0; line-height:1.7;"></p>
-          </div>
-          <div class="out-box is-accent">
-            <h3>親や顧問・信頼できる人に見せる相談メモ</h3>
-            <div class="phrase-text" id="o-summary"></div>
-          </div>
-        </div>
-        <div class="copy-bar">
-          <button type="button" class="btn btn-primary" id="btn-copy-org">相談メモをコピー</button>
-          <span class="copy-msg" id="msg-org" aria-live="polite"></span>
-        </div>
-      </div>
+    <section class="card" id="menu">
+      <h2 class="group">人のことで、つらい</h2>
+      <div class="worry-list">
+        <a class="worry-link" href="#kowai">先輩や同級生の言い方が、こわい</a>
+        <a class="worry-link" href="#hazusare">無視や陰口、仲間はずれがある</a>
+        <a class="worry-link" href="#sensei">顧問の先生がこわい、方針についていけない</a>
+        <a class="worry-link" href="#iisugi">言いすぎた。気まずいので謝りたい</a>
+      <h2 class="group">言いにくいことがある</h2>
+      <div class="worry-list">
+        <a class="worry-link" href="#tsutaeru">音や練習のことを、注意・お願いしたい</a>
+        <a class="worry-link" href="#yasumi">休みたい、早退したい</a>
+        <a class="worry-link" href="#shigoto">仕事が多すぎる。断りたい、減らしたい</a>
+      <h2 class="group">自分のことで、落ちこんでいる</h2>
+      <div class="worry-list">
+        <a class="worry-link" href="#jotatsu">練習しても、うまくならない</a>
+        <a class="worry-link" href="#audition">オーディションに落ちた、希望の席になれなかった</a>
+        <a class="worry-link" href="#kincho">本番で緊張して、いつもどおり吹けない</a>
+        <a class="worry-link" href="#yameru">辞めたい。でも、迷っている</a>
+      <h2 class="group">まとめる立場で、困っている</h2>
+      <div class="worry-list">
+        <a class="worry-link" href="#yaruki">やる気の差が大きい</a>
+        <a class="worry-link" href="#kuuki">注意すると、空気が重くなる</a>
+        <a class="worry-link" href="#kouhai">後輩が、質問や意見を言ってくれない</a>
+        <a class="worry-link" href="#itabasami">先生や部長と、パートの間で板ばさみ</a>
     </section>
 
-    <!-- 安心・相談窓口セクション -->
-    <article class="card article-section">
-      <h2>ひとりで抱え込まなくて大丈夫です</h2>
-      <p>
-        吹奏楽部は練習時間が長く、合奏という「みんなで一つのものを作る場」だからこそ、技術以上に<strong>人間関係や立場、本番のプレッシャー</strong>で苦しくなることが本当に多くあります。
-        「自分が弱いからだ」と責める必要はまったくありません。
-      </p>
-      <div class="support-note">
-        <strong>つらくて誰にも言い出せないときの相談先（無料）</strong><br>
-        ・<strong>24時間子供SOSダイヤル（文部科学省）</strong>：<code>0120-0-78310</code>（24時間・通話無料）<br>
-        ・<strong>チャイルドライン（18歳まで）</strong>：<code>0120-99-7777</code>（毎日16:00〜21:00。チャット相談は実施日を公式サイトで確認）<br>
-        ・<strong>いじめ、暴力、体調の心配があるとき</strong>は、整理が終わるのを待たずに、すぐ大人に知らせてください。<br>
-        ・学校のスクールカウンセラーや保健室の先生、保護者の方など、部活の外にいる大人に上の「相談メモ」をそのまま見せて相談するのもひとつの方法です。
-      </div>
+    <section class="card worry" id="kowai">
+<h2 tabindex="-1">先輩や同級生の言い方が、こわい</h2>
+<p class="lead">言われたあと、練習に集中できなくなりますよね。まずは、自分を守るほうを先に。</p>
+<h3>やってみること</h3>
+<ol><li>言われた言葉、日にち、そのとき近くにいた人を、スマホのメモに残す</li><li>その人と2人きりにならないように、だれかと一緒に動く</li><li>話しやすい人を1人決めて、メモを見せる</li></ol>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">その場で</p><p class="say-text">すみません、少し時間をください。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">話しやすい先輩・同級生に</p><p class="say-text">〇〇さんの言い方がこわくて、練習がつらいです。次のパート練、近くにいてもらえませんか？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">先生に</p><p class="say-text">パートのことで相談があります。みんなの前では話しにくいので、5分だけ時間をもらえますか？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<div class="adult"><strong>大人に頼る目安</strong><br>どなられる、たたかれる、物をぶつけられる、毎回のように責められる。どれか1つでもあれば、「厳しい指導」とがまんせず、今日のうちに大人へ話してください。<br><a href="#soudan">相談先を見る →</a></div>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="hazusare">
+<h2 tabindex="-1">無視や陰口、仲間はずれがある</h2>
+<p class="lead">これは、あなたの伝え方の問題ではありません。自分だけで解決しなくていいことです。</p>
+<h3>やってみること</h3>
+<ol><li>されたことと日にちをメモする。画面のメッセージは消さずに残す</li><li>担任、保健室の先生、家の人のうち、話しやすい人に今日話す</li><li>つらい日は、部活を休んでいい</li></ol>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">先生や家の人に</p><p class="say-text">部活で無視されることが続いています。メモがあるので見てもらえますか？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">話すのがしんどいとき（紙やLINEで）</p><p class="say-text">口で言うのがつらいので、文で送ります。部活で仲間はずれにされています。どうしたらいいか、一緒に考えてほしいです。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<div class="adult"><strong>大人に頼る目安</strong><br>もう大人に話していい段階です。1人目でうまく伝わらなかったら、別の大人にもう一度話してください。<br><a href="#soudan">相談先を見る →</a></div>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="sensei">
+<h2 tabindex="-1">顧問の先生がこわい、方針についていけない</h2>
+<p class="lead">先生に直接言うのは、だれでも緊張します。1人で行かなくても大丈夫です。</p>
+<h3>やってみること</h3>
+<ol><li>「何がいやか」と「どうなると助かるか」を、1つずつ書く</li><li>同じことで困っている人がいるか、パートリーダーか部長に聞く</li><li>先生に直接言いにくければ、担任や副顧問に先に話す</li></ol>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">先生に</p><p class="say-text">先生、練習のことで相談があります。注意されたあと、何を直せばいいか分からなくなってしまいます。直すところを1つずつ教えてもらえますか？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">担任・副顧問に</p><p class="say-text">部活の先生に直接は言いにくいことがあります。聞いてもらえますか？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<div class="adult"><strong>大人に頼る目安</strong><br>暴力や、人をばかにする言葉があるときは、部活の中だけで何とかしようとせず、担任、保健室の先生、家の人に話してください。<br><a href="#soudan">相談先を見る →</a></div>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="iisugi">
+<h2 tabindex="-1">言いすぎた。気まずいので謝りたい</h2>
+<p class="lead">気になっているなら、早いほうが言いやすいです。長い説明はいりません。</p>
+<h3>やってみること</h3>
+<ol><li>次に会ったとき、最初に短く謝る</li><li>謝るのは「言い方」や「したこと」。「でも」は付けない</li><li>次の日からは、いつもどおりあいさつする</li></ol>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">直接</p><p class="say-text">きのうは言い方がきつかった。ごめん。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">直すお願いは残したいとき</p><p class="say-text">言い方がきつくて、ごめん。基礎練を一緒にやりたい気持ちは変わってないから、また話させて。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">LINEで</p><p class="say-text">今日はきつい言い方をしてごめんね。明日、直接も言わせて。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="tsutaeru">
+<h2 tabindex="-1">音や練習のことを、注意・お願いしたい</h2>
+<p class="lead">相手がどんな人かではなく、「見えたこと」と「次にやること」を言うと伝わりやすくなります。</p>
+<div class="field-row">
+  <div class="field"><label for="p-target">だれに伝える？</label><select id="p-target"><option value="senior">先輩</option><option value="peer" selected>同級生</option><option value="junior">後輩</option><option value="teacher">先生</option></select></div>
+  <div class="field"><label for="p-topic">何を伝える？</label><select id="p-topic"><option value="tempo">テンポがそろわない</option><option value="volume">音が大きすぎる</option><option value="pitch">音程が合わない</option><option value="chat">おしゃべりが多い</option><option value="basics">基礎練の時間がほしい</option><option value="late">遅刻や欠席が続いている</option></select></div>
+  <div class="field" id="p-place-field"><label for="p-place">どこ？（なくてもOK）</label><input type="text" id="p-place" maxlength="20" placeholder="例：練習番号C" /></div>
+</div>
+<div class="say"><p class="say-to">こう言ってみる</p><p class="say-text" id="p-out" aria-live="polite"></p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div>
+<h3>伝えるときのコツ</h3>
+<p id="p-tip"></p>
+<ul><li>音のことは、LINEより、楽器を持って一緒にいるときに話すほうが伝わりやすいです。</li><li>みんなの前で名前を呼ばず、そばに行って小さめの声で。</li><li>言ったあとで良くなったら、その日のうちに伝える。</li></ul>
+<p><a href="../../articles/part-leader-correcting.html">コラム「後輩への注意、どう伝える？」を読む →</a></p>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="yasumi">
+<h2 tabindex="-1">休みたい、早退したい</h2>
+<p class="lead">休むのは悪いことではありません。理由は、言える分だけで大丈夫です。</p>
+<h3>やってみること</h3>
+<ol><li>分かった時点で、早めに連絡する</li><li>「休む（早退する）」「理由をひとこと」「確認したいこと」の3つだけ書く</li><li>休んだ日は、しっかり休む</li></ol>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">先生に</p><p class="say-text">〇〇パートの〇〇です。体調が悪いため、今日の部活を休ませてください。連絡事項は、明日パートの人に確認します。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">パートの人に</p><p class="say-text">ごめん、今日は部活を休むね。決まったことがあったら、あとで教えてもらえると助かる。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">理由を言いたくないとき</p><p class="say-text">家の都合で、今日は休みます。よろしくお願いします。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<div class="adult"><strong>大人に頼る目安</strong><br>休みの連絡を入れても「来い」と言われ続けるときは、家の人から学校に連絡してもらってください。<br><a href="#soudan">相談先を見る →</a></div>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="shigoto">
+<h2 tabindex="-1">仕事が多すぎる。断りたい、減らしたい</h2>
+<p class="lead">「できない」ではなく「ここまでならできる」と言うと、話が進みやすくなります。</p>
+<h3>やってみること</h3>
+<ol><li>今持っている仕事を全部書き出す</li><li>自分がやるものと、だれかに渡したいものに分ける</li><li>渡したいものを1つだけ選んで、期限と一緒に相談する</li></ol>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">先輩・部長に</p><p class="say-text">今、楽譜の準備と出欠の確認を持っています。両方だと金曜に間に合わないので、出欠のほうをお願いできませんか？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">同級生に</p><p class="say-text">仕事が重なって困ってる。楽譜のコピーだけ、手伝ってもらえない？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">新しく頼まれたとき</p><p class="say-text">今週はもう手いっぱいです。来週からなら、できます。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<div class="adult"><strong>大人に頼る目安</strong><br>寝る時間や宿題の時間がなくなっているなら、もう多すぎます。先生にも、書き出した一覧を見せてください。<br><a href="#soudan">相談先を見る →</a></div>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="jotatsu">
+<h2 tabindex="-1">練習しても、うまくならない</h2>
+<p class="lead">毎日聴いていると、自分の変化には気づきにくいものです。比べる相手を、先月の自分にしてみましょう。</p>
+<h3>やってみること</h3>
+<ol><li>今できないところを、4小節だけ選ぶ</li><li>吹いて録音し、日付を付けて残す。1週間後に同じところを録る</li><li>3日続けて変わらなければ、やり方を人に聞く</li></ol>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">先輩・先生に</p><p class="say-text">ここの4小節が、3日やっても直りません。練習のしかたを見てもらえませんか？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">同級生に</p><p class="say-text">ここ、どうやって練習した？ 一回、一緒に吹いてほしい。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="audition">
+<h2 tabindex="-1">オーディションに落ちた、希望の席になれなかった</h2>
+<p class="lead">くやしいのは、それだけやってきたからですよね。今日は、すぐに切りかえなくて大丈夫です。</p>
+<h3>やってみること</h3>
+<ol><li>今日は、ゆっくり休む。SNSに気持ちを書くのは明日まで待つ</li><li>2、3日たって落ち着いたら、足りなかったところを1つだけ聞く</li><li>次に向けて、4週間で直すことを1つ決める</li></ol>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">先生に（落ち着いてから）</p><p class="say-text">次に向けて練習したいので、足りなかったところを1つ教えてもらえますか？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">受かった友だちに</p><p class="say-text">おめでとう。くやしいけど、本番は応援してる。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">そっとしておいてほしいとき</p><p class="say-text">ありがとう。今はまだ話せないから、また今度聞いて。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<div class="adult"><strong>大人に頼る目安</strong><br>1週間たっても眠れない、食べられない、学校に行けないときは、保健室の先生や家の人に話してください。<br><a href="#soudan">相談先を見る →</a></div>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="kincho">
+<h2 tabindex="-1">本番で緊張して、いつもどおり吹けない</h2>
+<p class="lead">緊張を完全に消すのは難しいので、「緊張したまま吹く準備」をしておきましょう。</p>
+<fieldset class="checks" id="n-checks"><legend>自分に当てはまるものを選んでください（いくつでも）</legend>
+<label><input type="checkbox" value="shake" /> 手や唇がふるえる</label>
+<label><input type="checkbox" value="breath" /> 息が浅くなる</label>
+<label><input type="checkbox" value="dry" /> 口がかわく</label>
+<label><input type="checkbox" value="blank" /> 頭が真っ白になる</label>
+<label><input type="checkbox" value="fear" /> 失敗することばかり考える</label></fieldset>
+<p class="small" id="n-empty">選ぶと、本番までにやることが出ます。</p>
+<div id="n-out" hidden><div class="say"><p class="say-to">私の本番カード</p><p class="say-text" id="n-card"></p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<h3>「落ち着こう」より「ワクワクしてきた」</h3>
+<p>人前で話す前に「ワクワクしている」と口に出した人は、「落ち着いている」と言った人より、話に説得力があると評価された実験があります。ドキドキを無理に止めず、言いかえてみるのも1つの手です。大人を調べた実験で、吹奏楽で確かめたものではありません。</p>
+<p class="small">参考：<a href="https://pubmed.ncbi.nlm.nih.gov/24364682/" target="_blank" rel="noopener">Brooks（2014）「Get excited」</a>、<a href="https://www.apa.org/news/press/releases/2013/12/performance-anxiety" target="_blank" rel="noopener">アメリカ心理学会の紹介記事</a>。カードの中身は、練習の工夫としての提案です。</p>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="yameru">
+<h2 tabindex="-1">辞めたい。でも、迷っている</h2>
+<p class="lead">今すぐ決めなくて大丈夫です。「続ける」と「辞める」のあいだに、「しばらく休む」もあります。</p>
+<h3>人に話す前の、整理メモ</h3>
+<p class="small">選んだところだけがメモになります。書いた内容は、どこにも送信も保存もしません。</p>
+<div class="picks" id="o-picks"></div>
+<div class="field"><label for="o-want">今の気持ちに近いのは？</label><select id="o-want"><option value="">まだ分からない</option><option value="続けたいけれど、今のままではつらいです。">続けたいけれど、今のままはつらい</option><option value="しばらく休みたいです。">しばらく休みたい</option><option value="辞めたい気持ちが強いです。">辞めたい気持ちが強い</option></select></div>
+<fieldset class="checks" id="o-body"><legend>体に出ていることはありますか？</legend>
+<label><input type="checkbox" value="眠れない日が続いている" /> 眠れない日が続いている</label>
+<label><input type="checkbox" value="ごはんが食べられない" /> ごはんが食べられない</label>
+<label><input type="checkbox" value="涙が止まらないことがある" /> 涙が止まらないことがある</label>
+<label><input type="checkbox" value="学校に行けない日がある" /> 学校に行けない日がある</label></fieldset>
+<div class="adult" id="o-body-note" hidden><strong>まず、休むことを優先してください。</strong>部活をどうするかは、あとで決められます。今日のうちに、家の人か保健室の先生に、体のことを話してください。</div>
+<div class="field"><label for="o-memo">ほかに伝えたいこと（なくてもOK）</label><textarea id="o-memo" rows="2" maxlength="300"></textarea></div>
+<div id="o-out" hidden><div class="say"><p class="say-to">見せるだけで伝わるメモ</p><p class="say-text" id="o-text"></p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">先生に（休みたい）</p><p class="say-text">部活のことで悩んでいます。少し離れて考えたいので、2週間休ませてもらえますか？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">先生に（辞めると決めた）</p><p class="say-text">よく考えて、部活を辞めることにしました。家の人とも話しています。これまで教えていただき、ありがとうございました。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">仲間に</p><p class="say-text">急でごめんね。いろいろ考えて、部活を離れることにしたよ。一緒に吹けて楽しかった。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="yaruki">
+<h2 tabindex="-1">やる気の差が大きい</h2>
+<p class="lead">気持ちをそろえるのは難しいので、「やること」だけをそろえましょう。</p>
+<h3>やってみること</h3>
+<ol><li>パート練のうち、全員で集中する時間を15分だけ決める</li><li>その15分でやることを、1つに絞って先に伝える</li><li>終わったら時間どおりに休けいする</li></ol>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">パートのみんなに</p><p class="say-text">最初の15分だけ、全員でここを合わせよう。そのあとは休けいね。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">ゆるくやりたい人に</p><p class="say-text">今の練習で、きついところってある？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">もっとやりたい人に</p><p class="say-text">15分のあと、続きを一緒にやらない？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="kuuki">
+<h2 tabindex="-1">注意すると、空気が重くなる</h2>
+<p class="lead">一度にたくさん言うほど、聞くほうは苦しくなります。今日直すことは、1つに絞りましょう。</p>
+<h3>やってみること</h3>
+<ol><li>今日直すことを1つだけ決める</li><li>できたら「今の、そろったね」と、その場で言う</li><li>ほかの気になることは、メモして次の日に回す</li></ol>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">練習の始めに</p><p class="say-text">今日は、出だしをそろえるところだけやろう。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">重くなってしまったら</p><p class="say-text">ごめん、一気に言いすぎた。5分休もう。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">終わりに</p><p class="say-text">出だし、最初よりそろった。明日は続きをやろう。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="kouhai">
+<h2 tabindex="-1">後輩が、質問や意見を言ってくれない</h2>
+<p class="lead">「何でも聞いて」と言われても、何を聞けばいいか分からないことがあります。こちらから、答えやすく聞いてみましょう。</p>
+<h3>やってみること</h3>
+<ol><li>「AとB、どっちが吹きにくい？」と2つから選んでもらう</li><li>練習の終わりに、1人ずつ1分だけ話す</li><li>聞いたことは、次の練習で1つ取り入れる</li></ol>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">後輩に</p><p class="say-text">この4小節、指と息、どっちが難しい？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">自分のことも話す</p><p class="say-text">私もここは苦手で、ゆっくりから練習してるんだ。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">意見が出たら</p><p class="say-text">言ってくれて助かった。明日、それでやってみよう。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+    <section class="card worry" id="itabasami">
+<h2 tabindex="-1">先生や部長と、パートの間で板ばさみ</h2>
+<p class="lead">両方の気持ちを背負っていると、疲れますよね。全部を1人で伝えなくて大丈夫です。</p>
+<h3>やってみること</h3>
+<ol><li>先生に言われたことを「今週やること1つ」に直して、パートに伝える</li><li>パートの意見も1つにまとめて、先生に伝える</li><li>同じ立場の人（ほかのパートリーダーや副部長）に、今の状況を話す</li></ol>
+<h3>そのまま言える言葉</h3>
+<div class="say-list"><div class="say"><p class="say-to">先生に</p><p class="say-text">パートで話したら、ここの練習時間が足りないという声が多かったです。今週は、ここを優先してもいいですか？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">パートのみんなに</p><p class="say-text">先生からは3つ言われたけど、今週はまずこれだけやろう。</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div><div class="say"><p class="say-to">同じ立場の人に</p><p class="say-text">間に入るのがしんどくて。次に先生と話すとき、一緒に来てもらえない？</p><button type="button" class="btn btn-secondary btn-sm js-copy">コピー</button></div></div>
+<p class="small">名前や理由は、自分の言葉に変えて使ってください。</p>
+<div class="adult"><strong>大人に頼る目安</strong><br>眠れない、部活の日だけおなかが痛いなど、体に出ているときは、役職を休んでもかまいません。先生か家の人に話してください。<br><a href="#soudan">相談先を見る →</a></div>
+<p><a class="btn btn-secondary btn-sm back" href="#top">← 悩みの一覧に戻る</a></p>
+    </section>
+
+    <article class="card article-section" id="soudan">
+      <h2>話を聞いてくれるところ</h2>
+      <p>「こんなことで」と思うことでも大丈夫です。部活の外の人のほうが、話しやすいこともあります。<strong>「消えてしまいたい」と思うほどつらいときは、今すぐ、近くの大人か、下の窓口に話してください。</strong>けがや命の危険があるときは、119番か110番へ。</p>
+      <ul class="lines">
+        <li><strong>学校で</strong><br>担任、保健室の先生、スクールカウンセラー</li>
+        <li><strong>24時間子供SOSダイヤル</strong>（文部科学省）<br>電話 <a href="tel:0120078310">0120-0-78310</a><br>24時間、年中無休、無料</li>
+        <li><strong>チャイルドライン</strong>（18歳まで）<br>電話 <a href="tel:0120997777">0120-99-7777</a> 毎日16時〜21時、無料<br>チャットは月〜土の16時〜21時。<a href="https://childline.or.jp/" target="_blank" rel="noopener">公式サイトへ</a><br><strong>12月29日〜1月3日は休み</strong></li>
+        <li><strong>あなたのいばしょ</strong>（チャット）<br>24時間、だれでも、無料、名前を出さずに使えます。<a href="https://talkme.jp/" target="_blank" rel="noopener">チャットを開く</a></li>
+      </ul>
+      <p class="small">2026年12月22日に、文部科学省と厚生労働省などのページで確認しました。つながらないときは、時間をおくか、別の窓口にかけてください。</p>
     </article>
+
+    <p class="small">このページの言葉と方法は、サイト運営者からの提案です。専門家による診断や助言ではありません。選んだ内容や書いた文は、送信も保存もされません。</p>
   </main>
 
   <footer class="site-footer">
@@ -470,7 +309,7 @@
     </div>
   </footer>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=7"></script>
   <script src="../../ads-config.js"></script>
 </body>
 </html>
