@@ -194,7 +194,7 @@
       lang: 'イタリア語',
       category: '速度変化',
       dictionaryMeaning: 'だんだん遅く',
-      originalWord: '伊 ritardare ＝「遅らせる」「引き延ばす」（英語 retard と同語源）',
+      originalWord: '伊 ritardare ＝「遅らせる」「引き延ばす」（tardo「遅い」が語源）',
       coreNuance: '意志を持って意図的にブレーキをかけ、だんだんテンポを遅らせていくニュアンスです。',
       composerDiffs: [
         { composer: '古典派〜現代全般', note: 'フレーズの終わりや終止（カデンツ）に向かって、計画的に減速する場面で最も広く使われる。' }
@@ -255,7 +255,7 @@
       category: '速度変化',
       dictionaryMeaning: 'テンポを自由に揺らして',
       originalWord: '伊 rubare ＝「盗む」（tempo rubato ＝「盗まれた時間」）',
-      coreNuance: '「好き勝手にテンポを崩す」のではなく、**ある音で少し時間を借りたら（伸ばしたら）、別の音で返して（詰めて）全体のバランスを保つ**のが本来の意味です。',
+      coreNuance: '「好き勝手にテンポを崩す」のではなく、**ある音で少し時間を借りたら（伸ばしたら）、別の音で返して（詰めて）全体のバランスを保つ**、という考え方がよく知られています。',
       composerDiffs: [
         { composer: 'モーツァルト・ショパン', note: '伴奏（左手）は一定の脈拍を保ちつつ、メロディだけが自由に歌うスタイルを重視したとされる。' },
         { composer: '後期ロマン派〜現代', note: 'フレーズ全体のテンポをしなやかに伸縮させる表現として広く使われる。' }
@@ -366,7 +366,7 @@
       originalWord: '伊 diminuire ＝「減らす」「少なくする」（英語 diminish と同語源）',
       coreNuance: '音のエネルギーを少しずつ手放して静めていく表現です。decrescendo（育つの反対＝しぼむ）とほぼ同義で使われます。',
       composerDiffs: [
-        { composer: '全時代共通', note: '管楽器は音量を下げると音程が上ずったり（木管）下がったり（金管）しやすいため、丁寧な音程管理が求められる。' }
+        { composer: '全時代共通', note: '管楽器は音量を下げると音程が変わりやすい。上がるか下がるかは楽器や奏者で違うので、自分のクセを知っておきたい。' }
       ],
       bandTip: '小さくしようとして口（アンブシュア）を緩めると音色がぼやけます。口の焦点は保ったまま、息の量だけをコントロールしましょう。',
       relatedIds: ['crescendo', 'morendo', 'dolce']
@@ -469,10 +469,10 @@
       lang: 'ドイツ語',
       category: 'テンポ',
       dictionaryMeaning: 'ゆっくりと',
-      originalWord: '独 langsam ＝「ゆっくりした」「緩慢な」（英語 long に近い語感）',
+      originalWord: '独 langsam ＝「ゆっくりした」「緩慢な」（lang「長い」と関係のある言葉）',
       coreNuance: 'ドイツ語の音楽用語は、イタリア語より直接的で内面的なニュアンスを伝えるために19世紀以降の作曲家が好んで使いました。',
       composerDiffs: [
-        { composer: 'ワーグナー・マーラー・シューマン', note: 'マーラーは「非常にゆっくりと、引きずらずに（Sehr langsam, nicht schleppend）」のように、ドイツ語で極めて細かい演奏指示を書き込んだ。' }
+        { composer: 'ワーグナー・マーラー・シューマン', note: 'マーラーは「引きずらずに（nicht schleppend）」のような細かい演奏指示を、ドイツ語で書き込んだ。' }
       ],
       bandTip: '吹奏楽のアレンジ曲でもマーラーやR.シュトラウス等の作品にはドイツ語指示が残っていることがあります。イタリア語の Adagio / Lento に相当する落ち着いた呼吸で臨みましょう。',
       relatedIds: ['lento', 'adagio', 'largo']

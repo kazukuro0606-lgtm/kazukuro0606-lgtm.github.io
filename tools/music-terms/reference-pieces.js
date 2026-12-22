@@ -87,20 +87,20 @@
     ],
     lento: [
       {
-        title: '24の前奏曲 Op.28 第4番 ホ短調（Largo / 緩徐表現の比較）および練習曲「別れの曲」（Lento ma non troppo）',
+        title: '練習曲 Op.10-3「別れの曲」（Lento ma non troppo）',
         composer: 'F. ショパン',
         point: '「別れの曲」では Lento ma non troppo（遅く、しかし遅すぎず）という絶妙な静けさが味わえます。',
         youtubeId: '',
-        searchQuery: 'Chopin Etude Op 10 No 3 Lento ma non troppo'
+        searchQuery: 'Chopin Etude Op 10 No 3'
       }
     ],
     moderato: [
       {
-        title: '組曲《展覧会の絵》プロムナード（Allegro giusto, nel modo russico / 歩みの節度）',
-        composer: 'M. ムソルグスキー（ラヴェル編曲）',
-        point: 'トランペットのソロで始まる堂々とした歩み。速すぎず遅すぎない節度感が活きています。',
+        title: 'バレエ音楽《白鳥の湖》より「情景」（Moderato）',
+        composer: 'P. I. チャイコフスキー',
+        point: 'オーボエの有名な旋律。速すぎず遅すぎない流れの中で、大きく歌います。',
         youtubeId: '',
-        searchQuery: 'Mussorgsky Pictures at an Exhibition Promenade brass'
+        searchQuery: 'Tchaikovsky Swan Lake Scene Moderato'
       }
     ],
     presto: [
@@ -139,15 +139,6 @@
         searchQuery: 'Alfred Reed Armenian Dances Part 1 wind band'
       }
     ],
-    rallentando: [
-      {
-        title: '組曲《惑星》より「木星」中間部コラールの終わり',
-        composer: 'G. ホルスト',
-        point: '力強い歌のあとに自然に力が抜けてやわらかく収束していく減速感が印象的です。',
-        youtubeId: '',
-        searchQuery: 'Holst The Planets Jupiter middle section'
-      }
-    ],
     allargando: [
       {
         title: 'エル・カミーノ・レアル（終盤クライマックスの Allargando）',
@@ -159,11 +150,11 @@
     ],
     accelerando: [
       {
-        title: '歌劇《ウィリアム・テル》序曲 フィナーレ（または《山の魔王の宮殿にて》）',
-        composer: 'E. グリーグ（《ペール・ギュント》より）',
+        title: '《ペール・ギュント》第1組曲より「山の魔王の宮殿にて」',
+        composer: 'E. グリーグ',
         point: '《山の魔王の宮殿にて》は曲全体を通してクレッシェンド＋アッチェレランドで興奮を高めていく最高のお手本です。',
         youtubeId: '',
-        searchQuery: 'Grieg In the Hall of the Mountain King accelerando'
+        searchQuery: 'Grieg In the Hall of the Mountain King'
       }
     ],
     rubato: [
@@ -184,15 +175,6 @@
         searchQuery: 'Mascagni Cavalleria Rusticana Intermezzo'
       }
     ],
-    subito: [
-      {
-        title: '交響曲第5番「運命」や第9番の劇的な subito p',
-        composer: 'L. v. ベートーヴェン',
-        point: '盛り上げきった直後に一瞬で静寂へ落とす、ベートーヴェン特有のドラマチックな対比です。',
-        youtubeId: '',
-        searchQuery: 'Beethoven Symphony No 5 subito piano'
-      }
-    ],
     sforzando: [
       {
         title: '交響曲第3番「英雄」第1楽章（不規則な拍の sfz）',
@@ -204,11 +186,11 @@
     ],
     fp: [
       {
-        title: '吹奏楽のための第1組曲 変ホ長調 第1楽章「シャコンヌ」',
+        title: 'ピアノ・ソナタ第8番「悲愴」第1楽章 冒頭の和音（fp）',
         composer: 'G. ホルスト',
-        point: '金管の重厚な響きと、fp からのクレッシェンドによる立体的な音量変化が学べます。',
+        point: '強く鳴らした和音が、すぐに静まる。fp の劇的な効果がよく分かります。',
         youtubeId: '',
-        searchQuery: 'Holst First Suite in E-flat Chaconne wind band'
+        searchQuery: 'Beethoven Pathetique Sonata 1st movement'
       }
     ],
     morendo: [
@@ -276,7 +258,7 @@
     ],
     animato: [
       {
-        title: '喜歌劇《軽騎兵》序曲（ファンファーレ後の Animato / 軽快な展開）',
+        title: '喜歌劇《軽騎兵》序曲（軽快に走り出す部分）',
         composer: 'F. v. スッペ',
         point: '音楽に一気に命が吹き込まれて駆け出すような、前向きなエネルギーが感じられます。',
         youtubeId: '',
@@ -303,11 +285,11 @@
     ],
     cedez: [
       {
-        title: 'ベルガマスク組曲より「月の光」（Un peu cédez 等）',
+        title: '前奏曲集 第1巻より「亜麻色の髪の乙女」（Cédez）',
         composer: 'C. ドビュッシー',
         point: '強くブレーキを踏むのではなく、そっと身を引くように時間がたわむフランス音楽の粋が聴けます。',
         youtubeId: '',
-        searchQuery: 'Debussy Clair de Lune'
+        searchQuery: 'Debussy La fille aux cheveux de lin'
       }
     ]
   };

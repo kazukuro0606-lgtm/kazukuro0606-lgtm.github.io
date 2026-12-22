@@ -367,7 +367,7 @@
     }
 
     // パート別 純正律音程ガイド表
-    const guideRows = CE.buildTuningGuide(entries, active.rootPc);
+    const guideRows = CE.buildTuningGuide(entries, active.rootPc, active.template && active.template.id);
     elTuningTableBody.innerHTML = '';
 
     guideRows.forEach(function (row) {
@@ -498,7 +498,7 @@
     if (candidates.length === 0) return;
 
     const active = candidates[selectedCandidateIndex] || candidates[0];
-    const guideRows = CE.buildTuningGuide(entries, active.rootPc);
+    const guideRows = CE.buildTuningGuide(entries, active.rootPc, active.template && active.template.id);
 
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!audioCtx) {

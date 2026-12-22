@@ -31,7 +31,7 @@
       id: 'clarinet',
       name: 'クラリネット',
       group: '木管（中・高音）',
-      catchCopy: 'オーケストラの弦楽器を担う、万能で頼れるバンドの心臓',
+      catchCopy: 'オーケストラの弦楽器のような役割も担う、万能で頼れるバンドの心臓',
       why: '協調性と向上心のバランスがよく、チームで一つの響きを作り上げることに喜びを感じるあなたに最適。メロディも伴奏も速い連符もこなすオールラウンダー気質にハマります。',
       pros: '音域が広く出番が途切れない。仲間が多く、パート内で音を溶け合わせる楽しさが抜群。',
       cons: '人数が多いぶんパート内での音色・指の粒揃えがシビア。連符の練習量は多め。'
@@ -295,10 +295,18 @@
       });
     });
 
-    const ranked = INSTRUMENTS.map((inst) => ({
-      inst,
-      score: scores[inst.id]
-    })).sort((a, b) => b.score - a.score);
+    // 選択肢への登場回数が楽器ごとに違うため、「でたらめに選んだときの平均とばらつき」で補正する
+    const ranked = INSTRUMENTS.map((inst) => {
+      let mean = 0;
+      let variance = 0;
+      QUESTIONS.forEach((q) => {
+        const ws = q.options.map((o) => o.weights[inst.id] || 0);
+        const m = ws.reduce((a, b) => a + b, 0) / ws.length;
+        mean += m;
+        variance += ws.reduce((a, b) => a + (b - m) * (b - m), 0) / ws.length;
+      });
+      return { inst, score: 10 + (3 * (scores[inst.id] - mean)) / Math.sqrt(variance || 1) };
+    }).sort((a, b) => b.score - a.score);
 
     const topScore = Math.max(ranked[0].score, 1);
     return ranked.map((item, idx) => {

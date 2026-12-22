@@ -59,6 +59,7 @@
             <p class="rep-composer">${p.composer}</p>
             <p class="rep-inst">編成目安：${p.instrumentation}</p>
             <p class="rep-desc">${p.desc}</p>
+            ${/編曲版|編$/.test(p.composer) ? '<p class="rep-desc" style="font-size:0.8rem;">※編曲もの。楽譜の有無と編成は、楽譜店で確認してください。</p>' : ''}
           </div>
           <div class="rep-links">
             <a class="rep-link-btn" href="${ytUrl}" target="_blank" rel="noopener">▶ YouTubeで参考演奏を探す</a>

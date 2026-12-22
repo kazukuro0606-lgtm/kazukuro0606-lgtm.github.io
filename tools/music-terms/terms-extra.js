@@ -30,7 +30,7 @@
       ],
       bandTip: '息が途切れないよう循環呼吸やカンニングブレス（パート内でずらして吸う）を事前に相談しておくと安心です。',
       relatedIds: ['largo', 'grave', 'adagio'],
-      pieces: [{ title: 'ピアノ協奏曲第2番・緩徐表現／現代吹奏楽の極限緩徐部', composer: '各作曲家', point: '極限の遅さの中で和音の響きを空間に満たす表現です。', youtubeId: '', searchQuery: 'Larghissimo classical music' }]
+      pieces: []
     },
     {
       id: 'larghetto',
@@ -58,7 +58,7 @@
       originalWord: '伊 adagio ＋ 縮小辞 -etto ＝「小さなアダージョ・ややくつろいで」',
       coreNuance: 'Adagio ほど重厚すぎず、親密で繊細な美しさを持つ緩徐テンポです。',
       composerDiffs: [
-        { composer: 'マーラー（交響曲第5番第4楽章）', note: '「アダージェット」の名を世界に広めた名曲。弦とハープだけの親密な愛の歌として書かれた。' }
+        { composer: 'マーラー（交響曲第5番第4楽章）', note: '「アダージェット」の名を世界に広めた名曲。弦とハープだけで演奏される。妻アルマへの愛の歌だったとも伝えられる。' }
       ],
       bandTip: '大音量で押し出すのではなく、室内楽のように繊細に息を寄せ合うと美しさが際立ちます。',
       relatedIds: ['adagio', 'langsam', 'dolce'],
@@ -79,7 +79,7 @@
       ],
       bandTip: '曲の時代や雰囲気を見て、軽やかな歩幅を保つのが現代吹奏楽での基本です。',
       relatedIds: ['andante', 'moderato', 'allegretto'],
-      pieces: [{ title: 'アルルの女 第1組曲より「アダージェット / アンダンティーノ」系緩徐楽章', composer: 'G. ビゼー', point: '軽やかで愛らしい歩みの感覚が掴めます。', youtubeId: '', searchQuery: 'Bizet L Arlesienne Suite' }]
+      pieces: []
     },
     {
       id: 'prestissimo',
@@ -91,11 +91,11 @@
       originalWord: '伊 presto ＋ 最上級 -issimo ＝「この上なく素早く」',
       coreNuance: 'Presto の最上級。スリルと疾走感の極限を表すテンポ指示です。',
       composerDiffs: [
-        { composer: 'ベートーヴェン（月光ソナタ第3楽章等）', note: '激情が爆発するような圧倒的スピード感。' }
+        { composer: 'ベートーヴェン（ピアノ・ソナタ第1番 第4楽章等）', note: '激情が爆発するような圧倒的スピード感。' }
       ],
       bandTip: '音を1つずつ追うと転びます。フレーズの着地点（強拍）だけを狙って軽く駆け抜けましょう。',
       relatedIds: ['presto', 'vivace', 'accelerando'],
-      pieces: [{ title: 'ピアノ・ソナタ第14番「月光」第3楽章（Presto agitato）', composer: 'L. v. ベートーヴェン', point: '極限のスピードと切迫感のお手本です。', youtubeId: '', searchQuery: 'Beethoven Moonlight Sonata 3rd movement' }]
+      pieces: [{ title: 'ピアノ・ソナタ第1番 ヘ短調 第4楽章（Prestissimo）', composer: 'L. v. ベートーヴェン', point: '極限のスピードと切迫感のお手本です。', youtubeId: '', searchQuery: 'Beethoven Piano Sonata No 1 4th movement' }]
     },
     {
       id: 'tempo-di-marcia',
@@ -127,7 +127,7 @@
       ],
       bandTip: '曲冒頭のテンポを頭の中で一瞬思い出してから入ると、再現部がダレずにピシッと決まります。',
       relatedIds: ['a-tempo', 'ritardando', 'accelerando'],
-      pieces: [{ title: '吹奏楽のための第1組曲（テーマ再現部）', composer: 'G. ホルスト', point: '冒頭の基準テンポへ戻ることで曲全体の統一感が生まれます。', youtubeId: '', searchQuery: 'Holst First Suite in E-flat' }]
+      pieces: []
     },
 
     // === 速度変化（追加8語） ===
@@ -161,7 +161,7 @@
       ],
       bandTip: 'ギアを上げすぎて次の展開が破綻しないよう、「一段だけ前向きにする」バランスが大切です。',
       relatedIds: ['meno-mosso', 'animato', 'con-moto'],
-      pieces: [{ title: '組曲《展覧会の絵》またはロマン派交響曲の展開部', composer: '各作曲家', point: '場面転換で一段階推進力を増す定番指示です。', youtubeId: '', searchQuery: 'Piu mosso classical music' }]
+      pieces: []
     },
     {
       id: 'meno-mosso',
@@ -193,7 +193,7 @@
       ],
       bandTip: '楽譜に `rit.` ではなく `riten.` と書いてあったら、「だんだん」ではなく「すぐ引き止める」意図がないか指揮者と確認しましょう。',
       relatedIds: ['ritardando', 'a-tempo', 'cedez'],
-      pieces: [{ title: 'ブラームス交響曲・室内楽曲の強調箇所', composer: 'J. ブラームス', point: '一瞬踏みとどまることでフレーズの重みが増します。', youtubeId: '', searchQuery: 'Brahms Symphony No 1' }]
+      pieces: []
     },
     {
       id: 'calando',
@@ -209,7 +209,7 @@
       ],
       bandTip: 'テンポだけ落ちたり音量だけ落ちたりしないよう、息のエネルギー全体を夕暮れのように穏やかに収めましょう。',
       relatedIds: ['morendo', 'smorzando', 'rallentando'],
-      pieces: [{ title: 'ハイドン・ベートーヴェンのソナタ終結部', composer: 'L. v. ベートーヴェン', point: '音量と速度が同時に落ち着いていく自然な幕引きです。', youtubeId: '', searchQuery: 'Beethoven Piano Sonata calando' }]
+      pieces: []
     },
     {
       id: 'smorzando',
@@ -225,7 +225,7 @@
       ],
       bandTip: '音の明るさ（倍音）を少しずつ丸くして、温かい静寂へ着地させましょう。',
       relatedIds: ['morendo', 'calando', 'perdendosi'],
-      pieces: [{ title: 'ショパンのノクターン・バラード終結部', composer: 'F. ショパン', point: 'ロウソクの火が消えるような繊細な減衰が聴けます。', youtubeId: '', searchQuery: 'Chopin Nocturne smorzando' }]
+      pieces: []
     },
     {
       id: 'fermata',
@@ -292,7 +292,7 @@
       ],
       bandTip: '伴奏の p とメロディの p は役割が違います。メロディの p は「小さいけれどよく通る音色」で歌いましょう。',
       relatedIds: ['pianissimo', 'mezzo-piano', 'dolce'],
-      pieces: [{ title: 'モーツァルトの管楽セレナード各種', composer: 'W. A. モーツァルト', point: '透明で穏やかな弱音の美しさが学べます。', youtubeId: '', searchQuery: 'Mozart Gran Partita Serenade' }]
+      pieces: []
     },
     {
       id: 'mezzo-piano',
@@ -308,7 +308,7 @@
       ],
       bandTip: 'mf との差が曖昧になりやすいので、バンド全体で「mp は息の圧力を少し抜いた柔らかい音」と共有すると立体感が出ます。',
       relatedIds: ['piano', 'mezzo-forte', 'dolce'],
-      pieces: [{ title: '吹奏楽のコラール・ポップスバラード冒頭', composer: '各作曲家', point: '会話するような自然な弱音の基準になります。', youtubeId: '', searchQuery: 'wind band chorale warm up' }]
+      pieces: []
     },
     {
       id: 'mezzo-forte',
@@ -372,7 +372,7 @@
       ],
       bandTip: '1音目を叩いてすぐ抜くのではなく、続く数音にも太い息を足して押し上げましょう。',
       relatedIds: ['sforzando', 'crescendo', 'fp'],
-      pieces: [{ title: 'ベートーヴェンの弦楽四重奏曲・交響曲各曲', composer: 'L. v. ベートーヴェン', point: '数音にわたる熱い補強感がよく現れます。', youtubeId: '', searchQuery: 'Beethoven Symphony No 3 rinforzando' }]
+      pieces: []
     },
     {
       id: 'perdendosi',
@@ -388,7 +388,7 @@
       ],
       bandTip: '音のエッジを消し、遠くの霧の中へフェードアウトしていくように息を細く保ちましょう。',
       relatedIds: ['morendo', 'smorzando', 'diminuendo'],
-      pieces: [{ title: '交響詩《フィンランディア》静かな部分／ロマン派ピアノ曲終結部', composer: '各作曲家', point: '輪郭が静寂に溶けていく余韻の表現です。', youtubeId: '', searchQuery: 'perdendosi classical music' }]
+      pieces: []
     },
     {
       id: 'sotto-voce',
@@ -404,7 +404,7 @@
       ],
       bandTip: '少し息の成分を含んだ柔らかな音色で、聴き手が思わず耳を澄ませたくなる空気を作ると最高です。',
       relatedIds: ['pianissimo', 'misterioso', 'dolce'],
-      pieces: [{ title: '弦楽四重奏曲やオペラの密やかなアンサンブル場面', composer: 'W. A. モーツァルト / G. ヴェルディ', point: '聴き手が耳を澄ますような「内緒話」のニュアンスが学べます。', youtubeId: '', searchQuery: 'sotto voce classical music' }]
+      pieces: []
     },
 
     // === 発想・性格（追加16語） ===
@@ -509,7 +509,7 @@
       term: 'Con sordino / Senza sordino',
       reading: 'コン・ソルディーノ / センツァ・ソルディーノ',
       lang: 'イタリア語',
-      category: '発想・性格',
+      category: '奏法・アーティキュレーション',
       dictionaryMeaning: '弱音器（ミュート）を付けて／外して',
       originalWord: '伊 sordo ＝「音の鈍い・聞こえにくい」→ sordino（弱音器）',
       coreNuance: '単に音量を下げるだけでなく、**遠くから聞こえるような幻想的な音色や、鋭く金属的な音色（ストレートミュート等）へ劇的に変える**ための指示です。',
@@ -534,7 +534,7 @@
       ],
       bandTip: '音の立ち上がりをぼやかさず、強い息のサポートで1音1音に張りを持たせましょう。',
       relatedIds: ['con-brio', 'risoluto', 'marcato'],
-      pieces: [{ title: '吹奏楽のファンファーレ・序曲作品全般', composer: '各作曲家', point: '明快なアタックと力強い推進力がポイントです。', youtubeId: '', searchQuery: 'concert band fanfare energico' }]
+      pieces: []
     },
     {
       id: 'furioso',
@@ -550,7 +550,7 @@
       ],
       bandTip: '荒々しさを出しつつも、バンド全体の縦（リズム）が揃っているほど聴き手には圧倒的な迫力として届きます。',
       relatedIds: ['agitato', 'con-fuoco', 'fortissimo'],
-      pieces: [{ title: '交響詩や吹奏楽の劇的な戦闘・嵐のシーン', composer: '各作曲家', point: '激しいアクセントと迫力の対比が聴きどころです。', youtubeId: '', searchQuery: 'furioso orchestral music' }]
+      pieces: []
     },
     {
       id: 'giocoso',
@@ -566,7 +566,7 @@
       ],
       bandTip: '表情まで少し笑顔になるくらいの明るい音色で、軽やかに弾むリズムを楽しみましょう。',
       relatedIds: ['scherzando', 'allegro', 'leggiero'],
-      pieces: [{ title: '管弦楽組曲や吹奏楽の軽快なスケルツォ・舞曲', composer: '各作曲家', point: '遊び心のある軽快なリズムが魅力です。', youtubeId: '', searchQuery: 'giocoso classical music' }]
+      pieces: []
     },
     {
       id: 'grazioso',
@@ -642,7 +642,7 @@
       originalWord: '伊 nobile ＝「高貴な・貴族の」（英語 noble と同語源）',
       coreNuance: 'エルガーが愛した言葉としても有名。大げさに誇張せず、背筋がピンと伸びた高潔さと品格のある響きを表します。',
       composerDiffs: [
-        { composer: 'エルガー（エニグマ変奏曲・威風堂々等）', note: 'エルガーの代名詞ともいえる指示語 Nobilmente は、英国的な気品と深い誇りを象徴する。' }
+        { composer: 'エルガー（交響曲第1番など）', note: 'エルガーの代名詞ともいえる指示語 Nobilmente は、英国的な気品と深い誇りを象徴する。' }
       ],
       bandTip: '品格を保つため、音程を丁寧に合わせ、雑なアタックを避けて豊かなレガートで歌い上げましょう。',
       relatedIds: ['maestoso', 'sostenuto', 'largo'],
@@ -726,7 +726,7 @@
       ],
       bandTip: '肩の力を抜いて、急がず焦らず、温かい息で穏やかな空気を広げましょう。',
       relatedIds: ['dolce', 'semplice', 'meno-mosso'],
-      pieces: [{ title: '吹奏楽の緩徐楽章・コラール場面', composer: '各作曲家', point: '心の安らぎを感じる穏やかなハーモニーがポイントです。', youtubeId: '', searchQuery: 'wind band tranquillo chorale' }]
+      pieces: []
     },
 
     // === 奏法・アーティキュレーション（12語） ===
@@ -776,7 +776,7 @@
       ],
       bandTip: '鋭いキレを出しつつも、音が潰れないよう芯のある響きを残しましょう。',
       relatedIds: ['staccato', 'marcato', 'scherzando'],
-      pieces: [{ title: 'モーツァルトの協奏曲・序曲のキレのある主題', composer: 'W. A. モーツァルト', point: '鋭く弾むアーティキュレーションの対比が聴けます。', youtubeId: '', searchQuery: 'Mozart Marriage of Figaro Overture' }]
+      pieces: []
     },
     {
       id: 'tenuto',
@@ -792,7 +792,7 @@
       ],
       bandTip: '頭を強く叩くのではなく、音の真ん中から終わりまでたっぷりの息で満たしましょう。',
       relatedIds: ['sostenuto', 'legato', 'portato'],
-      pieces: [{ title: '吹奏楽のコラール・マーチのトリオ旋律', composer: '各作曲家', point: '横棒（テヌート）の音にたっぷりの響きが乗ると歌心がぐっと増します。', youtubeId: '', searchQuery: 'tenuto articulation brass' }]
+      pieces: []
     },
     {
       id: 'marcato',
@@ -808,11 +808,11 @@
       ],
       bandTip: 'クラシック曲かジャズ/ポップス曲かで音の長さが変わるので、曲のジャンルに合わせて吹き分けましょう。',
       relatedIds: ['energico', 'pesante', 'staccato'],
-      pieces: [{ title: '吹奏楽のファンファーレ・ビッグバンド系ポップス', composer: '各作曲家', point: '1音1音の明確な輪郭が迫力を生みます。', youtubeId: '', searchQuery: 'marcato articulation concert band' }]
+      pieces: []
     },
     {
       id: 'portato',
-      term: 'Portato / Loure',
+      term: 'Portato / Louré',
       reading: 'ポルタート',
       lang: 'イタリア語',
       category: '奏法・アーティキュレーション',
@@ -824,7 +824,7 @@
       ],
       bandTip: '「ドゥ・ドゥ・ドゥ」と柔らかい発音で、音の長さは7〜8割ほど保ちながら優しく区切ると綺麗です。',
       relatedIds: ['legato', 'tenuto', 'staccato'],
-      pieces: [{ title: 'モーツァルトやベートーヴェンの緩徐楽章伴奏・旋律', composer: 'W. A. モーツァルト', point: 'スラー＋ドットによる上品な運び方が学べます。', youtubeId: '', searchQuery: 'portato articulation classical music' }]
+      pieces: []
     },
     {
       id: 'glissando',
@@ -836,7 +836,7 @@
       originalWord: '仏 glisser（滑る）にイタリア語風語尾を付けた音楽用語',
       coreNuance: '2つの音の間を途切れなく滑らかに駆け上がる（駆け下りる）華やかで劇的な効果です。',
       composerDiffs: [
-        { composer: 'ガーシュウィン・ラヴェル・トロンボーン作品', note: 'トロンボーンはスライドによって真の連続グリッサンドができる唯一の管楽器として大活躍する！' }
+        { composer: 'ガーシュウィン・ラヴェル・トロンボーン作品', note: 'トロンボーンはスライドによって音の切れ目のないグリッサンドが得意な、代表的な管楽器！' }
       ],
       bandTip: 'トロンボーンのグリッサンドは、スライドを動かすスピードを一定にし、息をたっぷり保ち続けると綺麗に繋がります。',
       relatedIds: ['legato', 'scherzando', 'brillante'],
@@ -849,7 +849,7 @@
       lang: 'イタリア語',
       category: '奏法・アーティキュレーション',
       dictionaryMeaning: '（弦楽器で）弦を指ではじいて',
-      originalWord: '伊 pizzicare ＝「つねる・はじく」（ピザ pizza とも関連する日常語）',
+      originalWord: '伊 pizzicare ＝「つねる・はじく」',
       coreNuance: '弓を使わず指で弦をはじく、軽快でリズム感のある奏法。吹奏楽ではコントラバスに頻出します。',
       composerDiffs: [
         { composer: 'チャイコフスキー（交響曲第4番第3楽章）', note: '弦楽器全員が全編ピッツィカートだけで演奏する有名な楽章がある。' }
@@ -872,7 +872,7 @@
       ],
       bandTip: 'コントラバスが pizz. から arco に切り替わる瞬間は、低音の響きが急に豊かになるのでバンド全体で支えを感じ取りましょう。',
       relatedIds: ['pizzicato', 'legato', 'sostenuto'],
-      pieces: [{ title: '吹奏楽のコントラバスを含むシンフォニック作品', composer: '各作曲家', point: 'pizz. から arco への音色変化が場面転換の合図になります。', youtubeId: '', searchQuery: 'double bass pizzicato to arco' }]
+      pieces: []
     },
     {
       id: 'tremolo',
@@ -905,7 +905,7 @@
       ],
       bandTip: '指やリップトリルに力が入ると逆に遅くなります。リラックスして一定の速さ（または後半にかけて加速）を保ちましょう。',
       relatedIds: ['tremolo', 'brillante', 'leggiero'],
-      pieces: [{ title: 'モーツァルトの協奏曲カデンツァ終止部', composer: 'W. A. モーツァルト', point: '終止へ向かう華やかなトリルの定番です。', youtubeId: '', searchQuery: 'Mozart Horn Concerto cadenza trill' }]
+      pieces: []
     },
     {
       id: 'vibrato',
@@ -921,7 +921,7 @@
       ],
       bandTip: '「かけっぱなし」にせず、音の頭はまっすぐ入ってから途中からふんわりかけると上品に聞こえます。',
       relatedIds: ['cantabile', 'espressivo', 'dolce'],
-      pieces: [{ title: '管楽器ソロ曲・ジャズバラードの名演', composer: '各作曲家', point: 'まっすぐな音とビブラートの使い分けが表現の鍵になります。', youtubeId: '', searchQuery: 'trombone solo vibrato ballad' }]
+      pieces: []
     },
 
     // === 修飾語・構成（11語） ===
@@ -955,7 +955,7 @@
       ],
       bandTip: 'poco a poco を見たら、最初のうちは「変化が分からないくらい小さく始める」のが成功の秘訣です。',
       relatedIds: ['molto', 'ma-non-troppo', 'crescendo'],
-      pieces: [{ title: 'ボレロやブラームス交響曲の poco a poco cresc.', composer: 'M. ラヴェル / J. ブラームス', point: '長いスパンで少しずつ変化させる構成美が学べます。', youtubeId: '', searchQuery: 'Brahms Symphony poco a poco crescendo' }]
+      pieces: []
     },
     {
       id: 'assai',
@@ -987,7 +987,7 @@
       ],
       bandTip: 'sempre p はクレッシェンドしがちな場面への注意喚起です。意識して音量を抑え続けましょう。',
       relatedIds: ['piano', 'staccato', 'senza'],
-      pieces: [{ title: 'ショパンやベートーヴェンの継続的アーティキュレーション箇所', composer: 'L. v. ベートーヴェン', point: '一定のキャラクターを貫く緊張感が味わえます。', youtubeId: '', searchQuery: 'sempre piano classical music' }]
+      pieces: []
     },
     {
       id: 'senza',
@@ -1003,7 +1003,7 @@
       ],
       bandTip: '「senza rit.」を見落として遅くしてしまうミスは合奏あるある！赤ペンで丸をつけておくと安心です。',
       relatedIds: ['con-sordino', 'sempre', 'ritardando'],
-      pieces: [{ title: '吹奏楽譜の senza sord. / senza rit. 指定箇所', composer: '各作曲家', point: '「〜しない」という否定の指示は特に見逃し厳禁です。', youtubeId: '', searchQuery: 'senza sordino brass' }]
+      pieces: []
     },
     {
       id: 'ma-non-troppo',
@@ -1035,7 +1035,7 @@
       ],
       bandTip: '合奏で迷子になりやすいので、戻る先のページめくりや Fine の位置を事前に鉛筆で印をつけておきましょう。',
       relatedIds: ['dal-segno', 'fine', 'coda'],
-      pieces: [{ title: '吹奏楽マーチ・古典派メヌエット（トリオ後の D.C.）', composer: 'W. A. モーツァルト / J. P. スーザ', point: 'メヌエット→トリオ→D.C. でメヌエットへ戻る三部形式の基本です。', youtubeId: '', searchQuery: 'Mozart Minuet Trio Da Capo' }]
+      pieces: []
     },
     {
       id: 'dal-segno',
@@ -1051,7 +1051,7 @@
       ],
       bandTip: 'D.C.（頭）と D.S.（𝄋）を本番で取り違える事故を防ぐため、戻り先に大きく蛍光ペンや鉛筆でマークしておくと安全です。',
       relatedIds: ['da-capo', 'coda', 'fine'],
-      pieces: [{ title: '吹奏楽ポップスアレンジ作品全般', composer: '各編曲家', point: 'イントロを省いて構成をスッキリさせる定番の進行です。', youtubeId: '', searchQuery: 'Dal Segno al Coda explained' }]
+      pieces: []
     },
     {
       id: 'fine',
@@ -1067,7 +1067,7 @@
       ],
       bandTip: '「1回目で間違えて止まってしまう」のを防ぐため、繰り返しの流れをパート全員で確認しておきましょう。',
       relatedIds: ['da-capo', 'dal-segno', 'coda'],
-      pieces: [{ title: '古典派メヌエット・吹奏楽マーチ', composer: '各作曲家', point: 'D.C. al Fine で美しく完結する基本構成です。', youtubeId: '', searchQuery: 'Da Capo al Fine music' }]
+      pieces: []
     },
     {
       id: 'coda',
@@ -1108,7 +1108,7 @@
       lang: 'イタリア語',
       category: '修飾語・構成',
       dictionaryMeaning: 'その楽章（または指定区間）は休み',
-      originalWord: '羅 tacere ＝「黙っている・沈黙する」（ラテン語由来）',
+      originalWord: '羅 tacere（黙っている）の変化形 ＝「（この楽器は）黙っている」（ラテン語）',
       coreNuance: '「この楽章ではあなたの楽器は1音も吹きません」という表示。長い休符の小節数を数える代わりに Tacet と書かれます。',
       composerDiffs: [
         { composer: '交響曲・吹奏楽の多楽章組曲', note: '金管楽器や特殊打楽器が静かな第2楽章だけ Tacet になるケースが多い。' }
@@ -1133,7 +1133,7 @@
       ],
       bandTip: 'イタリア語の Allegro〜Presto に相当します。重厚なドイツ音楽の中でもキレと軽快さを失わないようにしましょう。',
       relatedIds: ['langsam', 'lebhaft', 'allegro'],
-      pieces: [{ title: 'シューマン《交響曲》やR.シュトラウス管弦楽曲', composer: 'R. シューマン / R. シュトラウス', point: 'ドイツ語標語ならではの明快なスピード感が味わえます。', youtubeId: '', searchQuery: 'Schumann Symphony schnell' }]
+      pieces: []
     },
     {
       id: 'lebhaft',
@@ -1143,7 +1143,7 @@
       category: '発想・性格',
       dictionaryMeaning: '生き生きと、活発に（Vivace 相当）',
       originalWord: '独 Leben（生命・生きること）＋ -haft ＝「生命にあふれた」',
-      coreNuance: 'イタリア語の Vivace と語源までそっくり！命が躍動するような活気と明るさを表します。',
+      coreNuance: 'イタリア語の Vivace と同じく「生きる」に関係する言葉！命が躍動するような活気と明るさを表します。',
       composerDiffs: [
         { composer: 'シューマン（交響曲第3番「ライン」第1楽章等）', note: 'Lebhaft の一語で、ライン川の雄大な流れと躍動感を表現した。' }
       ],
@@ -1181,14 +1181,14 @@
       ],
       bandTip: 'フレーズの頂点に向かって息の濃さを増し、1音1音に想いを込めましょう。',
       relatedIds: ['espressivo', 'appassionato', 'langsam'],
-      pieces: [{ title: 'R.シュトラウスやマーラーの抒情的な管楽器ソロ', composer: 'G. マーラー', point: '内面から溢れ出す表現力のお手本です。', youtubeId: '', searchQuery: 'Mahler Symphony ausdrucksvoll' }]
+      pieces: []
     },
     {
       id: 'mit-daempfer',
       term: 'Mit Dämpfer / Ohne Dämpfer',
       reading: 'ミット・デンプファー / オーネ・デンプファー',
       lang: 'ドイツ語',
-      category: '発想・性格',
+      category: '奏法・アーティキュレーション',
       dictionaryMeaning: '弱音器（ミュート）を付けて／外して',
       originalWord: '独 mit（〜と）／ohne（〜なしに）＋ Dämpfer（音を和らげるもの）',
       coreNuance: 'イタリア語の con sordino / senza sordino と同じ指示。ドイツ系作曲家（マーラー、ワーグナー、R.シュトラウス等）のスコアに出ます。',
@@ -1213,7 +1213,7 @@
       ],
       bandTip: 'アタックの輪郭を完全に溶かし、息に包まれた柔らかなフランス風の音色を目指しましょう。',
       relatedIds: ['dolce', 'cedez', 'sotto-voce'],
-      pieces: [{ title: '牧神の午後への前奏曲（Très doux）', composer: 'C. ドビュッシー', point: 'フルートソロから始まる夢のように柔らかい音色のお手本です。', youtubeId: '', searchQuery: 'Debussy Prelude to the Afternoon of a Faun' }]
+      pieces: [{ title: '牧神の午後への前奏曲（冒頭のフルート doux et expressif）', composer: 'C. ドビュッシー', point: 'フルートソロから始まる夢のように柔らかい音色のお手本です。', youtubeId: '', searchQuery: 'Debussy Prelude to the Afternoon of a Faun' }]
     },
     {
       id: 'vif',
@@ -1252,7 +1252,7 @@
       term: 'Avec sourdine / Sans sourdine',
       reading: 'アヴェック・スルディーヌ / サン・スルディーヌ',
       lang: 'フランス語',
-      category: '発想・性格',
+      category: '奏法・アーティキュレーション',
       dictionaryMeaning: '弱音器（ミュート）を付けて／外して',
       originalWord: '仏 avec（〜とともに）／sans（〜なしに）＋ sourdine（弱音器）',
       coreNuance: 'イタリア語の con sordino、ドイツ語の mit Dämpfer にあたるフランス語表記。印象派の色彩豊かなオーケストレーションで多用されます。',
@@ -1277,7 +1277,7 @@
       ],
       bandTip: '機械的にギアチェンジするのではなく、波が寄せては返すような滑らかなテンポのうねりを意識しましょう。',
       relatedIds: ['cedez', 'animato', 'ritenuto'],
-      pieces: [{ title: '交響詩《海》または《ダフニスとクロエ》', composer: 'C. ドビュッシー / M. ラヴェル', point: '波のように自然なテンポの伸縮が体感できます。', youtubeId: '', searchQuery: 'Debussy La Mer orchestra' }]
+      pieces: []
     }
   ];
 

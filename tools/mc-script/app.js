@@ -154,7 +154,7 @@
       parts.push(`${introLead}${pauseMark}${compPart}「${title}」です。${moodSentence}`);
       if (highlight) parts.push(highlight);
     } else {
-      parts.push(`次にお聴きいただく曲は、${moodSentence}`);
+      parts.push(optEncore.checked ? moodSentence : `続いての曲をご紹介します。${moodSentence}`);
       if (highlight) parts.push(highlight);
       if (len === 'long') parts.push(LONG_BRIDGE[tone]);
     }

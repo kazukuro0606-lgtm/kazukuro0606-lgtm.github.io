@@ -62,6 +62,7 @@ function renderComposerPage(c, termMap) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)}</title>
+  <link rel="canonical" href="https://kurokawakazuki.com/tools/composers/pages/${c.id}.html" />
   <meta name="description" content="${escapeHtml(desc)}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

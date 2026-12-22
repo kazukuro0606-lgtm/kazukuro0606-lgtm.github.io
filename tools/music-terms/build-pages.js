@@ -40,7 +40,7 @@ function escapeHtml(str) {
  */
 function renderReferencePiecesHtml(pieces) {
   if (!pieces || pieces.length === 0) {
-    return '<p class="muted-text">参考演奏は準備中です。</p>';
+    return '<p class="muted-text">参考演奏は、確認できた曲から追加します。</p>';
   }
 
   return pieces.map(function (p) {
@@ -101,8 +101,8 @@ function renderTermPage(item, termMap) {
     .filter(Boolean)
     .join('\n        ');
 
-  const pageTitle = `${item.term}（${item.reading}）の本来の意味・語源と作曲家別の違い【参考演奏あり】 | kurokawakazuki.com`;
-  const metaDesc = `音楽用語「${item.term}（${item.reading}）」は単なる「${item.dictionaryMeaning}」だけではありません。${item.originalWord}という本来の語源、作曲家ごとの使い方の違い、吹奏楽での演奏ヒントと参考演奏曲まで解説。`;
+  const pageTitle = `${item.term}（${item.reading}）の本来の意味・語源と作曲家別の違い${pieces.length ? '【参考演奏あり】' : ''} | kurokawakazuki.com`;
+  const metaDesc = `音楽用語「${item.term}（${item.reading}）」は単なる「${item.dictionaryMeaning}」だけではありません。${item.originalWord}という本来の語源、作曲家ごとの使い方の違い、吹奏楽での演奏ヒント${pieces.length ? 'と参考演奏曲' : ''}まで解説。`;
 
   return `<!DOCTYPE html>
 <html lang="ja">
@@ -110,6 +110,7 @@ function renderTermPage(item, termMap) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(pageTitle)}</title>
+  <link rel="canonical" href="https://kurokawakazuki.com/tools/music-terms/terms/${item.id}.html" />
   <meta name="description" content="${escapeHtml(metaDesc)}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -303,7 +304,8 @@ function renderTermPage(item, termMap) {
     </section>
 
     <section class="card">
-      <h2 class="card-title">4. この用語が使われている参考演奏・名曲</h2>
+      <h2 class="card-title">4. 雰囲気をつかむ参考演奏</h2>
+      <p class="muted-text">用語の雰囲気をつかむための曲です。その言葉が楽譜に書かれているとは限りません。</p>
       ${renderReferencePiecesHtml(pieces)}
     </section>
 

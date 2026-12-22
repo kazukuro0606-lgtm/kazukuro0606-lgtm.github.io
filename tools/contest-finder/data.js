@@ -71,7 +71,7 @@ window.CONTEST_PIECES = [
     ytQuery: '斐伊川に流るるクシナダ姫の涙 樽屋雅徳'
   },
   {
-    title: '白虎繚乱〜なれし御城をあとにして',
+    title: '白虎繚乱〜なれし御城に残す月影',
     composer: '樽屋 雅徳',
     sizes: ['small', 'medium'],
     sizeLabel: '小〜中編成',
@@ -305,7 +305,7 @@ window.CONTEST_PIECES = [
     ytQuery: '輝きの海へ 八木澤教司 吹奏楽'
   },
   {
-    title: 'マチュピチュ〜隠された太陽神殿の謎',
+    title: '空中都市「マチュピチュ」〜隠された太陽神殿の謎',
     composer: '八木澤 教司',
     sizes: ['medium', 'large'],
     sizeLabel: '中〜大編成',
@@ -758,7 +758,7 @@ window.CONTEST_PIECES = [
     strengths: ['brass', 'woodwind', 'balance'],
     moods: ['dramatic', 'lyrical'],
     moodLabel: '交響的超大作・感動',
-    desc: '愛娘への哀悼と再生を描く吹奏楽交響曲の最高峰。第3楽章の深い悲しみと第4楽章の輝かしいフィナーレが胸を打ちます。',
+    desc: '愛娘への哀悼と再生を描く吹奏楽交響曲の最高峰。第1楽章の深い悲しみから、第4楽章の輝かしいフィナーレへ向かう流れが胸を打ちます。',
     ytQuery: 'バーンズ 交響曲第3番 吹奏楽'
   },
   {
@@ -931,7 +931,7 @@ window.CONTEST_PIECES = [
     ytQuery: 'デ・メイ 指輪物語 吹奏楽'
   },
   {
-    title: '交響曲第2番《オデッセイ》／《神曲》より',
+    title: '交響曲第2番《オデッセイ》より',
     composer: 'R. W. スミス',
     sizes: ['medium', 'large'],
     sizeLabel: '中〜大編成',
@@ -940,8 +940,8 @@ window.CONTEST_PIECES = [
     strengths: ['brass', 'balance'],
     moods: ['story', 'dramatic'],
     moodLabel: '神話・スペクタクル',
-    desc: 'ダンテ《神曲》やホメロス《オデッセイ》を描く映画的でドラマチックな人気作。金管と打楽器の迫力で客席を圧倒できます。',
-    ytQuery: 'ロバート・W・スミス 神曲 吹奏楽'
+    desc: 'ホメロスの叙事詩《オデュッセイア》をもとにした、映画のようにドラマチックな作品。金管と打楽器の迫力で客席を圧倒できます。',
+    ytQuery: 'ロバート・W・スミス オデッセイ 吹奏楽'
   },
   {
     title: 'ワインダーク・シー（Wine-Dark Sea）',

@@ -382,6 +382,7 @@
     elView.innerHTML =
       '<section class="card">' +
         '<h2 class="card-title">🔗 共有リンク（回答用と幹事用を分けて保管）</h2>' +
+        '<p class="muted-small"><strong>試作版のご注意：</strong>回答は、入力した人の端末の中にだけ保存されます。リンクを送っても、メンバーの回答は幹事の画面に届きません。今は幹事が聞き取って入力してください。</p>' +
         '<div class="form-grid">' +
           '<label>メンバー回答用リンク（LINEグループに共有）' +
             '<div style="display:flex;gap:6px;">' +

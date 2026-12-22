@@ -164,6 +164,27 @@
   };
 
   /**
+   * 和音の種類によって補正が変わる音（同じ半音差でも、和音の中での役割が違うため）
+   * m7・m9 の短7度は短3度の完全5度上（9/5 ≒ +18ct）、
+   * 増三和音の増5度は純正長3度の積み重ね（25/16 ≒ -27ct）、
+   * 半減七・減三和音の減5度は 7/5 ≒ -17ct、減七の和音は純正の形が1つに決まらない。
+   * @type {Record<string, Record<number, object>>}
+   */
+  const MINOR_SEVENTH = { degree: 'm7', roleName: '短7度', cents: 18, direction: 'sharp', advice: '短3度と完全5度の関係になる音。「やや高め（+18ct目安）」で短3度の音と合わせる' };
+  const DIM_FIFTH = { degree: '♭5', roleName: '減5度', cents: -17, direction: 'flat', advice: '「やや低め（-17ct目安）」。次に進む音も意識して調整' };
+  const CHORD_TUNING_OVERRIDES = {
+    m7: { 10: MINOR_SEVENTH },
+    m9: { 10: MINOR_SEVENTH },
+    m7b5: { 6: DIM_FIFTH, 10: MINOR_SEVENTH },
+    dim: { 6: DIM_FIFTH },
+    aug: { 8: { degree: '♯5', roleName: '増5度', cents: -27, direction: 'flat', advice: '長3度を2つ重ねた音なので「低め（-27ct目安）」。響きを聴きながら調整' } },
+    dim7: {
+      6: { degree: '♭5', roleName: '減5度', cents: 0, direction: 'zero', advice: '減七の和音は純正の形が1つに決まらない。まず平均律で合わせ、次に進む音を意識する' },
+      9: { degree: '°7', roleName: '減7度', cents: 0, direction: 'zero', advice: '減七の和音は純正の形が1つに決まらない。まず平均律で合わせ、次に進む音を意識する' }
+    }
+  };
+
+  /**
    * 判定対象の和音テンプレート（優先度順）
    * @type {Array<{id: string, suffix: string, jaName: string, intervals: number[], priority: number}>}
    */
@@ -329,13 +350,15 @@
    * パート入力リストに対して、選択された和音ルートに基づく純正律ガイドを付与する
    * @param {Array<{id: string, partName: string, instrument: string, writtenPc: number, octave: number}>} entries
    * @param {number} rootPc 基準となる和音のルート実音ピッチクラス
+   * @param {string} [chordId] 和音の種類（CHORD_TEMPLATES の id）。種類で変わる補正に使う
    * @returns {Array<{id: string, partName: string, instrument: string, writtenPc: number, writtenLabel: string, concertPc: number, concertLabel: string, solfege: string, interval: number, tuning: object, octave: number}>}
    */
-  function buildTuningGuide(entries, rootPc) {
+  function buildTuningGuide(entries, rootPc, chordId) {
+    const overrides = CHORD_TUNING_OVERRIDES[chordId] || {};
     return entries.map(function (entry) {
       const concertPc = writtenToConcertPc(entry.writtenPc, entry.instrument);
       const interval = (concertPc - rootPc + 12) % 12;
-      const tuning = INTERVAL_TUNING[interval] || INTERVAL_TUNING[0];
+      const tuning = overrides[interval] || INTERVAL_TUNING[interval] || INTERVAL_TUNING[0];
       return {
         id: entry.id,
         partName: entry.partName,

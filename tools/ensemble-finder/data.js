@@ -1,5 +1,5 @@
 /**
- * @fileoverview アンサンブルコンテスト曲 定番データベース（全66曲・500曲へ拡張しやすいデータ構造）
+ * @fileoverview アンサンブルコンテスト曲 定番データベース
  * 編成・人数・難易度目安・雰囲気は一般的な演奏実態に基づく目安。
  */
 window.ENSEMBLE_PIECES = [
@@ -1097,19 +1097,19 @@ window.ENSEMBLE_PIECES = [
     ytQuery: '文明開化の鐘 高橋宏樹 アンサンブル'
   },
   {
-    title: 'パヴァーヌとダンス（フレキシブル）',
+    title: 'パヴァーヌとダンス',
     composer: '高橋 宏樹',
-    group: 'flex',
-    groupLabel: '管楽・フレキシブル',
-    players: '5',
-    playersLabel: '5重奏（＋打楽器任意）',
-    instrumentation: 'フレキシブル5重奏',
+    group: 'brass',
+    groupLabel: '金管',
+    players: '8',
+    playersLabel: '8重奏',
+    instrumentation: '金管8重奏',
     grade: 'easy',
     gradeLabel: '初〜中級',
     moods: ['lyrical', 'rhythmic'],
     moodLabel: 'おしゃれ・緩急対比',
-    desc: 'しっとり美しいパヴァーヌと軽快なダンスの対比が鮮やかなフレキシブル定番曲。',
-    ytQuery: 'パヴァーヌとダンス 高橋宏樹 フレキシブル'
+    desc: 'しっとり美しいパヴァーヌと軽快なダンスの対比が鮮やかな金管八重奏。',
+    ytQuery: 'パヴァーヌとダンス 高橋宏樹 金管八重奏'
   },
   {
     title: 'さくらのうた（フレキシブル・アンサンブル版）',

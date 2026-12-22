@@ -41,7 +41,7 @@
       { label: 'Richard Wagner Museum Bayreuth（バイロイト・ワーグナー博物館 公式）', url: 'https://www.wagnermuseum.de/', note: 'ヴァーンフリート荘・ワーグナー国立アーカイブ公式' }
     ],
     verdi: [
-      { label: 'Parma Welcome — Museo Nazionale Giuseppe Verdi（イタリア文化省・ブッセート観光公式）', url: 'https://parmawelcome.it/', note: 'ヴェルディ国立博物館の公式案内（※詳細文献は精査予定）' }
+      { label: 'Museo Nazionale Giuseppe Verdi（イタリア文化省の案内ページ）', url: 'https://cultura.gov.it/luogo/museo-nazionale-giuseppe-verdi', note: 'ヴェルディ国立博物館の公式案内（※詳細文献は精査予定）' }
     ],
     brahms: [
       { label: 'Brahms-Institut an der Musikhochschule Lübeck（リューベック・ブラームス研究所 公式）', url: 'https://www.brahms-institut.de/', note: '自筆譜・初版譜・書簡コレクションの公式研究機関' }
@@ -79,7 +79,7 @@
       { label: 'The Gustav Holst Website', url: 'https://gustavholst.org/', note: '作品・生涯の専門アーカイブ' }
     ],
     grainger: [
-      { label: 'Grainger Museum — The University of Melbourne（メルボルン大学 グレインジャー博物館 公式）', url: 'https://www.unimelb.edu.au/', note: 'グレインジャー本人が設立した一次資料博物館' }
+      { label: 'Grainger Museum — The University of Melbourne（メルボルン大学 グレインジャー博物館 公式）', url: 'https://grainger.unimelb.edu.au/', note: 'グレインジャー本人が設立した一次資料博物館' }
     ],
     reed: [
       { label: 'C.L. Barnhouse Company（公式出版社アーカイブ）', url: 'https://www.barnhouse.com/', note: 'アルフレッド・リード主要作品の公式出版社' },
@@ -89,7 +89,7 @@
       { label: 'Philip Sparke Official Website（フィリップ・スパーク公式サイト）', url: 'https://philipsparke.com/biography', note: '本人公式サイトのプロフィール・作品一覧' }
     ],
     barnes: [
-      { label: 'University of Kansas（カンザス大学 公式）', url: 'https://www.ku.edu/', note: 'ジェームズ・バーンズ名誉教授の所属大学（※個別プロフィールURLは精査予定）' }
+      { label: 'University of Kansas（カンザス大学 公式）', url: 'https://music.ku.edu/people/james-barnes', note: 'ジェームズ・バーンズ名誉教授の所属大学' }
     ],
     hoshina: [
       { label: '保科洋 オフィシャルウェブサイト（公式プロフィール）', url: 'https://hoshina-music.com/profile', note: '本人公式サイトのプロフィール・作品・音楽表現論案内' }

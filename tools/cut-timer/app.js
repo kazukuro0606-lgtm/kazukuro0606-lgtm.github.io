@@ -45,11 +45,11 @@
     limitSec: 420,
     rows: [
       { active: true, name: '冒頭〜[A] 導入ファンファーレ', bars: 24, meter: '4/4', unit: 'q', bpm: 132 },
-      { active: true, name: '[A]〜[C] 第1主題', bars: 48, meter: '4/4', unit: 'q', bpm: 136 },
-      { active: false, name: '[C]〜[D] 展開部（カット候補）', bars: 36, meter: '3/4', unit: 'q', bpm: 120 },
-      { active: true, name: '[D]〜[F] 緩徐部（歌い上げ）', bars: 32, meter: '4/4', unit: 'q', bpm: 72 },
-      { active: true, name: '[F]〜[H] 再現・盛り上がり', bars: 52, meter: '6/8', unit: 'dq', bpm: 112 },
-      { active: true, name: '[H]〜Fine フィナーレ', bars: 36, meter: '2/4', unit: 'q', bpm: 152 }
+      { active: true, name: '[A]〜[C] 第1主題', bars: 64, meter: '4/4', unit: 'q', bpm: 136 },
+      { active: false, name: '[C]〜[D] 展開部（カット候補）', bars: 60, meter: '3/4', unit: 'q', bpm: 120 },
+      { active: true, name: '[D]〜[F] 緩徐部（歌い上げ）', bars: 40, meter: '4/4', unit: 'q', bpm: 72 },
+      { active: true, name: '[F]〜[H] 再現・盛り上がり', bars: 64, meter: '6/8', unit: 'dq', bpm: 112 },
+      { active: true, name: '[H]〜Fine フィナーレ', bars: 48, meter: '2/4', unit: 'q', bpm: 152 }
     ]
   };
 

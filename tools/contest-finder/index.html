@@ -164,6 +164,11 @@
       background: var(--matcha);
       color: var(--white);
     }
+    #kind-hint[hidden] { display: none; }
+    .rep-badge-kind {
+      background: #1f3a5f;
+      color: #fff;
+    }
     .empty-state {
       padding: 28px;
       text-align: center;
@@ -190,11 +195,19 @@
   <main class="container">
     <section class="page-hero">
       <h1>吹奏楽コンクール 自由曲 探索ツール</h1>
-      <p><strong>編成規模・グレード目安・バンドの強み・曲の雰囲気</strong>から、吹奏楽コンクールで定番・人気の自由曲候補を絞り込めます。選曲会議のたたき台づくりや参考音源探しにどうぞ！</p>
+      <p><strong>編成規模・グレード目安・バンドの強み・曲の雰囲気</strong>から、吹奏楽コンクールで定番・人気の自由曲候補を絞り込めます。「種類」を切り替えると、過去の課題曲や演奏会用のマーチも探せます。選曲会議のたたき台づくりや参考音源探しにどうぞ！</p>
     </section>
 
     <section class="card">
       <div class="filter-grid">
+        <div class="filter-group">
+          <label for="f-kind">種類</label>
+          <select id="f-kind">
+            <option value="free" selected>自由曲</option>
+            <option value="set">課題曲・マーチ</option>
+            <option value="all">すべて</option>
+          </select>
+        </div>
         <div class="filter-group">
           <label for="f-size">編成規模</label>
           <select id="f-size">
@@ -250,6 +263,8 @@
         <button type="button" class="btn btn-secondary" id="btn-reset">条件をリセット</button>
       </div>
 
+      <button type="button" class="btn btn-secondary" id="kind-hint" style="margin:12px 0 14px;" hidden></button>
+
       <div class="rep-grid" id="rep-grid"></div>
     </section>
 
@@ -261,6 +276,7 @@
         <li><strong>カットありきの選曲は「制限時間」を先に試算する：</strong>大曲を選ぶ場合は、どこをカットして何分何秒になるかを<a href="../cut-timer/index.html">コンクール制限時間・カットシミュレーター</a>で事前に計算しておくと安心です。</li>
       </ul>
       <p style="font-size:0.86rem; color:var(--text-muted);">
+        ※「課題曲・マーチ」は、全日本吹奏楽コンクールの過去の課題曲と、演奏会用のマーチです。過去の課題曲を自由曲として使えるかどうかは、出場する大会の要項で確認してください。<br />
         ※本ツールのグレード・編成規模は一般的な演奏実態に基づく目安です。実際の出版譜（大編成版・小編成版・カット可否・必要楽器数）は必ず各出版社の公式スコア情報をご確認ください。
       </p>
     </article>
@@ -281,6 +297,7 @@
 
   <script src="./data.js"></script>
   <script src="./data-extra.js"></script>
+  <script src="./kinds.js"></script>
   <script src="./app.js"></script>
   <script src="../../ads-config.js"></script>
 </body>
