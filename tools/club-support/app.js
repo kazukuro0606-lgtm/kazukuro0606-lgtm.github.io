@@ -147,12 +147,5 @@
   $('yameru').addEventListener('change', updateOrg);
   updateOrg();
 
-  // ---- 質問フォーム（form-url.js に回答用URLが入っているときだけ出す） ----
-  const formUrl = String(window.KK_FORM_URL || '');
-  if (/^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(formUrl) && !/\/edit(\b|$)/.test(formUrl)) {
-    $('okuru-link').href = formUrl;
-    $('okuru').hidden = false;
-  }
-
   route(false);
 })();

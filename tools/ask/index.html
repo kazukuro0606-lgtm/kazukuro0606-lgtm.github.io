@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>練習の質問箱｜吹奏楽の「できない」に、音大生が答えます | kurokawakazuki.com</title>
+  <meta name="description" content="高い音が出ない、速いところが吹けない。吹奏楽の練習で困っていることを、ペンネームで送れる質問箱です。音大でトロンボーンを専攻する黒川和輝が、このページで答えます。無料です。" />
+  <link rel="canonical" href="https://kurokawakazuki.com/tools/ask/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .page-hero h1 { font-size: clamp(1.7rem, 7.5vw, 2.4rem); line-height: 1.4; }
+    .ask-btn { display: inline-block; font-size: 1.05rem; padding: 14px 24px; }
+    .ask-btn[hidden] { display: none; }
+    .small { font-size: 0.88rem; color: var(--text-muted); }
+    .card h2 { font-family: var(--font-serif); color: var(--matcha); font-size: 1.3rem; margin: 0 0 10px; }
+    .card ul, .card ol { margin: 0; padding-left: 1.4rem; }
+    .card li { margin-bottom: 8px; line-height: 1.75; }
+    .qa { background: var(--white); border: 1px solid var(--border-color); border-top: 4px solid var(--matcha); padding: 16px; margin: 0 0 14px; }
+    .qa-from { font-size: 0.84rem; font-weight: 800; color: var(--matcha); margin: 0 0 4px; }
+    .qa h3 { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.6; margin: 0 0 10px; }
+    .qa p:last-child, .qa ol:last-child { margin-bottom: 0; }
+    .help { border-left: 6px solid var(--brass); }
+  </style>
+  <!-- site-meta -->
+  <link rel="stylesheet" href="../../site-nav.css" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <meta property="og:title" content="練習の質問箱｜吹奏楽の「できない」に、音大生が答えます | kurokawakazuki.com" />
+  <meta property="og:description" content="高い音が出ない、速いところが吹けない。吹奏楽の練習で困っていることを、ペンネームで送れる質問箱です。音大でトロンボーンを専攻する黒川和輝が、このページで答えます。無料です。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/tools/ask/" />
+  <meta property="og:site_name" content="kurokawakazuki.com" />
+  <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /site-meta -->
+</head>
+<body>
+<!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../../tools/index.html" aria-current="page">ツール一覧</a><a href="../../tools/chord-finder/index.html">和音判定</a><a href="../../tools/music-terms/index.html">用語辞典</a><a href="../../tools/index.html#columns">コラム</a><a href="../../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
+  <main class="container">
+    <section class="page-hero">
+      <h1>練習の質問箱</h1>
+      <p>「高い音が出ない」「この4小節が吹けない」。練習で困っていることを、ペンネームで送ってください。洗足学園音楽大学でトロンボーンを専攻している黒川が、このページで答えます。無料です。</p>
+      <p><a class="btn btn-primary ask-btn js-form" target="_blank" rel="noopener" hidden>質問を送る（1分くらい）</a></p>
+      <p class="small js-closed">今は受付の準備中です。</p>
+    </section>
+
+    <section class="card">
+      <h2>送ると、こうなります</h2>
+      <ol>
+        <li><strong>ペンネームで送る。</strong>名前、学校名、連絡先はいりません。</li>
+        <li><strong>1か月以内に、このページで答えます。</strong>練習、合奏、本番の質問には、全部答えます。</li>
+        <li><strong>自分のペンネームを探す。</strong>「〇〇さんから」と書いてあるのが、あなたへの答えです。</li>
+      </ol>
+      <p class="small">質問は、だれのことか分からないように書きかえて載せます。くわしくない楽器のことは、分からないと正直に書いたうえで、調べられたことを答えます。</p>
+    </section>
+
+    <section class="card">
+      <h2>たとえば、こんなこと</h2>
+      <ul>
+        <li>この4小節だけ、何回やっても吹けない</li>
+        <li>練習時間が30分しかない。何からやればいい？</li>
+        <li>パートの音程が合わない。どう練習する？</li>
+        <li>音大を考えている。今やっておくことは？</li>
+      </ul>
+      <p class="small">曲の名前、楽器、できないところまで書いてもらえると、答えがくわしくなります。</p>
+    </section>
+
+    <section class="card" id="answers">
+      <h2>質問と答え</h2>
+      <p class="small">下の3つは、最初に用意した例です。届いた質問への答えは、この上に足していきます。</p>
+      <!-- 答えを足すときは、この行のすぐ下に、いちばん新しいものを置く。
+      <article class="qa">
+        <p class="qa-from">ペンネーム さんから（楽器）｜2027年1月0日に回答</p>
+        <h3>質問</h3>
+        <p>答え</p>
+      </article>
+      -->
+      <article class="qa">
+        <p class="qa-from">例1｜金管</p>
+        <h3>高い音が出ません。</h3>
+        <p>楽に出る音から、半音ずつ上がってみてください。きつくなったら、1つ下に戻ります。そこが今日の練習場所です。</p>
+        <p>その音を3回のばします。口を横に引いたり、マウスピースを強く押しつけたりしないで出せるところを、少しずつ広げていきます。唇が痛いときやしびれるときは、その日はやめて休んでください。</p>
+      </article>
+      <article class="qa">
+        <p class="qa-from">例2｜全部の楽器</p>
+        <h3>速いところで、指やスライドが追いつきません。</h3>
+        <ol>
+          <li>できない4小節だけを選ぶ</li>
+          <li>まちがえずに吹ける速さまで、メトロノームを遅くする</li>
+          <li>3回続けてできたら、メトロノームを少しだけ上げる</li>
+        </ol>
+        <p>それでも同じ音で引っかかるなら、その音と前の音の2つだけを、くり返してみてください。</p>
+      </article>
+      <article class="qa">
+        <p class="qa-from">例3｜全部の楽器</p>
+        <h3>家で音を出せません。何を練習すればいいですか？</h3>
+        <p>楽器がなくてもできることを、10分だけやってみてください。</p>
+        <ol>
+          <li>録音を聴きながら、楽譜を目で追う</li>
+          <li>メトロノームに合わせて、小さい声で歌う</li>
+          <li>歌いながら、指やスライドを動かす</li>
+        </ol>
+        <p>歌えないところが見つかったら、明日の練習はそこからです。</p>
+      </article>
+    </section>
+
+    <section class="card help">
+      <h2>つらいこと、急ぎのことは</h2>
+      <p>この質問箱は、すぐには読めません。人間関係のことや、つらい気持ちは、ここを待たずに近くの大人か相談先に話してください。</p>
+      <p><a href="../club-support/index.html#soudan">相談先を見る →</a><br><a href="../club-support/index.html">部活の悩みから選ぶ →</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>&copy; Kazuki Kurokawa</p>
+      <div class="footer-links">
+        <a href="https://kurokawakazuki.com/">プロフィール</a>
+        <a href="../index.html">ツール一覧</a>
+        <a href="../club-support/index.html">悩みサポート</a>
+        <a href="https://kurokawakazuki.com/about.html">運営者情報</a>
+        <a href="https://kurokawakazuki.com/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../club-support/form-url.js"></script>
+  <script>
+    (function () {
+      var url = String(window.KK_FORM_URL || '');
+      if (!/^https:\/\/(docs\.google\.com\/forms\/|forms\.gle\/)/.test(url) || /\/edit(\b|$)/.test(url)) return;
+      document.querySelectorAll('.js-form').forEach(function (a) { a.href = url; a.hidden = false; });
+      document.querySelectorAll('.js-closed').forEach(function (p) { p.hidden = true; });
+    })();
+  </script>
+  <script src="../../ads-config.js"></script>
+</body>
+</html>
