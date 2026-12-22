@@ -3,83 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>冬の部室で音程が下がる理由──気温1℃で約3セント｜kazumuse</title>
-  <meta name="description" content="冷えた楽器で音程が低くなるのは、金属の伸び縮みではなく管の中の空気の温度が原因です。音速と温度の関係から、1℃あたり約3セントの変化と、チューニングのタイミングを解説します。" />
+  <title>冬の朝、音程が低いのはなぜ？──温度と息とチューニングの順番｜黒川和輝（kazumuse）</title>
+  <meta name="description" content="寒い部室でチューニングすると低く、吹いているうちに上がってくる。原因は楽器が縮むことではなく、管の中の空気です。冬のチューニングの順番を紹介します。" />
   <link rel="canonical" href="https://kurokawakazuki.com/articles/temperature-pitch.html" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="冬の部室で音程が下がる理由──気温1℃で約3セント" />
-  <meta property="og:description" content="冷えた楽器で音程が低くなるのは、金属の伸び縮みではなく管の中の空気の温度が原因です。音速と温度の関係から、1℃あたり約3セントの変化と、チューニングのタイミングを解説します。" />
-  <meta property="og:url" content="https://kurokawakazuki.com/articles/temperature-pitch.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:site" content="@KazuMuseTrb" />
+  
   <link rel="stylesheet" href="../site-common.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, sans-serif; background: #fbf9f4; color: #1b2028; }
+    .km-article table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    .km-article th, .km-article td { border: 1px solid var(--km-border); padding: 8px 10px; text-align: left; }
+    .km-article th { background: var(--matcha); color: var(--white); }
+    .km-article blockquote { background: var(--foam); border-left: 4px solid var(--brass); padding: 12px 14px; margin: 14px 0; }
+    .km-article hr { border: 0; border-top: 1px solid var(--km-border); margin: 22px 0; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../site-nav.css" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta property="og:title" content="冬の朝、音程が低いのはなぜ？──温度と息とチューニングの順番｜黒川和輝（kazumuse）" />
+  <meta property="og:description" content="寒い部室でチューニングすると低く、吹いているうちに上がってくる。原因は楽器が縮むことではなく、管の中の空気です。冬のチューニングの順番を紹介します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/articles/temperature-pitch.html" />
   <meta property="og:site_name" content="kurokawakazuki.com" />
   <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- /site-meta -->
 </head>
 <body>
   <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../tools/index.html">ツール一覧</a><a href="../tools/chord-finder/index.html">和音判定</a><a href="../tools/music-terms/index.html">用語辞典</a><a href="../tools/index.html#columns" aria-current="page">コラム</a><a href="../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
   <main class="km-page">
     <article class="km-article">
-      <h1>冬の部室で音程が下がる理由──気温1℃で約3セント</h1>
-      <div class="km-meta">COLUMN 08 ｜ 音速・温度・チューニング ｜ 執筆・監修：黒川和輝（kazumuse）</div>
+      <h1>冬の朝、音程が低いのはなぜ？──温度と息とチューニングの順番</h1>
+      <div class="km-meta">COLUMN 08 ｜ チューニング・冬の練習 ｜ 執筆：黒川和輝（kazumuse）</div>
       <p class="km-note-names">音名はドイツ音名で書いています。B（ベー）＝シ♭、H（ハー）＝シ、Es（エス）＝ミ♭です。</p>
-
-      <p>冬の朝、冷えた部室でいきなりチューニングすると低く、しばらく吹くと上がってくる──多くの吹奏楽部で起きている現象です。原因は「楽器が縮むから」ではありません。</p>
-      <h2>音程を決めているのは「管の中の音速」</h2>
-      <div class="km-callout">
-        <strong>FACT：温度と音程の関係</strong>
-        <ul>
-          <li>空気中の音速はおよそ <strong>c ≒ 331.3 + 0.606 × 気温（℃） m/s</strong>（20℃で約343m/s）。</li>
-          <li>管楽器の共鳴周波数は音速に比例するので、<strong>管の中の空気が1℃上がると、音程は約3セント上がります</strong>。</li>
-          <li>10℃の差なら約30セント。半音（100セント）の約3分の1にもなります。</li>
-          <li>一方、真鍮の熱膨張は1℃あたり約0.002%ほどで、10℃変わっても音程への影響は<strong>約0.3セント</strong>。金属の伸び縮みはほぼ無視できます。</li>
-        </ul>
-      </div>
-      <h2>管の中の温度は場所によって違う</h2>
-      <p>Elliott &amp; Bowsher（1982）が引用した Wogram の測定では、演奏中のトロンボーン内部の温度は<strong>マウスピース付近で約33℃、管の中ほどで約26℃、ベル付近では室温（約24℃）</strong>と、息の入口から出口に向かって下がっていました。吹き続けると管の中が温まり、音程が上がっていくのはこのためです。</p>
-      <div class="km-callout hint">
-        <strong>練習のヒント</strong>
-        <ul>
-          <li><strong>チューニングは、数分吹いて管が温まってから</strong>行うのがおすすめです。冷えたまま合わせると、曲の途中で全体が高くなっていきます。</li>
-          <li>長い休み（休符・MCなど）の後は管が冷えて音程が下がりやすいので、息を軽く通しておくと安定します。</li>
-          <li>冬と夏ではチューニング管の位置が変わるのが普通です。「いつもの位置」より、その日の耳とチューナーを信じましょう。</li>
-        </ul>
-      </div>
+<p>冬の朝練。チューナーを見ると、びっくりするほど低い。管を入れて合わせたのに、合奏が始まったら今度は高い。毎年この季節になると、困りますよね。</p>
+<p>「楽器が冷えて縮むから」と説明されることがあります。でも、縮んだら管は短くなって、音は高くなるはず。実際は逆です。</p>
+<hr>
+<h2>寒いと低くなるのはなぜ？</h2>
+<blockquote><p><b>答え：管の中の空気が冷たいと、音の進む速さが遅くなるからです。</b></p></blockquote>
+<p>音は、空気の中を1秒に約340メートル進みます。空気が冷たいと、少し遅くなります。管の中を行ったり来たりするのに時間がかかるので、音が低くなる、という仕組みです。</p>
+<p>計算すると、管の中の空気が1度変わると、音程は約3セント動きます。10度違えば約30セント。半音の3分の1近くなので、はっきり分かる差です。</p>
+<p>金属の伸び縮みのほうは、10度変わっても約0.3セント。ほとんど関係ありません。</p>
+<hr>
+<h2>吹いているうちに上がるのはなぜ？</h2>
+<blockquote><p><b>答え：息で管の中が温まり、湿ってくるからです。ただし、吹き始めは一度下がることもあります。</b></p></blockquote>
+<p>トロンボーンの中の温度を測ると、マウスピースの近くは約33度、管の中ほどは約26度、ベルの近くは部屋とほぼ同じだった、という測定があります。口に近いほど、息で温められているわけです。</p>
+<p>面白い研究もあります。26〜27度の部屋でトロンボーンを吹き、響く高さがどう変わるかを測ったところ、吹き始めは少し下がったそうです。理由は、息に含まれる二酸化炭素。空気より重いので、音が遅くなります。温かさと湿り気は、反対に音を高くします。</p>
+<p>暖かい部屋と寒い部室では、温まり方が違います。寒いほど、温まって上がる分が大きくなると考えられます。どちらにしても、吹き始めの音程はまだ落ち着いていない、ということです。</p>
+<hr>
+<h2>では、いつチューニングすればいい？</h2>
+<blockquote><p><b>答え：数分吹いて、音程が動かなくなってからです。</b></p></blockquote>
+<p>冷たいまま合わせると、管を短くしすぎます。温まったら高くなり、曲の途中で管を抜くことになります。</p>
+<p>急いでいるときも、チューニングの前に息だけは入れておきましょう。音を出せない場所でも、楽器に息を通すだけならできます。</p>
+<h3>やってみよう</h3>
+<ul>
+<li>ケースから出したら、まず楽な音で3〜5分。チューナーはまだ見ません。</li>
+<li>いったん合わせて、10分後にもう一度見ます。どちらへ何セント動いたかをメモします。3日続けると、自分の楽器の動き方が分かります。</li>
+<li>楽器を窓のそばや、暖房の風が当たるところに置かないようにします。</li>
+</ul>
+<hr>
+<h2>本番のホールでは、どうすればいい？</h2>
+<blockquote><p><b>答え：待っている間に冷やさないことと、出る前に息を入れることです。</b></p></blockquote>
+<p>舞台のそでは、思ったより寒いことがあります。長い休みのあとも、管は冷えていきます。</p>
+<p>全員で最初にぴったり合わせても、冷え方は楽器によって違います。大きい楽器は温まるのに時間がかかり、木管楽器にはまた別の事情があります。「さっき合わせたのに」と責め合わないためにも、知っておくといいことだと思います。</p>
+<h3>やってみよう</h3>
+<ul>
+<li>呼ばれる直前まで、楽器を体の近くで持ちます。</li>
+<li>長い休みの最後の4小節で、音を出さずに息を入れます。</li>
+<li>1音目は、周りを聴ける大きさで入ります。</li>
+</ul>
+<hr>
+<h2>明日の練習で試せること</h2>
+<ul>
+<li>□ チューニングの前に、3〜5分吹く</li>
+<li>□ 10分後にもう一度見て、動いた分をメモする</li>
+<li>□ 長い休みのあとは、入る前に息を通す</li>
+</ul>
+<h2>次に読むなら</h2>
+<ul>
+<li><a href="tuning-bflat.html">チューニングはなぜB（ベー）なの？</a></li>
+<li><a href="slide-positions.html">遠いポジションほど、間隔が広いのはなぜ？</a></li>
+<li>うまくいかないときは、<a href="../tools/ask/index.html">練習の質問箱</a>へどうぞ。</li>
+</ul>
+<h2>参考にした資料</h2>
+<ul>
+<li>H. Boutin, J. Smith, J. Wolfe, "'Warming up' a wind instrument: The time-dependent effects of exhaled air on the resonances of a trombone." <a href="https://newt.phys.unsw.edu.au/jw/reprints/warming.pdf">論文PDF</a></li>
+<li>S. J. Elliott, J. M. Bowsher, "Regeneration in brass wind instruments," <em>J. Sound Vib.</em> 83(2), 181–217, 1982.（楽器の中の温度は、この論文で紹介されている測定）</li>
+<li>音程の動きは、空気中の音速の式（331.3＋0.606×気温）から計算しました。</li>
+</ul>
+<p class="km-refs-note">研究の内容は、論文の要約や公開されている部分で確かめました。「やってみよう」は私からの提案で、効果を実験で確かめたものではありません。</p>
       <div class="km-cta-row">
-        <a class="km-btn" href="../hamori/index.html">▶ 30秒ゲーム『うなり消しチャレンジ』で試す</a>
-        <a class="km-btn dark" href="../trainer/index.html">▶ 『純正律＆スライドトレーナー』で練習する</a>
+          <a class="km-btn" href="../tools/practice-menu/index.html">▶ 今日の練習メニューを作る</a>
+          <a class="km-btn dark" href="../tools/index.html#columns">▶ ほかのコラムを読む</a>
       </div>
-      <div class="km-refs">
-        <strong>参考文献（一次ソース）</strong>
-        <ol>
-          <li>L. E. Kinsler, A. R. Frey, A. B. Coppens, J. V. Sanders, <em>Fundamentals of Acoustics</em>, 4th ed., Wiley, 2000（空気中の音速と温度の関係）.</li>
-          <li>S. J. Elliott, J. M. Bowsher, "Regeneration in brass wind instruments," <em>J. Sound Vib.</em> 83(2), 181–217, 1982.</li>
-          <li>M. Campbell, J. Gilbert, A. Myers, <em>The Science of Brass Instruments</em>, Springer (Modern Acoustics and Signal Processing), 2021. doi:10.1007/978-3-030-55686-0</li>
-        </ol>
-        <p class="km-refs-note">※本文の「FACT」は上記文献・物理法則で確認できる内容、「練習のヒント」は運営者の指導経験にもとづく提案です。数値は標準的なB管テナートロンボーン（管長 約2.74m）を仮定した目安で、楽器や奏者によって変わります。</p>
-      </div>
-      <div class="km-related"><a href="../tools/index.html#columns">← 音響学コラム一覧へ戻る</a></div>
     </article>
     <div class="km-ad-wrap" data-ad-slot="article_bottom"></div>
   </main>
   <footer class="km-footer">
     <div class="km-footer-links">
+      <a href="../index.html">プロフィール</a>
       <a href="../tools/index.html">ツール＆コラム一覧</a>
       <a href="../hamori/index.html">うなり消しチャレンジ</a>
       <a href="../trainer/index.html">純正律＆スライドトレーナー</a>
       <a href="../privacy.html">プライバシーポリシー</a>
       <a href="../about.html">運営者情報・お問い合わせ</a>
     </div>
-    <div>© 2026 kazumuse（黒川和輝 / @KazuMuseTrb）</div>
+    <div>© 2026 Kazuki Kurokawa（kazumuse / @KazuMuseTrb）</div>
   </footer>
   <script src="../ads-config.js"></script>
 </body>

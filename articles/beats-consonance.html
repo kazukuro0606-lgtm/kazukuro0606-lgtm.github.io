@@ -3,89 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>「うなり」はなぜ気持ち悪いのか──臨界帯域と協和の科学｜kazumuse</title>
-  <meta name="description" content="和音が濁って聞こえる正体は、近い周波数の倍音どうしが生む「うなり」と「粗さ」です。Plomp & Levelt（1965）の研究をもとに、平均律の3度で毎秒約4.6回のうなりが生まれる計算と、合わせ方のコツを解説します。" />
+  <title>うなりは、どうやって消す？──「高いか低いか分からない」ときの探し方｜黒川和輝（kazumuse）</title>
+  <meta name="description" content="「うなりを消して」と言われても、高いのか低いのか分からない。うなりの速さの意味と、少し動かして正解の方向を見つける方法を紹介します。" />
   <link rel="canonical" href="https://kurokawakazuki.com/articles/beats-consonance.html" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="「うなり」はなぜ気持ち悪いのか──臨界帯域と協和の科学" />
-  <meta property="og:description" content="和音が濁って聞こえる正体は、近い周波数の倍音どうしが生む「うなり」と「粗さ」です。Plomp & Levelt（1965）の研究をもとに、平均律の3度で毎秒約4.6回のうなりが生まれる計算と、合わせ方のコツを解説します。" />
-  <meta property="og:url" content="https://kurokawakazuki.com/articles/beats-consonance.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:site" content="@KazuMuseTrb" />
+  
   <link rel="stylesheet" href="../site-common.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, sans-serif; background: #fbf9f4; color: #1b2028; }
+    .km-article table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    .km-article th, .km-article td { border: 1px solid var(--km-border); padding: 8px 10px; text-align: left; }
+    .km-article th { background: var(--matcha); color: var(--white); }
+    .km-article blockquote { background: var(--foam); border-left: 4px solid var(--brass); padding: 12px 14px; margin: 14px 0; }
+    .km-article hr { border: 0; border-top: 1px solid var(--km-border); margin: 22px 0; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../site-nav.css" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta property="og:title" content="うなりは、どうやって消す？──「高いか低いか分からない」ときの探し方｜黒川和輝（kazumuse）" />
+  <meta property="og:description" content="「うなりを消して」と言われても、高いのか低いのか分からない。うなりの速さの意味と、少し動かして正解の方向を見つける方法を紹介します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/articles/beats-consonance.html" />
   <meta property="og:site_name" content="kurokawakazuki.com" />
   <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- /site-meta -->
 </head>
 <body>
   <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../tools/index.html">ツール一覧</a><a href="../tools/chord-finder/index.html">和音判定</a><a href="../tools/music-terms/index.html">用語辞典</a><a href="../tools/index.html#columns" aria-current="page">コラム</a><a href="../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
   <main class="km-page">
     <article class="km-article">
-      <h1>「うなり」はなぜ気持ち悪いのか──臨界帯域と協和の科学</h1>
-      <div class="km-meta">COLUMN 10 ｜ うなり・協和・倍音 ｜ 執筆・監修：黒川和輝（kazumuse）</div>
+      <h1>うなりは、どうやって消す？──「高いか低いか分からない」ときの探し方</h1>
+      <div class="km-meta">COLUMN 10 ｜ うなり・音程の合わせ方 ｜ 執筆：黒川和輝（kazumuse）</div>
       <p class="km-note-names">音名はドイツ音名で書いています。B（ベー）＝シ♭、H（ハー）＝シ、Es（エス）＝ミ♭です。</p>
-
-      <p>合奏で「ワワワ…」と揺れる濁り。この正体は<strong>うなり（ビート）</strong>です。なぜうなりが生まれ、なぜ私たちはそれを「濁り」と感じるのでしょうか。</p>
-      <h2>うなりの速さ＝周波数の差</h2>
-      <div class="km-callout">
-        <strong>FACT：うなりの計算</strong>
-        <ul>
-          <li>近い周波数 f₁、f₂ の音が重なると、<strong>1秒間に |f₁ − f₂| 回</strong>、音量が大きくなったり小さくなったりします。</li>
-          <li>楽器の音には倍音が含まれるため、<strong>倍音どうし</strong>でもうなりが生まれます。</li>
-          <li>例：B2（116.5Hz）とD3（146.8Hz）を平均律で鳴らすと、B2の第5倍音（582.7Hz）とD3の第4倍音（587.3Hz）が近づき、<strong>毎秒約4.6回</strong>うなります。</li>
-          <li>Dを純正長3度（5：4）に下げると、2つの倍音はどちらも582.7Hzになり、<strong>うなりは消えます</strong>。</li>
-        </ul>
-      </div>
-      <h2>「粗さ」がいちばん強い距離がある</h2>
-      <div class="km-callout">
-        <strong>FACT：Plomp &amp; Levelt（1965）</strong>
-        <ul>
-          <li>2つの純音の周波数差が<strong>臨界帯域（耳が1つの音としてまとめて処理する幅）の約4分の1</strong>のとき、最も不協和に感じられ、臨界帯域より離れると協和と判断されました。</li>
-          <li>倍音を含む音では、<strong>単純な整数比（2：1、3：2、5：4…）の音程ほど倍音どうしがぴったり重なり、粗さが少なくなる</strong>ことで、協和の感じ方が説明できるとしています。</li>
-        </ul>
-      </div>
-      <p>ゆっくりしたうなり（毎秒数回）は「揺れ」として、速いうなり（毎秒20〜30回ほど）は「ザラザラした粗さ」として感じられます。どちらも、純正な比率に近づけるほど減っていきます。</p>
-      <div class="km-callout hint">
-        <strong>練習のヒント</strong>
-        <ul>
-          <li>うなりの<strong>速さ</strong>は、ズレの大きさを教えてくれます。ただし<strong>高いか低いかは教えてくれません</strong>。少し動かしてみて、うなりが遅くなる方向が正解です。</li>
-          <li>合わせるときは、まずオクターブと5度（うなりが分かりやすい）→最後に3度、の順番が効率的です。</li>
-          <li>『うなり消しチャレンジ』は、まさにこの「うなりが遅くなる方向を探す」耳のトレーニングです。</li>
-        </ul>
-      </div>
+<p>合奏で「うなってるよ、合わせて」。うなりは聴こえる。でも、自分が高いのか低いのか分からない。とりあえず動かしたら、もっとひどくなった。</p>
+<p>これは、耳が悪いからではありません。うなりだけを聴いても、高いか低いかは分からないものなんです。</p>
+<hr>
+<h2>うなりって、何が起きているの？</h2>
+<blockquote><p><b>答え：高さが少しだけ違う2つの音が、強め合ったり弱め合ったりしているんです。</b></p></blockquote>
+<p>2人が、ほんの少し違う速さで手をたたくと、そろったりずれたりをくり返しますよね。音の波でも同じことが起きて、「ワン、ワン、ワン」と大きさが揺れます。</p>
+<p>1秒に揺れる回数は、2つの音のふるえる回数の差と同じです。440回と442回なら、1秒に2回。差が小さいほど、ゆっくりになります。</p>
+<hr>
+<h2>高いか低いかは、どうすれば分かる？</h2>
+<blockquote><p><b>答え：少しだけ動かしてみて、うなりが遅くなったら、そちらが正解です。</b></p></blockquote>
+<p>うなりの速さは、ずれの大きさを教えてくれます。でも、方向は教えてくれません。2回高くても、2回低くても、同じ速さで揺れるからです。</p>
+<p>だから、まず動かす。速くなったら反対へ。宝探しの「近い、遠い」と同じです。止まって考えるより、動かしたほうが早く見つかります。</p>
+<h3>やってみよう</h3>
+<ul>
+<li>1人が同じ音を伸ばし続けます。この人は絶対に動きません。</li>
+<li>もう1人は、わざと少し低く入り、ゆっくり上げていきます。</li>
+<li>うなりが「速い → 遅い → 消える → また速い」と変わるのを聴きます。消えたところで戻って、止めます。</li>
+<li>役を交代します。動かない人の練習にもなります。</li>
+</ul>
+<hr>
+<h2>違う音どうしでも、うなるのはなぜ？</h2>
+<blockquote><p><b>答え：楽器の音には、上にたくさんの高い音が混ざっていて、その中の近いものどうしがうなるからです。</b></p></blockquote>
+<p>下のBとDをチューナーどおりに吹くと、Bに混ざっている高い音と、Dに混ざっている高い音がとても近づきます。計算すると、1秒に約4.6回のうなり。はっきり「濁っている」と感じる速さです。</p>
+<p>Dを約14セント下げると、この2つがぴったり重なって、うなりが消えます。</p>
+<p>BとFの5度なら、チューナーどおりでも、うなりは2秒に1回もありません。だから、5度は合いやすく、3度は難しいんです。</p>
+<div style="overflow-x:auto"><table>
+<tr><th>Bと一緒に吹く音</th><th>チューナーどおりのうなり</th></tr>
+<tr><td>F（5度）</td><td>2〜3秒に1回くらい</td></tr>
+<tr><td>D（3度）</td><td>1秒に4〜5回くらい</td></tr>
+</table></div>
+<hr>
+<h2>どうして「気持ち悪い」と感じるの？</h2>
+<blockquote><p><b>答え：近い音どうしが、耳の中で混ざり合うからだと考えられています。</b></p></blockquote>
+<p>2つの単純な音を、いろいろな間隔で聴いてもらった有名な実験があります。同じ高さなら気持ちいい。少しずれると不快になり、もっと離れると、また気にならなくなりました。</p>
+<p>楽器の音で考えると、高い成分どうしが近すぎるところにあると、ざらざらして聴こえる。ぴったり重なるか、十分に離れていれば、すっきりする。きれいな和音は、近すぎる音が少ない和音だと言えます。</p>
+<p>とはいえ、少し揺れているほうが好きな音楽もあります。うなりは「悪いもの」ではなく、どうしたいかを決めるための合図だと私は思っています。</p>
+<hr>
+<h2>合奏では、どの順番で合わせる？</h2>
+<blockquote><p><b>答え：同じ音とオクターブ、次に5度、最後に3度です。</b></p></blockquote>
+<p>土台が揺れていると、上の人は何に合わせればいいか分かりません。Bの和音なら、まず低いB、次に上のB、F、最後にD。1つずつ重ねて、うなりが消えてから次へ進みます。</p>
+<h3>やってみよう</h3>
+<ul>
+<li>全員が一度に直さない。動く人を1人だけ決めます。</li>
+<li>ビブラートは、いったん止めます。</li>
+<li>10秒で合わなければ、一度音を止めて、最初の人からやり直します。</li>
+</ul>
+<hr>
+<h2>明日の練習で試せること</h2>
+<ul>
+<li>□ 動かない人と、動く人を決める</li>
+<li>□ わざと低いところから入って、上げていく</li>
+<li>□ 5度のあとに3度を入れる</li>
+</ul>
+<h2>次に読むなら</h2>
+<ul>
+<li><a href="just-intonation.html">チューナーは合っているのに、和音が濁るのはなぜ？</a></li>
+<li><a href="difference-tone.html">2人で吹くと、低い音が聴こえる？</a></li>
+<li>うまくいかないときは、<a href="../tools/ask/index.html">練習の質問箱</a>へどうぞ。</li>
+</ul>
+<h2>参考にした資料</h2>
+<ul>
+<li>R. Plomp, W. J. M. Levelt, "Tonal consonance and critical bandwidth," <em>J. Acoust. Soc. Am.</em> 38(4), 548–560, 1965. <a href="https://doi.org/10.1121/1.1909741">doi.org/10.1121/1.1909741</a></li>
+<li>A. H. Benade, <em>Fundamentals of Musical Acoustics</em>, Oxford University Press, 1976.</li>
+<li>うなりの回数は、A＝440Hzの平均律から計算しました（B2＝約116.5Hz、D3＝約146.8Hz、F3＝約174.6Hz）。</li>
+</ul>
+<p class="km-refs-note">研究の内容は、論文の要約や公開されている部分で確かめました。「やってみよう」は私からの提案で、効果を実験で確かめたものではありません。</p>
       <div class="km-cta-row">
-        <a class="km-btn" href="../hamori/index.html">▶ 30秒ゲーム『うなり消しチャレンジ』で試す</a>
-        <a class="km-btn dark" href="../trainer/index.html">▶ 『純正律＆スライドトレーナー』で練習する</a>
+          <a class="km-btn" href="../hamori/index.html">▶ うなりを消すゲームで練習する</a>
+          <a class="km-btn dark" href="../tools/index.html#columns">▶ ほかのコラムを読む</a>
       </div>
-      <div class="km-refs">
-        <strong>参考文献（一次ソース）</strong>
-        <ol>
-          <li>R. Plomp, W. J. M. Levelt, "Tonal consonance and critical bandwidth," <em>J. Acoust. Soc. Am.</em> 38(4), 548–560, 1965. doi:10.1121/1.1909741</li>
-          <li>A. H. Benade, <em>Fundamentals of Musical Acoustics</em>, Oxford University Press, 1976（Dover 再版 1990）.</li>
-        </ol>
-        <p class="km-refs-note">※本文の「FACT」は上記文献・物理法則で確認できる内容、「練習のヒント」は運営者の指導経験にもとづく提案です。数値は標準的なB管テナートロンボーン（管長 約2.74m）を仮定した目安で、楽器や奏者によって変わります。</p>
-      </div>
-      <div class="km-related"><a href="../tools/index.html#columns">← 音響学コラム一覧へ戻る</a></div>
     </article>
     <div class="km-ad-wrap" data-ad-slot="article_bottom"></div>
   </main>
   <footer class="km-footer">
     <div class="km-footer-links">
+      <a href="../index.html">プロフィール</a>
       <a href="../tools/index.html">ツール＆コラム一覧</a>
       <a href="../hamori/index.html">うなり消しチャレンジ</a>
       <a href="../trainer/index.html">純正律＆スライドトレーナー</a>
       <a href="../privacy.html">プライバシーポリシー</a>
       <a href="../about.html">運営者情報・お問い合わせ</a>
     </div>
-    <div>© 2026 kazumuse（黒川和輝 / @KazuMuseTrb）</div>
+    <div>© 2026 Kazuki Kurokawa（kazumuse / @KazuMuseTrb）</div>
   </footer>
   <script src="../ads-config.js"></script>
 </body>

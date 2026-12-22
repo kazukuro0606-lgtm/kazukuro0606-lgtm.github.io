@@ -3,88 +3,111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>純正な3度で「下にもう1音」が聞こえる？──差音で和音の澄み具合をチェック｜kazumuse</title>
-  <meta name="description" content="2つの音を同時に鳴らすと、周波数の差にあたる低い音（差音）が聞こえることがあります。純正長3度ではこの差音が和音の根音とぴったり重なる仕組みと、聞こえ方の個人差を解説します。" />
+  <title>2人で吹くと、低い音が聴こえる？──差音で3度を合わせる｜黒川和輝（kazumuse）</title>
+  <meta name="description" content="高い音を2人で伸ばすと、だれも吹いていない低い音が聴こえることがあります。差音と呼ばれるこの音を使って、3度をきれいに合わせる方法を紹介します。" />
   <link rel="canonical" href="https://kurokawakazuki.com/articles/difference-tone.html" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="純正な3度で「下にもう1音」が聞こえる？──差音で和音の澄み具合をチェック" />
-  <meta property="og:description" content="2つの音を同時に鳴らすと、周波数の差にあたる低い音（差音）が聞こえることがあります。純正長3度ではこの差音が和音の根音とぴったり重なる仕組みと、聞こえ方の個人差を解説します。" />
-  <meta property="og:url" content="https://kurokawakazuki.com/articles/difference-tone.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:site" content="@KazuMuseTrb" />
+  
   <link rel="stylesheet" href="../site-common.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, sans-serif; background: #fbf9f4; color: #1b2028; }
+    .km-article table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    .km-article th, .km-article td { border: 1px solid var(--km-border); padding: 8px 10px; text-align: left; }
+    .km-article th { background: var(--matcha); color: var(--white); }
+    .km-article blockquote { background: var(--foam); border-left: 4px solid var(--brass); padding: 12px 14px; margin: 14px 0; }
+    .km-article hr { border: 0; border-top: 1px solid var(--km-border); margin: 22px 0; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../site-nav.css" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta property="og:title" content="2人で吹くと、低い音が聴こえる？──差音で3度を合わせる｜黒川和輝（kazumuse）" />
+  <meta property="og:description" content="高い音を2人で伸ばすと、だれも吹いていない低い音が聴こえることがあります。差音と呼ばれるこの音を使って、3度をきれいに合わせる方法を紹介します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/articles/difference-tone.html" />
   <meta property="og:site_name" content="kurokawakazuki.com" />
   <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- /site-meta -->
 </head>
 <body>
   <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../tools/index.html">ツール一覧</a><a href="../tools/chord-finder/index.html">和音判定</a><a href="../tools/music-terms/index.html">用語辞典</a><a href="../tools/index.html#columns" aria-current="page">コラム</a><a href="../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
   <main class="km-page">
     <article class="km-article">
-      <h1>純正な3度で「下にもう1音」が聞こえる？──差音で和音の澄み具合をチェック</h1>
-      <div class="km-meta">COLUMN 09 ｜ 差音・結合音・純正律 ｜ 執筆・監修：黒川和輝（kazumuse）</div>
+      <h1>2人で吹くと、低い音が聴こえる？──差音で3度を合わせる</h1>
+      <div class="km-meta">COLUMN 09 ｜ 2人の練習・ハモり ｜ 執筆：黒川和輝（kazumuse）</div>
       <p class="km-note-names">音名はドイツ音名で書いています。B（ベー）＝シ♭、H（ハー）＝シ、Es（エス）＝ミ♭です。</p>
-
-      <p>高い音どうしの2人でハモったとき、誰も吹いていない低い音が「ブーン」と聞こえた経験はありませんか？ これは<strong>差音（結合音の一種）</strong>と呼ばれる現象です。</p>
-      <h2>差音は「周波数の引き算」</h2>
-      <div class="km-callout">
-        <strong>FACT：差音の周波数</strong>
-        <ul>
-          <li>周波数 f₁ と f₂ の音を同時に大きめの音量で鳴らすと、<strong>f₂ − f₁</strong> の高さの音が聞こえることがあります。これは主に耳の内部（内耳）で生まれる音です。</li>
-          <li>例：B3（233.1Hz）と、その純正長3度上のD4（233.1 × 5/4 ＝ 291.4Hz）→ 差は <strong>58.3Hz ＝ B1</strong>。和音の根音Bの2オクターブ下とぴったり一致します。</li>
-          <li>D4を平均律（293.7Hz）で吹くと、差は約60.6Hz。B1より<strong>約67セントも高い</strong>位置になり、根音と合わなくなります。</li>
-        </ul>
-      </div>
-      <p>3度のわずか14セントのズレが、差音では60セント以上のズレに拡大されるのがポイントです。</p>
-      <h2>聞こえ方には大きな個人差がある</h2>
-      <div class="km-callout">
-        <strong>FACT：Plomp（1965）の結果</strong>
-        <ul>
-          <li>差音が聞こえ始める音量には<strong>大きな個人差</strong>がありました。</li>
-          <li>ふだんの話し声や音楽くらいの音量では、差音は聞こえにくいことも示されています。</li>
-        </ul>
-      </div>
-      <div class="km-callout hint">
-        <strong>練習のヒント</strong>
-        <ul>
-          <li>差音は<strong>高い音域・はっきりした音量・2人だけ</strong>のときに聞き取りやすくなります（フルート、クラリネット、トランペットなどの2重奏で試しやすい）。</li>
-          <li>3度を少しずつ動かして、低い差音が根音と重なって「静かになる」点を探してみましょう。聞こえない場合でも異常ではありません。その場合は「うなり」を手がかりにする方法（COLUMN 10）が確実です。</li>
-          <li>大音量を長時間続けると耳に負担がかかります。短時間で切り上げましょう。</li>
-        </ul>
-      </div>
+<p>フルートやトランペットの2人が、高い音でハモっている。すると、どこからか「ブーン」という低い音。だれも吹いていないのに。</p>
+<p>こわい話ではありません。「差音」という、ちゃんと名前のついた現象です。しかも、音程を合わせるヒントになります。</p>
+<hr>
+<h2>だれも吹いていない音が、どうして聴こえるの？</h2>
+<blockquote><p><b>答え：2つの音が耳の中で組み合わさって、新しい音が生まれるからです。</b></p></blockquote>
+<p>大きめの音が2つ同時に耳へ入ると、耳の奥で、元の音にはなかった高さが生まれます。いちばん分かりやすいのが、2つの音の「引き算」の高さです。</p>
+<p>たとえば、1秒に500回ふるえる音と、400回ふるえる音。引き算すると100回。その高さの低い音が聴こえることがあります。スピーカーや部屋ではなく、主に自分の耳の中で起きています。</p>
+<hr>
+<h2>それが、どうして音程の役に立つの？</h2>
+<blockquote><p><b>答え：3度がきれいに合うと、この低い音が、和音のいちばん下の音にぴったり重なるからです。</b></p></blockquote>
+<p>BとDを2人で吹くとします。Dをきれいに響く高さ（チューナーより約14セント低く）に合わせると、引き算の音は、2オクターブ下のBになります。和音の土台です。</p>
+<p>Dをチューナーどおりに吹くと、引き算の音は、そのBより約67セントも高くなります。半音の半分よりずれているので、下で別の音がうなっているように感じます。</p>
+<div style="overflow-x:auto"><table>
+<tr><th>Dの高さ</th><th>引き算の音</th><th>聴こえ方</th></tr>
+<tr><td>約14セント低く</td><td>約58.3回（低いB）</td><td>土台と重なって落ち着く</td></tr>
+<tr><td>チューナーどおり</td><td>約60.6回（Bより約67セント高い）</td><td>土台とぶつかる</td></tr>
+</table></div>
+<p>上の音の小さなずれが、下では5倍くらいに広がります。虫めがねで見るようなものですね。</p>
+<hr>
+<h2>聴こえないけど、耳が悪い？</h2>
+<blockquote><p><b>答え：大丈夫です。聴こえ方には、大きな個人差があります。</b></p></blockquote>
+<p>どのくらいの大きさから聴こえるかを調べた古い実験では、人によって大きな差がありました。ふつうの音量の話し声や音楽では、ほとんど聴こえないことも分かっています。</p>
+<p>聴き取りやすいのは、高い音を、2人だけで、はっきり伸ばしたとき。低い楽器どうしでは、引き算の音が低くなりすぎて、分かりにくくなります。トロンボーンなら、上のほうの音で試してみてください。</p>
+<h3>やってみよう</h3>
+<ul>
+<li>フルートかトランペットの2人に、高い音で3度を伸ばしてもらいます。ほかの人は、少し離れて低い音を探します。</li>
+<li>上の人だけが、ゆっくり音程を下げていきます。低い音がなめらかに動いたら、それが差音です。</li>
+<li>下のBを、別の人が小さく吹きます。差音と重なる場所が、3度の合う場所です。</li>
+<li>大きい音を近くで聴き続けないように、1回10秒まで。何回かやったら休みます。</li>
+</ul>
+<hr>
+<h2>合奏でも使える？</h2>
+<blockquote><p><b>答え：合奏全体では難しいので、2人の練習で耳を作るのに使います。</b></p></blockquote>
+<p>人数が増えると、たくさんの音が混ざって、差音だけを聴き分けるのは大変です。合奏では「うなり」を聴くほうが確実です。</p>
+<p>それでも、一度「低い音が土台に重なった」感覚を知ると、3度の聴こえ方が変わります。2重奏やアンコンの練習の前に、5分だけやってみるのがおすすめです。</p>
+<hr>
+<h2>明日の練習で試せること</h2>
+<ul>
+<li>□ 高い音の2人で、3度を10秒伸ばす</li>
+<li>□ 上の人だけが動いて、低い音を探す</li>
+<li>□ 聴こえなかったら、うなりで合わせる</li>
+</ul>
+<h2>次に読むなら</h2>
+<ul>
+<li><a href="beats-consonance.html">うなりは、どうやって消す？</a></li>
+<li><a href="just-intonation.html">チューナーは合っているのに、和音が濁るのはなぜ？</a></li>
+<li>うまくいかないときは、<a href="../tools/ask/index.html">練習の質問箱</a>へどうぞ。</li>
+</ul>
+<h2>参考にした資料</h2>
+<ul>
+<li>R. Plomp, "Detectability threshold for combination tones," <em>J. Acoust. Soc. Am.</em> 37(6), 1110–1123, 1965. <a href="https://doi.org/10.1121/1.1909532">doi.org/10.1121/1.1909532</a></li>
+<li>B. Truax（編）, "Combination Tones," <em>Handbook for Acoustic Ecology</em>, Simon Fraser University. <a href="https://www.sfu.ca/sonic-studio-webdav/cmns/Handbook5/handbook/Combination_Tones.html">sfu.ca</a></li>
+<li>差音の高さは、A＝440Hzの平均律と純正な長3度（5対4）から計算しました。</li>
+</ul>
+<p class="km-refs-note">研究の内容は、論文の要約や公開されている部分で確かめました。「やってみよう」は私からの提案で、効果を実験で確かめたものではありません。</p>
       <div class="km-cta-row">
-        <a class="km-btn" href="../hamori/index.html">▶ 30秒ゲーム『うなり消しチャレンジ』で試す</a>
-        <a class="km-btn dark" href="../trainer/index.html">▶ 『純正律＆スライドトレーナー』で練習する</a>
+          <a class="km-btn" href="../hamori/index.html">▶ 耳だけで合わせるゲーム</a>
+          <a class="km-btn dark" href="../tools/index.html#columns">▶ ほかのコラムを読む</a>
       </div>
-      <div class="km-refs">
-        <strong>参考文献（一次ソース）</strong>
-        <ol>
-          <li>R. Plomp, "Detectability threshold for combination tones," <em>J. Acoust. Soc. Am.</em> 37(6), 1110–1123, 1965.</li>
-          <li>R. Plomp, W. J. M. Levelt, "Tonal consonance and critical bandwidth," <em>J. Acoust. Soc. Am.</em> 38(4), 548–560, 1965. doi:10.1121/1.1909741</li>
-        </ol>
-        <p class="km-refs-note">※本文の「FACT」は上記文献・物理法則で確認できる内容、「練習のヒント」は運営者の指導経験にもとづく提案です。数値は標準的なB管テナートロンボーン（管長 約2.74m）を仮定した目安で、楽器や奏者によって変わります。</p>
-      </div>
-      <div class="km-related"><a href="../tools/index.html#columns">← 音響学コラム一覧へ戻る</a></div>
     </article>
     <div class="km-ad-wrap" data-ad-slot="article_bottom"></div>
   </main>
   <footer class="km-footer">
     <div class="km-footer-links">
+      <a href="../index.html">プロフィール</a>
       <a href="../tools/index.html">ツール＆コラム一覧</a>
       <a href="../hamori/index.html">うなり消しチャレンジ</a>
       <a href="../trainer/index.html">純正律＆スライドトレーナー</a>
       <a href="../privacy.html">プライバシーポリシー</a>
       <a href="../about.html">運営者情報・お問い合わせ</a>
     </div>
-    <div>© 2026 kazumuse（黒川和輝 / @KazuMuseTrb）</div>
+    <div>© 2026 Kazuki Kurokawa（kazumuse / @KazuMuseTrb）</div>
   </footer>
   <script src="../ads-config.js"></script>
 </body>

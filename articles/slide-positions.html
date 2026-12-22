@@ -3,92 +3,111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>スライドの7ポジションは、なぜ下に行くほど間隔が広がるのか｜kazumuse</title>
-  <meta name="description" content="1ポジションと2ポジションの間は約8cm、6と7の間は約11cm。トロンボーンのポジション間隔が広がる理由を、管の長さと半音の比率（2の12乗根）から解説します。" />
+  <title>遠いポジションほど、間隔が広いのはなぜ？──スライドの長さを計算してみた｜黒川和輝（kazumuse）</title>
+  <meta name="description" content="トロンボーンのポジションは、同じ間隔ではありません。1から2は約8センチ、6から7は約11センチ。その理由と、遠いポジションの音程を安定させる練習を紹介します。" />
   <link rel="canonical" href="https://kurokawakazuki.com/articles/slide-positions.html" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="スライドの7ポジションは、なぜ下に行くほど間隔が広がるのか" />
-  <meta property="og:description" content="1ポジションと2ポジションの間は約8cm、6と7の間は約11cm。トロンボーンのポジション間隔が広がる理由を、管の長さと半音の比率（2の12乗根）から解説します。" />
-  <meta property="og:url" content="https://kurokawakazuki.com/articles/slide-positions.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:site" content="@KazuMuseTrb" />
+  
   <link rel="stylesheet" href="../site-common.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, sans-serif; background: #fbf9f4; color: #1b2028; }
+    .km-article table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    .km-article th, .km-article td { border: 1px solid var(--km-border); padding: 8px 10px; text-align: left; }
+    .km-article th { background: var(--matcha); color: var(--white); }
+    .km-article blockquote { background: var(--foam); border-left: 4px solid var(--brass); padding: 12px 14px; margin: 14px 0; }
+    .km-article hr { border: 0; border-top: 1px solid var(--km-border); margin: 22px 0; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../site-nav.css" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta property="og:title" content="遠いポジションほど、間隔が広いのはなぜ？──スライドの長さを計算してみた｜黒川和輝（kazumuse）" />
+  <meta property="og:description" content="トロンボーンのポジションは、同じ間隔ではありません。1から2は約8センチ、6から7は約11センチ。その理由と、遠いポジションの音程を安定させる練習を紹介します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/articles/slide-positions.html" />
   <meta property="og:site_name" content="kurokawakazuki.com" />
   <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- /site-meta -->
 </head>
 <body>
   <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../tools/index.html">ツール一覧</a><a href="../tools/chord-finder/index.html">和音判定</a><a href="../tools/music-terms/index.html">用語辞典</a><a href="../tools/index.html#columns" aria-current="page">コラム</a><a href="../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
   <main class="km-page">
     <article class="km-article">
-      <h1>スライドの7ポジションは、なぜ下に行くほど間隔が広がるのか</h1>
-      <div class="km-meta">COLUMN 04 ｜ スライド・ポジション・半音の比率 ｜ 執筆・監修：黒川和輝（kazumuse）</div>
+      <h1>遠いポジションほど、間隔が広いのはなぜ？──スライドの長さを計算してみた</h1>
+      <div class="km-meta">COLUMN 04 ｜ スライド・ポジション ｜ 執筆：黒川和輝（kazumuse）</div>
       <p class="km-note-names">音名はドイツ音名で書いています。B（ベー）＝シ♭、H（ハー）＝シ、Es（エス）＝ミ♭です。</p>
-
-      <p>初心者に「ポジションは等間隔じゃないよ」と伝えても、なかなか実感がわきません。実はこれ、楽器のクセではなく<strong>数学で決まっている</strong>性質です。</p>
-      <h2>半音下げる＝管を「約5.9%」長くする</h2>
-      <p>平均律の半音は周波数比 2<sup>1/12</sup> ≒ 1.0595 です。管楽器の共鳴周波数は（同じ倍音で比べると）管の長さにほぼ反比例するので、<strong>半音下げるには、その時点の管の長さを約5.9%伸ばす</strong>必要があります。ポイントは「その時点の長さに対して」という部分です。下のポジションほど管が長くなっているので、同じ5.9%でも必要な長さが増えていきます。</p>
-      <div class="km-callout">
-        <strong>FACT：ポジション間隔の計算（管長 約2.74m のB管を仮定）</strong>
-        <ul>
-          <li>スライドは<strong>行きと帰りの2本の管</strong>なので、スライドを x 動かすと管は 2x 伸びます。</li>
-          <li>1ポジションから n 半音下げる移動量 ≒ 2.74m ×（2<sup>n/12</sup> − 1）÷ 2</li>
-          <li>隣り合うポジションの間隔：<strong>1→2：約8.1cm／2→3：約8.6cm／3→4：約9.1cm／4→5：約9.7cm／5→6：約10.3cm／6→7：約10.9cm</strong></li>
-          <li>1ポジションから7ポジションまでの合計は約57cmです。</li>
-        </ul>
-      </div>
-      <p>実際の楽器では、ベルの広がりやマウスピースの影響で「音響的な長さ」は物理的な長さと少しずれるため、上の数字は<strong>目安</strong>です。それでも「下に行くほど広がる」という傾向は、どのトロンボーンでも変わりません。</p>
-      <h2>同じ「13.7セント」でも、ポジションによって補正mmが違う</h2>
-      <p>純正律の長3度に合わせるための −13.7¢（約14セント低く）を、スライドの移動量に直してみましょう。</p>
-      <div class="km-callout">
-        <strong>FACT：13.7セント下げるのに必要なスライド移動量</strong>
-        <ul>
-          <li>1ポジション付近：<strong>約11mm</strong></li>
-          <li>6ポジション付近：<strong>約15mm</strong></li>
-        </ul>
-      </div>
-      <p>つまり「ちょっと下げて」の“ちょっと”は、遠いポジションほど大きくなります。</p>
-      <div class="km-callout hint">
-        <strong>練習のヒント</strong>
-        <ul>
-          <li>5・6・7ポジションは「思っているより少し遠い」位置になりやすいので、チューナーやドローンで一度確かめて体に覚えさせましょう。</li>
-          <li>ポジションをベルの位置などの「目印」で覚えている人は、遠いポジションほど目印から少し外側になることを意識すると安定します。</li>
-          <li>『純正律＆スライドトレーナー』では、各音の補正量をmmで表示しています。</li>
-        </ul>
-      </div>
+<p>トロンボーンを始めたばかりの人は、7つのポジションが同じ間隔で並んでいると思いがちです。だから、6や7の音が高くなってしまいます。</p>
+<p>「もっと遠く」と言われても、どのくらい遠いのか分かりにくいですよね。数字にすると、すっきりします。</p>
+<hr>
+<h2>ポジションの間隔は、どのくらい違うの？</h2>
+<blockquote><p><b>答え：1から2は約8センチ、6から7は約11センチ。3センチ近く違います。</b></p></blockquote>
+<p>管の長さを約2.74メートルとして計算すると、こうなります。</p>
+<div style="overflow-x:auto"><table>
+<tr><th>ポジション</th><th>間隔</th><th>1ポジションから</th></tr>
+<tr><td>1 → 2</td><td>約8.1cm</td><td>約8cm</td></tr>
+<tr><td>2 → 3</td><td>約8.6cm</td><td>約17cm</td></tr>
+<tr><td>3 → 4</td><td>約9.1cm</td><td>約26cm</td></tr>
+<tr><td>4 → 5</td><td>約9.7cm</td><td>約36cm</td></tr>
+<tr><td>5 → 6</td><td>約10.3cm</td><td>約46cm</td></tr>
+<tr><td>6 → 7</td><td>約10.9cm</td><td>約57cm</td></tr>
+</table></div>
+<p>これは、まっすぐな管として計算した目安です。実際の楽器はベルが広がっているので、少しずれます。それでも、遠いほど広がるのは同じです。</p>
+<hr>
+<h2>どうして、だんだん広くなるの？</h2>
+<blockquote><p><b>答え：半音下げるには、「今の長さ」の約6％を足す必要があるからです。</b></p></blockquote>
+<p>管が長いほど、音は低くなります。半音下げるために必要な長さは、いつも同じではなく、「今の長さの約6％」です。</p>
+<p>1ポジションの管は約2.7メートル。その6％は約16センチです。6ポジションでは、管はもう約3.7メートルになっています。その6％は約22センチ。元が長いから、足す分も長くなるわけです。</p>
+<p>スライドは行きと帰りの2本の管でできているので、手を8センチ動かすと、管は16センチ伸びます。表の数字が半分になっているのは、このためです。</p>
+<p>ギターを見たことがある人は、フレットの間隔を思い出してみてください。音が高くなるほど、狭くなっていますよね。同じ仕組みです。</p>
+<hr>
+<h2>「少し下げて」と言われたら、何センチ？</h2>
+<blockquote><p><b>答え：14セント下げるなら、1ポジションで約1.1センチ、6ポジションでは約1.5センチです。</b></p></blockquote>
+<p>長調の和音の第3音は、チューナーの真ん中より約14セント低いと、きれいに響きます。そのとき動かす幅も、遠いポジションほど大きくなります。</p>
+<p>近いポジションの感覚のまま動かすと、遠いところでは足りません。「遠いところでは、少し大げさに」と覚えておくと便利です。</p>
+<h3>やってみよう</h3>
+<ul>
+<li>鳴らしっぱなしのFに合わせて、6ポジションのFを吹きます。揺れが消えたところで、スライドの位置を目で見ておきます。</li>
+<li>目を閉じて1から6へ動かし、止まってから目を開けます。5回やると、近すぎるか遠すぎるか、自分の癖が分かります。</li>
+<li>6ポジションで1センチだけ動かして、音程がどのくらい変わるか聴きます。</li>
+<li>腕が届きにくい人は、肩を前に出さず、手首と指先を伸ばします。F管があれば、代わりの指づかいも使います。</li>
+</ul>
+<hr>
+<h2>明日の練習で試せること</h2>
+<ul>
+<li>□ 6ポジションのFを、鳴らしっぱなしの音に合わせる</li>
+<li>□ 目を閉じて動かし、癖を見つける</li>
+<li>□ 遠いポジションの第3音に、「大げさに」と書く</li>
+</ul>
+<h2>次に読むなら</h2>
+<ul>
+<li><a href="just-intonation.html">チューナーは合っているのに、和音が濁るのはなぜ？</a></li>
+<li><a href="temperature-pitch.html">冬の朝、音程が低いのはなぜ？</a></li>
+<li>うまくいかないときは、<a href="../tools/ask/index.html">練習の質問箱</a>へどうぞ。</li>
+</ul>
+<h2>参考にした資料</h2>
+<ul>
+<li>M. Campbell, J. Gilbert, A. Myers, <em>The Science of Brass Instruments</em>, Springer, 2021. <a href="https://doi.org/10.1007/978-3-030-55686-0">doi.org/10.1007/978-3-030-55686-0</a></li>
+<li>A. H. Benade, <em>Fundamentals of Musical Acoustics</em>, Oxford University Press, 1976.</li>
+<li>ポジションの長さは、平均律の半音の比（約1.0595）と、管の長さ約2.74mから計算しました。</li>
+</ul>
+<p class="km-refs-note">研究の内容は、論文の要約や公開されている部分で確かめました。「やってみよう」は私からの提案で、効果を実験で確かめたものではありません。</p>
       <div class="km-cta-row">
-        <a class="km-btn" href="../hamori/index.html">▶ 30秒ゲーム『うなり消しチャレンジ』で試す</a>
-        <a class="km-btn dark" href="../trainer/index.html">▶ 『純正律＆スライドトレーナー』で練習する</a>
+          <a class="km-btn" href="../trainer/index.html">▶ ポジションごとのずれをmmで見る</a>
+          <a class="km-btn dark" href="../tools/index.html#columns">▶ ほかのコラムを読む</a>
       </div>
-      <div class="km-refs">
-        <strong>参考文献（一次ソース）</strong>
-        <ol>
-          <li>M. Campbell, J. Gilbert, A. Myers, <em>The Science of Brass Instruments</em>, Springer (Modern Acoustics and Signal Processing), 2021. doi:10.1007/978-3-030-55686-0</li>
-          <li>A. H. Benade, <em>Fundamentals of Musical Acoustics</em>, Oxford University Press, 1976（Dover 再版 1990）.</li>
-        </ol>
-        <p class="km-refs-note">※本文の「FACT」は上記文献・物理法則で確認できる内容、「練習のヒント」は運営者の指導経験にもとづく提案です。数値は標準的なB管テナートロンボーン（管長 約2.74m）を仮定した目安で、楽器や奏者によって変わります。</p>
-      </div>
-      <div class="km-related"><a href="../tools/index.html#columns">← 音響学コラム一覧へ戻る</a></div>
     </article>
     <div class="km-ad-wrap" data-ad-slot="article_bottom"></div>
   </main>
   <footer class="km-footer">
     <div class="km-footer-links">
+      <a href="../index.html">プロフィール</a>
       <a href="../tools/index.html">ツール＆コラム一覧</a>
       <a href="../hamori/index.html">うなり消しチャレンジ</a>
       <a href="../trainer/index.html">純正律＆スライドトレーナー</a>
       <a href="../privacy.html">プライバシーポリシー</a>
       <a href="../about.html">運営者情報・お問い合わせ</a>
     </div>
-    <div>© 2026 kazumuse（黒川和輝 / @KazuMuseTrb）</div>
+    <div>© 2026 Kazuki Kurokawa（kazumuse / @KazuMuseTrb）</div>
   </footer>
   <script src="../ads-config.js"></script>
 </body>

@@ -3,20 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>「自分の音」と「客席の音」はこんなに違う——ベルの指向性と材質の科学｜kazumuse</title>
-  <meta name="description" content="自分に聞こえる音と客席に届く音が違うのはなぜ？トロンボーンのベルの指向性と材質について解説します。" />
+  <title>客席では、自分の音はどう聴こえる？──ベルの向きと録音のしかた｜黒川和輝（kazumuse）</title>
+  <meta name="description" content="録音を聴くと、吹いているときと音が違う。高い成分ほどベルの正面へ飛ぶことが理由の1つです。客席の音を確かめる録音のしかたと、ベルの材質を比べた実験を紹介します。" />
   <link rel="canonical" href="https://kurokawakazuki.com/articles/bell-directivity.html" />
+  
   <link rel="stylesheet" href="../site-common.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, sans-serif; background: #fbf9f4; color: #1b2028; }
+    .km-article table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    .km-article th, .km-article td { border: 1px solid var(--km-border); padding: 8px 10px; text-align: left; }
+    .km-article th { background: var(--matcha); color: var(--white); }
+    .km-article blockquote { background: var(--foam); border-left: 4px solid var(--brass); padding: 12px 14px; margin: 14px 0; }
+    .km-article hr { border: 0; border-top: 1px solid var(--km-border); margin: 22px 0; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../site-nav.css" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-  <meta property="og:title" content="「自分の音」と「客席の音」はこんなに違う——ベルの指向性と材質の科学｜kazumuse" />
-  <meta property="og:description" content="自分に聞こえる音と客席に届く音が違うのはなぜ？トロンボーンのベルの指向性と材質について解説します。" />
+  <meta property="og:title" content="客席では、自分の音はどう聴こえる？──ベルの向きと録音のしかた｜黒川和輝（kazumuse）" />
+  <meta property="og:description" content="録音を聴くと、吹いているときと音が違う。高い成分ほどベルの正面へ飛ぶことが理由の1つです。客席の音を確かめる録音のしかたと、ベルの材質を比べた実験を紹介します。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kurokawakazuki.com/articles/bell-directivity.html" />
   <meta property="og:site_name" content="kurokawakazuki.com" />
@@ -28,44 +33,76 @@
   <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../tools/index.html">ツール一覧</a><a href="../tools/chord-finder/index.html">和音判定</a><a href="../tools/music-terms/index.html">用語辞典</a><a href="../tools/index.html#columns" aria-current="page">コラム</a><a href="../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
   <main class="km-page">
     <article class="km-article">
-      <h1>「自分の音」と「客席の音」はこんなに違う——ベルの指向性と材質の科学</h1>
-      <div class="km-meta">COLUMN 03 ｜ 指向性・材質・ホール録音 ｜ 執筆・監修：黒川和輝（kazumuse）</div>
-      
-        <p>本番のホール録音を聴き返して「吹いていたときより客席では意外と明るい」と感じたり、イエローブラスとレッドブラスの違いに迷ったりしたことはありませんか？ここにはトロンボーン特有の<strong>音の指向性</strong>と<strong>聴覚フィードバック</strong>が関係しています。</p>
-        <h2>高い倍音ほど「ベルの正面」へ集中して飛ぶ</h2>
-        <div class="km-callout">
-          <strong>一次ソースで確認されたポイント</strong>
-          <ul>
-            <li><strong>周波数による指向性</strong>：低い成分はほぼ全方向へ広がる一方、音の輪郭や明るさを作る高い倍音はベルの正面方向へ強く集中して放射されます（Campbell et al. 2014 / Pätynen &amp; Lokki 2010）。</li>
-            <li><strong>奏者の耳の補正作用</strong>：通常の演奏では、ベル材質を替えても奏者が無意識にアンブシュアで音色を調整し差が小さくなる傾向がありますが、ノイズで耳をふさぐとベルの差が大きく現れました（Whitehouse &amp; Sharp 2008 / Rozsa 2014）。</li>
-            <li><strong>「ベルの広がりが急＝遠鳴り」は未実証</strong>：この一点だけを直接実証した研究は現時点で確認されていないため、現段階では奏者の実感として誠実に扱うのが適切です。</li>
-          </ul>
-        </div>
-        <h2>本番前・試奏時にやるべき「正面3m録音」</h2>
-        <div class="km-callout hint">
-          <ul>
-            <li>ベルの後ろにいる奏者本人には高次倍音が届きにくいため、自分の耳元でちょうどよく聴こえる音は客席正面ではやや鋭く届いていることがあります。</li>
-            <li>スマホを譜面台ではなく<strong>ベル正面から2〜3m離した客席側</strong>に置いて録音すると、本当の客席の音色バランスがすぐわかります。</li>
-          </ul>
-        </div>
-        <p style="font-size:12px;color:#666;">主な出典：Campbell, Chick &amp; Myers (2014) HBSJ; Pätynen &amp; Lokki (2010) Acta Acustica; Rozsa (2014) McGill Univ.; Whitehouse &amp; Sharp (2008) Proc. IOA.</p>
-        <div class="km-cta-row">
-          <a class="km-btn" href="../hamori/index.html">▶ 30秒ゲーム『うなり消しチャレンジ』で遊ぶ</a>
-          <a class="km-btn dark" href="../tools/index.html">▶ ツール＆コラム一覧へ</a>
-        </div>
-        
+      <h1>客席では、自分の音はどう聴こえる？──ベルの向きと録音のしかた</h1>
+      <div class="km-meta">COLUMN 03 ｜ 録音・ホール・楽器選び ｜ 執筆：黒川和輝（kazumuse）</div>
+<p>本番の録音を聴いたら、思っていたより音が明るい。きつく聴こえる。「こんな音で吹いていたの？」と驚いたことはありませんか？</p>
+<p>吹いている本人は、ベルの後ろにいます。お客さんは前にいます。この違いは、思っているより大きいんです。</p>
+<hr>
+<h2>自分に聴こえる音と、客席の音が違うのはなぜ？</h2>
+<blockquote><p><b>答え：低い成分はまわり全体に広がり、高い成分はベルの正面に集まるからです。</b></p></blockquote>
+<p>金管楽器の音は、いろいろな高さの成分が重なってできています。低い成分は、ベルを出ると後ろまで回り込みます。高い成分は、懐中電灯の光のように、ベルの向いている方向へまっすぐ飛びやすくなります。</p>
+<p>音の明るさや鋭さを作るのは、高い成分です。だから、正面の人には明るく、後ろにいる自分には丸く聴こえます。</p>
+<p>オーケストラの楽器14種類を測った研究でも、金管楽器の音はいつもベルの向きへ飛んでいました。どの音を吹いても向きが変わらないのは、金管の特徴です。</p>
+<hr>
+<h2>客席の音は、どうやって確かめる？</h2>
+<blockquote><p><b>答え：ベルの正面から2〜3メートル離れたところで録音します。</b></p></blockquote>
+<p>譜面台の上にスマホを置くと、近すぎたり、横や後ろの音になったりします。客席の音に近づけたいなら、離して、正面に置く。これだけでずいぶん変わります。</p>
+<p>ホールでは、壁や天井からはね返る音も加わります。部室の録音とまったく同じにはなりません。でも、「正面ではどのくらい明るいか」は分かります。</p>
+<h3>やってみよう</h3>
+<ul>
+<li>同じ8小節を、譜面台の上と、正面3メートルの2か所で録音して比べます。</li>
+<li>ベルを譜面台に向けた音と、少し外した音も比べます。</li>
+<li>スマホは、大きい音を自動で小さくすることがあります。音量の比較ではなく、音色を聴きます。</li>
+</ul>
+<hr>
+<h2>ベルの材質で、音は変わる？</h2>
+<blockquote><p><b>答え：変わる可能性はありますが、吹く人が無意識に直してしまうことも分かっています。</b></p></blockquote>
+<p>トロンボーンのベルを、黄色い真ちゅう（イエローブラス）と赤い真ちゅう（レッドブラス）で比べた実験があります。吹いたのは2人の奏者です。</p>
+<p>1人は、ふつうに吹くと、どちらのベルでもほとんど同じ音色になりました。ところが、ヘッドホンで雑音を流して自分の音を聴こえにくくすると、イエローのほうが明るい音になりました。</p>
+<p>つまりこの人は、自分の音を聴きながら、いつもの音に近づけていたことになります。もう1人は、ふつうに吹いても差がはっきり出ました。人によって違うわけです。</p>
+<p>たった2人の実験なので、「材質はこう選べばいい」とまでは言えません。でも、試奏のときに大事なことは見えてきます。</p>
+<h3>やってみよう</h3>
+<ul>
+<li>試奏は、自分の感想と、正面で聴いた人の感想を分けてメモします。</li>
+<li>1本目に戻って、もう一度吹きます。慣れだけで良く感じていないかを確かめるためです。</li>
+<li>「いつもの音が、楽に出るか」も選ぶ理由になります。</li>
+</ul>
+<hr>
+<h2>明日の練習で試せること</h2>
+<ul>
+<li>□ 正面3メートルで、8小節だけ録音する</li>
+<li>□ 自分の耳元の音と、どこが違うかを1つ書く</li>
+<li>□ 合奏で、ベルがどこを向いているかを確かめる</li>
+</ul>
+<h2>次に読むなら</h2>
+<ul>
+<li><a href="brassiness-shockwave.html">ffで音がバリッと鳴るのはなぜ？</a></li>
+<li><a href="just-intonation.html">チューナーは合っているのに、和音が濁るのはなぜ？</a></li>
+<li>うまくいかないときは、<a href="../tools/ask/index.html">練習の質問箱</a>へどうぞ。</li>
+</ul>
+<h2>参考にした資料</h2>
+<ul>
+<li>J. Pätynen, T. Lokki, "Directivities of Symphony Orchestra Instruments," <em>Acta Acustica united with Acustica</em> 96, 138–167, 2010. <a href="https://doi.org/10.3813/AAA.918265">doi.org/10.3813/AAA.918265</a></li>
+<li>R. W. Pyle, "Is it the player or is it the instrument?," <em>Proceedings of the Second Vienna Talk</em>, 2010. <a href="https://viennatalk.mdw.ac.at/papers/Pap_01_15_Pyle.pdf">論文PDF</a></li>
+</ul>
+<p class="km-refs-note">研究の内容は、論文の要約や公開されている部分で確かめました。「やってみよう」は私からの提案で、効果を実験で確かめたものではありません。</p>
+      <div class="km-cta-row">
+          <a class="km-btn" href="../tools/practice-menu/index.html">▶ 今日の練習メニューを作る</a>
+          <a class="km-btn dark" href="../tools/index.html#columns">▶ ほかのコラムを読む</a>
+      </div>
     </article>
     <div class="km-ad-wrap" data-ad-slot="article_bottom"></div>
   </main>
   <footer class="km-footer">
     <div class="km-footer-links">
+      <a href="../index.html">プロフィール</a>
       <a href="../tools/index.html">ツール＆コラム一覧</a>
       <a href="../hamori/index.html">うなり消しチャレンジ</a>
       <a href="../trainer/index.html">純正律＆スライドトレーナー</a>
       <a href="../privacy.html">プライバシーポリシー</a>
       <a href="../about.html">運営者情報・お問い合わせ</a>
     </div>
-    <div>© 2026 kazumuse（黒川和輝 / @KazuMuseTrb）</div>
+    <div>© 2026 Kazuki Kurokawa（kazumuse / @KazuMuseTrb）</div>
   </footer>
   <script src="../ads-config.js"></script>
 </body>

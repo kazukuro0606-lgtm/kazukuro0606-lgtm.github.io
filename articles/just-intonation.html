@@ -3,20 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>チューナーは0¢なのに合奏が濁る理由——第5倍音と純正律『-13.7¢』の正体｜kazumuse</title>
-  <meta name="description" content="チューナーは合っているのに合奏の和音が濁るのはなぜ？長3度が平均律より約14セント低いと澄む理由を、第5倍音と純正律から解説します。" />
+  <title>チューナーは合っているのに、和音が濁るのはなぜ？──第3音の「14セント」｜黒川和輝（kazumuse）</title>
+  <meta name="description" content="一人ずつチューナーで合わせたのに、和音にすると濁る。その理由と、第3音を約14セント低く取る方法、トロンボーンの1ポジションのDの使い方を紹介します。" />
   <link rel="canonical" href="https://kurokawakazuki.com/articles/just-intonation.html" />
+  
   <link rel="stylesheet" href="../site-common.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, sans-serif; background: #fbf9f4; color: #1b2028; }
+    .km-article table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    .km-article th, .km-article td { border: 1px solid var(--km-border); padding: 8px 10px; text-align: left; }
+    .km-article th { background: var(--matcha); color: var(--white); }
+    .km-article blockquote { background: var(--foam); border-left: 4px solid var(--brass); padding: 12px 14px; margin: 14px 0; }
+    .km-article hr { border: 0; border-top: 1px solid var(--km-border); margin: 22px 0; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../site-nav.css" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-  <meta property="og:title" content="チューナーは0¢なのに合奏が濁る理由——第5倍音と純正律『-13.7¢』の正体｜kazumuse" />
-  <meta property="og:description" content="チューナーは合っているのに合奏の和音が濁るのはなぜ？長3度が平均律より約14セント低いと澄む理由を、第5倍音と純正律から解説します。" />
+  <meta property="og:title" content="チューナーは合っているのに、和音が濁るのはなぜ？──第3音の「14セント」｜黒川和輝（kazumuse）" />
+  <meta property="og:description" content="一人ずつチューナーで合わせたのに、和音にすると濁る。その理由と、第3音を約14セント低く取る方法、トロンボーンの1ポジションのDの使い方を紹介します。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kurokawakazuki.com/articles/just-intonation.html" />
   <meta property="og:site_name" content="kurokawakazuki.com" />
@@ -28,50 +33,90 @@
   <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../tools/index.html">ツール一覧</a><a href="../tools/chord-finder/index.html">和音判定</a><a href="../tools/music-terms/index.html">用語辞典</a><a href="../tools/index.html#columns" aria-current="page">コラム</a><a href="../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
   <main class="km-page">
     <article class="km-article">
-      <h1>チューナーは0¢なのに合奏が濁る理由——第5倍音と純正律『-13.7¢』の正体</h1>
-      <div class="km-meta">COLUMN 01 ｜ 純正律・自然倍音・スライド補正 ｜ 執筆・監修：黒川和輝（kazumuse）</div>
+      <h1>チューナーは合っているのに、和音が濁るのはなぜ？──第3音の「14セント」</h1>
+      <div class="km-meta">COLUMN 01 ｜ 和音・音程・スライド ｜ 執筆：黒川和輝（kazumuse）</div>
       <p class="km-note-names">音名はドイツ音名で書いています。B（ベー）＝シ♭、H（ハー）＝シ、Es（エス）＝ミ♭です。</p>
-      
-        <p>吹奏楽部の基礎合奏で B の長三和音（B・D・F）を伸ばしたとき、ひとりずつチューナーで見ると全員の針がど真ん中の <strong>0¢</strong> に合っているのに、一緒に吹くと「ワワワ…」と濁ることがあります。</p>
-        <h2>平均律（チューナー0¢）と純正律の「13.7セント差」</h2>
-        <p>チューナーやピアノが基準にする<strong>平均律（12-TET）</strong>は、どの調でも転調できるように1オクターブを均等に12等分したものです。一方、和音が最も澄んで響く<strong>純正律（整数比）</strong>とは次の差があります。</p>
-        <div class="km-callout">
-          <strong>科学で確かめられている和音比と平均律との差</strong>
-          <ul>
-            <li><strong>長3度（比率 5：4）</strong>：平均律より <strong>-13.7¢</strong>（やや低め）</li>
-            <li><strong>短3度（比率 6：5）</strong>：平均律より <strong>+15.6¢</strong>（やや高め）</li>
-            <li><strong>完全5度（比率 3：2）</strong>：平均律より <strong>+2.0¢</strong>（ごくわずかに高め）</li>
-            <li><strong>自然短7度（比率 7：4）</strong>：平均律より <strong>-31.2¢</strong>（かなり低め）</li>
-          </ul>
-        </div>
-        <p>長三和音の第3音をチューナー0¢のまま吹くと、純正比より13.7¢広すぎるため倍音同士が干渉し、「うなり（ビート）」が発生します。</p>
-        <h2>トロンボーン1Pos「第5倍音 D4」の面白い一致</h2>
-        <p>トロンボーンの管が生み出す<strong>自然倍音列</strong>では、1ポジションの第5倍音（上のD4）は構造上もともと平均律より<strong>約 -13.7¢ 低く</strong>鳴ります。</p>
-        <div class="km-callout hint">
-          <strong>演奏・練習に活かすヒント</strong>
-          <ul>
-            <li><strong>B-durの第3音として D4 を吹くとき</strong>：1Posの自然倍音のまま吹けば純正長3度（-13.7¢）にピタッと一致して綺麗にハモります。</li>
-            <li><strong>D-durの根音やユニゾンで D4 を吹くとき</strong>：約14¢低く感じられるため、少し短めに調整するか替4Posを使うと安定します。</li>
-            <li>B管での -13.7¢ は、スライド移動量にして<strong>約11〜14mm外側</strong>が目安です。</li>
-          </ul>
-        </div>
-        <div class="km-cta-row">
-          <a class="km-btn" href="../hamori/index.html">▶ 30秒ゲーム『うなり消しチャレンジ』で試す</a>
-          <a class="km-btn dark" href="../trainer/index.html">▶ 『純正律＆スライドトレーナー』で練習する</a>
-        </div>
-        
+<p>基礎合奏でBの和音（B・D・F）を伸ばすと、「ワワワ」と揺れて聴こえる。一人ずつチューナーを見ると、みんな真ん中。だれも間違っていないのに、なぜか濁る。そんなことはありませんか？</p>
+<p>この記事では、その理由と、合奏ですぐ試せる合わせ方を書きます。</p>
+<ul>
+<li>チューナーの真ん中と、和音がきれいに響く場所の違い</li>
+<li>だれが、どちらへ動けばいいか</li>
+<li>トロンボーンの1ポジションのDが、もともと低い理由</li>
+</ul>
+<hr>
+<h2>全員チューナーどおりなのに、濁るのはなぜ？</h2>
+<blockquote><p><b>答え：チューナーの目盛りは、和音がいちばんきれいに響く場所とは少し違うからです。</b></p></blockquote>
+<p>ふつうのチューナーは、1オクターブを同じ幅で12個に分けた「平均律」で作られています。どの調でも同じように弾けるので、ピアノにも使われる便利な分け方です。</p>
+<p>でも、和音がいちばん澄んで響くのは、2つの音の振動の速さが「5対4」のような簡単な比になったとき。こちらは「純正律」と呼ばれます。2つを比べると、これだけ違います。</p>
+<div style="overflow-x:auto"><table>
+<tr><th>和音の中の音</th><th>チューナーの真ん中から</th><th>Bの和音なら</th></tr>
+<tr><td>第3音（長調）</td><td>約14セント低く</td><td>D</td></tr>
+<tr><td>第3音（短調）</td><td>約16セント高く</td><td>Des</td></tr>
+<tr><td>第5音</td><td>約2セント高く</td><td>F</td></tr>
+<tr><td>第7音（属七）</td><td>約31セント低く</td><td>As</td></tr>
+</table></div>
+<p>セントは音程の細かい単位で、半音が100セントです。第5音の2セントは、ほとんど分かりません。大きいのは第3音。長調の和音が濁ったら、まず第3音を疑ってみてください。</p>
+<h3>やってみよう</h3>
+<ul>
+<li>Bの和音で、BとFだけを先に伸ばします。</li>
+<li>そこへDの人が、小さい音で入ります。</li>
+<li>Dの人は、少しずつ低くしていき、揺れがいちばん遅くなったところで止めます。チューナーは、止めたあとに見ます。</li>
+</ul>
+<hr>
+<h2>トロンボーンの1ポジションのDは、どうして低いの？</h2>
+<blockquote><p><b>答え：管が自然に鳴らす音の並びの中で、このDは5番目にあたり、もともと約14セント低い場所にあるからです。</b></p></blockquote>
+<p>トロンボーンは、同じポジションのまま、口と息で何種類もの音を出せます。下から数えて5番目の音が、上のDです。</p>
+<p>この5番目の音は、和音の「5対4」と同じ仕組みでできています。だから、Bの和音の第3音としてなら、そのまま吹けばちょうどいい場所に近いんです。</p>
+<p>困るのは、Dが和音の中心になるとき。D-durの曲で、1ポジションのまま伸ばすと低く聴こえます。スライドはそれ以上短くできないので、4ポジションのDを使う方法があります。</p>
+<p>ただし、これは計算の話です。実際の楽器では、メーカーや吹き方で少しずつ変わります。</p>
+<h3>やってみよう</h3>
+<ul>
+<li>1ポジションと4ポジションでDを吹き比べて、自分の楽器の差をチューナーで見ておきます。</li>
+<li>楽譜のDに、「第3音」か「中心の音」かを書き込みます。</li>
+<li>2ポジションから先で第3音を吹くときは、スライドを1センチほど先へ。遠いポジションほど、動かす幅は大きくなります。</li>
+</ul>
+<hr>
+<h2>では、チューナーはいらない？</h2>
+<blockquote><p><b>答え：いります。最初の1音をそろえる道具として使い、和音は耳で決めるのがおすすめです。</b></p></blockquote>
+<p>全員がばらばらの高さから始めると、だれに合わせればいいか分からなくなります。まずチューナーで中心の音をそろえる。そのあと和音を作るときは、目を離して聴く。私はこの順番がいいと思っています。</p>
+<p>それに、メロディーの中で動いている音まで、全部14セント下げる必要はありません。長く伸ばして、和音として聴こえるところだけで十分です。</p>
+<hr>
+<h2>明日の練習で試せること</h2>
+<ul>
+<li>□ Bの和音で、だれが第3音かを確かめる</li>
+<li>□ BとFを先に伸ばし、Dはあとから入る</li>
+<li>□ Dの人は、揺れが遅くなる方向を探す</li>
+<li>□ 自分の楽譜の、長い第3音に印をつける</li>
+</ul>
+<h2>次に読むなら</h2>
+<ul>
+<li><a href="beats-consonance.html">うなりは、どうやって消す？</a></li>
+<li><a href="slide-positions.html">遠いポジションほど、間隔が広いのはなぜ？</a></li>
+<li>うまくいかないときは、<a href="../tools/ask/index.html">練習の質問箱</a>へどうぞ。</li>
+</ul>
+<h2>参考にした資料</h2>
+<ul>
+<li>M. Campbell, J. Gilbert, A. Myers, <em>The Science of Brass Instruments</em>, Springer, 2021. <a href="https://doi.org/10.1007/978-3-030-55686-0">doi.org/10.1007/978-3-030-55686-0</a></li>
+<li>A. H. Benade, <em>Fundamentals of Musical Acoustics</em>, Oxford University Press, 1976.</li>
+</ul>
+<p class="km-refs-note">研究の内容は、論文の要約や公開されている部分で確かめました。「やってみよう」は私からの提案で、効果を実験で確かめたものではありません。</p>
+      <div class="km-cta-row">
+          <a class="km-btn" href="../hamori/index.html">▶ 耳だけで第3音を合わせるゲーム</a>
+          <a class="km-btn dark" href="../tools/index.html#columns">▶ ほかのコラムを読む</a>
+      </div>
     </article>
     <div class="km-ad-wrap" data-ad-slot="article_bottom"></div>
   </main>
   <footer class="km-footer">
     <div class="km-footer-links">
+      <a href="../index.html">プロフィール</a>
       <a href="../tools/index.html">ツール＆コラム一覧</a>
       <a href="../hamori/index.html">うなり消しチャレンジ</a>
       <a href="../trainer/index.html">純正律＆スライドトレーナー</a>
       <a href="../privacy.html">プライバシーポリシー</a>
       <a href="../about.html">運営者情報・お問い合わせ</a>
     </div>
-    <div>© 2026 kazumuse（黒川和輝 / @KazuMuseTrb）</div>
+    <div>© 2026 Kazuki Kurokawa（kazumuse / @KazuMuseTrb）</div>
   </footer>
   <script src="../ads-config.js"></script>
 </body>

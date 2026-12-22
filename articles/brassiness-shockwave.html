@@ -3,20 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ffで音が「割れる」のは金属が震えているからじゃない？衝撃波とブラッシネス｜kazumuse</title>
-  <meta name="description" content="ffで金管の音が割れる仕組みを、管の中で波形が急になっていく現象（衝撃波とブラッシネス）から解説します。" />
+  <title>ffで音がバリッと鳴るのはなぜ？──管の中で起きていること｜黒川和輝（kazumuse）</title>
+  <meta name="description" content="トロンボーンを強く吹くと、音がバリッと明るくなります。金属が震えるからではなく、管の中の空気の波が形を変えるためです。その仕組みと、境目を自分で決める練習を紹介します。" />
   <link rel="canonical" href="https://kurokawakazuki.com/articles/brassiness-shockwave.html" />
+  
   <link rel="stylesheet" href="../site-common.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, sans-serif; background: #fbf9f4; color: #1b2028; }
+    .km-article table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    .km-article th, .km-article td { border: 1px solid var(--km-border); padding: 8px 10px; text-align: left; }
+    .km-article th { background: var(--matcha); color: var(--white); }
+    .km-article blockquote { background: var(--foam); border-left: 4px solid var(--brass); padding: 12px 14px; margin: 14px 0; }
+    .km-article hr { border: 0; border-top: 1px solid var(--km-border); margin: 22px 0; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../site-nav.css" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-  <meta property="og:title" content="ffで音が「割れる」のは金属が震えているからじゃない？衝撃波とブラッシネス｜kazumuse" />
-  <meta property="og:description" content="ffで金管の音が割れる仕組みを、管の中で波形が急になっていく現象（衝撃波とブラッシネス）から解説します。" />
+  <meta property="og:title" content="ffで音がバリッと鳴るのはなぜ？──管の中で起きていること｜黒川和輝（kazumuse）" />
+  <meta property="og:description" content="トロンボーンを強く吹くと、音がバリッと明るくなります。金属が震えるからではなく、管の中の空気の波が形を変えるためです。その仕組みと、境目を自分で決める練習を紹介します。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kurokawakazuki.com/articles/brassiness-shockwave.html" />
   <meta property="og:site_name" content="kurokawakazuki.com" />
@@ -28,47 +33,80 @@
   <!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../tools/index.html">ツール一覧</a><a href="../tools/chord-finder/index.html">和音判定</a><a href="../tools/music-terms/index.html">用語辞典</a><a href="../tools/index.html#columns" aria-current="page">コラム</a><a href="../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
   <main class="km-page">
     <article class="km-article">
-      <h1>ffで音が「割れる」のは金属が震えているからじゃない？衝撃波とブラッシネス</h1>
-      <div class="km-meta">COLUMN 02 ｜ 非線形音響・ボア径・吹奏感 ｜ 執筆・監修：黒川和輝（kazumuse）</div>
+      <h1>ffで音がバリッと鳴るのはなぜ？──管の中で起きていること</h1>
+      <div class="km-meta">COLUMN 02 ｜ 強い音・音色・楽器の形 ｜ 執筆：黒川和輝（kazumuse）</div>
       <p class="km-note-names">音名はドイツ音名で書いています。B（ベー）＝シ♭、H（ハー）＝シ、Es（エス）＝ミ♭です。</p>
-      
-        <p>ファンファーレやクライマックスでフォルティッシモ（ff）を吹き込んだとき、トロンボーンの音がギラッと金属的に輝く（いわゆる「バリバリ」「割れる」）現象。実は管の金属が震えているのではなく、<strong>管の中の空気の圧力波そのものが「衝撃波」へ変形している</strong>ことが主因です（Hirschberg et al. 1996）。</p>
-        <h2>管内音圧 約150dB で起きる「波形の急峻化」</h2>
-        <p>トロンボーン管内の音圧は大きな音量では <strong>約150 dB</strong> に達することもあり（Campbell et al. 2014）、空気の非線形性——すなわち<strong>「圧力が高い波の山ほど音速がわずかに速く進む」</strong>という性質が無視できなくなります。</p>
-        <div class="km-callout">
-          <strong>一次ソースで確認されたポイント</strong>
-          <ul>
-            <li>マウスピース直後では丸い圧力波が、長い円筒スライドを進むうちに前面が切り立ち、ベル手前でノコギリ状の衝撃波へ変形します。</li>
-            <li>波が切り立つと高次倍音が急激に増加し、輝かしい金属性の音色（ブラッシネス）が生まれます。</li>
-            <li>円錐管（ユーフォニアム・ホルン系）は先へ行くほど広がって音圧が下がるため、円筒比率の高いトロンボーンの方が衝撃波が起きやすい構造です（Myers et al. 2012）。</li>
-            <li>ボア径が細いほど管内音圧が高くなるため、細管は太管より少ないエネルギーで明るく立ち上がります（Myers et al. 2010）。</li>
-          </ul>
-        </div>
-        <h2>練習ヒント：「割れる境目」を自分でコントロールする</h2>
-        <div class="km-callout hint">
-          <ul>
-            <li>B2 や F2 で pp から ff まで8拍かけてゆっくりクレッシェンドし、音色が金属的に変わり始める「衝撃波の境目」の音量を耳で把握しましょう。</li>
-            <li>1Pos（短い管）と6Pos（長い管）で比べると、スライドを長く伸ばすほど円筒距離が伸びて衝撃波が起きやすいことも体感できます。</li>
-          </ul>
-        </div>
-        <p style="font-size:12px;color:#666;">主な出典：Hirschberg et al. (1996) JASA 99(3); Myers et al. (2010) Proc. Second Vienna Talk; Myers et al. (2012) JASA 131(1); Campbell, Chick &amp; Myers (2014) HBSJ.</p>
-        <div class="km-cta-row">
-          <a class="km-btn" href="../tools/index.html">▶ 無料ツール＆コラム一覧を見る</a>
-          <a class="km-btn dark" href="../trainer/index.html">▶ スライドトレーナーを開く</a>
-        </div>
-        
+<p>ファンファーレのff。気持ちよく吹いたら、「音が割れてる」と言われた。反対に、「もっと輝かしく」と言われて、どうすればいいか迷った。どちらもよくありますよね。</p>
+<p>あの「バリッ」は、金属が震える音だと思われがちです。でも、主な原因は別のところにあります。</p>
+<hr>
+<h2>あの音は、金属が震えて出ているの？</h2>
+<blockquote><p><b>答え：主な原因は、管の中を進む空気の波が、途中で形を変えることです。</b></p></blockquote>
+<p>音は、空気が押されたり引かれたりする波です。小さい音なら、波は丸い形のまま進みます。</p>
+<p>ところが、とても強い音になると、波の「押されている部分」が「引かれている部分」より少し速く進みます。長い管を進むうちに、後ろが前に追いついて、波の前側が切り立っていきます。海の波が、岸の近くで立ち上がるのに少し似ています。</p>
+<p>丸い波が、とがった波に変わる。すると高い成分がぐっと増えて、あの明るくて鋭い音になります。1996年には、ヒルシュベルグたちが実験で、強く吹いたトロンボーンの中に「衝撃波」と呼べるほど切り立った波ができることを確かめました。</p>
+<p>プラスチックのトロンボーンでも、強く吹けば明るい音になります。金属かどうかだけでは決まらない、ということですね。</p>
+<hr>
+<h2>ユーフォニアムだと、同じようにならないのはなぜ？</h2>
+<blockquote><p><b>答え：管の太さの変わり方が違うからです。</b></p></blockquote>
+<p>トロンボーンは、スライドの部分がずっと同じ太さです。波は強いまま長い距離を進むので、とがりやすくなります。</p>
+<p>ユーフォニアムは、先へ行くほど管が太くなります。波が広がって弱まるので、とがりにくい。強く吹いても丸い音が残るのは、そのためです。</p>
+<p>同じトロンボーンでも、管が細いほうが早めに明るくなりやすいと考えられています。太管の人が細管の人と同じ輝きを出そうとして力むより、「楽器によって、明るくなる場所が違う」と知っておくほうが楽です。</p>
+<h3>やってみよう</h3>
+<ul>
+<li>ユーフォニアムと同じ音をmfで吹き、一緒にffまで大きくします。どちらが先に明るくなるか聴きます。</li>
+<li>合奏で混ざらないときは、音量だけでなく「どちらの音色に寄せるか」を先に決めます。</li>
+</ul>
+<hr>
+<h2>「割れてる」と「輝かしい」は、どう分ければいい？</h2>
+<blockquote><p><b>答え：明るくなり始める境目を、自分で知っておくことです。</b></p></blockquote>
+<p>仕組みは同じでも、音楽としてほしい場所は曲によって違います。ファンファーレなら、境目を少し超えた音が合うかもしれません。コラールなら、境目の手前で止めたいところです。</p>
+<p>境目が分からないまま吹くと、たまたま割れたり、たまたま丸かったりします。まず境目を見つけて、行ったり戻ったりできるようにしましょう。</p>
+<p>スライドを伸ばすと、同じ太さの部分が長くなります。1ポジションと6ポジションで、境目の音量が変わるかも聴いてみてください。</p>
+<h3>やってみよう</h3>
+<ul>
+<li>真ん中のFを、8拍かけてppからffへ。音色が変わった拍を覚えます。</li>
+<li>その拍の手前で止めて、4拍伸ばします。次は、少しだけ超えて4拍。</li>
+<li>2〜3メートル離れたところで録音します。自分の耳元とは違って聴こえるはずです。</li>
+<li>唇が疲れたら終わり。ffの練習は、1日に数回で十分です。</li>
+</ul>
+<hr>
+<h2>明日の練習で試せること</h2>
+<ul>
+<li>□ 自分の「明るくなる境目」を見つける</li>
+<li>□ 境目の手前と、少し超えた音を吹き分ける</li>
+<li>□ 曲のffに、どちらの音がほしいかを書く</li>
+<li>□ 離れたところで録音して確かめる</li>
+</ul>
+<h2>次に読むなら</h2>
+<ul>
+<li><a href="bell-directivity.html">客席では、自分の音はどう聴こえる？</a></li>
+<li><a href="harmonic-series.html">1つのポジションで、いくつも音が出るのはなぜ？</a></li>
+<li>うまくいかないときは、<a href="../tools/ask/index.html">練習の質問箱</a>へどうぞ。</li>
+</ul>
+<h2>参考にした資料</h2>
+<ul>
+<li>A. Hirschberg, J. Gilbert, R. Msallam, A. P. J. Wijnands, "Shock waves in trombones," <em>J. Acoust. Soc. Am.</em> 99(3), 1754–1758, 1996.</li>
+<li>A. Myers, R. W. Pyle, J. Gilbert, M. Campbell, J. Chick, S. Logie, "Effects of nonlinear sound propagation on the characteristic timbres of brass instruments," <em>J. Acoust. Soc. Am.</em> 131(1), 2012. <a href="https://doi.org/10.1121/1.3651093">doi.org/10.1121/1.3651093</a></li>
+<li>M. Campbell, "Why do brass instruments sound brassy?," <em>Proc. Institute of Acoustics</em>.</li>
+</ul>
+<p class="km-refs-note">研究の内容は、論文の要約や公開されている部分で確かめました。「やってみよう」は私からの提案で、効果を実験で確かめたものではありません。</p>
+      <div class="km-cta-row">
+          <a class="km-btn" href="../tools/practice-menu/index.html">▶ 今日の練習メニューを作る</a>
+          <a class="km-btn dark" href="../tools/index.html#columns">▶ ほかのコラムを読む</a>
+      </div>
     </article>
     <div class="km-ad-wrap" data-ad-slot="article_bottom"></div>
   </main>
   <footer class="km-footer">
     <div class="km-footer-links">
+      <a href="../index.html">プロフィール</a>
       <a href="../tools/index.html">ツール＆コラム一覧</a>
       <a href="../hamori/index.html">うなり消しチャレンジ</a>
       <a href="../trainer/index.html">純正律＆スライドトレーナー</a>
       <a href="../privacy.html">プライバシーポリシー</a>
       <a href="../about.html">運営者情報・お問い合わせ</a>
     </div>
-    <div>© 2026 kazumuse（黒川和輝 / @KazuMuseTrb）</div>
+    <div>© 2026 Kazuki Kurokawa（kazumuse / @KazuMuseTrb）</div>
   </footer>
   <script src="../ads-config.js"></script>
 </body>
