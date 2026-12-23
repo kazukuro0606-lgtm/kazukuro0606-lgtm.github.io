@@ -22,11 +22,11 @@
       reading: 'ラルギッシモ',
       lang: 'イタリア語',
       category: 'テンポ',
-      dictionaryMeaning: '極めて幅広く、最も遅く',
+      dictionaryMeaning: '極めて幅広く、できるだけ遅く',
       originalWord: '伊 largo ＋ 最上級 -issimo ＝「この上なく広い」',
-      coreNuance: 'Largo の最上級。時間が止まったかのような圧倒的な広がりと静謐さ・荘厳さを表します。',
+      coreNuance: 'Largo の最上級で、できるだけ遅く演奏する指示です。もとの largo は「広い」なので、ただ遅いだけでなく、広がりのある音楽を思い浮かべてみましょう。',
       composerDiffs: [
-        { composer: 'ロマン派後期・現代音楽', note: 'BPM 20〜40台の極限の遅さで、空間そのものを響かせる演出として使われる。' }
+        { composer: '速さの決め方', note: '辞書の説明に、決まったメトロノームの数字はない。前後のテンポや、息の続く長さと合わせて決める。' }
       ],
       bandTip: '音がとぎれないよう、パート内で吸う場所をずらす相談を先にしておくと安心です。',
       relatedIds: ['largo', 'grave', 'adagio'],
@@ -54,9 +54,9 @@
       reading: 'アダージェット',
       lang: 'イタリア語',
       category: 'テンポ',
-      dictionaryMeaning: 'ややゆるやかに（Adagio より少し軽め）',
-      originalWord: '伊 adagio ＋ 縮小辞 -etto ＝「小さなアダージョ・ややくつろいで」',
-      coreNuance: 'Adagio ほど重厚すぎず、親密で繊細な美しさを持つ緩徐テンポです。',
+      dictionaryMeaning: 'ゆるやかに（Adagio ほど遅くなく）',
+      originalWord: '伊 adagio ＋ 縮小辞 -etto ＝「小さなアダージョ」',
+      coreNuance: 'Adagio ほど遅くない、ゆるやかなテンポです。短いアダージョの曲を指すこともあります。',
       composerDiffs: [
         { composer: 'マーラー（交響曲第5番第4楽章）', note: '「アダージェット」の名を世界に広めた名曲。弦とハープだけで演奏される。妻アルマへの愛の歌だったとも伝えられる。' }
       ],
@@ -350,11 +350,11 @@
       category: '強弱',
       dictionaryMeaning: '極めて強く',
       originalWord: '伊 forte ＋ 最上級 -issimo ＝「この上なく強く」',
-      coreNuance: '曲のクライマックスで全エネルギーを解放する、圧倒的な響きです。',
+      coreNuance: 'forte の最上級で、f よりもさらに強く演奏する指示です。曲のクライマックスでよく出てきます。',
       composerDiffs: [
-        { composer: 'ロマン派・吹奏楽コンクール曲', note: '単なる最大音量ではなく、低音の支えと純正律のハーモニーが噛み合って初めて「鳥肌の立つ ff」になる。' }
+        { composer: 'ロマン派・吹奏楽コンクール曲', note: '音量だけに頼らず、低音の支えと和音のまとまりをそろえると、豊かな ff に近づく。' }
       ],
-      bandTip: 'ff のときほどチューニング（特に第3音）が上ずりやすいです。音量を上げるより先に、和音をそろえてみましょう。',
+      bandTip: '大きく吹くと、フルートは音程が上がりやすく、クラリネットやサックスは下がりやすいとされます。音量を上げるより先に、和音をそろえてみましょう。',
       relatedIds: ['forte', 'maestoso', 'allargando'],
       pieces: [{ title: '組曲《展覧会の絵》より「キエフの大門」', composer: 'M. ムソルグスキー', point: '力みではなくハーモニーの厚みで鳴り響く壮大な ff です。', youtubeId: '', searchQuery: 'Mussorgsky Great Gate of Kiev' }]
     },
@@ -770,9 +770,9 @@
       category: '奏法・アーティキュレーション',
       dictionaryMeaning: '極めて短く鋭く切って',
       originalWord: '伊 staccato ＋ 最上級 -issimo ＝「この上なく切り離して」',
-      coreNuance: 'くさび形（▼）で表記され、通常のスタッカートよりもさらに短く鋭いキレを求めます。',
+      coreNuance: 'staccato の最上級で、通常のスタッカートよりもさらに鋭く、はっきり切り離します。くさび形（▼）の記号で書かれることもあります。',
       composerDiffs: [
-        { composer: '古典派〜現代曲', note: 'モーツァルトの自筆譜のくさび記号は、単なる短さだけでなくアクセント的な強調を含む場合がある。' }
+        { composer: '古典派〜現代曲', note: 'モーツァルトの楽譜には点と縦線のスタッカートがあり、2つを区別していたかどうかは、研究者の間でも意見が分かれている。' }
       ],
       bandTip: '鋭いキレを出しつつも、音が潰れないよう芯のある響きを残しましょう。',
       relatedIds: ['staccato', 'marcato', 'scherzando'],

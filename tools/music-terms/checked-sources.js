@@ -212,10 +212,28 @@ module.exports = {
     { name: "DWDS ドイツ語辞典「Dämpfer」", url: "https://www.dwds.de/wb/D%C3%A4mpfer", note: "動詞 dämpfen（弱める）から来た言葉。弦楽器では駒にのせ、金管楽器ではベルに差しこむ。音量だけでなく、音色を変える道具としても説明している。" }
   ] },
   "lent": { date: "2026年12月23日", refs: [
-    { name: "CNRTL フランス語辞典「lent」", url: "https://www.cnrtl.fr/etymologie/lent", note: "ラテン語 lentus が元。ラテン語では、しなやかな、のんびりした、の意味もあった。modéré は、まだ辞書で確かめていない。" }
+    { name: "CNRTL フランス語辞典「lent」", url: "https://www.cnrtl.fr/etymologie/lent", note: "ラテン語 lentus が元。ラテン語では、しなやかな、のんびりした、の意味もあった。" },
+    { name: "CNRTL フランス語辞典「modéré」", url: "https://www.cnrtl.fr/definition/mod%C3%A9r%C3%A9", note: "行きすぎない人や、ほどほどの風、値段にも使う。音楽では moderato と同じ意味で、vif の反対としている。" },
+    { name: "CNRTL フランス語辞典「modérer」", url: "https://www.cnrtl.fr/etymologie/mod%C3%A9rer", note: "modéré のもとの動詞。ラテン語 moderari（程よくおさえる）から来た言葉で、modus（ものさし、程度）につながる。" }
   ] },
   "glissando": { date: "2026年12月23日", refs: [
     { name: "Treccani イタリア語辞典「glissando」", url: "https://www.treccani.it/vocabolario/glissando/", note: "strisciando（すべらせて）と同じ意味の指示としている。" },
     { name: "CNRTL フランス語辞典「glisser」", url: "https://www.cnrtl.fr/etymologie/glisser", note: "なめらかな面の上を、止まらずに動くこと。氷の上をすべるときにも使う。" }
+  ] },
+  "adagietto": { date: "2026年12月23日", refs: [
+    { name: "Merriam-Webster 英語辞典「adagietto」", url: "https://www.merriam-webster.com/dictionary/adagietto", note: "イタリア語 adagio に「小さい」を表す語尾がついた形。速さの指示ではアダージョほど遅くなく、曲の名前としては短いアダージョを指す。" },
+    { name: "Treccani イタリア語辞典「adagio」", url: "https://www.treccani.it/vocabolario/adagio/", note: "もとになる adagio は、アンダンテとラルゴの間の、とてもおだやかな速さ。" }
+  ] },
+  "fortissimo": { date: "2026年12月23日", refs: [
+    { name: "Merriam-Webster 英語辞典「fortissimo」", url: "https://www.merriam-webster.com/dictionary/fortissimo", note: "イタリア語 forte の最上級。とても大きな音の指示。" },
+    { name: "Treccani イタリア語辞典「forte」", url: "https://www.treccani.it/vocabolario/forte1/", note: "f よりも強さがほしいときの指示で、ff や fff と略すとしている。" }
+  ] },
+  "larghissimo": { date: "2026年12月23日", refs: [
+    { name: "Merriam-Webster 英語辞典「larghissimo」", url: "https://www.merriam-webster.com/dictionary/larghissimo", note: "ラテン語 largus の最上級 largissimus（たっぷりある）につながる言葉。できるかぎり遅くする指示で、メトロノームの数字は書かれていない。" },
+    { name: "Treccani イタリア語辞典「largo」", url: "https://www.treccani.it/vocabolario/largo/", note: "もとになる largo は、日常では幅や服のゆとりに使う。" }
+  ] },
+  "staccatissimo": { date: "2026年12月23日", refs: [
+    { name: "Merriam-Webster 英語辞典「staccatissimo」", url: "https://www.merriam-webster.com/dictionary/staccatissimo", note: "イタリア語 staccato に、程度の高さを表す語尾 -issimo がついた形。ふつうのスタッカートより鋭く切り離す。" },
+    { name: "Treccani イタリア語辞典「staccato」", url: "https://www.treccani.it/vocabolario/staccato/", note: "もとになる staccato は、音と音の間に休符があるように離すこと。点のほかに、縦線の記号も紹介している。" }
   ] }
 };

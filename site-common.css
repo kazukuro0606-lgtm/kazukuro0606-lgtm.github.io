@@ -24,6 +24,7 @@
 }
 
 body {
+  line-break: strict; /* 「ー」や小さい「ッ」「ャ」を行の頭に置かない */
   font-family: var(--gothic);
   background: var(--white) !important;
   color: var(--ink) !important;
