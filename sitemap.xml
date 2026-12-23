@@ -266,6 +266,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kurokawakazuki.com/articles/blend-sound.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kurokawakazuki.com/articles/part-leader-correcting.html</loc>
     <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
@@ -326,6 +331,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/a-tempo.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/accelerando.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
@@ -376,6 +386,21 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/arco.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/assai.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/attacca.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/ausdrucksvoll.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
@@ -416,7 +441,37 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/con-fuoco.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/con-moto.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/con-sordino.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/crescendo.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/da-capo.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/dal-segno.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/diminuendo.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
@@ -451,12 +506,32 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/fine.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/forte.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/fp.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/furioso.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/giocoso.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/glissando.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
@@ -496,7 +571,22 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/leggiero.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/lent.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/lento.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/ma-non-troppo.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
@@ -521,7 +611,22 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/mezzo-forte.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/mezzo-piano.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/misterioso.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/mit-daempfer.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
@@ -531,7 +636,17 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/molto.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/morendo.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/nobile.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
@@ -566,7 +681,17 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/poco.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/portato.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/prestissimo.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
@@ -606,7 +731,37 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/ruhig.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/scherzando.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/schnell.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/semplice.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/sempre.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/senza.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/senza-tempo.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
@@ -642,6 +797,31 @@
   </url>
   <url>
     <loc>https://kurokawakazuki.com/tools/music-terms/terms/subito.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/tacet.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/tempo-di-marcia.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/tempo-primo.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/tenuto.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kurokawakazuki.com/tools/music-terms/terms/tranquillo.html</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>

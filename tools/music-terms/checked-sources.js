@@ -103,5 +103,119 @@ module.exports = {
   ] },
   "avec-sourdine": { date: '2026年12月23日', refs: [
     { name: 'CNRTL フランス語辞典「sourdine」', url: 'https://www.cnrtl.fr/etymologie/sourdine', note: 'イタリア語 sordina から来た言葉で、元は sordo（聞こえにくい、音のこもった）。1611年には、トランペットに入れて音をこもらせる道具の意味で載っている。' }
+  ] },
+
+  // 2026-12-23 第19版で確認。組み合わせの言葉は、もとになる単語の項目で確かめた
+  "tenuto": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「tenere」", url: "https://www.treccani.it/vocabolario/tenere/", note: "動詞 tenere（手に持つ、離さない）の過去分詞。物や子どもを落とさないように抱える、という意味で使う動詞。" }
+  ] },
+  "diminuendo": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「diminuire」", url: "https://www.treccani.it/vocabolario/diminuire/", note: "動詞 diminuire の形で、ラテン語 minuere（小さくする）につながる。値段や人数が減るときにも使う。" }
+  ] },
+  "forte": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「forte」", url: "https://www.treccani.it/vocabolario/forte1/", note: "ラテン語 fortis が元。体や気持ちがたくましく、つらさに耐えられる人にも使う。" }
+  ] },
+  "fp": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「forte」", url: "https://www.treccani.it/vocabolario/forte1/", note: "forte は、たくましい人にも使う言葉。" },
+    { name: "Treccani イタリア語辞典「piano」", url: "https://www.treccani.it/vocabolario/piano1/", note: "piano は「平らな」が元で、そっと、小さな声で、の意味でも使う。" }
+  ] },
+  "mezzo-forte": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「mezzo」", url: "https://www.treccani.it/vocabolario/mezzo1/", note: "mezzo は、ラテン語 medius が元。半ダース、半リットルのように「半分」を表す。" },
+    { name: "Treccani イタリア語辞典「forte」", url: "https://www.treccani.it/vocabolario/forte1/", note: "forte は、たくましい人にも使う言葉。" }
+  ] },
+  "mezzo-piano": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「mezzo」", url: "https://www.treccani.it/vocabolario/mezzo1/", note: "mezzo は、ラテン語 medius が元。半ダース、半リットルのように「半分」を表す。" },
+    { name: "Treccani イタリア語辞典「piano」", url: "https://www.treccani.it/vocabolario/piano1/", note: "piano は「平らな」が元で、そっと、小さな声で、の意味でも使う。" }
+  ] },
+  "prestissimo": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「presto」", url: "https://www.treccani.it/vocabolario/presto1/", note: "presto の最上級。速さの指示の中で、ふつういちばん速いものとしている。" }
+  ] },
+  "fine": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「fine」", url: "https://www.treccani.it/vocabolario/fine2/", note: "ラテン語 finis（境目、終わり）が元。月の終わりや、本の終わりにも使う。" }
+  ] },
+  "molto": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「molto」", url: "https://www.treccani.it/vocabolario/molto/", note: "ラテン語 multus が元。人、雪、時間など、数や量が多いときに広く使う。" }
+  ] },
+  "poco": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「poco」", url: "https://www.treccani.it/vocabolario/poco/", note: "ラテン語 paucus が元。molto の反対で、数や量が少ないときに使う。" }
+  ] },
+  "sempre": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「sempre」", url: "https://www.treccani.it/vocabolario/sempre/", note: "ラテン語 semper が元。とぎれずに続くことを表す。" }
+  ] },
+  "senza": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「senza」", url: "https://www.treccani.it/vocabolario/senza/", note: "ラテン語 absentia（いないこと）につながる言葉。仕事や家など、何かがない状態に使う。" }
+  ] },
+  "senza-tempo": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「ad libitum」", url: "https://www.treccani.it/vocabolario/ad-libitum/", note: "ad libitum はラテン語で「好きなように」。演奏を奏者の自由に任せるほか、省いてもよいパートを示す場合もある。" },
+    { name: "Treccani イタリア語辞典「senza」", url: "https://www.treccani.it/vocabolario/senza/", note: "senza は「〜なしで」を表す言葉。" }
+  ] },
+  "semplice": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「semplice」", url: "https://www.treccani.it/vocabolario/semplice1/", note: "ラテン語 simplex が元で、「1つ」と「折る、編む」を表す部分からできている。1重の糸や、1回結びにも使う。" }
+  ] },
+  "leggiero": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「leggero」", url: "https://www.treccani.it/vocabolario/leggero/", note: "leggero と leggiero は、同じ言葉の2つの書き方。古いフランス語を通ってきた言葉で、薄い服や、軽い荷物に使う。" }
+  ] },
+  "nobile": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「nobile」", url: "https://www.treccani.it/vocabolario/nobile/", note: "ラテン語 nobilis（よく知られた）が元。貴族の家柄にも使う。" }
+  ] },
+  "assai": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「assai」", url: "https://www.treccani.it/vocabolario/assai/", note: "ラテン語 ad satis（十分に）が元。古い詩では「足りるだけ」の意味もあるが、「とても」の意味で使うほうが多い。" }
+  ] },
+  "attacca": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「attaccare」", url: "https://www.treccani.it/vocabolario/attaccare/", note: "動詞 attaccare（くっつける）につながる言葉。切手をはる、ボタンをつける、ときにも使う。" }
+  ] },
+  "arco": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「arco」", url: "https://www.treccani.it/vocabolario/arco/", note: "ラテン語 arcus が元。矢を射る弓も、同じ言葉で表す。" }
+  ] },
+  "con-fuoco": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「fuoco」", url: "https://www.treccani.it/vocabolario/fuoco/", note: "fuoco は、ラテン語 focus（かまど）が元。古い時代から、火や炎も指すようになった。" }
+  ] },
+  "con-moto": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「mosso」", url: "https://www.treccani.it/vocabolario/mosso/", note: "「andante con moto」を、andante mosso と同じ、動きのある速さとして説明している。" }
+  ] },
+  "con-sordino": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「sordina」", url: "https://www.treccani.it/vocabolario/sordina/", note: "sordo（聞こえにくい）から来た言葉。昔は sordino とも書いた。管楽器ではベルに差しこむ、音を小さくする道具。" }
+  ] },
+  "da-capo": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「capo」", url: "https://www.treccani.it/vocabolario/capo/", note: "capo は、ラテン語 caput（頭）が元。" }
+  ] },
+  "dal-segno": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「segno」", url: "https://www.treccani.it/vocabolario/segno/", note: "segno は、ラテン語 signum（しるし）が元。雨の前ぶれや、病気のきざしにも使う。" }
+  ] },
+  "a-tempo": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「tempo」", url: "https://www.treccani.it/vocabolario/tempo/", note: "tempo は、ラテン語 tempus（時）が元。日常では「時間」のほか「天気」にも使う。" },
+    { name: "Treccani イタリア語辞典「accelerando」", url: "https://www.treccani.it/vocabolario/accelerando/", note: "accelerando の説明の中で、速さを戻す合図として a tempo をあげている。" }
+  ] },
+  "tempo-primo": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「primo」", url: "https://www.treccani.it/vocabolario/primo/", note: "primo は「1番目の」。" },
+    { name: "Treccani イタリア語辞典「accelerando」", url: "https://www.treccani.it/vocabolario/accelerando/", note: "accelerando の説明の中で、速さを戻す合図として tempo primo をあげている。" }
+  ] },
+  "tempo-di-marcia": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「marcia」", url: "https://www.treccani.it/vocabolario/marcia2/", note: "marcia は、動詞 marciare（行進する）から来た言葉。走るのとは違い、そろった足どりで進むこと。" }
+  ] },
+  "ma-non-troppo": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「troppo」", url: "https://www.treccani.it/vocabolario/troppo/", note: "troppo は、フランス語 trop を取り入れた言葉。ちょうどよい程度をこえた様子に使う。" }
+  ] },
+  "tacet": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「tacet」", url: "https://www.treccani.it/vocabolario/tacet/", note: "ラテン語で「黙っている」。書かれた小節数だけ休む指示。「tacet al fine」なら、そこから曲の終わりまで休む。" }
+  ] },
+  "tranquillo": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「tranquillo」", url: "https://www.treccani.it/vocabolario/tranquillo_(Sinonimi-e-Contrari)/", note: "ラテン語 tranquillus が元。波のない海、静かな宿、心配ごとのない気持ちに使う。" }
+  ] },
+  "ruhig": { date: "2026年12月23日", refs: [
+    { name: "DWDS ドイツ語辞典「ruhig」", url: "https://www.dwds.de/wb/ruhig", note: "Ruhe（静けさ）から来た言葉。動かない海、物音のない場所、あわてない様子に使う。" }
+  ] },
+  "schnell": { date: "2026年12月23日", refs: [
+    { name: "DWDS ドイツ語辞典「schnell」", url: "https://www.dwds.de/wb/schnell", note: "短い時間で進むことや、終わることに使う。" }
+  ] },
+  "mit-daempfer": { date: "2026年12月23日", refs: [
+    { name: "DWDS ドイツ語辞典「Dämpfer」", url: "https://www.dwds.de/wb/D%C3%A4mpfer", note: "動詞 dämpfen（弱める）から来た言葉。弦楽器では駒にのせ、金管楽器ではベルに差しこむ。音量だけでなく、音色を変える道具としても説明している。" }
+  ] },
+  "lent": { date: "2026年12月23日", refs: [
+    { name: "CNRTL フランス語辞典「lent」", url: "https://www.cnrtl.fr/etymologie/lent", note: "ラテン語 lentus が元。ラテン語では、しなやかな、のんびりした、の意味もあった。modéré は、まだ辞書で確かめていない。" }
+  ] },
+  "glissando": { date: "2026年12月23日", refs: [
+    { name: "Treccani イタリア語辞典「glissando」", url: "https://www.treccani.it/vocabolario/glissando/", note: "strisciando（すべらせて）と同じ意味の指示としている。" },
+    { name: "CNRTL フランス語辞典「glisser」", url: "https://www.cnrtl.fr/etymologie/glisser", note: "なめらかな面の上を、止まらずに動くこと。氷の上をすべるときにも使う。" }
   ] }
 };

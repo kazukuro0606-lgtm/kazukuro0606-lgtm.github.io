@@ -28,7 +28,7 @@
       composerDiffs: [
         { composer: 'ロマン派後期・現代音楽', note: 'BPM 20〜40台の極限の遅さで、空間そのものを響かせる演出として使われる。' }
       ],
-      bandTip: '息が途切れないよう循環呼吸やカンニングブレス（パート内でずらして吸う）を事前に相談しておくと安心です。',
+      bandTip: '音がとぎれないよう、パート内で吸う場所をずらす相談を先にしておくと安心です。',
       relatedIds: ['largo', 'grave', 'adagio'],
       pieces: []
     },
@@ -354,7 +354,7 @@
       composerDiffs: [
         { composer: 'ロマン派・吹奏楽コンクール曲', note: '単なる最大音量ではなく、低音の支えと純正律のハーモニーが噛み合って初めて「鳥肌の立つ ff」になる。' }
       ],
-      bandTip: 'ff のときほどチューニング（特に第3音）が上ずりやすいです。和音がピタッとハモると、力まなくても1.5倍くらい大きく聞こえます！',
+      bandTip: 'ff のときほどチューニング（特に第3音）が上ずりやすいです。音量を上げるより先に、和音をそろえてみましょう。',
       relatedIds: ['forte', 'maestoso', 'allargando'],
       pieces: [{ title: '組曲《展覧会の絵》より「キエフの大門」', composer: 'M. ムソルグスキー', point: '力みではなくハーモニーの厚みで鳴り響く壮大な ff です。', youtubeId: '', searchQuery: 'Mussorgsky Great Gate of Kiev' }]
     },
@@ -980,7 +980,7 @@
       lang: 'イタリア語',
       category: '修飾語・構成',
       dictionaryMeaning: '常に、ずっとそのまま',
-      originalWord: '伊 sempre ＝「いつも・絶えず」（英語の常緑 evergreen のような継続感）',
+      originalWord: '伊 sempre ＝「いつも・絶えず」',
       coreNuance: '「途中で気を抜いて元に戻さないで、ずっと維持して！」という念押しです（例：sempre p、sempre staccato）。',
       composerDiffs: [
         { composer: '全時代共通', note: '何度も記号を書き続ける代わりに、1語「sempre」で継続を指示する。' }
@@ -1109,7 +1109,7 @@
       category: '修飾語・構成',
       dictionaryMeaning: 'その楽章（または指定区間）は休み',
       originalWord: '羅 tacere（黙っている）の変化形 ＝「（この楽器は）黙っている」（ラテン語）',
-      coreNuance: '「この楽章ではあなたの楽器は1音も吹きません」という表示。長い休符の小節数を数える代わりに Tacet と書かれます。',
+      coreNuance: '「ここはあなたの楽器は吹きません」という表示。1つの楽章をまるごと休む場合も、決まった小節数だけ休む場合もあります。長い休符の小節数を数える代わりに Tacet と書かれます。',
       composerDiffs: [
         { composer: '交響曲・吹奏楽の多楽章組曲', note: '金管楽器や特殊打楽器が静かな第2楽章だけ Tacet になるケースが多い。' }
       ],
