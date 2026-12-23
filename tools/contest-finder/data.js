@@ -333,14 +333,14 @@ window.CONTEST_PIECES = [
   {
     title: 'アルタミラ',
     composer: '八木澤 教司',
-    sizes: ['small', 'medium'],
-    sizeLabel: '小〜中編成',
+    sizes: ['small'],
+    sizeLabel: '小編成（5パート＋打楽器）',
     grade: 'easy',
     gradeLabel: '初〜中級（Grade 3）',
     strengths: ['balance', 'few-perc'],
     moods: ['story', 'dramatic'],
     moodLabel: '洞窟壁画・神秘',
-    desc: 'スペインの洞窟壁画をモチーフにした小編成向け人気作。神秘的な導入と力強いリズムで少人数でも存在感抜群。',
+    desc: 'スペインの洞窟壁画をモチーフにしたフレキシブル編成の作品。神秘的な導入と力強いリズムで少人数でも存在感抜群。',
     ytQuery: 'アルタミラ 八木澤教司 吹奏楽'
   },
   {

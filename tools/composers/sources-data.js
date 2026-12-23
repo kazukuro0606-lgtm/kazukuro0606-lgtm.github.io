@@ -59,7 +59,7 @@
       { label: 'Internationale Gustav Mahler Gesellschaft（国際グスタフ・マーラー協会 公式）', url: 'https://www.gustav-mahler.org/', note: '全集校訂・マーラー研究の公式学会' }
     ],
     debussy: [
-      { label: 'RISM Online（国際音楽資料目録：ドビュッシー関連資料）', url: 'https://rism.online/', note: '一次楽譜資料目録（※Centre de documentation Claude Debussy 個別文献は精査予定）' }
+      { label: 'フランス国立図書館の書誌（Debussy, Correspondance 1872–1918）', url: 'https://catalogue.bnf.fr/ark:/12148/cb40029124b', note: 'ドビュッシーの書簡全集（Gallimard、2005年）の書誌情報' }
     ],
     strauss: [
       { label: 'Richard-Strauss-Institut Garmisch-Partenkirchen（R.シュトラウス研究所 公式）', url: 'https://www.richard-strauss-institut.de/', note: 'ガルミッシュ＝パルテンキルヒェンの公式研究機関・博物館' }
@@ -82,8 +82,8 @@
       { label: 'Grainger Museum — The University of Melbourne（メルボルン大学 グレインジャー博物館 公式）', url: 'https://grainger.unimelb.edu.au/', note: 'グレインジャー本人が設立した一次資料博物館' }
     ],
     reed: [
-      { label: 'C.L. Barnhouse Company（公式出版社アーカイブ）', url: 'https://www.barnhouse.com/', note: 'アルフレッド・リード主要作品の公式出版社' },
-      { label: 'Alfred Music（公式出版社）', url: 'https://www.alfred.com/', note: '作品カタログ・プロフィール情報' }
+      { label: 'C.L. Barnhouse Company「Alfred Reed」', url: 'https://barnhouse.com/composer/alfred-reed/', note: '楽譜出版社による経歴と作品の一覧' },
+      { label: 'University of Miami Libraries「Alfred Reed papers」', url: 'https://atom.library.miami.edu/asm0436', note: '教えていたマイアミ大学の図書館にある、楽譜資料の目録' }
     ],
     sparke: [
       { label: 'Philip Sparke Official Website（フィリップ・スパーク公式サイト）', url: 'https://philipsparke.com/biography', note: '本人公式サイトのプロフィール・作品一覧' }
