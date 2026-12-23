@@ -37,13 +37,13 @@ window.KAZUMUSE_MONETIZE = {
     {
       badge: "BOOTH",
       title: "図と音でわかる『トロンボーン音響学』ビジュアル図鑑",
-      desc: "検証済み一次ソース17本準拠。全10Pカラー図解＋聴き比べ無圧縮WAV 5本つき。",
+      desc: "参考文献18点つき。全10Pカラー図解＋聴き比べ無圧縮WAV 5本つき。",
       url: "https://kazumuse.booth.pm/"
     },
     {
       badge: "BOOTH",
       title: "『純正律＆スライドトレーナー』広告なしオフライン保存版",
-      desc: "通信不要・スマホやPCに保存して部室でずっと使える配布版ZIP。",
+      desc: "通信不要・PCに保存して部室でずっと使える配布版ZIP。",
       url: "https://kazumuse.booth.pm/"
     }
   ]
