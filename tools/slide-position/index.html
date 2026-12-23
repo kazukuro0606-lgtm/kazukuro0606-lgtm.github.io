@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>トロンボーンのポジション早見＆さがし｜音を押すと番号が分かる | kurokawakazuki.com</title>
+  <meta name="description" content="トロンボーンのポジションを、ヘ音記号の楽譜の位置や音名から調べる無料ツール。替えポジションとF管つきにも対応。番号から、出せる音をさがすこともできます。" />
+  <link rel="canonical" href="https://kurokawakazuki.com/tools/slide-position/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    [hidden] { display: none !important; }
+    h1, h2, h3 { line-break: strict; word-break: auto-phrase; }
+    .page-hero { margin-bottom: 20px; }
+    .page-hero h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.4; color: var(--matcha); }
+    .page-hero p { margin: 0; }
+    .card h2 { margin: 0 0 10px; font-size: 1.2rem; line-height: 1.5; color: var(--matcha); }
+    .card h3 { margin: 0 0 4px; font-size: 1.1rem; line-height: 1.5; color: var(--matcha); }
+
+    /* 選ぶボタン（中身はラジオボタン） */
+    .seg { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .seg legend { padding: 0; font-size: 0.84rem; font-weight: 700; color: var(--matcha); }
+    .seg-row { display: flex; }
+    .seg label { display: grid; position: relative; flex: 1; min-width: 0; }
+    .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .seg span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 8px; margin-left: -2px; border: 2px solid var(--matcha); background: var(--white); font-size: 0.9rem; font-weight: 700; line-height: 1.35; text-align: center; }
+    .seg label:first-child span { margin-left: 0; }
+    .seg input:checked + span { background: var(--matcha); color: var(--white); text-decoration: underline; text-underline-offset: 0.3em; }
+    .seg input:disabled { cursor: not-allowed; }
+    .seg input:disabled + span { color: #6b7560; background: #f1f1ec; border-style: dashed; }
+    .seg input:focus-visible + span, .tab-btn:focus-visible, .key:focus-visible, .step-btn:focus-visible, .note-card:focus-visible, .btn:focus-visible { outline: 3px solid #1d4e89; outline-offset: 2px; z-index: 3; position: relative; }
+    .settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px 24px; margin-bottom: 18px; }
+
+    .tab-bar { display: flex; gap: 8px; margin-bottom: 18px; }
+    .tab-btn { flex: 1; min-height: 48px; padding: 8px; font: 700 0.95rem/1.4 var(--gothic); background: var(--white); color: var(--matcha); border: 2px solid var(--matcha); cursor: pointer; }
+    .tab-btn[aria-selected="true"] { background: var(--matcha); color: var(--white); border-bottom-color: var(--brass); box-shadow: inset 0 -4px 0 var(--brass); }
+
+    /* 音 → ポジション */
+    .note-top { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .staff { border: 1px solid var(--line); background: var(--white); cursor: pointer; }
+    .staff svg, .ruler svg, .note-card svg { display: block; width: 100%; height: auto; }
+    .step-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }
+    .step-btn { min-height: 44px; font: 700 0.86rem/1.3 var(--gothic); background: var(--white); color: var(--matcha); border: 2px solid var(--matcha); cursor: pointer; }
+    .step-btn:disabled { color: #6b7560; border-style: dashed; cursor: not-allowed; }
+    .note-name { margin: 0; font-family: var(--mincho); font-size: 2.2rem; font-weight: 800; line-height: 1.2; color: var(--ink); }
+    .note-sub { margin: 2px 0 0; font-size: 0.84rem; line-height: 1.6; color: var(--muted); }
+    .answers { margin: 8px 0 0; }
+    .ans { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center; justify-items: start; padding: 6px 0; border-top: 1px solid var(--line); }
+    .ans dt { font-size: 0.82rem; font-weight: 700; padding: 1px 7px; border: 1.5px solid var(--matcha); color: var(--matcha); line-height: 1.5; }
+    .ans-main dt { background: var(--matcha); color: var(--white); }
+    .ans dd { margin: 0; display: contents; }
+    .ans strong { font-family: var(--mincho); font-size: 1.5rem; line-height: 1.1; }
+    .ans-main strong { font-size: 2.6rem; }
+    .ans dd span { grid-column: 1 / -1; font-size: 0.84rem; line-height: 1.55; }
+    .hint { margin: 4px 0 0; padding-top: 6px; border-top: 1px solid var(--line); font-size: 0.82rem; line-height: 1.6; }
+    .ruler { max-width: 520px; margin-top: 12px; }
+    .note-top .ruler { grid-column: 1 / -1; margin-top: 0; }
+    .note-tools { margin-top: 10px; }
+
+    /* 鍵盤：スマホは1オクターブずつ、広い画面では全部 */
+    .key-area { margin-top: 16px; }
+    .keys { margin-top: 8px; }
+    .oct { display: none; position: relative; height: 132px; }
+    .oct.is-shown { display: block; }
+    .key { position: absolute; top: 0; padding: 0 0 6px; display: flex; align-items: flex-end; justify-content: center; border: 1.5px solid var(--matcha); font: 700 0.95rem/1.2 var(--gothic); cursor: pointer; }
+    .key-w { height: 100%; background: var(--white); color: var(--ink); }
+    .key-b { height: 58%; background: var(--ink); color: var(--white); z-index: 1; font-size: 0.82rem; }
+    .key.is-none { border-style: dashed; }
+    .key-w.is-none { background: #f1f1ec; color: #6b7560; }
+    .key-b.is-none { background: #6b7560; border-color: var(--white); }
+    .key.is-none span::before { content: "×"; display: block; font-size: 0.8rem; line-height: 1; }
+    .key[aria-pressed="true"] { background: var(--brass); color: var(--ink); border: 3px solid var(--ink); }
+    .key[aria-pressed="true"]::after { content: "●"; position: absolute; bottom: 24px; font-size: 0.7rem; }
+
+    /* ポジション → 音 */
+    .pos-pick { display: grid; gap: 12px; margin-bottom: 16px; }
+    .pos-pick .big span { font-family: var(--mincho); font-size: 1.25rem; min-height: 52px; }
+    .note-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+    .note-list li { max-width: none; }
+    .note-card { width: 100%; height: 100%; padding: 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--white); border: 1.5px solid var(--matcha); color: var(--ink); font: 500 0.8rem/1.45 var(--gothic); cursor: pointer; }
+    .note-card:hover { background: var(--foam); }
+    .note-card strong { font-family: var(--mincho); font-size: 1.3rem; line-height: 1.3; }
+    .note-card small { font-size: 0.78rem; text-align: center; }
+    .kind { padding: 0 8px; border: 1.5px solid var(--matcha); font-weight: 700; color: var(--matcha); }
+    .kind-main { background: var(--matcha); color: var(--white); }
+
+    .text .scale { list-style: none; margin: 8px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: 560px; border: 1px solid var(--line); }
+    .scale li { padding: 4px 0; text-align: center; font-size: 0.86rem; line-height: 1.5; border-left: 1px solid var(--line); }
+    .scale li:first-child { border-left: 0; }
+    .scale b { display: block; font-family: var(--mincho); font-size: 1.25rem; color: var(--matcha); }
+    .text p { margin: 0 0 10px; }
+    .text ol, .text ul { margin: 0 0 12px; padding-left: 1.4rem; }
+    .text h2:not(:first-child) { margin-top: 24px; }
+    .text a { color: var(--matcha); font-weight: 700; }
+    .text .small { font-size: 0.84rem; line-height: 1.75; color: var(--muted); }
+
+    @media (min-width: 760px) {
+      .note-top { grid-template-columns: 220px minmax(0, 1fr); gap: 14px 28px; grid-template-rows: auto 1fr; }
+      .note-top > :first-child { grid-row: 1 / 3; }
+      .note-top .ruler { grid-column: 2; width: 100%; }
+      .note-list { grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); }
+    }
+    @media (min-width: 1000px) {
+      .oct-pick { display: none; }
+      .keys { display: grid; grid-template-columns: 8fr 7fr 7fr; }
+      .oct { display: block; }
+    }
+  </style>
+  <!-- site-meta -->
+  <link rel="stylesheet" href="../../site-nav.css" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <meta property="og:title" content="トロンボーンのポジション早見＆さがし｜音を押すと番号が分かる | kurokawakazuki.com" />
+  <meta property="og:description" content="トロンボーンのポジションを、ヘ音記号の楽譜の位置や音名から調べる無料ツール。替えポジションとF管つきにも対応。番号から、出せる音をさがすこともできます。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/tools/slide-position/" />
+  <meta property="og:site_name" content="kurokawakazuki.com" />
+  <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /site-meta -->
+</head>
+<body>
+<!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../../tools/index.html" aria-current="page">ツール一覧</a><a href="../../tools/chord-finder/index.html">和音判定</a><a href="../../tools/music-terms/index.html">用語辞典</a><a href="../../tools/index.html#columns">コラム</a><a href="../../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>トロンボーンのポジション早見＆さがし</h1>
+      <p>楽譜の音から、ポジションの番号が分かります。番号から、出せる音をさがすこともできます。</p>
+    </section>
+
+    <section class="card" aria-label="ポジションを調べる">
+      <div class="settings">
+        <fieldset class="seg"><legend>楽器</legend><div class="seg-row">
+          <label><input type="radio" name="inst" value="tenor" checked /><span>テナー<br />（F管なし）</span></label>
+          <label><input type="radio" name="inst" value="f" /><span>テナーバス<br />（F管つき）</span></label>
+        </div></fieldset>
+        <fieldset class="seg"><legend>音名</legend><div class="seg-row">
+          <label><input type="radio" name="naming" value="german" checked /><span>ドイツ音名<br />（B＝シ♭、H＝シ）</span></label>
+          <label><input type="radio" name="naming" value="doremi" /><span>ドレミ</span></label>
+        </div></fieldset>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="調べ方">
+        <button type="button" class="tab-btn" id="tab-note" role="tab" aria-selected="true" aria-controls="pane-note">音から番号</button>
+        <button type="button" class="tab-btn" id="tab-pos" role="tab" aria-selected="false" aria-controls="pane-pos" tabindex="-1">番号から音</button>
+      </div>
+
+      <div id="pane-note" role="tabpanel" aria-labelledby="tab-note">
+        <div class="note-top">
+          <div>
+            <div class="staff" id="staff"></div>
+            <div class="step-row">
+              <button type="button" class="step-btn" id="up" aria-label="五線の上で1つ上へ">▲ 上へ</button>
+              <button type="button" class="step-btn" id="down" aria-label="五線の上で1つ下へ">▼ 下へ</button>
+            </div>
+            <fieldset class="seg"><legend class="sr-only">音符につく記号</legend><div class="seg-row">
+              <label><input type="radio" name="acc" value="-1" aria-label="フラット" /><span>♭</span></label>
+              <label><input type="radio" name="acc" value="0" aria-label="記号なし" /><span>なし</span></label>
+              <label><input type="radio" name="acc" value="1" aria-label="シャープ" /><span>♯</span></label>
+            </div></fieldset>
+          </div>
+          <div>
+            <p class="note-name" id="note-name"></p>
+            <p class="note-sub" id="note-same"></p>
+            <p class="note-sub" id="note-place"></p>
+            <dl class="answers" id="answer"></dl>
+            <div class="note-tools"><button type="button" class="btn btn-secondary" id="play">♪ 音を聴く</button></div>
+          </div>
+          <div class="ruler" id="ruler"></div>
+        </div>
+
+        <div class="key-area">
+          <fieldset class="seg oct-pick"><legend>音名でえらぶ</legend><div class="seg-row">
+            <label><input type="radio" name="oct" value="0" /><span>低い</span></label>
+            <label><input type="radio" name="oct" value="1" checked /><span>まんなか</span></label>
+            <label><input type="radio" name="oct" value="2" /><span>高い</span></label>
+          </div></fieldset>
+          <div class="keys" id="keys" role="group" aria-label="音名のボタン（鍵盤の並び）"></div>
+        </div>
+      </div>
+
+      <div id="pane-pos" role="tabpanel" aria-labelledby="tab-pos" hidden>
+        <div class="pos-pick">
+          <fieldset class="seg big"><legend>ポジションの番号</legend><div class="seg-row">
+            <label><input type="radio" name="pos" value="1" checked /><span>1</span></label>
+            <label><input type="radio" name="pos" value="2" /><span>2</span></label>
+            <label><input type="radio" name="pos" value="3" /><span>3</span></label>
+            <label><input type="radio" name="pos" value="4" /><span>4</span></label>
+            <label><input type="radio" name="pos" value="5" /><span>5</span></label>
+            <label><input type="radio" name="pos" value="6" /><span>6</span></label>
+            <label><input type="radio" name="pos" value="7" /><span>7</span></label>
+          </div></fieldset>
+          <fieldset class="seg" id="lever-box" hidden><legend>F管のレバー</legend><div class="seg-row">
+            <label><input type="radio" name="lever" value="0" checked /><span>押さない</span></label>
+            <label><input type="radio" name="lever" value="1" /><span>押す</span></label>
+          </div></fieldset>
+        </div>
+        <h3 id="pos-title"></h3>
+        <p class="note-sub" id="pos-note"></p>
+        <div class="ruler" id="pos-ruler"></div>
+        <ul class="note-list" id="pos-list" aria-labelledby="pos-title"></ul>
+      </div>
+      <p class="sr-only" id="live" aria-live="polite"></p>
+    </section>
+
+    <article class="card text">
+      <h2>使い方</h2>
+      <ul>
+        <li>▲▼で、音符を楽譜と同じ場所に動かします。♭か♯がついていたら、それも選びます。</li>
+        <li>音名が分かるときは、鍵盤を押すほうが早いです。</li>
+        <li>書いてある音は、全部<strong>実音</strong>（実際に鳴る音）です。ヘ音記号のトロンボーンの楽譜は、実音で書かれています。</li>
+      </ul>
+
+      <h2>楽譜が読めないときの手順</h2>
+      <ol>
+        <li>ヘ音記号の2つの点を見つけます。点にはさまれた線が<strong>F（ファ）</strong>です。</li>
+        <li>そこから、線、間、線、間と1つずつ数えて、音名を出します。</li>
+        <li>楽譜の左はしの調号を見ます。♭や♯がついている音は、このツールでも♭や♯を選びます。</li>
+        <li>番号は、迷った音にだけ書きます。全部に書くと、番号しか見なくなります。</li>
+      </ol>
+      <p>B-dur（シ♭から始まるドレミファソラシド）は、この番号です。</p>
+      <ol class="scale" aria-label="B-durの音階とポジション">
+        <li data-scale="46"><span>B</span><b>1</b></li>
+        <li data-scale="48"><span>C</span><b>6</b></li>
+        <li data-scale="50"><span>D</span><b>4</b></li>
+        <li data-scale="51"><span>Es</span><b>3</b></li>
+        <li data-scale="53"><span>F</span><b>1</b></li>
+        <li data-scale="55"><span>G</span><b>4</b></li>
+        <li data-scale="57"><span>A</span><b>2</b></li>
+        <li data-scale="58"><span>B</span><b>1</b></li>
+      </ol>
+
+      <h2>番号が同じなのに、違う音が出るのは？</h2>
+      <p>1つのポジションで、いくつも音が出るからです（倍音）。番号が合っているのに違う音なら、スライドではなく、息と口の中を変えます。くわしくは<a href="../../articles/harmonic-series.html">1つのポジションで、いくつも音が出るのはなぜ？</a>へ。</p>
+
+      <h2>替えポジションは、いつ使う？</h2>
+      <p>前後の音と近いほうを選ぶと、スライドの動きが小さくなります。たとえばCを6で吹いたあとのFは、1まで戻らず6のままでも吹けます。まず基本の番号で覚えてからで大丈夫です。</p>
+
+      <h2>「短め」と書いてある音</h2>
+      <p>同じポジションでも、第5倍音と第7倍音は低くなりやすい音です。どのくらい短くするかは楽器と人で違うので、チューナーと耳で決めてください。和音の第3音のときは、<a href="../../articles/just-intonation.html">低めのままが合うこともあります</a>。</p>
+      <p>F管のポジションも、楽器とF管の抜き具合で変わります。ここの場所は目安です。</p>
+
+      <h2>次に使うなら</h2>
+      <ul>
+        <li><a href="../../trainer/index.html">純正律＆スライドトレーナー</a>：和音を鳴らして、音程をくわしく合わせる</li>
+        <li><a href="../../articles/slide-positions.html">遠いポジションほど、間隔が広いのはなぜ？</a></li>
+        <li><a href="../../articles/high-notes.html">トロンボーンの高い音が出ないときは</a></li>
+        <li>それでも困ったら、<a href="../ask/index.html">練習の質問箱</a>へどうぞ。</li>
+      </ul>
+      <p class="small">ポジションは、B管とF管の倍音列を半音ずつ下げて計算し、確かめました。替えポジションは、よく使うものだけをのせています。テノール記号には、まだ対応していません。F管つきの番号が6つになることは、<a href="https://www.yamaha.com/en/musical_instrument_guide/trombone/play/play003.html" target="_blank" rel="noopener noreferrer">ヤマハの楽器解説（英語）</a>で確かめました。</p>
+      <p class="small">紙で手元に置きたい人には、印刷用の「スライドポジション表」（有料）が<a href="https://kazumuse.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a>にあります。</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>&copy; Kazuki Kurokawa</p>
+      <div class="footer-links">
+        <a href="https://kurokawakazuki.com/">プロフィール</a>
+        <a href="../index.html">ツール一覧</a>
+        <a href="../../trainer/index.html">スライドトレーナー</a>
+        <a href="https://kurokawakazuki.com/about.html">運営者情報</a>
+        <a href="https://kurokawakazuki.com/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/remember.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+  <script src="../../ads-config.js"></script>
+</body>
+</html>
