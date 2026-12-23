@@ -272,6 +272,10 @@
     .t-rows a:hover, .t-rows a:focus-visible { border-color: var(--matcha); background: var(--foam); }
     .t-rows span { font-size: 0.84rem; color: #3d4832; }
     .t-rows-1 strong { font-size: 0.94rem; }
+    .col-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .col-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 0.86rem; font-weight: 700; color: var(--matcha); text-decoration: none; border: 1.5px solid var(--matcha); }
+    .col-jump a:hover, .col-jump a:focus-visible { background: var(--brass); }
+    #columns h3.sub-cat { margin-top: 26px; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../site-nav.css" />
@@ -384,20 +388,34 @@
         <span class="sec-rule"></span>
         <h2 class="sec">吹奏楽・合奏・部活の実践コラム</h2>
         <p class="sec-sub">明日の合奏やパート練習ですぐ試せる実践ガイドです。</p>
+        <nav class="col-jump" aria-label="コラムの分類">
+          <a href="#columns-ensemble">合奏</a>
+          <a href="#columns-trombone">トロンボーン</a>
+          <a href="#columns-club">練習・本番・部活</a>
+          <a href="#columns-pitch">音程</a>
+          <a href="#columns-brass">金管のしくみ</a>
+        </nav>
       </div>
 
+      <h3 class="sub-cat" id="columns-ensemble">合奏・チューニング</h3>
       <ul class="t-rows t-rows-1">
-        <li><a href="../articles/transposing-instruments.html"><strong>【合奏】「実音」と楽譜の音名が違うのはなぜ？──移調楽器のしくみ</strong></a></li>
         <li><a href="../articles/tuning-bflat.html"><strong>【吹奏楽】チューニングはなぜB（ベー）なの？──オケが「ラ」で合わせる理由も</strong></a></li>
-        <li><a href="../articles/high-notes.html"><strong>【トロンボーン】高い音が出ないときは、息の音を「ふー」から「ひゅー」へ</strong></a></li>
-        <li><a href="../articles/breath-control.html"><strong>【トロンボーン】ブレスが続かないのはなぜ？──息の量と、使う速さ</strong></a></li>
-        <li><a href="../articles/practice-with-rest.html"><strong>【練習】休むのも練習？──頭の中で吹く時間の使い方</strong></a></li>
-        <li><a href="../articles/trombone-care.html"><strong>【トロンボーン】お手入れは毎日・ときどき・たまに何をする？</strong></a></li>
+        <li><a href="../articles/transposing-instruments.html"><strong>【合奏】「実音」と楽譜の音名が違うのはなぜ？──移調楽器のしくみ</strong></a></li>
         <li><a href="../articles/ritardando-together.html"><strong>【合奏】rit.がバラバラになるのはなぜ？──遅くする形とそろえ方</strong></a></li>
         <li><a href="../articles/blend-sound.html"><strong>【合奏】「音が溶ける」って、何をそろえること？──出だし・音量・音色</strong></a></li>
+        <li><a href="../articles/strings-to-woodwinds.html"><strong>【木管】弦楽器みたいに吹くには？──《メリー・ウィドウ》で試す6つのコツ</strong></a></li>
+      </ul>
+      <h3 class="sub-cat" id="columns-trombone">トロンボーンの吹き方・手入れ</h3>
+      <ul class="t-rows t-rows-1">
+        <li><a href="../articles/high-notes.html"><strong>【トロンボーン】高い音が出ないときは、息の音を「ふー」から「ひゅー」へ</strong></a></li>
+        <li><a href="../articles/breath-control.html"><strong>【トロンボーン】ブレスが続かないのはなぜ？──息の量と、使う速さ</strong></a></li>
+        <li><a href="../articles/trombone-care.html"><strong>【トロンボーン】お手入れは毎日・ときどき・たまに何をする？</strong></a></li>
+      </ul>
+      <h3 class="sub-cat" id="columns-club">練習・本番・部活</h3>
+      <ul class="t-rows t-rows-1">
+        <li><a href="../articles/practice-with-rest.html"><strong>【練習】休むのも練習？──頭の中で吹く時間の使い方</strong></a></li>
         <li><a href="../articles/stage-tremor.html"><strong>【本番】手や唇、息が震えるのはなぜ？──止めようとしない準備のしかた</strong></a></li>
         <li><a href="../articles/part-leader-correcting.html"><strong>【パートリーダー】後輩への注意、どう伝える？──その場か1対1か</strong></a></li>
-        <li><a href="../articles/strings-to-woodwinds.html"><strong>【木管】弦楽器みたいに吹くには？──《メリー・ウィドウ》で試す6つのコツ</strong></a></li>
       </ul>
 
       <div class="sec-head" id="columns-acoustics" style="margin-top: 44px;">
@@ -406,17 +424,21 @@
         <p class="sec-sub">研究で分かっていることを、部活で試せる練習にしました。</p>
       </div>
 
+      <h3 class="sub-cat" id="columns-pitch">音程・ハーモニー</h3>
       <ul class="t-rows t-rows-1">
         <li><a href="../articles/just-intonation.html"><strong>チューナーは合っているのに、和音が濁るのはなぜ？──第3音の「14セント」</strong></a></li>
+        <li><a href="../articles/beats-consonance.html"><strong>うなりは、どうやって消す？──「高いか低いか分からない」ときの探し方</strong></a></li>
+        <li><a href="../articles/difference-tone.html"><strong>2人で吹くと、低い音が聴こえる？──差音で3度を合わせる</strong></a></li>
+        <li><a href="../articles/temperature-pitch.html"><strong>冬の朝、音程が低いのはなぜ？──温度と息とチューニングの順番</strong></a></li>
+      </ul>
+      <h3 class="sub-cat" id="columns-brass">金管のしくみ</h3>
+      <ul class="t-rows t-rows-1">
+        <li><a href="../articles/harmonic-series.html"><strong>1つのポジションで、いくつも音が出るのはなぜ？──ベルとマウスピースの仕事</strong></a></li>
+        <li><a href="../articles/pedal-tone.html"><strong>ペダルBが当たりにくいのはなぜ？──支えが少ない、いちばん下の音</strong></a></li>
+        <li><a href="../articles/slide-positions.html"><strong>遠いポジションほど、間隔が広いのはなぜ？──スライドの長さを計算してみた</strong></a></li>
+        <li><a href="../articles/lip-buzz.html"><strong>マウスピースだけの練習は、やったほうがいい？──唇と管の関係</strong></a></li>
         <li><a href="../articles/brassiness-shockwave.html"><strong>ffで音がバリッと鳴るのはなぜ？──管の中で起きていること</strong></a></li>
         <li><a href="../articles/bell-directivity.html"><strong>客席では、自分の音はどう聴こえる？──ベルの向きと録音のしかた</strong></a></li>
-        <li><a href="../articles/slide-positions.html"><strong>遠いポジションほど、間隔が広いのはなぜ？──スライドの長さを計算してみた</strong></a></li>
-        <li><a href="../articles/pedal-tone.html"><strong>ペダルBが当たりにくいのはなぜ？──支えが少ない、いちばん下の音</strong></a></li>
-        <li><a href="../articles/harmonic-series.html"><strong>1つのポジションで、いくつも音が出るのはなぜ？──ベルとマウスピースの仕事</strong></a></li>
-        <li><a href="../articles/lip-buzz.html"><strong>マウスピースだけの練習は、やったほうがいい？──唇と管の関係</strong></a></li>
-        <li><a href="../articles/temperature-pitch.html"><strong>冬の朝、音程が低いのはなぜ？──温度と息とチューニングの順番</strong></a></li>
-        <li><a href="../articles/difference-tone.html"><strong>2人で吹くと、低い音が聴こえる？──差音で3度を合わせる</strong></a></li>
-        <li><a href="../articles/beats-consonance.html"><strong>うなりは、どうやって消す？──「高いか低いか分からない」ときの探し方</strong></a></li>
       </ul>
 
       <div class="km-ad-wrap" data-ad-slot="portal_bottom"></div>

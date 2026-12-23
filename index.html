@@ -73,7 +73,7 @@ h2{font-size:clamp(1.8rem,4.6vw,2.6rem)}
 .js .rule{transition:transform .7s var(--ease) var(--d,0s)}
 .js .mask>span{transition:transform .8s var(--ease) calc(var(--d,0s) + .45s)}
 .js .step{transition:opacity .7s var(--d,0s),transform .7s var(--ease) var(--d,0s)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.js .rise,.js .rule,.js .mask>span,.js .step{transform:none!important;opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{.js *{transform:none!important;opacity:1!important}}
 </style>
   <!-- site-meta -->
@@ -96,7 +96,7 @@ h2{font-size:clamp(1.8rem,4.6vw,2.6rem)}
 .hero{background:var(--matcha);color:#fff;padding:clamp(20px,4vw,44px) 0 clamp(48px,7vw,80px)}
 .hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 20px}
 h1{writing-mode:vertical-rl;font-size:clamp(3.2rem,15vw,4.2rem);line-height:1.1;letter-spacing:.06em;white-space:nowrap}
-.pic{position:relative;overflow:hidden;background:#566b2a;height:clamp(300px,48svh,400px)}
+.pic{position:relative;overflow:hidden;background:#566b2a;height:clamp(250px,38svh,360px)}
 .rise{position:absolute;inset:0;display:flex;flex-direction:column;padding:14px 0;background:linear-gradient(112deg,transparent 30%,#ffffff4d 30.4% 47%,transparent 47.4% 52%,#ffffff4d 52.4% 64%,transparent 64.4%),var(--brass)}
 .rise button{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--matcha);padding:0 14px 0 0;cursor:pointer;font:500 1rem/1 var(--mincho);min-height:0;-webkit-tap-highlight-color:transparent}
 .hero :focus-visible{outline-color:var(--brass)}
@@ -111,10 +111,13 @@ h1{writing-mode:vertical-rl;font-size:clamp(3.2rem,15vw,4.2rem);line-height:1.1;
 .say{grid-column:1/-1}
 .cap{font-size:.875rem;line-height:1.6;margin-bottom:26px}
 .who{font:800 clamp(1.45rem,5.6vw,2.1rem)/1.45 var(--mincho)}
-.lead{margin:14px 0 24px;max-width:33em}
-.go{display:flex;flex-wrap:wrap;gap:12px}
+.lead{margin:22px 0 0;max-width:33em}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+/* 最初の画面は、待たせずに文字とボタンを出す */
+.js .hero .mask>span{transition-delay:.15s}
 .go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:700;text-decoration:none;border:2px solid #fff}
 .go a:first-child{background:var(--brass);border-color:var(--brass);color:var(--matcha)}
+@media(max-width:480px){.go{gap:10px}.go a{padding:0 14px;font-size:.95rem}}
 @media(min-width:820px){
   .hero .wrap{grid-template-columns:auto minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(28px,4vw,56px);align-items:end}
   h1{font-size:clamp(5rem,9vw,7.4rem);align-self:start}
@@ -137,11 +140,11 @@ h1{writing-mode:vertical-rl;font-size:clamp(3.2rem,15vw,4.2rem);line-height:1.1;
 <button type="button" data-n="8" aria-label="第8倍音 B を鳴らす"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50L5 40L10 30L16 22L21 15L26 11L31 10L36 11L42 15L47 22L52 30L57 40L62 50L68 60L73 70L78 78L83 85L89 89L94 90L99 89L104 85L109 78L115 70L120 60L125 50L130 40L135 30L141 22L146 15L151 11L156 10L161 11L167 15L172 22L177 30L182 40L188 50L193 60L198 70L203 78L208 85L214 89L219 90L224 89L229 85L234 78L240 70L245 60L250 50L255 40L260 30L266 22L271 15L276 11L281 10L286 11L292 15L297 22L302 30L307 40L312 50L318 60L323 70L328 78L333 85L339 89L344 90L349 89L354 85L359 78L365 70L370 60L375 50L380 40L385 30L391 22L396 15L401 11L406 10L411 11L417 15L422 22L427 30L432 40L438 50L443 60L448 70L453 78L458 85L464 89L469 90L474 89L479 85L484 78L490 70L495 60L500 50L505 40L510 30L516 22L521 15L526 11L531 10L536 11L542 15L547 22L552 30L557 40L562 50L568 60L573 70L578 78L583 85L589 89L594 90L599 89L604 85L609 78L615 70L620 60L625 50L630 40L635 30L641 22L646 15L651 11L656 10L661 11L667 15L672 22L677 30L682 40L688 50L693 60L698 70L703 78L708 85L714 89L719 90L724 89L729 85L734 78L740 70L745 60L750 50L755 40L760 30L766 22L771 15L776 11L781 10L786 11L792 15L797 22L802 30L807 40L812 50L818 60L823 70L828 78L833 85L839 89L844 90L849 89L854 85L859 78L865 70L870 60L875 50L880 40L885 30L891 22L896 15L901 11L906 10L911 11L917 15L922 22L927 30L932 40L938 50L943 60L948 70L953 78L958 85L964 89L969 90L974 89L979 85L984 78L990 70L995 60L1000 50"/></svg><b>B</b></button>
 </div></div>
     <div class="say">
-      <p class="cap step" style="--d:2.2s">絵はB管の自然倍音、第1から第8まで。さわると鳴ります。</p>
-      <span class="rule" style="--d:.9s"></span>
-      <p class="who mask" style="--d:.9s"><span>洗足学園音楽大学<br>トロンボーン専攻</span></p>
-      <p class="lead step" style="--d:1.8s">演奏のかたわら、中高生へのレッスンや部活指導、練習法の記事・教材づくりをしています。「明日の練習で何をすればいいか」が分かる発信を続けています。</p>
-      <p class="go step" style="--d:2s"><a href="tools/">無料ツール・辞典を開く</a><a href="#works">記事・教材・SNS</a><a href="#contact">レッスンの相談</a></p>
+      <p class="cap step" style="--d:.4s">絵はB管の自然倍音、第1から第8まで。さわると鳴ります。</p>
+      <span class="rule"></span>
+      <p class="who mask"><span>洗足学園音楽大学<br>トロンボーン専攻</span></p>
+      <p class="go step" style="--d:.2s"><a href="tools/">無料ツール・辞典を開く</a><a href="tools/index.html#columns">コラムを読む</a><a href="#works">記事・教材・SNS</a><a href="#contact">レッスンの相談</a></p>
+      <p class="lead step" style="--d:.3s">演奏のかたわら、中高生へのレッスンや部活指導、練習法の記事・教材づくりをしています。「明日の練習で何をすればいいか」が分かる発信を続けています。</p>
     </div>
   </div>
 </header>
@@ -270,8 +273,8 @@ footer a{display:inline-block;padding:8px 0}
     },{rootMargin:'0px 0px -12% 0px'});
     items.forEach(x=>io.observe(x));
   }else items.forEach(x=>x.classList.add('in'));
-  // 文字の書体がそろってから始める（待つのは最長1.2秒）
-  Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,1200))]).then(start);
+  // 文字の書体がそろってから始める（待つのは最長0.4秒）
+  Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,400))]).then(start);
 
   // 倍音：さわった波がふるえて、その高さの音が鳴る（第1倍音 = 58.27Hz）
   let ac;
