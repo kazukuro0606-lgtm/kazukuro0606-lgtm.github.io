@@ -364,9 +364,9 @@
       reading: 'リンフォルツァンド',
       lang: 'イタリア語',
       category: '強弱',
-      dictionaryMeaning: '急に強めて（数音をまとめて強調）',
+      dictionaryMeaning: '急に、短くだんだん強く',
       originalWord: '伊 rinforzare ＝「補強する」「力を増強する」（英語 reinforce と同語源）',
-      coreNuance: 'sfz が「1音だけ」への鋭いアクセントなのに対し、rfz は**「数音〜短いフレーズ全体をグッと補強して押し出す」**ニュアンスを持ちます。',
+      coreNuance: '急で短い crescendo を表します。sfz は、書かれた音を強くするしるしです。rfz は1つの音ではなく、**フレーズ全体や、その一部を強めます**。',
       composerDiffs: [
         { composer: 'ハイドン・ベートーヴェン・ロマン派', note: '短い急激なクレッシェンドのように、フレーズに熱いエネルギーを注ぎ込む場面で使われる。' }
       ],
@@ -559,8 +559,8 @@
       lang: 'イタリア語',
       category: '発想・性格',
       dictionaryMeaning: '楽しく、陽気に、おどけて',
-      originalWord: '伊 gioco ＝「遊び・ゲーム」（英語 joke と同語源）',
-      coreNuance: 'ゲームや遊びを楽しむような、明るく無邪気でウキウキした気分を表します。',
+      originalWord: 'ラテン語 iocus ＝「冗談」（英語 joke と同じ元の言葉）',
+      coreNuance: '冗談が好きな人や、ふざけた文章にも使う言葉です。楽譜では、陽気に、遊ぶように演奏します。カタカナでは「ジオコーソ」と書くこともあります。',
       composerDiffs: [
         { composer: 'ハイドン・モーツァルト・吹奏楽の軽快な舞曲', note: '弾むリズムやユーモラスな掛け合いにぴったりなキャラクター指示。' }
       ],
@@ -1271,7 +1271,7 @@
       category: '速度変化',
       dictionaryMeaning: 'だんだん生き生きと速く／だんだん引き止めて遅く',
       originalWord: '仏 animer（命を吹き込む・活気づける）／ retenir（引き止める）',
-      coreNuance: 'イタリア語の animando（accelerando系）と ritenendo（ritardando系）に対応するフランス語の定番表現です。',
+      coreNuance: 'En animant は「だんだん活気づけて」、En retenant は「引き止めながら」という意味です。向きが反対の2つを、組にして覚えると楽です。',
       composerDiffs: [
         { composer: 'ドビュッシー・ラヴェル・フォーレ', note: '自然な波の満ち引きのように、呼吸と連動した繊細なテンポ変化を求める。' }
       ],

@@ -117,7 +117,7 @@
       category: 'テンポ',
       dictionaryMeaning: '遅く',
       originalWord: '伊 lento ＝「遅い」「のろい」「ゆるやかな」',
-      coreNuance: 'Largo（幅広さ）や Adagio（くつろぎ）と比べ、純粋に「時間経過の遅さ・静けさ」をストレートに示す言葉です。',
+      coreNuance: '川がゆっくり流れる様子や、弱い火にも使う日常の言葉です。Adagio や Largo との速さの順番は、本によって違います。数字だけで決めず、曲の雰囲気に合わせます。',
       composerDiffs: [
         { composer: 'ショパン・ドビュッシー等', note: '静寂や内省的な空気感を出すために好んで使われる。' },
         { composer: '吹奏楽の現代曲', note: '曲の冒頭やコーダで、場面を一気に静める指示として頻繁に登場する。' }
@@ -133,7 +133,7 @@
       category: 'テンポ',
       dictionaryMeaning: '中くらいの速さで',
       originalWord: '伊 moderato ＝「節度のある」「控えめな」「穏健な」',
-      coreNuance: '「速すぎず、遅すぎず、ちょうどいい節度を持って」という意味。極端に走ったり重くなりすぎたりしない、バランスの良いテンポです。',
+      coreNuance: '「やりすぎない」という意味の言葉です。日本では「中くらいの速さ」と習いますが、イタリア語辞典では「ややゆっくり」と説明されています。Allegro などに付くと、「速くしすぎない」という意味になります。',
       composerDiffs: [
         { composer: '単独表記 vs 複合表記', note: 'Allegro moderato（ほどよく快活に）のように他の語に添えて「やりすぎない」ブレーキ役として使われることも非常に多い。' }
       ],
@@ -195,7 +195,7 @@
       category: '速度変化',
       dictionaryMeaning: 'だんだん遅く',
       originalWord: '伊 ritardare ＝「遅らせる」「引き延ばす」（tardo「遅い」が語源）',
-      coreNuance: '意志を持って意図的にブレーキをかけ、だんだんテンポを遅らせていくニュアンスです。',
+      coreNuance: 'だんだん遅くする、いちばんよく使う言葉です。rallentando とは元の言葉が違いますが、イタリア語辞典の説明はどちらも「少しずつ遅くする」で、はっきりした差はありません。',
       composerDiffs: [
         { composer: '古典派〜現代全般', note: 'フレーズの終わりや終止（カデンツ）に向かって、計画的に減速する場面で最も広く使われる。' }
       ],
@@ -210,11 +210,11 @@
       category: '速度変化',
       dictionaryMeaning: 'だんだんゆるやかに',
       originalWord: '伊 rallentare ＝「ゆるめる」「勢いを弱める」（lento「遅い」が語源）',
-      coreNuance: 'ritardando が「ブレーキを踏む」イメージなのに対し、rallentando は「ペダルを離して自然にスピードがゆるんでいく」ような、やわらかい減速感を含みます。',
+      coreNuance: '元の言葉は「ゆるめる」です。イタリア語辞典の説明は ritardando と同じ「少しずつ遅くする」で、はっきりした差はありません。どのくらい遅くするかは、曲の流れと指揮で決めます。',
       composerDiffs: [
         { composer: 'ロマン派・印象派', note: '曲の余韻を残して静かに収束していく場面や、diminuendo とセットで使われることが多い。' }
       ],
-      bandTip: 'テンポをゆるめながら音の角も丸くしていくと、rit. とのニュアンスの違いが出せます。',
+      bandTip: '元の「ゆるめる」という意味を思い浮かべて、息は止めずに流したまま遅くします。どこまで遅くするかは、合奏で先に決めておくとそろいます。',
       relatedIds: ['ritardando', 'morendo', 'cedez']
     },
     {
@@ -302,7 +302,7 @@
       category: '強弱',
       dictionaryMeaning: 'その音を特に強く',
       originalWord: '伊 sforzare ＝「力を込める」「無理に押し出す」（forza「力」が語源）',
-      coreNuance: 'ただうるさく叩くのではなく、その1音に強いエネルギーや感情のアクセントをグッと込める表現です。',
+      coreNuance: '書かれた音、または音のまとまりを、とくに強くします。どのくらい強くするかは、まわりの音量に合わせます。',
       composerDiffs: [
         { composer: '古典派（ハイドン・ベートーヴェン）', note: '弱拍（2拍目や4拍目）に置いて、リズムの意外性や緊張感を生み出すことが多い。' },
         { composer: 'ロマン派・吹奏楽', note: '曲の文脈（p の中の sfz か、ff の中の sfz か）によって強さの度合いを変えるのが鉄則。' }
@@ -333,7 +333,7 @@
       category: '強弱',
       dictionaryMeaning: '消え入るように',
       originalWord: '伊 morire（死ぬ）の現在分詞 ＝「死にゆくように」「息絶えるように」',
-      coreNuance: '単に音量を小さくする（dim.）だけでなく、**音量とテンポ（生命力）の両方がゆっくりと無音へ溶けていく**深いニュアンスを持ちます。',
+      coreNuance: 'だんだん弱くして、最後はとても小さな音まで落とします。イタリア語辞典の説明は音の強さだけで、テンポのことは書かれていません。テンポもゆるめるかどうかは、曲の流れと指揮で決めます。',
       composerDiffs: [
         { composer: 'ロマン派（ショパン・マーラー・チャイコフスキー等）', note: '楽章の終結部で、聴き手が「いつ音が消えたか分からない」ほどの極限の静寂を作るために使われる。' }
       ],
@@ -409,8 +409,8 @@
       lang: 'イタリア語',
       category: '発想・性格',
       dictionaryMeaning: '表情豊かに',
-      originalWord: '伊 esprimere ＝「絞り出す」「外へ押し出す」（コーヒーの「エスプレッソ」と同語源！）',
-      coreNuance: '内面にある感情や想いを、ぎゅっと濃縮して外へ押し出すような濃い表現力を意味します。',
+      originalWord: '伊 esprimere ＝「言い表す」「外に出す」',
+      coreNuance: 'イタリア語では、気持ちがよく伝わる話し方や目つきにも使う言葉です。楽譜では、とくに旋律を、気持ちがはっきり伝わるように演奏します。',
       composerDiffs: [
         { composer: 'ロマン派・後期ロマン派（ブラームス・マーラー等）', note: '単なる美しい演奏を超えて、わずかな間の取り方や音色の濃淡、ビブラート等を駆使した深い表現を求める。' }
       ],
@@ -425,7 +425,7 @@
       category: '発想・性格',
       dictionaryMeaning: '威厳をもって、堂々と',
       originalWord: '伊 maestà ＝「威厳」「王の風格」（英語 majesty と同語源）',
-      coreNuance: '王様や儀式のような気品と堂々たる風格を表します。乱暴に大音量で吹き鳴らすのとは正反対の「品格ある力強さ」です。',
+      coreNuance: '山や大きな建物の、厳かで立派な様子にも使う言葉です。落ち着いて、重みのある演奏をします。この言葉だけが書かれているときは、Andante より少し遅めが目安です。',
       composerDiffs: [
         { composer: 'エルガー（威風堂々）・吹奏楽マーチ／序曲', note: '堂々とした歩みと豊かな金管の響きで、聴き手を圧倒する荘厳な場面の象徴。' }
       ],
@@ -484,8 +484,8 @@
       lang: 'フランス語',
       category: '速度変化',
       dictionaryMeaning: '少しゆるめて（rit.）',
-      originalWord: '仏 céder ＝「譲る」「身を引く」「力を抜く」',
-      coreNuance: 'フランス音楽で頻出する減速指示。イタリア語の ritardando のように強くブレーキを踏むのではなく、**すっと身を引いて相手や余韻に道を譲るような繊細なゆるめ方**を表します。',
+      originalWord: '仏 céder ＝「譲る」「（押されて）ゆるむ」',
+      coreNuance: '席や順番を譲るときにも使う言葉です。楽譜では、**ほんの少しテンポをゆるめます**。イタリア語の poco ritardando（少しだけ遅く）に近い指示です。',
       composerDiffs: [
         { composer: 'ドビュッシー・ラヴェル・フランス吹奏楽曲', note: 'Un peu cédez（ほんの少しゆるめて）の形で、色彩の変化やフレーズの移ろいを優雅に描くために多用される。' }
       ],
@@ -516,6 +516,11 @@
   const LANGUAGES = ['すべて', 'イタリア語', 'ドイツ語', 'フランス語'];
   const QUICK_IDS = ['allegro', 'andante', 'dolce', 'subito', 'morendo', 'sforzando', 'legato', 'staccato', 'fermata', 'cedez'];
 
+  /** 大文字小文字とアクセント記号のちがいをなくす（cedez で Cédez を探せるようにする） */
+  function fold(text) {
+    return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
   /**
    * 検索クエリ・カテゴリ・言語・頭文字で用語を絞り込む
    * @param {string} query 検索文字列（英字・カタカナ・日本語）
@@ -525,7 +530,7 @@
    * @returns {MusicTerm[]}
    */
   function filterTerms(query, category, lang, initial) {
-    const q = (query || '').trim().toLowerCase();
+    const q = fold((query || '').trim());
     const init = (initial || 'ALL').toUpperCase();
     return ALL_TERMS.filter(function (item) {
       if (category && category !== 'すべて' && item.category !== category) {
@@ -543,7 +548,7 @@
       if (!q) {
         return true;
       }
-      const haystack = [
+      const haystack = fold([
         item.term,
         item.reading,
         item.dictionaryMeaning,
@@ -551,7 +556,7 @@
         item.coreNuance,
         item.bandTip,
         item.composerDiffs.map(function (c) { return c.composer + ' ' + c.note; }).join(' ')
-      ].join(' ').toLowerCase();
+      ].join(' '));
       return haystack.indexOf(q) !== -1;
     });
   }

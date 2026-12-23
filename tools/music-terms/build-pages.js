@@ -75,8 +75,12 @@ function renderReferencePiecesHtml(pieces) {
  */
 function renderTermSourcesHtml(lang, term, id) {
   if (CHECKED[id]) {
-    return `
-      <li><a href="${CHECKED[id].url}" target="_blank" rel="noopener noreferrer">Treccani イタリア語辞典「${escapeHtml(term)}」</a>（2026年12月22日に確認）<br>${escapeHtml(CHECKED[id].note)}</li>`;
+    const c = CHECKED[id];
+    const refs = c.refs || [{ name: 'Treccani イタリア語辞典「' + term + '」', url: c.url, note: c.note }];
+    return refs.map(function (r) {
+      return `
+      <li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.name)}</a>（${c.date || '2026年12月22日'}に確認）<br>${escapeHtml(r.note)}</li>`;
+    }).join('');
   }
   const headword = term.split(/[\s(/]/)[0].trim();
   if (lang === 'イタリア語') {
@@ -112,8 +116,8 @@ function renderTermPage(item, termMap) {
     .filter(Boolean)
     .join('\n        ');
 
-  const pageTitle = `${item.term}（${item.reading}）の本来の意味・語源と作曲家別の違い${pieces.length ? '【参考演奏あり】' : ''} | kurokawakazuki.com`;
-  const metaDesc = `音楽用語「${item.term}（${item.reading}）」は単なる「${item.dictionaryMeaning}」だけではありません。${item.originalWord}という本来の語源、作曲家ごとの使い方の違い、吹奏楽での演奏ヒント${pieces.length ? 'と参考演奏曲' : ''}まで解説。`;
+  const pageTitle = `${item.term}（${item.reading}）の意味｜楽譜での使い方と元の言葉 | kurokawakazuki.com`;
+  const metaDesc = `音楽用語 ${item.term}（${item.reading}）の意味は「${item.dictionaryMeaning}」。元の${item.lang}の意味、曲での使われ方、吹奏楽で演奏するときのヒントをまとめました。`;
 
   return `<!DOCTYPE html>
 <html lang="ja">
@@ -369,7 +373,7 @@ function updateSitemap() {
   const xml = fs.readFileSync(file, 'utf8')
     .replace(/[ \t]*<url>(?:(?!<\/url>)[\s\S])*?music-terms\/terms\/[\s\S]*?<\/url>\r?\n/g, '');
   const urls = Object.keys(CHECKED).sort().map(function (id) {
-    return `  <url>\n    <loc>${base}${id}.html</loc>\n    <lastmod>2026-12-22</lastmod>\n    <priority>0.6</priority>\n  </url>\n`;
+    return `  <url>\n    <loc>${base}${id}.html</loc>\n    <lastmod>2026-12-23</lastmod>\n    <priority>0.6</priority>\n  </url>\n`;
   }).join('');
   fs.writeFileSync(file, xml.replace('</urlset>', urls + '</urlset>'), 'utf8');
 }

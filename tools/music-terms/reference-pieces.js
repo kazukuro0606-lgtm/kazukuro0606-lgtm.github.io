@@ -242,7 +242,7 @@
       {
         title: '交響曲第3番 ヘ長調 第3楽章（Poco allegretto）',
         composer: 'J. ブラームス',
-        point: 'チェロやホルンが内面から絞り出すように歌う、深い Espressivo の名旋律です。',
+        point: 'チェロやホルンが、気持ちのこもった長い旋律を歌います。',
         youtubeId: '',
         searchQuery: 'Brahms Symphony No 3 3rd movement'
       }
@@ -281,6 +281,15 @@
         point: 'マーラーがドイツ語で「非常にゆっくりと」と指示した、深い祈りと愛に満ちた名楽章です。',
         youtubeId: '',
         searchQuery: 'Mahler Symphony No 5 Adagietto Sehr langsam'
+      }
+    ],
+    giocoso: [
+      {
+        title: '交響曲第4番 ホ短調 第3楽章（Allegro giocoso）',
+        composer: 'J. ブラームス',
+        point: '楽章の速度の言葉が Allegro giocoso です。力強くて明るい、はずむような音楽が続きます。',
+        youtubeId: '',
+        searchQuery: 'ブラームス 交響曲第4番 第3楽章'
       }
     ],
     cedez: [
