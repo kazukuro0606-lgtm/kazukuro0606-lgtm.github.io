@@ -70,14 +70,14 @@
       reading: 'アンダンティーノ',
       lang: 'イタリア語',
       category: 'テンポ',
-      dictionaryMeaning: 'Andante よりやや速く（時代によりやや遅く）',
+      dictionaryMeaning: 'Andante に近い速さ（やや速い・やや遅い、の2つの説がある）',
       originalWord: '伊 andante ＋ 縮小辞 -ino ＝「小さなアンダンテ」',
-      coreNuance: '語源的には「歩く度合いが小さい（＝遅い）」とも「軽やかな歩み（＝速い）」とも取れるため、時代によって解釈が揺れた珍しい用語です。',
+      coreNuance: '「小さなアンダンテ」という形の言葉で、速い・遅いのどちらに取るかが分かれます。イタリア語辞典 Treccani は「アンダンテより少し遅い」と説明していますが、日本の部活では「やや速い」と習うことも多い用語です。',
       composerDiffs: [
         { composer: '18世紀（古典派）', note: 'Andante より少し遅めと解釈されるケースもあった。' },
-        { composer: '19世紀以降（ロマン派〜現代）', note: 'ほぼ一貫して「Andante よりやや速く・軽やかに」の意味で使われる。' }
+        { composer: '19世紀以降（ロマン派〜現代）', note: '「Andante よりやや速く・軽やかに」と取ることが多いとされる。' }
       ],
-      bandTip: '曲の時代や雰囲気を見て、軽やかな歩幅を保つのが現代吹奏楽での基本です。',
+      bandTip: '言葉だけでは速さが決まりません。メトロノームの数字、曲の時代、前後の速さを見て、合奏でそろえておきましょう。',
       relatedIds: ['andante', 'moderato', 'allegretto'],
       pieces: []
     },
@@ -185,9 +185,9 @@
       reading: 'リテヌート',
       lang: 'イタリア語',
       category: '速度変化',
-      dictionaryMeaning: 'ただちに遅く（引き止めて）',
+      dictionaryMeaning: '遅く（すぐに引き止める、と区別することも多い）',
       originalWord: '伊 ritenere ＝「引き止める」「抑える」',
-      coreNuance: 'ritardando（だんだん遅く）と混同されやすいですが、本来は**「その瞬間からすぐにテンポをグッと引き止める」**指示です。',
+      coreNuance: 'ritardando（だんだん遅く）と混同されやすいですが、**「すぐに引き止める」**指示として区別して習うことが多い言葉です。ただし、イタリア語辞典 Treccani はリタルダンドと同じ意味としていて、必ず区別されるわけではありません。',
       composerDiffs: [
         { composer: 'ベートーヴェン・ブラームス・現代曲', note: '数拍だけグッと踏みとどまって強調し、すぐ a tempo に戻る劇的な使い方がある。' }
       ],
@@ -201,13 +201,13 @@
       reading: 'カランド',
       lang: 'イタリア語',
       category: '速度変化',
-      dictionaryMeaning: 'だんだん遅く、しかも弱く',
+      dictionaryMeaning: 'だんだん弱く（遅くすることも含む場合がある）',
       originalWord: '伊 calare ＝「沈む」「下がる」「日が暮れる」',
-      coreNuance: '太陽が地平線へ沈んでいくように、**音量（dim.）とテンポ（rall.）が同時に静まっていく**指示です。',
+      coreNuance: '音がだんだん静まっていく指示です。「弱く、しかも遅く」と習うことが多いのですが、イタリア語辞典 Treccani は**ディミヌエンドと同じ**と説明しています。テンポも落とすかどうかは、曲の場面で決めます。',
       composerDiffs: [
         { composer: '古典派〜ロマン派', note: 'Morendo（死にゆく）より穏やかで、自然に場面が落ち着いていく終結感。' }
       ],
-      bandTip: 'テンポだけ落ちたり音量だけ落ちたりしないよう、息のエネルギー全体を夕暮れのように穏やかに収めましょう。',
+      bandTip: 'テンポも落とすのか、音量だけなのかを、合奏で先に決めておくとそろいます。',
       relatedIds: ['morendo', 'smorzando', 'rallentando'],
       pieces: []
     },
@@ -706,7 +706,7 @@
       originalWord: '伊 sostenere ＝「支える・持ちこたえる」（英語 sustain と同語源）',
       coreNuance: '音の途中が痩せたり隙間が空いたりしないよう、**1音1音の長さ（音価）と響きを最後までしっかり支え切る**表現です。',
       composerDiffs: [
-        { composer: '全時代共通', note: 'テンポを少しどっしり落ち着かせるニュアンス（Andante sostenuto 等）も含むことがある。' }
+        { composer: '全時代共通', note: '19世紀からは、テンポを少し落とす meno mosso に近い意味でも使われた。' }
       ],
       bandTip: '次の音へ移るギリギリまで息の圧力を保ち、音の隙間ができないように繋ぎましょう。',
       relatedIds: ['tenuto', 'legato', 'nobile'],
