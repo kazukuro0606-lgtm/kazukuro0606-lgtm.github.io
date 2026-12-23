@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>吹く前の4小節｜歌ってから吹く、2〜3分の練習 | kurokawakazuki.com</title>
+<meta name="description" content="楽器を吹く前に、4小節だけ歌う練習ページ。場面、他の楽器、伴奏、和音を1問ずつ考えて、どう吹きたいかを決めてから吹きます。無料、登録なし、録音なし。" />
+<link rel="canonical" href="https://kurokawakazuki.com/tools/sing-first/" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/common.css" />
+<style>
+.sf{--deep:#2c3a0f;--on:#ffffff;--soft:#dfe7c0;--serif:"Kaisei Tokumin","Hiragino Mincho ProN",serif;background:#43561a;color:var(--on);font:500 17px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif;overflow:hidden}
+body{margin:0}
+.sf *,.about *{box-sizing:border-box;min-width:0}
+.sf h1,.sf h2,.sf p,.about h2,.about h3,.about p{margin:0}
+.sf button,.sf input{font:inherit;color:inherit}
+.sf :focus-visible{outline:3px solid #f4c945;outline-offset:3px}
+.wrap{max-width:760px;margin:auto;padding-inline:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+  <!-- site-meta -->
+  <link rel="stylesheet" href="../../site-nav.css" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <meta property="og:title" content="吹く前の4小節｜歌ってから吹く、2〜3分の練習 | kurokawakazuki.com" />
+  <meta property="og:description" content="楽器を吹く前に、4小節だけ歌う練習ページ。場面、他の楽器、伴奏、和音を1問ずつ考えて、どう吹きたいかを決めてから吹きます。無料、登録なし、録音なし。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/tools/sing-first/" />
+  <meta property="og:site_name" content="kurokawakazuki.com" />
+  <meta property="og:image" content="https://kurokawakazuki.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /site-meta -->
+</head>
+<body>
+<!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../../tools/index.html" aria-current="page">ツール一覧</a><a href="../../tools/chord-finder/index.html">和音判定</a><a href="../../tools/music-terms/index.html">用語辞典</a><a href="../../tools/index.html#columns">コラム</a><a href="../../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
+<div class="sf">
+
+<style>
+.top{padding-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.top h1{font:800 21px/1.5 var(--serif);color:var(--on)}
+.top p{font-size:14px;color:var(--soft)}
+#phrase{display:block;width:100%;height:clamp(130px,23vh,250px);margin-top:10px}
+#phrase text{font-size:14px;fill:var(--soft)}
+</style>
+<header class="wrap top"><h1>吹く前の4小節</h1><p id="count"></p></header>
+<svg id="phrase" role="img" aria-label="4小節の歌の線。質問に答えるたびに、線がなめらかになる"></svg>
+
+<style>
+#stage{min-height:390px;padding-block:14px 48px}
+#stage h2{font:800 clamp(27px,6vw,42px)/1.35 var(--serif);color:var(--on);outline:0;word-break:auto-phrase;line-break:strict}
+#stage h2+p{margin-top:8px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.chips button{min-height:46px;padding:7px 16px;border:2px solid #8b9d5c;background:none;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--deep);font-weight:700}
+#stage label{display:block;font-size:15px;color:var(--soft)}
+#stage input{display:block;width:100%;height:50px;margin-top:4px;padding:0 16px;border:0;border-radius:0;background:var(--deep);font-size:17px}
+#stage input::placeholder{color:#b3c08a}
+#stage #tip{min-height:31px;margin-top:10px;color:#f4c945}
+#tip a{color:inherit;font-weight:700}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.go button{min-height:52px;padding:10px 26px;border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+.go .main{background:#f4c945;color:var(--deep);font-weight:700;text-decoration:none}
+.song{margin-top:18px;padding:22px 24px;background:#fff;color:#1b2410;border-bottom:5px solid #f4c945}
+.song dl{margin:0;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 16px}
+.song dt{font-size:15px;color:#4a5738}
+.song dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.song .next{margin-top:16px;padding-top:14px;border-top:2px solid #c9d1a8;font-size:20px;font-weight:700;line-height:1.5}
+@media(max-width:480px){.song dl{grid-template-columns:minmax(0,1fr);gap:0}.song dd{margin-bottom:8px}}
+</style>
+<main class="wrap" id="stage" aria-live="polite"><h2>楽器は、まだ置いたままで。</h2><p>練習中の曲から、4小節だけ選んでください。</p></main>
+</div>
+
+<style>
+.about{background:#fff;color:#1b2410;padding-block:44px 56px;font:500 16px/1.85 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+.about h2{font:800 25px/1.45 "Kaisei Tokumin","Hiragino Mincho ProN",serif;color:#43561a}
+.about h3{margin-top:26px;font:700 18px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;color:#1b2410}
+.about p{margin-top:10px;max-width:38em}
+.about a{color:#43561a;font-weight:700}
+.about :focus-visible{outline-color:#43561a}
+</style>
+<section class="about"><div class="wrap">
+<h2>自分の中に、歌をもつ</h2>
+<p>先生に教わった言葉です。どう表現したいのかを、まず歌ってみる。歌が細かくなるほど、楽器で何を直せばいいのかも見えてきます。</p>
+<h3>声のきれいさは、気にしなくて大丈夫</h3>
+<p>鼻歌でも、手で動きをつけるだけでもかまいません。音程に自信がなければ、強弱と音の長さだけで歌ってみてください。</p>
+<h3>答えられない質問があったら</h3>
+<p>そこが、まだ歌になっていないところです。楽譜や音源で確かめるか、2通り歌ってみて、好きなほうを選んでください。正解を当てるための質問ではありません。</p>
+<h3>書いたことは、どこにも送られません</h3>
+<p>録音もしません。ページを閉じると、答えは消えます。</p>
+<p><a href="https://note.com/modern_toucan463/n/nb569a02edec0">この練習の元になった話を、noteで読む</a></p>
+</div></section>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p>&copy; Kazuki Kurokawa</p>
+    <div class="footer-links">
+      <a href="../../index.html">プロフィール</a>
+      <a href="../index.html">ツール一覧</a>
+      <a href="../ask/index.html">練習の質問箱</a>
+      <a href="../../about.html">運営者情報</a>
+      <a href="../../privacy.html">プライバシーポリシー</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/** 質問。t=質問 / h=ヒント / c=選択肢 / u=「まだ分からない」を選んだときの一言 / l=そのときに出すリンク（なくてもよい）。増減しても、ほかを直す必要はない */
+const QS=[
+{t:'どういう場面？',h:'景色、時間、だれがいるか。思い浮かんだままで。',c:['静かな朝','夜','お祭り','旅の途中','ひとりごと','だれかとの会話'],u:'2つの場面で歌ってみて、しっくりくるほうを選ぼう。'},
+{t:'他の楽器は？',h:'自分が吹いているあいだ、まわりは何をしている？',c:['いっしょに動く','かけあう','のばしている','自分だけ目立つ','お休みしている'],u:'スコアか音源で、ここだけ確かめてみよう。'},
+{t:'どういう伴奏？',h:'下で支えているのは、どんな動き？',c:['刻んでいる','のばしている','流れている','歩いているみたい','伴奏はない'],u:'音源で、メロディーではなく下の音だけを聴いてみよう。'},
+{t:'どんな和音が鳴っている？',h:'響きの印象で大丈夫。自分の音は、その和音のどこにいる？',c:['明るい','暗い','ぶつかっている','次へ行きたがっている','落ち着いた','途中で変わる'],u:'スコアの音を下から重ねて、鳴らしてみよう。',l:['和音判定ツールで調べる','../chord-finder/index.html']},
+{t:'どう感じる？',h:'その場面と響きの中にいると、どんな気持ちになる？',c:['あたたかい','さびしい','わくわくする','落ち着く','せつない','力がわく'],u:'もう一度歌って、体がどう動きたがるかを見てみよう。'},
+{t:'あなたはどうしたい？',h:'ここまでの答えを全部もって、自分で決めるところ。',c:['前へ進みたい','たっぷり聴かせたい','そっと渡したい','明るく広げたい','まっすぐ伝えたい'],u:'2通り歌って、好きなほうにしよう。'}];
+const DIFF=[['音の出方','1音目の出方を、歌に合わせる'],['音色','音色を、歌に合わせる'],['音の長さ','音の長さを、歌に合わせる'],['強弱','強弱を、歌に合わせる'],['フレーズの行き先','どこへ向かうかを、歌に合わせる'],['歌のとおりに吹けた','次の4小節を歌ってみる']];
+const UNKNOWN='まだ分からない',N=QS.length;
+// step: 0=はじめ 1=歌う 2〜N+1=質問 そのあと順に もう一度歌う・吹く・ふり返り・カード
+const SING=N+2,PLAY=N+3,REFLECT=N+4,CARD=N+5;
+const fresh=()=>({step:0,a:QS.map(()=>''),d:-1});
+let S=fresh();
+const $=id=>document.getElementById(id),stage=$('stage');
+/** 要素を作る。文字は必ず textContent で入れる */
+const el=(tag,text,props={})=>{const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);return e};
+
+/** 歌の線を描く。進むほど段が細かくなり、最後はなめらかになる */
+const draw=()=>{
+  const svg=$('phrase'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const lv=Math.max(0,Math.min(N+1,S.step-1)),n=lv>N?0:Math.round(4*10**(lv/N));
+  const f=t=>.62-.2*Math.sin(t*5.4-.5)-.17*Math.sin(t*9.2+.4)*t-.16*Math.exp(-((t-.68)**2)/.012)+.12*t*t;
+  const y=t=>18+f(t)*(H-62);let d='';
+  if(n)for(let i=0;i<n;i++){const v=y((i+.5)/n);d+=(i?'V':'M0 ')+v+'H'+(i+1)/n*W}
+  else for(let i=0;i<=160;i++)d+=(i?'L':'M')+i/160*W+' '+y(i/160);
+  let bars='';for(let i=0;i<4;i++)bars+=(i?`<path d="M${W*i/4} 12V${H-28}" stroke="#71854a" stroke-width="2"/>`:'')+`<text x="${W*(i+.5)/4}" y="${H-6}" text-anchor="middle">${i+1}小節目</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<path d="${d}V${H-28}H0Z" fill="#53682a"/>${bars}<path d="${d}" fill="none" stroke="#f4c945" stroke-width="6" stroke-linejoin="round"/>`;
+};
+
+const go=n=>{S.step=n;render(true)};
+/** 下のボタン。main=進む、back=1つ戻る */
+const nav=(label,next,back=true)=>{
+  const r=el('div','',{className:'go'});
+  r.append(el('button',label,{className:'main',type:'button',onclick:next}));
+  if(back)r.append(el('button','戻る',{type:'button',onclick:()=>go(S.step-1)}));
+  return r};
+const title=(t,p)=>[el('h2',t,{tabIndex:-1}),el('p',p)];
+
+const question=i=>{
+  const q=QS[i],tip=el('p','',{id:'tip'}),box=el('div','',{className:'chips'}),label=el('label','自分の言葉で書いてもOK'),input=el('input','',{id:'answer',value:S.a[i]===UNKNOWN?'':S.a[i],placeholder:'書かなくても進めます',maxLength:60,autocomplete:'off'});
+  const sync=()=>{for(const b of box.children)b.setAttribute('aria-pressed',b.textContent===S.a[i]);const un=S.a[i]===UNKNOWN;tip.textContent=un?q.u:'';if(un&&q.l)tip.append(' ',el('a',q.l[0],{href:q.l[1],target:'_blank',rel:'noopener'}))};
+  for(const c of [...q.c,UNKNOWN])box.append(el('button',c,{type:'button',onclick:()=>{S.a[i]=S.a[i]===c?'':c;input.value=S.a[i]===UNKNOWN?'':S.a[i];sync()}}));
+  input.oninput=()=>{S.a[i]=input.value.trim();sync()};
+  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)go(S.step+1)};
+  label.append(input);sync();
+  return [...title(q.t,q.h),box,label,tip,nav(i<N-1?'次へ':'答えをもって、もう一度歌う',()=>go(S.step+1))]};
+
+const card=()=>{
+  const c=el('div','',{className:'song'}),dl=el('dl');
+  QS.forEach((q,i)=>dl.append(el('dt',q.t),el('dd',S.a[i]||'（書いていません）')));
+  const next=DIFF[S.d]?.[1]||'もう一度、歌ってから吹く';
+  c.append(dl,el('p','次はここだけ：'+next,{className:'next'}));
+  const r=nav('同じ4小節をもう一度',()=>go(SING),false);
+  const copy=el('button','カードをコピー',{type:'button'});
+  copy.onclick=async()=>{
+    const text='今日の歌\n'+QS.map((q,i)=>q.t+' '+(S.a[i]||'-')).join('\n')+'\n次はここだけ：'+next;
+    try{await navigator.clipboard.writeText(text);copy.textContent='コピーしました'}catch{copy.textContent='コピーできませんでした'}};
+  r.append(copy,el('button','別の4小節で始める',{type:'button',onclick:()=>{S=fresh();render(true)}}));
+  return [...title('今日の歌','これをもって、練習を続けてください。'),c,r]};
+
+const reflect=()=>{
+  const box=el('div','',{className:'chips'});
+  DIFF.forEach(([t],i)=>box.append(el('button',t,{type:'button',onclick:()=>{S.d=i;go(CARD)}})));
+  return [...title('歌と一番違ったのは？','1つだけ選んでください。'),box,el('div','',{className:'go'})].map((n,i)=>{if(i===3)n.append(el('button','戻る',{type:'button',onclick:()=>go(PLAY)}));return n})};
+
+const render=focus=>{
+  const s=S.step;
+  $('count').textContent=s>1&&s<SING?`質問 ${s-1} / ${N}`:'';
+  stage.replaceChildren(...(
+    s===0?[...title('楽器は、まだ置いたままで。','練習中の曲から、4小節だけ選んでください。'),nav('選んだ',()=>go(1),false)]:
+    s===1?[...title('まず、そのまま歌ってみよう。','鼻歌でも、手で動きをつけるだけでも大丈夫です。'),nav('歌った',()=>go(2))]:
+    s<SING?question(s-2):
+    s===SING?[...title('もう一度、歌ってみよう。',S.a[N-1]&&S.a[N-1]!==UNKNOWN?`「${S.a[N-1]}」。その気持ちのままで。`:'さっきと、どこが変わるかな。'),nav('歌った',()=>go(PLAY))]:
+    s===PLAY?[...title('その歌のまま、吹いてみよう。','ここで楽器を持ちます。'),nav('吹いた',()=>go(REFLECT))]:
+    s===REFLECT?reflect():card()));
+  draw();
+  if(focus){document.querySelector('.sf').scrollIntoView();stage.querySelector('h2').focus({preventScroll:true})}};
+
+const ro=new ResizeObserver(draw);ro.observe($('phrase'));
+render(false);
+}
+</script>
+<script src="../../ads-config.js"></script>
+</body>
+</html>
