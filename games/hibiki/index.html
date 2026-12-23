@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ひびき工房｜管楽器を作る、無料の放置ゲーム | kurokawakazuki.com</title>
+<meta name="description" content="大昔の角笛からサックスまで、管楽器を作って売る放置ゲーム。職人の手元をながめながら、本物の作り方と楽器の歴史が分かります。無料、登録なし、スマホで遊べます。" />
+<link rel="canonical" href="https://kurokawakazuki.com/games/hibiki/" />
+<meta property="og:image" content="https://kurokawakazuki.com/games/hibiki/ogp.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Kaisei+Tokumin:wght@800&family=Zen+Kaku+Gothic+New:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#f2bd2c;color:#2b1710;font:500 17px/1.8 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+h1,h2{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400;line-height:1.25;margin:0}
+p,dd{word-break:auto-phrase;line-break:strict}.hero p,h2{text-wrap:balance}p{margin:0}a{color:#0b5b60;font-weight:700}
+:focus-visible{outline:3px solid #0d6e73;outline-offset:3px}
+.in{width:min(1080px,100% - 32px);margin-inline:auto}
+.hero{background:#5a2a18;color:#fff6dc;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:center;padding:44px 0 0}
+.hero h1{font-size:clamp(44px,9vw,92px);color:#ffe08a}
+.hero p{font-size:clamp(18px,2.4vw,22px);margin:14px 0 22px;max-width:24em}
+.hero small{display:block;font-size:15px;margin:12px 0 40px}
+.go{display:inline-block;background:#ffe08a;color:#2b1710;font-weight:900;font-size:22px;text-decoration:none;border-radius:99px;padding:14px 40px}
+.go:hover{background:#fff6dc}.hero :focus-visible{outline-color:#fff}
+.hero img{display:block;width:clamp(240px,30vw,330px);height:auto;border:8px solid #2b1710;border-bottom:0;border-radius:30px 30px 0 0;aspect-ratio:390/500;object-fit:cover;object-position:top}
+section{padding:44px 0}
+section h2{font-size:clamp(26px,5vw,38px);margin-bottom:18px}
+.how{display:grid;grid-template-columns:300px 1fr;gap:28px 48px;align-items:center}
+.how img{width:100%;height:auto;border-radius:22px;border:6px solid #2b1710;display:block}
+.how dl{margin:0}.how dt{font-weight:900;font-size:22px;line-height:1.5}.how dd{margin:0 0 20px}
+.board{background:#fff6dc}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
+h3{font-size:20px;font-weight:900;margin:0 0 6px}
+ol,ul{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid #d9b98a}
+.rank b{font-weight:900}.rank em{font-style:normal;font-weight:900;text-align:right;overflow-wrap:anywhere;max-width:46vw}
+.rank .long{grid-column:2/-1;max-width:none}.rank .me{background:#f7dc8d;padding-inline:8px;border-radius:8px}
+.rev li{padding:14px 0;border-bottom:2px solid #c98f1c}.rev p{overflow-wrap:anywhere}
+.star{color:#a82c12;letter-spacing:.08em}
+.rev small{font-size:15px;font-weight:700}
+form{background:#fff6dc;border-radius:22px;padding:22px}
+fieldset{border:0;margin:0 0 14px;padding:0}legend,label{font-weight:900;padding:0;display:block}
+.pick{display:flex;gap:4px}
+.pick label{position:relative;cursor:pointer;font-size:36px;line-height:1.3;padding:0 4px;color:#cdb58c}
+.pick label.on{color:#a82c12}.pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pick label:focus-within{outline:3px solid #0d6e73;border-radius:8px}
+form>input,textarea{display:block;width:100%;font:inherit;color:inherit;background:#fff;border:2px solid #2b1710;border-radius:12px;padding:9px 12px;margin:4px 0 14px}
+form button{font:inherit;font-weight:900;border:0;border-radius:99px;background:#0d6e73;color:#fff;padding:12px 32px;cursor:pointer}form button:disabled{opacity:.55;cursor:default}
+.hint{font-size:15px;margin-top:12px}#msg{font-weight:900;margin-top:12px}#msg:empty{display:none}
+footer{background:#2b1710;color:#fff6dc;padding:26px 0 34px;font-size:15px}footer a{color:#ffe08a;margin-right:20px;display:inline-block;padding:6px 0}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr;padding-top:32px}.hero small{margin-bottom:0}.hero img{margin:auto}.how,.cols{grid-template-columns:minmax(0,1fr)}.how img{max-width:260px;margin:auto}section{padding:36px 0}}
+</style>
+  <!-- site-meta -->
+  <link rel="stylesheet" href="../../site-nav.css" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <meta property="og:title" content="ひびき工房｜管楽器を作る、無料の放置ゲーム | kurokawakazuki.com" />
+  <meta property="og:description" content="大昔の角笛からサックスまで、管楽器を作って売る放置ゲーム。職人の手元をながめながら、本物の作り方と楽器の歴史が分かります。無料、登録なし、スマホで遊べます。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kurokawakazuki.com/games/hibiki/" />
+  <meta property="og:site_name" content="kurokawakazuki.com" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /site-meta -->
+</head>
+<body>
+<!-- site-nav --><nav class="kk-nav" aria-label="サイト共通メニュー"><div class="kk-nav-inner"><a class="kk-brand" href="../../index.html">kurokawakazuki.com</a><div class="kk-links"><a href="../../tools/index.html" aria-current="page">ツール一覧</a><a href="../../tools/chord-finder/index.html">和音判定</a><a href="../../tools/music-terms/index.html">用語辞典</a><a href="../../tools/index.html#columns">コラム</a><a href="../../index.html#about">プロフィール</a></div></div></nav><!-- /site-nav -->
+<main>
+<div class="hero"><div class="in">
+  <div><h1>ひびき工房</h1><p>角笛からサックスまで、管楽器を作って売る放置ゲーム。</p><a class="go" href="./play.html">無料であそぶ</a><small>登録なし。スマホでもパソコンでも遊べます。音が出ます。</small></div>
+  <img src="./bell.webp" width="390" height="760" alt="赤い帽子の職人が、弟子たちとトロンボーンのベルを作っている画面">
+</div></div>
+
+<section><div class="in how">
+  <img src="./workshop.webp" width="390" height="760" loading="lazy" alt="工房全体を上から見た画面。机どうしが線路でつながり、部品が運ばれている">
+  <div><h2>はじめは、全部手作業</h2><dl>
+    <dt>たたいて、みがいて、組み立てる</dt><dd>画面を押すと職人が動きます。光ったところで押すと「会心の一打」。</dd>
+    <dt>弟子を雇うと、自動で回る</dt><dd>閉じている間も、最大8時間ぶん工房が進みます。</dd>
+    <dt>時代を進めると、楽器が進化する</dt><dd>角笛はホルンに、まっすぐなラッパはトランペットに。登場する順番は、本物の歴史に合わせています。</dd>
+    <dt>作るほど、くわしくなる</dt><dd>工程ノートには、本物の作り方が出典つきで増えていきます。</dd>
+  </dl></div>
+</div></section>
+
+<section class="board" id="ranking"><div class="in">
+  <h2>みんなの番付</h2>
+  <p id="rank-msg">もうすぐ始まります。</p>
+  <div class="cols" id="rank-body" hidden>
+    <div><h3>売上の合計</h3><ol class="rank" id="sales"></ol></div>
+    <div><h3>全楽器がそろうまでの速さ</h3><ol class="rank" id="fast"></ol></div>
+  </div>
+  <p class="hint">ゲームの中の「番付」ボタンから、ニックネームで参加できます。</p>
+</div></section>
+
+<section id="reviews"><div class="in cols">
+  <div><h2>あそんだ人の感想</h2><p id="rev-msg">もうすぐ始まります。</p><ul class="rev" id="revs"></ul></div>
+  <form id="form" hidden>
+    <fieldset><legend>星をつける</legend><div class="pick" id="pick"></div></fieldset>
+    <label for="name">ニックネーム（なくても送れます）</label><input id="name" maxlength="12" autocomplete="off">
+    <label for="text">感想</label><textarea id="text" rows="4" maxlength="300" placeholder="楽しかったところ、分かりにくかったところ、ほしい楽器など"></textarea>
+    <button id="send">感想を送る</button>
+    <p id="msg" role="status"></p>
+    <p class="hint">星はすぐに平均へ入ります。感想の文は、作者の黒川が読んでから、このページに載せます。本名、学校名、連絡先は書かないでください。</p>
+  </form>
+</div></section>
+</main>
+<footer><div class="in"><a href="../../index.html">作った人</a><a href="../../tools/index.html">ほかの無料ツール</a><a href="../../privacy.html">プライバシーポリシー</a><p>© Kazuki Kurokawa</p></div></footer>
+
+<script src="./server-url.js"></script>
+<script src="./online.js"></script>
+<script>
+(function(){
+  'use strict';
+  const $=i=>document.getElementById(i),H=window.HIBIKI;
+  const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+  const span=t=>t<3600?Math.floor(t/60)+'分':Math.floor(t/3600)+'時間'+Math.floor(t%3600/60)+'分';
+  const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+  /** 番付の1行。届いた文字は textContent だけで入れる */
+  const row=(r,i,v)=>{const li=el('li',r.key===H.me.key&&H.me.name?'me':'');li.append(el('b','',(i+1)+'位'),el('span','',r.name),el('em',v.length>18?'long':'',v));return li};
+  if(!H.on)return;
+  $('rank-msg').textContent=$('rev-msg').textContent='読みこみ中…';$('form').hidden=false;
+  let star=0;
+  for(let i=1;i<=5;i++){const l=el('label'),n=el('input');n.type='radio';n.name='star';n.value=i;n.setAttribute('aria-label','星'+i);n.onchange=()=>{star=i;[...$('pick').children].forEach((x,j)=>x.classList.toggle('on',j<i))};l.append(n,'★');$('pick').append(l)}
+  if(H.me.name)$('name').value=H.me.name;
+  H.read().then(d=>{
+    $('rank-msg').textContent=d.players?`${d.players.toLocaleString()}人が参加しています。`:'まだだれもいません。一番乗りできます！';
+    $('rank-body').hidden=!d.players;
+    $('sales').replaceChildren(...d.sales.slice(0,10).map((r,i)=>row(r,i,Math.floor(r.sum).toLocaleString('ja-JP')+'円')));
+    $('fast').replaceChildren(...(d.fast.length?d.fast.map((r,i)=>row(r,i,span(r.all))):[el('li','','まだ記録がありません')]));
+    $('rev-msg').textContent=d.stars.count?`平均 ${d.stars.avg}（${d.stars.count}人）`:'まだ感想がありません。最初の1人になってください！';
+    $('revs').replaceChildren(...d.reviews.map(r=>{const li=el('li'),s=el('span','star',stars(r.star));s.setAttribute('aria-label',`星${r.star}`);s.setAttribute('role','img');const h=el('small','',` ${r.name}`);li.append(s,h,el('p','',r.text));return li}));
+  }).catch(e=>{$('rank-msg').textContent=$('rev-msg').textContent=e.message});
+  $('form').onsubmit=async e=>{e.preventDefault();if(!star){$('msg').textContent='星を選んでください。';return}
+    $('send').disabled=true;$('msg').textContent='送っています…';
+    try{await H.send('review',{star,name:$('name').value,text:$('text').value});$('msg').textContent='ありがとうございます！届きました。'}catch(x){$('msg').textContent=x.message}
+    $('send').disabled=false};
+})();
+</script>
+<script src="../../ads-config.js" defer></script>
+</body>
+</html>

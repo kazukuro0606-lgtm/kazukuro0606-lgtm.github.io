@@ -17,7 +17,7 @@ const SITE_NAME = 'kurokawakazuki.com';
 
 /** [表示名, ルートからのリンク先, 「今いる場所」と見なすページ] */
 const LINKS = [
-  ['ツール一覧', 'tools/index.html', /^(tools\/|hamori\/|trainer\/|merry-widow-db\/|omens-of-love-db\/)/],
+  ['ツール一覧', 'tools/index.html', /^(tools\/|games\/|hamori\/|trainer\/|merry-widow-db\/|omens-of-love-db\/)/],
   ['和音判定', 'tools/chord-finder/index.html', /^tools\/chord-finder\//],
   ['用語辞典', 'tools/music-terms/index.html', /^tools\/music-terms\//],
   ['コラム', 'tools/index.html#columns', /^articles\//],
@@ -92,7 +92,8 @@ function apply(file) {
 }
 
 function run() {
-  const files = listHtml(ROOT);
+  // ゲーム本体は画面いっぱいに出すので、メニューを差し込まない
+  const files = listHtml(ROOT).filter((f) => !/games[\\/][^\\/]+[\\/](play|src[\\/].*)\.html$/.test(f));
   const changed = files.filter(apply).length;
   console.log(`共通部分を確認：${files.length}ページ中 ${changed}ページを更新`);
 }
