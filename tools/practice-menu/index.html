@@ -172,6 +172,7 @@
     .t-sub { background: transparent; color: var(--white); border: 2px solid var(--white); }
     .done-msg { font-weight: 800; color: var(--matcha); margin: 0; }
     .menu-item.is-now { border-left-color: var(--brass); outline: 2px solid var(--brass); }
+    @media (min-width: 1000px) { .menu-head { margin-top: 0; } }
     .log { font-weight: 800; color: var(--matcha); margin: 14px 0 0; }
   </style>
   <!-- site-meta -->
@@ -197,6 +198,8 @@
     </section>
 
     <section class="card">
+      <div class="pc-split">
+      <div class="pc-sticky">
       <fieldset class="gen-set" id="settings">
         <legend class="sr">メニューの設定</legend>
         <div class="gen-grid">
@@ -249,6 +252,8 @@
       </div>
       <p class="small">スマホのマナーモードでは鳴らないことがあります。練習中は、画面を開いたままにしてください。</p>
 
+      </div>
+      <div>
       <div class="menu-head">
         <h2>今日のメニュー</h2>
         <span class="menu-total-badge" id="menu-total"></span>
@@ -261,6 +266,8 @@
       </div>
       <p class="log" id="log"></p>
       <p class="small">練習の中身は、日付が変わると入れかわります。設定と練習した日は、このブラウザの中だけに保存します。</p>
+      </div>
+      </div>
     </section>
 
     <article class="card article-section">

@@ -57,6 +57,7 @@
       color: #ffffff;
       margin-bottom: 12px;
     }
+    h1, h2 { text-wrap: balance; }
     .band-hero p {
       font-size: 0.98rem;
       color: rgba(255, 255, 255, 0.9);
@@ -131,6 +132,9 @@
     }
     .tool-grid-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (min-width: 1000px) {
+      .tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
     @media (max-width: 860px) {
       .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

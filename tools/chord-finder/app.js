@@ -272,7 +272,7 @@
     if (entries.length === 0) {
       const empty = document.createElement('p');
       empty.className = 'muted-text';
-      empty.textContent = '上のボタンから記譜音を選ぶと、ここに追加されます（2音以上で和音を判定）。';
+      empty.textContent = '鍵盤を押すと、ここに音が並びます。2つ以上入れると和音が分かります。';
       elPartList.appendChild(empty);
       return;
     }
@@ -288,7 +288,7 @@
       const bassMark = idx === 0 ? ' <span class="bass-badge">最低音</span>' : '';
       info.innerHTML =
         '<strong>' + escapeHtml(entry.partName) + '</strong>' + bassMark +
-        '<span>' + instTag + ' 記譜 <b>' + CE.getNoteLabel(entry.writtenPc, false) + '</b> → 実音 <b>' +
+        '<span>' + instTag + '：楽譜の <b>' + CE.getNoteLabel(entry.writtenPc, false) + '</b> → 鳴る音 <b>' +
         CE.getNoteLabel(concertPc, false) + entry.octave + '</b></span>';
 
       const removeBtn = document.createElement('button');
@@ -379,7 +379,7 @@
 
       tr.innerHTML =
         '<td><strong>' + escapeHtml(row.partName) + '</strong><br><small>' +
-          CE.INSTRUMENTS[row.instrument].shortName + ' 記譜 ' + row.writtenLabel + '</small></td>' +
+          CE.INSTRUMENTS[row.instrument].shortName + '：楽譜の ' + row.writtenLabel + '</small></td>' +
         '<td><strong>' + row.concertLabel + '</strong><br><small>（' + row.solfege + '）</small></td>' +
         '<td>' + row.tuning.roleName + '<br><small>' + row.tuning.degree + '</small></td>' +
         '<td><span class="' + badgeClass + '">' + centsText + '</span></td>' +

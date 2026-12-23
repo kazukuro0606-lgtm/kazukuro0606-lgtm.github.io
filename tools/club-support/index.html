@@ -14,8 +14,14 @@
     .page-hero h1 { font-size: clamp(1.55rem, 7vw, 2.4rem); line-height: 1.4; }
     .top-help { border-left: 4px solid var(--brass); padding: 10px 14px; background: var(--foam); font-size: 0.92rem; }
     .group { font-family: var(--font-serif); font-size: 1.1rem; color: var(--matcha); margin: 22px 0 8px; }
-    .group:first-of-type { margin-top: 0; }
-    .worry-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+    .worry-group:first-child .group { margin-top: 0; }
+    @media (min-width: 1000px) {
+      .worry-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; align-items: start; }
+      .worry-group .group { margin-top: 0; }
+      .worry > * { max-width: 46em; }
+      .lines { grid-template-columns: 1fr 1fr; }
+    }
+    .worry-list { display: grid; gap: 8px; }
     .worry-link { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; background: var(--white); border: 1.5px solid var(--border-color); color: var(--ink); font-weight: 700; line-height: 1.5; text-decoration: none; }
     .worry-link::after { content: "→"; color: var(--matcha); }
     .worry-link:hover, .worry-link:focus-visible { border-color: var(--matcha); background: var(--foam); }
@@ -77,29 +83,39 @@
     </section>
 
     <section class="card" id="menu">
+      <div class="worry-groups">
+      <div class="worry-group">
       <h2 class="group">人のことで、つらい</h2>
       <div class="worry-list">
         <a class="worry-link" href="#kowai">先輩や同級生の言い方が、こわい</a>
         <a class="worry-link" href="#hazusare">無視や陰口、仲間はずれがある</a>
         <a class="worry-link" href="#sensei">顧問の先生がこわい、方針についていけない</a>
         <a class="worry-link" href="#iisugi">言いすぎた。気まずいので謝りたい</a>
+      </div></div>
+      <div class="worry-group">
       <h2 class="group">言いにくいことがある</h2>
       <div class="worry-list">
         <a class="worry-link" href="#tsutaeru">音や練習のことを、注意・お願いしたい</a>
         <a class="worry-link" href="#yasumi">休みたい、早退したい</a>
         <a class="worry-link" href="#shigoto">仕事が多すぎる。断りたい、減らしたい</a>
+      </div></div>
+      <div class="worry-group">
       <h2 class="group">自分のことで、落ちこんでいる</h2>
       <div class="worry-list">
         <a class="worry-link" href="#jotatsu">練習しても、うまくならない</a>
         <a class="worry-link" href="#audition">オーディションに落ちた、希望の席になれなかった</a>
         <a class="worry-link" href="#kincho">本番で緊張して、いつもどおり吹けない</a>
         <a class="worry-link" href="#yameru">辞めたい。でも、迷っている</a>
+      </div></div>
+      <div class="worry-group">
       <h2 class="group">まとめる立場で、困っている</h2>
       <div class="worry-list">
         <a class="worry-link" href="#yaruki">やる気の差が大きい</a>
         <a class="worry-link" href="#kuuki">注意すると、空気が重くなる</a>
         <a class="worry-link" href="#kouhai">後輩が、質問や意見を言ってくれない</a>
         <a class="worry-link" href="#itabasami">先生や部長と、パートの間で板ばさみ</a>
+      </div></div>
+      </div>
     </section>
 
     <section class="card worry" id="kowai">

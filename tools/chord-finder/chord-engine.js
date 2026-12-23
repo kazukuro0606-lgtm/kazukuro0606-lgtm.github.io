@@ -152,7 +152,7 @@
       roleName: '短7度（属七）',
       cents: -31,
       direction: 'flat',
-      advice: '自然7度の響きでは「かなり低め（-31ct目安）」にするとうなりが消える（※曲脈により調整）'
+      advice: '自然7度の響きでは「かなり低め（-31ct目安）」にするとうなりが消える（※曲に合わせて調整）'
     },
     11: {
       degree: 'M7',
@@ -406,7 +406,7 @@
   const PRESETS = [
     {
       id: 'bb-major',
-      name: 'Bの長三和音（コードネーム B♭・吹奏楽の定番）',
+      name: 'Bの長三和音（B♭）',
       entries: [
         { partName: 'Tuba / Trb', instrument: 'C', writtenPc: 10, octave: 3 },
         { partName: 'Tp / Cl', instrument: 'Bb', writtenPc: 4, octave: 4 }, // 記譜E -> 実音D (長3度)
@@ -416,7 +416,7 @@
     },
     {
       id: 'eb-major',
-      name: 'Esの長三和音（コードネーム E♭・合奏の定番）',
+      name: 'Esの長三和音（E♭）',
       entries: [
         { partName: 'Tuba / Trb', instrument: 'C', writtenPc: 3, octave: 3 },
         { partName: 'Tp / Cl', instrument: 'Bb', writtenPc: 9, octave: 4 }, // 記譜A -> 実音G (長3度)
@@ -426,7 +426,7 @@
     },
     {
       id: 'c-minor',
-      name: 'Cm（短三和音・+16ct確認）',
+      name: 'Cの短三和音（Cm）',
       entries: [
         { partName: 'Trb / Euph', instrument: 'C', writtenPc: 0, octave: 3 },
         { partName: 'A.Sax', instrument: 'Eb', writtenPc: 0, octave: 4 },   // 記譜C -> 実音Es (短3度 +16ct)
@@ -435,7 +435,7 @@
     },
     {
       id: 'f7',
-      name: 'F7（属七・自然7度 -31ct）',
+      name: 'Fの属七の和音（F7）',
       entries: [
         { partName: 'Tuba / Trb', instrument: 'C', writtenPc: 5, octave: 3 },
         { partName: 'Tp / Cl', instrument: 'Bb', writtenPc: 11, octave: 4 }, // 記譜B -> 実音A (長3度 -14ct)

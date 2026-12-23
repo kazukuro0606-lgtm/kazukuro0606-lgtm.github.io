@@ -69,7 +69,7 @@
       position: relative;
       display: flex;
       width: 100%;
-      min-width: 340px;
+      min-width: 0;
       height: 168px;
       user-select: none;
       background: var(--matcha);
@@ -208,9 +208,11 @@
       color: var(--text-muted);
       font-size: 1.15rem;
       cursor: pointer;
-      padding: 0 4px;
+      min-width: 36px;
+      min-height: 36px;
       line-height: 1;
     }
+    .step-label { margin: 0 0 6px; font-size: 0.88rem; font-weight: 800; color: var(--matcha); }
     .chip-remove:hover {
       color: var(--danger);
     }
@@ -263,6 +265,7 @@
       gap: 8px;
     }
     .table-scroll {
+      margin-top: 12px;
       overflow-x: auto;
       background: var(--white);
       border: 1px solid var(--line);
@@ -285,7 +288,7 @@
       background: var(--matcha);
       white-space: nowrap;
     }
-    @media (max-width: 640px) {
+    @media (max-width: 640px), (min-width: 1000px) {
       .tuning-table, .tuning-table tbody { display: block; }
       .tuning-table thead { display: none; }
       .tuning-table tr { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.2fr) auto; gap: 4px 8px; align-items: center; padding: 10px; border-bottom: 1px solid var(--line); }
@@ -389,18 +392,22 @@
       <p>パート譜に書いてある音を、そのまま入れてください。和音の名前と、だれが高め・低めに取るかの目安が出ます。</p>
     </section>
 
+    <div class="pc-split">
     <!-- プリセット & 入力カード -->
     <section class="card" aria-labelledby="input-heading">
-      <h2 id="input-heading" class="card-title">1. パートの音を入力（楽譜の記譜音のままOK）</h2>
+      <h2 id="input-heading" class="card-title">1. 楽譜の音を入れる</h2>
 
-      <div class="preset-bar" id="preset-buttons" aria-label="定番和音プリセット"></div>
+      <p class="step-label">例を見る</p>
+      <div class="preset-bar" id="preset-buttons" aria-label="和音の例"></div>
+
+      <p class="step-label">自分の楽器を選んで、鍵盤を押す</p>
 
       <div class="inst-tabs" id="instrument-tabs" role="group" aria-label="移調楽器の選択"></div>
       <p class="inst-hint" id="instrument-hint"></p>
 
       <div class="control-row">
         <label>
-          オクターブ（試聴用）:
+          鳴らす高さ:
           <select id="octave-select">
             <option value="2">2（超低音・Tuba等）</option>
             <option value="3">3（低音・Trb/Euph等）</option>
@@ -417,7 +424,7 @@
           </select>
         </label>
         <label>
-          自動停止:
+          鳴らす長さ:
           <select id="duration-select">
             <option value="2">2秒</option>
             <option value="3" selected>3秒</option>
@@ -436,9 +443,9 @@
 
     <!-- 判定結果 & 音程ガイドカード -->
     <section class="card" aria-labelledby="result-heading">
-      <h2 id="result-heading" class="card-title">2. 和音判定 ＆ 純正律 音程ガイド</h2>
+      <h2 id="result-heading" class="card-title">2. 和音の名前と、合わせ方</h2>
 
-      <p id="empty-result" class="muted-text">2音以上（異なる実音）を入力すると、和音名と各パートの音程ガイドが表示されます。</p>
+      <p id="empty-result" class="muted-text">ちがう音を2つ以上入れると、和音の名前と、パートごとの合わせ方が出ます。</p>
 
       <div id="unmatched-hint" class="hint-box" style="display: none;"></div>
 
@@ -454,14 +461,15 @@
         <p id="play-status" class="muted-text" style="margin-top:8px;min-height:1.4em;" aria-live="polite"></p>
       </div>
 
+      <p class="muted-text">「ct（セント）」は音の高さの細かい単位で、半音が100ctです。マイナスは低め、プラスは高めに取ります。</p>
       <p class="muted-text">音名はドイツ音名です（B＝シ♭、H＝シ、Es＝ミ♭）。和音の名前だけは、楽譜でよく見るコードネーム（B♭＝シ♭、B＝シ）で表示します。</p>
 
       <div id="tuning-wrapper" class="table-scroll" style="display: none;">
         <table class="tuning-table">
           <thead>
             <tr>
-              <th>パート / 記譜音</th>
-              <th>実音</th>
+              <th>パート / 楽譜の音</th>
+              <th>鳴る音</th>
               <th>和音での役割</th>
               <th>純正律の目安</th>
               <th>吹き方のコツ</th>
@@ -471,6 +479,7 @@
         </table>
       </div>
     </section>
+    </div>
 
     <!-- SEO & AdSense 審査向け 解説＆FAQ セクション -->
     <article class="card guide-section">
@@ -525,8 +534,8 @@
     </div>
   </footer>
 
-  <script src="./chord-engine.js"></script>
-  <script src="./app.js"></script>
+  <script src="./chord-engine.js?v=14"></script>
+  <script src="./app.js?v=14"></script>
   <script src="../../ads-config.js"></script>
 </body>
 </html>

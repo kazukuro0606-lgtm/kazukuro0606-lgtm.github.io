@@ -29,6 +29,7 @@
 
   --mincho: "Kaisei Tokumin", "Hiragino Mincho ProN", serif;
   --gothic: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --font-serif: var(--mincho);
 
   /* 既存コンポーネント互換エイリアス */
   --bg-page: var(--white);
@@ -413,4 +414,16 @@ a:hover {
 @media (max-width: 640px) {
   .btn-sm, .preset-btn, .filter-tab, .chip-btn { min-height: 40px; }
   a.btn-sm { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+/* 見出しが1文字だけ次の行に落ちないようにする */
+h1, h2, h3 { text-wrap: balance; }
+
+/* PC：長い行は読みにくいので約46文字で折り返す。.pc-split は入力と結果を左右に並べる */
+@media (min-width: 1000px) {
+  .hero p, .page-hero p { max-width: 62em; text-wrap: pretty; }
+  .card p, .card li, .guide-section p, .guide-section li { max-width: 46em; }
+  .pc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .pc-split > * { min-width: 0; }
+  .pc-sticky { position: sticky; top: 16px; }
 }

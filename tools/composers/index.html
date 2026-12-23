@@ -145,6 +145,11 @@
     .composer-link:hover, .composer-link:focus-visible { border-color: var(--matcha); background: var(--foam); }
     .composer-link strong { display: block; font-size: 1.05rem; }
     .composer-link small { color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+    @media (min-width: 1000px) {
+      #composer-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+      #composer-list > .era-title, #composer-list > .card { grid-column: 1 / -1; margin-bottom: 0; }
+      #composer-list > .composer-link { margin-bottom: 0; }
+    }
     .search-input { font-size: 16px; min-width: 0; }
     .filter-tab { min-height: 40px; }
   </style>
