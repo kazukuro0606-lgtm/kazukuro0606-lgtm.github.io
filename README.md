@@ -14,6 +14,7 @@
 
 - `tools/` — 無料ツールと辞典。`articles/` — コラム
 - `games/hibiki/` — 放置ゲーム「ひびき工房」。`src/` を直して `node games/hibiki/src/build.js` を実行すると `play.html` ができる。番付と感想の保存先は `server/README.md`
+- `tools/watch-site.js` — サイトの見張り番。毎朝 GitHub Actions が実行し、異常があれば Issue で知らせる
 - `site-nav.css` / `tools/apply-common.js` — 全ページ共通のメニュー、アイコン、共有用の情報
 
 ## サイトを更新するとき

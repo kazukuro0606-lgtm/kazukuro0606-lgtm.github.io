@@ -17,11 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: check
         continue-on-error: true
-        env:
-          WATCH_TEST: '1'
         run: node tools/watch-site.js
       # 知らせは1つの異常につき1通だけ。直ったら閉じる
       - env:
