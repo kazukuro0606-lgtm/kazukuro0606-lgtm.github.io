@@ -13,7 +13,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://kurokawakazuki.com/';
-const SITE_NAME = 'kurokawakazuki.com';
+const SITE_NAME = '第三音楽室';
 
 /** [表示名, ルートからのリンク先, 「今いる場所」と見なすページ] */
 const LINKS = [

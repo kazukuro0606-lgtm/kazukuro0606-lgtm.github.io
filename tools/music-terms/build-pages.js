@@ -116,7 +116,7 @@ function renderTermPage(item, termMap) {
     .filter(Boolean)
     .join('\n        ');
 
-  const pageTitle = `${item.term}（${item.reading}）の意味｜楽譜での使い方と元の言葉 | kurokawakazuki.com`;
+  const pageTitle = `${item.term}（${item.reading}）の意味｜楽譜での使い方と元の言葉 | 第三音楽室`;
   const metaDesc = `音楽用語 ${item.term}（${item.reading}）の意味は「${item.dictionaryMeaning}」。元の${item.lang}の意味、曲での使われ方、吹奏楽で演奏するときのヒントをまとめました。`;
 
   return `<!DOCTYPE html>

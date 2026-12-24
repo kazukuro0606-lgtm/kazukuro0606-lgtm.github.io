@@ -1,6 +1,6 @@
-# 黒川和輝 | Kazuki Kurokawa — Profile Site
+# 第三音楽室 — 吹奏楽の無料ツールとデータベース（kurokawakazuki.com）
 
-洗足学園音楽大学トロンボーン専攻・黒川和輝のプロフィール、無料ツール、辞典、コラムを公開している静的 Web サイト（GitHub Pages）です。
+黒川和輝（洗足学園音楽大学トロンボーン専攻）が作る、無料ツール、辞典、コラム、紹介ページを公開している静的 Web サイト（GitHub Pages）です。
 
 - トップページ: https://kurokawakazuki.com/
 - プライバシーポリシー: https://kurokawakazuki.com/privacy.html

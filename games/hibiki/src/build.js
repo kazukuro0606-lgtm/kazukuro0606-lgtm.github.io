@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const read = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
 
-const HEAD = `<title>ひびき工房をあそぶ | kurokawakazuki.com</title>
+const HEAD = `<title>ひびき工房をあそぶ | 第三音楽室</title>
 <meta name="description" content="大昔の角笛からサックスまで、管楽器を作って売る無料の放置ゲーム「ひびき工房」のプレイ画面。">
 <link rel="canonical" href="https://kurokawakazuki.com/games/hibiki/">
 <meta name="robots" content="noindex,follow">
