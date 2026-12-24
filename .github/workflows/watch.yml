@@ -30,7 +30,7 @@ jobs:
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           title='サイトの見張り番：確認が必要です'
-          open=$(gh issue list --state open --author 'app/github-actions' --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          open=$(gh api "repos/$GH_REPO/issues?state=open&per_page=100" --jq "[.[] | select(.title == \"$title\" and .user.login == \"github-actions[bot]\") | .number][0] // empty")
           if [ "$RESULT" = success ]; then
             [ -z "$open" ] || gh issue close "$open" --comment "@$OWNER 直りました。今は全部無事です。"
             exit 0
