@@ -1,0 +1,42 @@
+# サイトの見張り番：毎朝6:17ごろ（日本時間）に点検し、壊れているときだけ Issue を立てて知らせる
+name: サイトの見張り番
+on:
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/watch.yml', 'tools/watch-site.js']
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        continue-on-error: true
+        env:
+          WATCH_TEST: '1'
+        run: node tools/watch-site.js
+      # 知らせは1つの異常につき1通だけ。直ったら閉じる
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          RESULT: ${{ steps.check.outcome }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='サイトの見張り番：確認が必要です'
+          open=$(gh issue list --state open --author 'app/github-actions' --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ "$RESULT" = success ]; then
+            [ -z "$open" ] || gh issue close "$open" --comment "@$OWNER 直りました。今は全部無事です。"
+            exit 0
+          fi
+          [ -f report.md ] || echo '点検そのものが途中で止まりました。' > report.md
+          printf '\n@%s [点検の記録](%s)\n' "$OWNER" "$RUN" >> report.md
+          [ -n "$open" ] || gh issue create --title "$title" --body-file report.md
