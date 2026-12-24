@@ -35,12 +35,12 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.75;
-      font-size: 15px;
+      font-size: 16px;
     }
 
     /* Header */
     .hero {
-      background: linear-gradient(135deg, #4b1024 0%, #7a1c3b 55%, #9c2b4e 100%);
+      background: var(--accent);
       color: #fff;
       padding: 3.2rem 1.25rem 2.6rem;
       border-bottom: 4px solid var(--gold);
@@ -51,7 +51,7 @@
     }
     .hero-kicker {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.92rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #f4dfb8;
@@ -61,7 +61,7 @@
       margin-bottom: 0.9rem;
     }
     .hero h1 {
-      font-family: 'Noto Serif JP', serif;
+      font-family: "Kaisei Tokumin", "Hiragino Mincho ProN", serif;
       font-size: clamp(1.45rem, 3.2vw, 2.25rem);
       line-height: 1.35;
       margin: 0 0 0.7rem;
@@ -97,7 +97,7 @@
       white-space: nowrap;
       text-decoration: none;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       font-weight: 500;
       padding: 0.35rem 0.75rem;
       border-radius: 999px;
@@ -119,7 +119,7 @@
       scroll-margin-top: 68px;
     }
     h2 {
-      font-family: 'Noto Serif JP', serif;
+      font-family: "Kaisei Tokumin", "Hiragino Mincho ProN", serif;
       font-size: 1.4rem;
       color: var(--accent-dark);
       margin: 0 0 1.15rem;
@@ -139,7 +139,7 @@
       background: var(--accent);
       color: #fff;
       font-family: 'Noto Sans JP', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       font-weight: 700;
       flex-shrink: 0;
     }
@@ -194,7 +194,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.95rem;
       min-width: 620px;
     }
     table.compact { min-width: 0; }
@@ -211,12 +211,12 @@
       white-space: nowrap;
     }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: #fcfaf7; }
+    tbody tr:hover { background: #f4f6ea; }
 
     /* Badges & Buttons */
     .badge {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.9rem;
       font-weight: 700;
       padding: 0.15rem 0.55rem;
       border-radius: 6px;
@@ -225,7 +225,7 @@
     .badge-adopted {
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(139, 30, 63, 0.22);
+      border: 1px solid rgba(67, 86, 26, 0.22);
     }
     .badge-none {
       background: #f0ece7;
@@ -241,12 +241,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      font-size: 0.78rem;
+      font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
       color: var(--accent);
       background: var(--accent-soft);
-      border: 1px solid rgba(139, 30, 63, 0.22);
+      border: 1px solid rgba(67, 86, 26, 0.22);
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
       margin: 0.15rem 0.25rem 0.15rem 0;
@@ -276,7 +276,7 @@
       margin-bottom: 0.65rem;
     }
     .movement-title {
-      font-family: 'Noto Serif JP', serif;
+      font-family: "Kaisei Tokumin", "Hiragino Mincho ProN", serif;
       font-size: 1.08rem;
       font-weight: 700;
       color: var(--accent-dark);
@@ -296,7 +296,7 @@
       background: var(--surface-alt);
       border-radius: 8px;
       padding: 0.7rem 0.95rem;
-      font-size: 0.87rem;
+      font-size: 0.95rem;
       margin: 0.6rem 0;
     }
 
@@ -312,7 +312,7 @@
       background: var(--surface);
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       font-weight: 600;
       padding: 0.38rem 0.85rem;
       border-radius: 999px;
@@ -367,7 +367,7 @@
     .lyrics-block summary::-webkit-details-marker { display: none; }
     .lyrics-block summary::after {
       content: "＋ 開く";
-      font-size: 0.76rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
@@ -389,7 +389,7 @@
     .lyrics-row:first-child { padding-top: 0; }
     .lyrics-speaker {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
@@ -410,7 +410,7 @@
       white-space: pre-line;
     }
     .lyrics-note {
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
       background: var(--gold-soft);
       border-left: 3px solid var(--gold);
@@ -434,7 +434,7 @@
       background: var(--surface);
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       font-weight: 600;
       padding: 0.42rem 0.85rem;
       border-radius: 8px;
@@ -462,7 +462,7 @@
     .inst-panel.active { display: block; }
     .inst-panel h3 {
       margin: 0 0 0.7rem;
-      font-family: 'Noto Serif JP', serif;
+      font-family: "Kaisei Tokumin", "Hiragino Mincho ProN", serif;
       color: var(--accent-dark);
       font-size: 1.12rem;
     }
@@ -476,13 +476,13 @@
       background: var(--surface-alt);
       border-radius: 8px;
       padding: 0.85rem 1rem;
-      font-size: 0.88rem;
+      font-size: 0.95rem;
     }
     .inst-subbox strong.box-label {
       display: block;
       color: var(--accent-dark);
       margin-bottom: 0.35rem;
-      font-size: 0.84rem;
+      font-size: 0.95rem;
     }
     .inst-subbox ul {
       margin: 0;
@@ -523,7 +523,7 @@
       border-top: 1px solid var(--border);
       padding: 1.8rem 1.25rem 2.5rem;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       max-width: 1020px;
       margin: 0 auto;
     }
@@ -539,7 +539,7 @@
       background: var(--surface-alt);
       padding: 0.1rem 0.35rem;
       border-radius: 4px;
-      font-size: 0.86em;
+      font-size: 0.94em;
       font-family: Consolas, Menlo, monospace;
     }
 
@@ -548,6 +548,48 @@
       main { padding: 1.4rem 0.9rem 3rem; }
       .card, .movement-card { padding: 1rem; }
     }
+    /* はじめに見る3つ */
+    .hero h1 { font-size: clamp(1.9rem, 8.4vw, 3rem); font-weight: 800; word-break: keep-all; }
+    #first h2 { border: 0; padding: 0; margin: 2.6rem 0 .7rem; font-size: clamp(1.5rem, 6vw, 1.9rem); }
+    #first h2:first-child { margin-top: .4rem; }
+    #first p { max-width: 38em; margin: 0 0 .8rem; word-break: auto-phrase; text-wrap: pretty; }
+    #first .lead { font-size: 1.08rem; line-height: 1.9; }
+    .listen { display: grid; gap: 12px; margin: 1rem 0; }
+    .listen a { display: block; padding: 16px 18px; background: var(--gold); color: var(--text); text-decoration: none; }
+    .listen a + a { background: var(--surface); }
+    .listen a:hover { background: var(--accent); color: #fff; }
+    .listen small, .listen span { display: block; font-size: .95rem; font-weight: 700; }
+    .listen span { font-weight: 500; }
+    .listen b { font: 800 1.3rem/1.5 "Kaisei Tokumin", "Hiragino Mincho ProN", serif; }
+    .listen i { font-style: normal; display: inline-block; }
+    .terms { border-top: 2px solid var(--accent); margin: 1rem 0; }
+    .terms details { border-bottom: 1px solid var(--border); }
+    .terms summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; min-height: 52px; padding: 11px 36px 11px 4px; position: relative; cursor: pointer; list-style: none; }
+    .terms summary::-webkit-details-marker { display: none; }
+    .terms summary::after { content: "＋"; position: absolute; right: 6px; top: 11px; font-weight: 700; color: var(--accent); }
+    .terms details[open] summary::after { content: "－"; }
+    .terms summary:hover { background: var(--accent-soft); }
+    .terms b { font: 800 1.15rem/1.6 "Kaisei Tokumin", "Hiragino Mincho ProN", serif; min-width: 9.5em; }
+    .terms details > div { padding: 2px 4px 16px; }
+    #first .terms p { margin: 0 0 .25rem; }
+    .terms a, .tip a { display: inline-block; padding: 8px 14px 8px 0; color: var(--accent); font-weight: 700; }
+    #first .fine { font-size: .95rem; }
+    .deeper { margin: 3.4rem 0 2.2rem; padding: 14px 18px; background: var(--accent); color: #fff; font: 800 1.15rem/1.6 "Kaisei Tokumin", "Hiragino Mincho ProN", serif; word-break: auto-phrase; }
+    .tm { font: inherit; font-style: italic; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted var(--accent) 2px; text-underline-offset: .25em; }
+    .tm:hover { background: var(--gold); }
+    .tip { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 16px 20px 18px; background: #fff; border-top: 6px solid var(--gold); }
+    .tip[hidden] { display: none; }
+    .tip > div { max-width: 980px; margin: 0 auto; padding-right: 76px; position: relative; }
+    .tip b { font: 800 1.25rem/1.5 "Kaisei Tokumin", "Hiragino Mincho ProN", serif; }
+    .tip p { margin: 0; }
+    .tip button { position: absolute; right: 0; top: 0; min-height: 44px; padding: 6px 12px; font: 700 1rem/1.4 inherit; font-family: inherit; font-size: 1rem; background: var(--accent); color: #fff; border: 0; cursor: pointer; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+    @media (min-width: 760px) { .listen { grid-template-columns: 1fr 1fr; } }
+    .movement-meta { flex-wrap: wrap; min-width: 0; } .movement-meta .badge { white-space: normal; }
+    .scenes { list-style: none; margin: 1rem 0; padding: 0; border-top: 2px solid var(--accent); max-width: 38em; }
+    .scenes li { display: grid; grid-template-columns: 3.6em 1fr; gap: 12px; align-items: baseline; padding: 11px 4px; border-bottom: 1px solid var(--border); margin: 0; word-break: auto-phrase; }
+    .scenes code { font-size: 1rem; text-align: center; padding: 1px 4px; }
+    .scenes b { display: block; font: 800 1.15rem/1.6 "Kaisei Tokumin", "Hiragino Mincho ProN", serif; }
   </style>
   <!-- site-meta -->
   <link rel="stylesheet" href="../site-nav.css" />
@@ -567,14 +609,14 @@
 
 <header class="hero">
   <div class="hero-inner">
-    <div class="hero-kicker">Operetta &amp; Wind Band Study Database</div>
-    <h1>喜歌劇《メリー・ウィドウ》セレクション<br>（鈴木英史 編曲）楽曲データベース</h1>
-    <p class="hero-sub">フランツ・レハール作曲のウィンナ・オペレッタ《メリー・ウィドウ》と、鈴木英史編曲による吹奏楽版セレクションについて、原曲のストーリー・登場人物・各ナンバーの対応関係・参考動画・演奏上の留意事項をまとめた資料です。</p>
+    <h1>メリー・<wbr>ウィドウ</h1>
+    <p class="hero-sub">喜歌劇《メリー・ウィドウ》セレクション　レハール 作曲／鈴木英史 編曲（吹奏楽版）</p>
   </div>
 </header>
 
 <nav class="toc-bar" aria-label="目次">
   <div class="toc-inner">
+    <a class="toc-link" href="#first">意味・音源・用語</a>
     <a class="toc-link" href="#basic">1. 基本データ</a>
     <a class="toc-link" href="#characters">2. 登場人物・相関図</a>
     <a class="toc-link" href="#selection">3. セレクション構成</a>
@@ -589,6 +631,31 @@
 </nav>
 
 <main>
+
+  <section id="first">
+    <h2>どんな曲？</h2>
+    <p class="lead"><strong>題名の意味は「陽気な未亡人」。</strong>未亡人とは、夫を亡くした女性のことです。</p>
+    <p class="lead">もとは、レハールが作曲し、1905年にウィーンで初演された喜歌劇（オペレッタ）。歌とせりふで進む、明るい劇です。鈴木英史さんが、その中の曲を選んで吹奏楽にまとめました。</p>
+    <p class="lead">主人公は、大金持ちの未亡人ハンナと、昔の恋人ダニロ。今も好きなのに、ダニロは「お金目当てだと思われたくない」と素直になれません。最後は二人が結ばれます。</p>
+
+    <h2>今、どの場面？</h2>
+    <p>左は練習番号です。</p>
+    <ol class="scenes"><li><code>冒頭</code><div><b>導入曲</b>お祝いの夜会が始まります。</div></li><li><code>[4]</code><div><b>登場の歌</b>ハンナが、お金目当ての男性たちに囲まれて登場。</div></li><li><code>[6]</code><div><b>舞踏音楽</b>舞踏会のワルツ。</div></li><li><code>[7]</code><div><b>ヴィリアの歌</b>ハンナが故郷の歌を歌います。森の精に恋をした狩人のお話です。</div></li><li><code>[14]</code><div><b>行進曲</b>男性たちが「女性の気持ちは難しい」とぼやきながら歩きます。</div></li><li><code>[20]</code><div><b>終曲</b>誤解がとけて、みんなで大合唱。</div></li></ol>
+
+    <h2>聴いてみる</h2>
+    <div class="listen">
+      <a href="https://www.youtube.com/watch?v=zgNHmlt_8LM" target="_blank" rel="noopener"><small>まずはこれ：吹奏楽版</small><b>小編成版の参考演奏</b><span>楽譜を出しているブレーンの公式チャンネル。<i>YouTubeで聴く ↗</i></span></a>
+      <a href="https://www.youtube.com/watch?v=wzJjCVazRlg" target="_blank" rel="noopener"><small>原曲：歌</small><b>ヴィリアの歌</b><span>歌はインゲボルク・ハルシュタイン。<i>YouTubeで聴く ↗</i></span></a>
+    </div>
+    <p>有名な「メリー・ウィドウ・ワルツ」は、この譜面には入っていません。</p>
+
+    <h2>譜面に出てくる言葉</h2>
+    <p>だいたい出てくる順です。押すと、この曲のどこに出てくるかが分かります。</p>
+    <div class="terms"><details><summary><b lang="it">Prestissimo</b><span>できるだけ速く</span></summary><div><p>読み方：プレスティッシモ</p><p>この曲では：いちばん最初。勢いよく幕が開きます。</p><a href="../tools/music-terms/terms/prestissimo.html">辞典でくわしく</a></div></details><details><summary><b lang="it">Marcia</b><span>行進曲</span></summary><div><p>読み方：マルチャ</p><p>この曲では：<code>[3]</code> から。</p><a href="../tools/music-terms/terms/tempo-di-marcia.html">辞典でくわしく</a></div></details><details><summary><b lang="it">Allegro</b><span>速く、快活に</span></summary><div><p>読み方：アレグロ</p><p>この曲では：<code>[4]</code>。ハンナが登場する場面です。</p><a href="../tools/music-terms/terms/allegro.html">辞典でくわしく</a></div></details><details><summary><b lang="de">Walzer</b><span>ワルツ（ドイツ語）</span></summary><div><p>読み方：ヴァルツァー</p><p>この曲では：<code>[6]</code>。舞踏会の場面です。</p></div></details><details><summary><b lang="it">ff marcato</b><span>とても強く、一つ一つの音をはっきりと</span></summary><div><p>読み方：フォルティッシモ・マルカート</p><p>この曲では：<code>[6]</code> の低い音の旋律。トロンボーン、ユーフォニアム、低音の木管が吹きます。</p><a href="../tools/music-terms/terms/fortissimo.html">Fortissimo を辞典で見る</a><a href="../tools/music-terms/terms/marcato.html">Marcato を辞典で見る</a></div></details><details><summary><b lang="it">Meno mosso</b><span>今までより遅く</span></summary><div><p>読み方：メノ・モッソ</p><p>この曲では：<code>[7]</code> と <code>[11]</code> などに出てきます。</p><a href="../tools/music-terms/terms/meno-mosso.html">辞典でくわしく</a></div></details><details><summary><b lang="it">Allegretto</b><span>やや速く</span></summary><div><p>読み方：アレグレット</p><p>この曲では：<code>[7]</code> の途中と <code>[8]</code>。</p><a href="../tools/music-terms/terms/allegretto.html">辞典でくわしく</a></div></details><details><summary><b lang="it">Più mosso</b><span>今までより速く</span></summary><div><p>読み方：ピウ・モッソ</p><p>この曲では：<code>[10]</code> のヴィリアの歌と、最後の <code>[22]</code>。</p><a href="../tools/music-terms/terms/piu-mosso.html">辞典でくわしく</a></div></details><details><summary><b lang="it">a tempo</b><span>もとの速さで</span></summary><div><p>読み方：ア・テンポ</p><p>この曲では：ヴィリアの歌の中に出てきます。</p><a href="../tools/music-terms/terms/a-tempo.html">辞典でくわしく</a></div></details><details><summary><b lang="en">Broadly</b><span>幅広く、ゆったりと（英語）</span></summary><div><p>読み方：ブロードリー</p><p>この曲では：<code>[13]</code>。ヴィリアの歌がいちばん大きく広がる所です。</p></div></details><details><summary><b lang="it">molto allarg.</b><span>とても幅広く、だんだん遅く</span></summary><div><p>読み方：モルト・アラルガンド</p><p>この曲では：<code>[13]</code> の盛り上がりのあと。</p><a href="../tools/music-terms/terms/molto.html">Molto を辞典で見る</a><a href="../tools/music-terms/terms/allargando.html">Allargando を辞典で見る</a></div></details><details><summary><b lang="it">accel.</b><span>だんだん速く</span></summary><div><p>読み方：アッチェレランド</p><p>この曲では：<code>[18]</code>。最後の Presto へ向かいます。</p><a href="../tools/music-terms/terms/accelerando.html">辞典でくわしく</a></div></details><details><summary><b lang="it">Presto</b><span>とても速く</span></summary><div><p>読み方：プレスト</p><p>この曲では：<code>[20]</code>。ここから終曲です。</p><a href="../tools/music-terms/terms/presto.html">辞典でくわしく</a></div></details></div>
+    <p class="fine">ブレーンが公開しているスコア見本で確かめた言葉です。自分の譜面も見てください。</p>
+  </section>
+
+  <p class="deeper">ここから下は、もっとくわしく知りたい人へ</p>
 
   <!-- 1. 基本データ -->
   <section id="basic">
@@ -711,7 +778,7 @@
       <svg viewBox="0 0 860 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="メリー・ウィドウ登場人物相関図">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b1e3f"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#43561a"/>
           </marker>
           <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#887e76"/>
@@ -719,18 +786,18 @@
         </defs>
 
         <!-- Center Pair: Hanna & Danilo -->
-        <rect x="40" y="135" width="210" height="72" rx="12" fill="#f8ebef" stroke="#8b1e3f" stroke-width="2"/>
-        <text x="145" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#63132b">ハンナ・グラヴァリ</text>
+        <rect x="40" y="135" width="210" height="72" rx="12" fill="#e9eed0" stroke="#43561a" stroke-width="2"/>
+        <text x="145" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#334213">ハンナ・グラヴァリ</text>
         <text x="145" y="187" text-anchor="middle" font-size="11.5" fill="#645c56">2,000万フランの未亡人</text>
 
-        <rect x="405" y="135" width="210" height="72" rx="12" fill="#f8ebef" stroke="#8b1e3f" stroke-width="2"/>
-        <text x="510" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#63132b">ダニロ伯爵</text>
+        <rect x="405" y="135" width="210" height="72" rx="12" fill="#e9eed0" stroke="#43561a" stroke-width="2"/>
+        <text x="510" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="#334213">ダニロ伯爵</text>
         <text x="510" y="187" text-anchor="middle" font-size="11.5" fill="#645c56">公使館一等書記官</text>
 
         <!-- Hanna <-> Danilo -->
-        <line x1="255" y1="171" x2="400" y2="171" stroke="#8b1e3f" stroke-width="2.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-        <rect x="266" y="142" width="124" height="22" rx="4" fill="#faf8f5"/>
-        <text x="328" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="#8b1e3f">元恋人・相思相愛</text>
+        <line x1="255" y1="171" x2="400" y2="171" stroke="#43561a" stroke-width="2.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+        <rect x="266" y="142" width="124" height="22" rx="4" fill="#f4f6ea"/>
+        <text x="328" y="157" text-anchor="middle" font-size="11" font-weight="700" fill="#43561a">元恋人・相思相愛</text>
         <text x="328" y="191" text-anchor="middle" font-size="10.5" fill="#645c56">プライドですれ違い</text>
 
         <!-- Suitors -->
@@ -766,9 +833,9 @@
         <line x1="375" y1="299" x2="405" y2="299" stroke="#887e76" stroke-width="1.6"/>
         <text x="390" y="291" text-anchor="middle" font-size="10" fill="#645c56">夫婦</text>
 
-        <line x1="205" y1="292" x2="222" y2="292" stroke="#8b1e3f" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="205" y1="292" x2="222" y2="292" stroke="#43561a" stroke-width="1.6" marker-end="url(#arrow)"/>
         <line x1="225" y1="306" x2="208" y2="306" stroke="#887e76" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#arrow-muted)"/>
-        <text x="155" y="258" text-anchor="middle" font-size="10" fill="#8b1e3f">扇子に愛の言葉／揺れる心</text>
+        <text x="155" y="258" text-anchor="middle" font-size="10" fill="#43561a">扇子に愛の言葉／揺れる心</text>
       </svg>
     </div>
   </section>
@@ -776,7 +843,7 @@
   <!-- 3. セレクション構成 -->
   <section id="selection">
     <h2><span class="sec-num">3</span>鈴木英史セレクション構成 × 原曲 × ストーリー連動データベース</h2>
-    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">※見出し・練習番号（<code>[1]</code>〜<code>[22]</code>）・ページ数（全39ページ）は、ブレーン公式の小編成版（<code>YDAL-A01</code>）・大編成版（<code>YDAL-A02</code>）双方の閲覧用スコアで一致を確認済みです。</p>
+    <p style="color:var(--text-muted); font-size:0.95rem; margin-top:-0.5rem;">※見出し・練習番号（<code>[1]</code>〜<code>[22]</code>）・ページ数（全39ページ）は、ブレーン公式の小編成版（<code>YDAL-A01</code>）・大編成版（<code>YDAL-A02</code>）双方の閲覧用スコアで一致を確認済みです。</p>
 
     <div class="table-wrap">
       <table>
@@ -796,8 +863,8 @@
             <td><strong>1</strong></td>
             <td><strong>導入曲</strong></td>
             <td><code>No.1 : Opening Chorus</code></td>
-            <td>冒頭〜（p.1）<br><code>[3]</code> から Marcia</td>
-            <td>2/4 Prestissimo<br>→ Marcia</td>
+            <td>冒頭〜（p.1）<br><code>[3]</code> から <button type="button" class="tm" data-t="Marcia">Marcia</button></td>
+            <td>2/4 <button type="button" class="tm" data-t="Prestissimo">Prestissimo</button><br>→ <button type="button" class="tm" data-t="Marcia">Marcia</button></td>
             <td>第1幕 No.1<br><em>Verehrteste Damen und Herren</em></td>
             <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Verehrteste+Damen+und+Herren">▶ 原曲・舞台</a></td>
           </tr>
@@ -806,7 +873,7 @@
             <td><strong>登場の歌</strong></td>
             <td><code>No.3 : Entrance</code></td>
             <td><code>[4]</code>（p.7）</td>
-            <td>3/4 Allegro</td>
+            <td>3/4 <button type="button" class="tm" data-t="Allegro">Allegro</button></td>
             <td>第1幕 No.3（ハンナ登場）<br><em>Bitte, meine Herr'n</em></td>
             <td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Bitte+meine+Herrn">▶ ハンナ登場</a></td>
           </tr>
@@ -815,7 +882,7 @@
             <td><strong>舞踏音楽</strong></td>
             <td><code>No.3a : Ball-Music</code></td>
             <td><code>[6]</code>（p.10）</td>
-            <td>3/4 Walzer</td>
+            <td>3/4 <button type="button" class="tm" data-t="Walzer">Walzer</button></td>
             <td>第1幕 No.3a<br><em>Ballmusik</em></td>
             <td>
               <a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Ballmusik+Act+1">▶ 舞踏音楽</a>
@@ -838,8 +905,8 @@
             <td><strong>5・6</strong></td>
             <td><strong>行進曲・終曲</strong></td>
             <td><code>No.9 : March ~ Trio + No.18 : Finale</code></td>
-            <td><code>[14]</code>（p.27）<br><code>[20]</code> Presto（p.35）</td>
-            <td>2/4 Tempo di Marcia<br>→ Presto → Più mosso</td>
+            <td><code>[14]</code>（p.27）<br><code>[20]</code> <button type="button" class="tm" data-t="Presto">Presto</button>（p.35）</td>
+            <td>2/4 <button type="button" class="tm" data-t="Tempo di Marcia">Tempo di Marcia</button><br>→ <button type="button" class="tm" data-t="Presto">Presto</button> → <button type="button" class="tm" data-t="Più mosso">Più mosso</button></td>
             <td>第2幕 No.9（女・女・女のマーチ）<br>＋ 第3幕 No.16（スコア表記 <code>No.18</code>）</td>
             <td>
               <a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Die+lustige+Witwe+Ja+das+Studium+der+Weiber+ist+schwer+Marsch+Septett">▶ 女・女・女</a>
@@ -855,12 +922,12 @@
       <div class="movement-header">
         <h3 class="movement-title">① 導入曲 — No.1 : Opening Chorus</h3>
         <div class="movement-meta">
-          <span class="badge badge-meta">冒頭〜 p.1 / [3] Marcia</span>
-          <span class="badge badge-meta">2/4 Prestissimo → Marcia</span>
+          <span class="badge badge-meta">冒頭〜 p.1 / [3] <button type="button" class="tm" data-t="Marcia">Marcia</button></span>
+          <span class="badge badge-meta">2/4 <button type="button" class="tm" data-t="Prestissimo">Prestissimo</button> → <button type="button" class="tm" data-t="Marcia">Marcia</button></span>
         </div>
       </div>
       <p><strong>ストーリー背景：</strong>舞台はパリのポンテヴェドロ公使館。公国の<strong>君主（侯、<em>Fürst</em>）の誕生日</strong>を祝う華やかな夜会が開かれている（※公国のため国王ではない）。ツェータ男爵の頭の中は「2,000万フランの資産を持つ未亡人ハンナがフランス人と再婚したら、我が国は破産してしまう！」という国家の一大事でいっぱい。</p>
-      <p><strong>演奏の核：</strong>2/4 Prestissimo で勢いよく幕を開け、<code>[1]</code>（p.2）のティンパニ・ソロを経て <code>[3]</code>（p.5）から Marcia へ。パリの社交界らしい気品と華やかさを出す。</p>
+      <p><strong>演奏の核：</strong>2/4 <button type="button" class="tm" data-t="Prestissimo">Prestissimo</button> で勢いよく幕を開け、<code>[1]</code>（p.2）のティンパニ・ソロを経て <code>[3]</code>（p.5）から <button type="button" class="tm" data-t="Marcia">Marcia</button> へ。パリの社交界らしい気品と華やかさを出す。</p>
     </article>
 
     <article class="movement-card">
@@ -868,11 +935,11 @@
         <h3 class="movement-title">② 登場の歌 — No.3 : Entrance</h3>
         <div class="movement-meta">
           <span class="badge badge-meta">[4] p.7</span>
-          <span class="badge badge-meta">3/4 Allegro</span>
+          <span class="badge badge-meta">3/4 <button type="button" class="tm" data-t="Allegro">Allegro</button></span>
         </div>
       </div>
       <p><strong>ストーリー背景：</strong>大富豪未亡人ハンナが、財産目当てのパリの伊達男たち（カスカダ子爵、サン・ブリオッシュら）に囲まれて華麗に登場。「私、まだパリの生活に慣れていないの（殿方のご親切は財産目当てでしょう？）」と余裕たっぷりにいなす場面。※第1幕のダニロ登場（No.4 マキシムへ行こう）はこのセレクションには含まれていない。</p>
-      <p><strong>演奏の核：</strong>鈴木氏の公式解説では、原曲の歌手のような過度なルバートは想定せず、<strong>器楽的な発想</strong>で作るとされている。歌のニュアンスは参考にしつつ、テンポを崩しすぎず軽快な 3/4 Allegro を保つ。</p>
+      <p><strong>演奏の核：</strong>鈴木氏の公式解説では、原曲の歌手のような過度なルバートは想定せず、<strong>器楽的な発想</strong>で作るとされている。歌のニュアンスは参考にしつつ、テンポを崩しすぎず軽快な 3/4 <button type="button" class="tm" data-t="Allegro">Allegro</button> を保つ。</p>
     </article>
 
     <article class="movement-card">
@@ -880,11 +947,11 @@
         <h3 class="movement-title">③ 舞踏音楽 — No.3a : Ball-Music</h3>
         <div class="movement-meta">
           <span class="badge badge-meta">[6] p.10</span>
-          <span class="badge badge-meta">3/4 Walzer</span>
+          <span class="badge badge-meta">3/4 <button type="button" class="tm" data-t="Walzer">Walzer</button></span>
         </div>
       </div>
       <p><strong>ストーリー背景：</strong>ハンナの華やかな登場に続いて公使館の大広間で流れる、優雅な舞踏会のワルツ。</p>
-      <p><strong>演奏の核：</strong>3/4 の Walzer として1拍目の芯と2・3拍目の軽やかさが活きる場面。ただし小編成版ではトロンボーン・低音木管・ユーフォニアムに <em>ff marcato</em> の力強い対旋律が書かれているため、単なる伴奏として抜くだけでなく対旋律としての輪郭をしっかり出す。</p>
+      <p><strong>演奏の核：</strong>3/4 の <button type="button" class="tm" data-t="Walzer">Walzer</button> として1拍目の芯と2・3拍目の軽やかさが活きる場面。ただし小編成版ではトロンボーン・低音木管・ユーフォニアムに <em><button type="button" class="tm" data-t="ff marcato">ff marcato</button></em> の力強い対旋律が書かれているため、単なる伴奏として抜くだけでなく対旋律としての輪郭をしっかり出す。</p>
     </article>
 
     <article class="movement-card">
@@ -899,11 +966,11 @@
       <div class="quote-box"><strong>歌詞のあらすじ：</strong>森に住む美しい精霊「ヴィリア」に恋をした若い狩人。ヴィリアは若者を愛し熱いキスを交わすが、やがて霧のように消えてしまい、若者は愛の痛みと憧れを抱えたまま森をさまよい続ける——。素直になれないダニロへのハンナの切ない想いを投影した歌でもある。</div>
       <p><strong>スコア上の展開（大編成版・小編成版共通）：</strong></p>
       <ol>
-        <li><code>[7]</code>（p.14）：3/4 拍子 <em>Meno mosso</em> で第2幕冒頭（Tp.・Crt. と Tb. 3本でファンファーレ風の音型）→ <em>Allegretto moderato</em> でオーボエ・クラリネット1番のソロ → <code>[8]</code>（p.15）から 2/4 拍子 <em>Allegretto (meno mosso)</em> へ（大編成版では Crt.1&amp;2 がフリューゲルホルンに持ち替え、スレイベル／タンバリンが加わる）。</li>
-        <li><code>[10]</code>（p.19）：<code>VILIA</code>（<em>Più mosso</em>）— 木管・金管による歌い出し（p.20 の <em>a tempo</em> で大編成版 Picc. が Fl.3 に持ち替え）。</li>
-        <li><code>[11]</code>（p.21）：<em>Meno mosso</em> — マレット（Glock. / Vib. / Mar.）と Piano（Harp）、クラリネット群中心の繊細な音色（オルゴール風の響き）。</li>
+        <li><code>[7]</code>（p.14）：3/4 拍子 <em><button type="button" class="tm" data-t="Meno mosso">Meno mosso</button></em> で第2幕冒頭（Tp.・Crt. と Tb. 3本でファンファーレ風の音型）→ <em><button type="button" class="tm" data-t="Allegretto moderato">Allegretto moderato</button></em> でオーボエ・クラリネット1番のソロ → <code>[8]</code>（p.15）から 2/4 拍子 <em><button type="button" class="tm" data-t="Allegretto">Allegretto</button> (meno mosso)</em> へ（大編成版では Crt.1&amp;2 がフリューゲルホルンに持ち替え、スレイベル／タンバリンが加わる）。</li>
+        <li><code>[10]</code>（p.19）：<code>VILIA</code>（<em><button type="button" class="tm" data-t="Più mosso">Più mosso</button></em>）— 木管・金管による歌い出し（p.20 の <em><button type="button" class="tm" data-t="a tempo">a tempo</button></em> で大編成版 Picc. が Fl.3 に持ち替え）。</li>
+        <li><code>[11]</code>（p.21）：<em><button type="button" class="tm" data-t="Meno mosso">Meno mosso</button></em> — マレット（Glock. / Vib. / Mar.）と Piano（Harp）、クラリネット群中心の繊細な音色（オルゴール風の響き）。</li>
         <li><code>[12]</code>（p.23）：木管とトランペット1番（大編成版ではフリューゲルホルンも加わる）の旋律、ホルン・ソロ。</li>
-        <li><code>[13]</code>（p.24）：<em>Broadly</em> の全合奏 <em>ff</em> へ大きく広がるクライマックス → <em>molto allarg.</em> → <em>Meno mosso</em> → <em>a tempo</em>（<code>[12]</code>）。</li>
+        <li><code>[13]</code>（p.24）：<em><button type="button" class="tm" data-t="Broadly">Broadly</button></em> の全合奏 <em>ff</em> へ大きく広がるクライマックス → <em><button type="button" class="tm" data-t="molto allarg.">molto allarg.</button></em> → <em><button type="button" class="tm" data-t="Meno mosso">Meno mosso</button></em> → <em><button type="button" class="tm" data-t="a tempo">a tempo</button></em>（<code>[12]</code>）。</li>
       </ol>
     </article>
 
@@ -911,12 +978,12 @@
       <div class="movement-header">
         <h3 class="movement-title">⑤ 行進曲・⑥ 終曲 — No.9 : March ~ Trio + No.18 : Finale</h3>
         <div class="movement-meta">
-          <span class="badge badge-meta">[14] p.27 / [20] Presto p.35</span>
-          <span class="badge badge-meta">2/4 Tempo di Marcia → Presto → Più mosso</span>
+          <span class="badge badge-meta">[14] p.27 / [20] <button type="button" class="tm" data-t="Presto">Presto</button> p.35</span>
+          <span class="badge badge-meta">2/4 <button type="button" class="tm" data-t="Tempo di Marcia">Tempo di Marcia</button> → <button type="button" class="tm" data-t="Presto">Presto</button> → <button type="button" class="tm" data-t="Più mosso">Più mosso</button></span>
         </div>
       </div>
       <p><strong>ストーリー背景：</strong>スコア上はひと続きで書かれている（<code>No.18</code> は標準曲番の <strong>No.16</strong> 相当）。前半（No.9）はダニロ、ツェータ男爵ら7人の男たちが「女心はどう扱えばいいのか分からない、本当に<strong>女の研究は難しい</strong>（<em>Ja, das Studium der Weiber ist schwer</em>）！」とコミカルに行進しながら愚痴り合う場面。後半（No.16）は第3幕の大団円——すべての誤解が解け、ハンナが「再婚すると亡き夫の遺言で遺産を失う」と告げるとダニロが喜んで「愛している！」と告白、直後にハンナが「私が失った遺産は全額が新しい夫のものになるのよ！」と種明かしをし、全員の大合唱でハッピーエンドを迎える。</p>
-      <p><strong>演奏の核：</strong>軍楽隊のように重くせず、喜劇の行進らしい軽快さとキレを出す。大編成版では <code>[14]</code>（p.27）でフリューゲルホルンがコルネットに戻り、トランペットは <code>[14]</code> で <strong>Cup mute</strong>、<code>[17]</code>（p.31）で <strong>Harmon mute</strong>（ウッドブロック＆トライアングルとの掛け合い）を使用。<code>[18]</code>（p.32）<em>accel.</em> からミュートを外し、<code>[20]</code>（p.35）<em>Presto</em> → <code>[22]</code>（p.39）<em>Più mosso</em> へ一気に駆け上がる。</p>
+      <p><strong>演奏の核：</strong>軍楽隊のように重くせず、喜劇の行進らしい軽快さとキレを出す。大編成版では <code>[14]</code>（p.27）でフリューゲルホルンがコルネットに戻り、トランペットは <code>[14]</code> で <strong>Cup mute</strong>、<code>[17]</code>（p.31）で <strong>Harmon mute</strong>（ウッドブロック＆トライアングルとの掛け合い）を使用。<code>[18]</code>（p.32）<em><button type="button" class="tm" data-t="accel.">accel.</button></em> からミュートを外し、<code>[20]</code>（p.35）<em><button type="button" class="tm" data-t="Presto">Presto</button></em> → <code>[22]</code>（p.39）<em><button type="button" class="tm" data-t="Più mosso">Più mosso</button></em> へ一気に駆け上がる。</p>
       <p><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=%E9%88%B4%E6%9C%A8%E8%8B%B1%E5%8F%B2+%E3%83%A1%E3%83%AA%E3%83%BC%E3%83%BB%E3%82%A6%E3%82%A3%E3%83%89%E3%82%A6+%E3%82%BB%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3">▶ 吹奏楽参考音源（鈴木英史編曲版）を検索</a></p>
     </article>
   </section>
@@ -924,7 +991,7 @@
   <!-- 4. 収録曲の歌詞対訳 -->
   <section id="lyrics">
     <h2><span class="sec-num">4</span>収録曲の歌詞対訳（ドイツ語原詩 ＆ 日本語訳）</h2>
-    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">鈴木英史編曲セレクションに含まれる歌唱・合唱ナンバーを曲順に並べました。原詩（ヴィクトル・レオン／レオ・シュタイン作、パブリックドメイン）と、演奏イメージをつかむための日本語対訳です。※③ <code>No.3a : Ball-Music</code>（<code>[6]</code>）は器楽の舞踏音楽のため歌詞はありません。</p>
+    <p style="color:var(--text-muted); font-size:0.95rem; margin-top:-0.5rem;">鈴木英史編曲セレクションに含まれる歌唱・合唱ナンバーを曲順に並べました。原詩（ヴィクトル・レオン／レオ・シュタイン作、パブリックドメイン）と、演奏イメージをつかむための日本語対訳です。※③ <code>No.3a : Ball-Music</code>（<code>[6]</code>）は器楽の舞踏音楽のため歌詞はありません。</p>
 
     <!-- ① No.1 -->
     <details class="lyrics-block" open>
@@ -1270,7 +1337,7 @@ Mit dem treuesten Blauäugleinpaar...</div>
   <!-- 5. 全3幕・全16曲対照表 -->
   <section id="all-numbers">
     <h2><span class="sec-num">5</span>オペレッタ全3幕ストーリー ＆ 全16ナンバー対照表</h2>
-    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">セレクション採用曲（●）と不採用曲（—）を一覧化。下のボタンで絞り込めます。</p>
+    <p style="color:var(--text-muted); font-size:0.95rem; margin-top:-0.5rem;">セレクション採用曲（●）と不採用曲（—）を一覧化。下のボタンで絞り込めます。</p>
 
     <div class="filter-bar" role="group" aria-label="ナンバー絞り込み">
       <button class="filter-btn active" data-filter="all">すべて表示</button>
@@ -1444,7 +1511,7 @@ Mit dem treuesten Blauäugleinpaar...</div>
         <ul style="padding-left:1.2rem; margin:0;">
           <li style="margin-bottom:0.5rem;"><strong>吹奏楽への高度な「意訳」：</strong>オーケストラの直訳ではなく、吹奏楽で最も鳴る調性・音域・指使いへ最適化する傾向が見られる。</li>
           <li style="margin-bottom:0.5rem;"><strong>細密なアーティキュレーション：</strong>一見同じ音型でも小節ごとにテヌート／スタッカート／アクセントが変わる箇所が多いため、雑に統一せず意図を読み解く。</li>
-          <li style="margin-bottom:0.5rem;"><strong>3拍子と2拍子の対比：</strong>③の Walzer（3/4）では1拍目の芯と2・3拍目の軽やかさが活きる。④の <code>[8]</code> 以降と⑤⑥は 2/4 拍子として軽快な推進力へ切り替える。</li>
+          <li style="margin-bottom:0.5rem;"><strong>3拍子と2拍子の対比：</strong>③の <button type="button" class="tm" data-t="Walzer">Walzer</button>（3/4）では1拍目の芯と2・3拍目の軽やかさが活きる。④の <code>[8]</code> 以降と⑤⑥は 2/4 拍子として軽快な推進力へ切り替える。</li>
           <li><strong>小編成版と大編成版：</strong>小編成版（31名〜）は少人数でも響きが薄くならないよう補強が入っているため、大所帯で吹く場合はダブリング過多のバランス調整に留意する。</li>
         </ul>
       </div>
@@ -1461,10 +1528,10 @@ Mit dem treuesten Blauäugleinpaar...</div>
           </tr>
         </thead>
         <tbody>
-          <tr><td><code>[6]</code></td><td>③ 舞踏音楽（Walzer）</td><td>低音木管・ユーフォニアムとともに <strong><em>ff marcato</em> の対旋律</strong>を担当。単なるワルツ伴奏として軽く抜くだけでは不十分で、力強い対旋律としての存在感と輪郭が必要。</td></tr>
+          <tr><td><code>[6]</code></td><td>③ 舞踏音楽（<button type="button" class="tm" data-t="Walzer">Walzer</button>）</td><td>低音木管・ユーフォニアムとともに <strong><em><button type="button" class="tm" data-t="ff marcato">ff marcato</button></em> の対旋律</strong>を担当。単なるワルツ伴奏として軽く抜くだけでは不十分で、力強い対旋律としての存在感と輪郭が必要。</td></tr>
           <tr><td><code>[7]</code> 冒頭</td><td>④ ヴィリアの歌 冒頭（第2幕序奏）</td><td>トランペットとともに<strong>3本でファンファーレ風の音型</strong>。華やかで輝かしいアタックと和声の揃えが決め手。</td></tr>
           <tr><td><code>[14]</code></td><td>⑤ 行進曲（女・女・女のマーチ）</td><td><strong>裏拍の刻み</strong>を担当。重くならず、軽さと縦のそろいが決め手。</td></tr>
-          <tr><td><code>[20]</code></td><td>⑥ 終曲（Presto）</td><td><strong>3本とも主旋律側に回る</strong>。スピード感のある Presto でバンドを牽引する華やかな見せ場。</td></tr>
+          <tr><td><code>[20]</code></td><td>⑥ 終曲（<button type="button" class="tm" data-t="Presto">Presto</button>）</td><td><strong>3本とも主旋律側に回る</strong>。スピード感のある <button type="button" class="tm" data-t="Presto">Presto</button> でバンドを牽引する華やかな見せ場。</td></tr>
         </tbody>
       </table>
     </div>
@@ -1494,7 +1561,7 @@ Mit dem treuesten Blauäugleinpaar...</div>
   <!-- 8. 楽器別の注意点 -->
   <section id="instruments">
     <h2><span class="sec-num">8</span>楽器別・演奏上の注意点</h2>
-    <p style="color:var(--text-muted); font-size:0.88rem; margin-top:-0.5rem;">パートを選択すると、大編成版（<code>YDAL-A02</code>）・小編成版（<code>YDAL-A01</code>）のプレビュースコアおよび公式解説に基づいた役割・注意点が表示されます。</p>
+    <p style="color:var(--text-muted); font-size:0.95rem; margin-top:-0.5rem;">パートを選択すると、大編成版（<code>YDAL-A02</code>）・小編成版（<code>YDAL-A01</code>）のプレビュースコアおよび公式解説に基づいた役割・注意点が表示されます。</p>
 
     <div class="inst-tabs" role="tablist" aria-label="楽器選択">
       <button class="inst-tab active" data-inst="flute" role="tab" aria-selected="true">フルート・ピッコロ</button>
@@ -1515,8 +1582,8 @@ Mit dem treuesten Blauäugleinpaar...</div>
         <div class="inst-subbox">
           <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
           <ul>
-            <li><strong>① 冒頭（2/4 Prestissimo）＆ ⑥ <code>[20]</code> Presto〜<code>[22]</code> Più mosso：</strong>速い装飾パッセージが連続。指回しだけでなく、タンギングの粒立ちと軽やかさを揃える。</li>
-            <li><strong>④ <code>[10]</code>〜<code>[12]</code> ヴィリアの歌：</strong>大編成版では p.20（<em>a tempo</em>）でピッコロが <strong>Flute 3 に持ち替え</strong>、<code>[11]</code>（p.21）で再びピッコロへ戻る。<code>[12]</code> では高音域で硬くピーキーにならず、温かい音色で溶け合わせる。</li>
+            <li><strong>① 冒頭（2/4 <button type="button" class="tm" data-t="Prestissimo">Prestissimo</button>）＆ ⑥ <code>[20]</code> <button type="button" class="tm" data-t="Presto">Presto</button>〜<code>[22]</code> <button type="button" class="tm" data-t="Più mosso">Più mosso</button>：</strong>速い装飾パッセージが連続。指回しだけでなく、タンギングの粒立ちと軽やかさを揃える。</li>
+            <li><strong>④ <code>[10]</code>〜<code>[12]</code> ヴィリアの歌：</strong>大編成版では p.20（<em><button type="button" class="tm" data-t="a tempo">a tempo</button></em>）でピッコロが <strong>Flute 3 に持ち替え</strong>、<code>[11]</code>（p.21）で再びピッコロへ戻る。<code>[12]</code> では高音域で硬くピーキーにならず、温かい音色で溶け合わせる。</li>
           </ul>
         </div>
         <div class="inst-subbox">
@@ -1536,8 +1603,8 @@ Mit dem treuesten Blauäugleinpaar...</div>
         <div class="inst-subbox">
           <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
           <ul>
-            <li><strong>③ <code>[6]</code> Walzer（ファゴット）：</strong>低音木管・ユーフォニアム・トロンボーンとともに <em>ff marcato</em> の力強い対旋律。輪郭をはっきり出す。</li>
-            <li><strong>④ <code>[7]</code> <em>Allegretto moderato</em>（p.14）：</strong><strong>オーボエ・ソロ</strong>（大編成版ではソプラノサックスに Cue あり）。素直で伸びやかな音色で第2幕の情景を拓く。</li>
+            <li><strong>③ <code>[6]</code> <button type="button" class="tm" data-t="Walzer">Walzer</button>（ファゴット）：</strong>低音木管・ユーフォニアム・トロンボーンとともに <em><button type="button" class="tm" data-t="ff marcato">ff marcato</button></em> の力強い対旋律。輪郭をはっきり出す。</li>
+            <li><strong>④ <code>[7]</code> <em><button type="button" class="tm" data-t="Allegretto moderato">Allegretto moderato</button></em>（p.14）：</strong><strong>オーボエ・ソロ</strong>（大編成版ではソプラノサックスに Cue あり）。素直で伸びやかな音色で第2幕の情景を拓く。</li>
             <li><strong>④ <code>[10]</code> ヴィリアの歌（p.19）：</strong>オーボエ・イングリッシュホルン・ファゴットで歌い出しを担当。過度なルバートにせず、引き締まった器楽的なフレージングで歌う。</li>
           </ul>
         </div>
@@ -1558,9 +1625,9 @@ Mit dem treuesten Blauäugleinpaar...</div>
         <div class="inst-subbox">
           <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
           <ul>
-            <li><strong>① 冒頭・② <code>[4]</code>・⑥ <code>[20]</code> Presto：</strong>細かい連符や跳躍が頻出。ゆっくりしたテンポから指とタンギングを完全に揃え、機械的にならずフレーズの方向性を保つ。</li>
-            <li><strong>③ <code>[6]</code> Walzer：</strong>上声部はワルツの優雅な流れ、バスクラリネットは <em>ff marcato</em> の対旋律として力強く支える。</li>
-            <li><strong>④ <code>[7]</code>（p.14）＆ <code>[11]</code>（p.21）：</strong><code>[7]</code> の <em>Allegretto moderato</em> で <strong>1st Cl. ソロ</strong>（Cl.1〜3 に <code>1 or 2 players</code> 指定あり）。<code>[11]</code> ではマレット・ピアノ（ハープ）に寄り添う <em>pp</em> の繊細な刻みを担当。</li>
+            <li><strong>① 冒頭・② <code>[4]</code>・⑥ <code>[20]</code> <button type="button" class="tm" data-t="Presto">Presto</button>：</strong>細かい連符や跳躍が頻出。ゆっくりしたテンポから指とタンギングを完全に揃え、機械的にならずフレーズの方向性を保つ。</li>
+            <li><strong>③ <code>[6]</code> <button type="button" class="tm" data-t="Walzer">Walzer</button>：</strong>上声部はワルツの優雅な流れ、バスクラリネットは <em><button type="button" class="tm" data-t="ff marcato">ff marcato</button></em> の対旋律として力強く支える。</li>
+            <li><strong>④ <code>[7]</code>（p.14）＆ <code>[11]</code>（p.21）：</strong><code>[7]</code> の <em><button type="button" class="tm" data-t="Allegretto moderato">Allegretto moderato</button></em> で <strong>1st Cl. ソロ</strong>（Cl.1〜3 に <code>1 or 2 players</code> 指定あり）。<code>[11]</code> ではマレット・ピアノ（ハープ）に寄り添う <em>pp</em> の繊細な刻みを担当。</li>
           </ul>
         </div>
         <div class="inst-subbox">
@@ -1580,8 +1647,8 @@ Mit dem treuesten Blauäugleinpaar...</div>
         <div class="inst-subbox">
           <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
           <ul>
-            <li><strong>③ <code>[6]</code> Walzer（テナー／バリトン）：</strong>低音木管・金管と一体になった <em>ff marcato</em> の対旋律やハーモニーの厚みを作る。</li>
-            <li><strong>④ <code>[10]</code>〜<code>[13]</code> ヴィリアの歌：</strong><code>[13]</code> の Broadly に向かう豊かな響きの中核。</li>
+            <li><strong>③ <code>[6]</code> <button type="button" class="tm" data-t="Walzer">Walzer</button>（テナー／バリトン）：</strong>低音木管・金管と一体になった <em><button type="button" class="tm" data-t="ff marcato">ff marcato</button></em> の対旋律やハーモニーの厚みを作る。</li>
+            <li><strong>④ <code>[10]</code>〜<code>[13]</code> ヴィリアの歌：</strong><code>[13]</code> の <button type="button" class="tm" data-t="Broadly">Broadly</button> に向かう豊かな響きの中核。</li>
             <li><strong>⑤ <code>[14]</code> 行進曲：</strong>ウィットに富んだ 2/4 の軽快なアーティキュレーションを、木管・金管の仲間と揃える。</li>
           </ul>
         </div>
@@ -1604,15 +1671,15 @@ Mit dem treuesten Blauäugleinpaar...</div>
           <ul>
             <li><strong>④ <code>[7]</code> 冒頭（p.14）：</strong>Trp.1〜3・Crt.1&amp;2 とトロンボーン3本で<strong>ファンファーレ風の音型</strong>。輝かしいアタックと和声の縦を揃える。</li>
             <li><strong>④ <code>[8]</code>（p.15）〜<code>[13]</code> ヴィリアの歌：</strong>大編成版では Crt.1&amp;2 が <strong>Flugelhorn へ持ち替え</strong>、<code>[10]</code>〜<code>[12]</code> で柔らかく深い音色を担当（小編成版では <code>[12]</code> で Trp.1 が木管と旋律を担当）。</li>
-            <li><strong>⑤ <code>[14]</code>（p.27）〜<code>[18]</code>（p.32）行進曲：</strong>大編成版では Flghn. が Cornet へ戻る。Trp.1〜3 は <code>[14]</code> で <strong>Cup mute</strong>、<code>[17]</code>（p.31）で <strong>Harmon mute</strong> を使用し、<code>[18]</code> <em>accel.</em> の途中（p.33）で <strong>open</strong> に戻す。</li>
-            <li><strong>⑥ <code>[20]</code> Presto〜<code>[22]</code> Più mosso：</strong>明るく抜けの良い音色と歯切れよいタンギングでフィナーレを牽引。</li>
+            <li><strong>⑤ <code>[14]</code>（p.27）〜<code>[18]</code>（p.32）行進曲：</strong>大編成版では Flghn. が Cornet へ戻る。Trp.1〜3 は <code>[14]</code> で <strong>Cup mute</strong>、<code>[17]</code>（p.31）で <strong>Harmon mute</strong> を使用し、<code>[18]</code> <em><button type="button" class="tm" data-t="accel.">accel.</button></em> の途中（p.33）で <strong>open</strong> に戻す。</li>
+            <li><strong>⑥ <code>[20]</code> <button type="button" class="tm" data-t="Presto">Presto</button>〜<code>[22]</code> <button type="button" class="tm" data-t="Più mosso">Più mosso</button>：</strong>明るく抜けの良い音色と歯切れよいタンギングでフィナーレを牽引。</li>
           </ul>
         </div>
         <div class="inst-subbox">
           <strong class="box-label">鈴木編曲ならではの留意事項</strong>
           <ul>
             <li>1パートだけ目立たせると響きが不安定になるため、フォルテでも張り上げすぎず、全体のハーモニーに乗る「丸みのある輝かしさ」を保つ。</li>
-            <li>速いパッセージ（Prestissimo / Presto）で走りすぎないよう、テンポの舵取りを冷静に行う。</li>
+            <li>速いパッセージ（<button type="button" class="tm" data-t="Prestissimo">Prestissimo</button> / <button type="button" class="tm" data-t="Presto">Presto</button>）で走りすぎないよう、テンポの舵取りを冷静に行う。</li>
           </ul>
         </div>
       </div>
@@ -1626,7 +1693,7 @@ Mit dem treuesten Blauäugleinpaar...</div>
           <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
           <ul>
             <li><strong>② <code>[4]</code>・③ <code>[6]</code>（3/4 拍子）：</strong>ワルツの 2・3 拍目の裏打ち。音量が大きすぎると旋律を潰し、重すぎると踊りが止まってしまうため、軽く弾むタッチで揃える。</li>
-            <li><strong>④ <code>[12]</code>（p.23）＆ <code>[13]</code>（p.24）ヴィリアの歌：</strong><code>[12]</code> に<strong>ホルン・ソロ</strong>あり。続く <code>[13]</code> の <em>Broadly</em> では全合奏の豊かな中音域を包み込むように支える。</li>
+            <li><strong>④ <code>[12]</code>（p.23）＆ <code>[13]</code>（p.24）ヴィリアの歌：</strong><code>[12]</code> に<strong>ホルン・ソロ</strong>あり。続く <code>[13]</code> の <em><button type="button" class="tm" data-t="Broadly">Broadly</button></em> では全合奏の豊かな中音域を包み込むように支える。</li>
             <li><strong>⑤ <code>[14]</code> 行進曲：</strong>トロンボーン等と連携する軽快な刻み。短さと縦のタイミングを統一する。</li>
           </ul>
         </div>
@@ -1647,10 +1714,10 @@ Mit dem treuesten Blauäugleinpaar...</div>
         <div class="inst-subbox">
           <strong class="box-label">スコアで確認済みの注目箇所（小編成版 <code>YDAL-A01</code>）</strong>
           <ul>
-            <li><strong>③ <code>[6]</code> Walzer：</strong>低音木管・ユーフォニアムとともに <strong><em>ff marcato</em> の対旋律</strong>。単なるワルツ伴奏として軽く抜くだけでは足りず、明確な輪郭と存在感を出す。</li>
+            <li><strong>③ <code>[6]</code> <button type="button" class="tm" data-t="Walzer">Walzer</button>：</strong>低音木管・ユーフォニアムとともに <strong><em><button type="button" class="tm" data-t="ff marcato">ff marcato</button></em> の対旋律</strong>。単なるワルツ伴奏として軽く抜くだけでは足りず、明確な輪郭と存在感を出す。</li>
             <li><strong>④ <code>[7]</code> 冒頭：</strong>トランペットとともに<strong>3本でファンファーレ風の音型</strong>。輝かしい発音と3本の和声バランスが決め手。</li>
             <li><strong>⑤ <code>[14]</code> 行進曲：</strong><strong>裏拍の刻み</strong>。重くならず、軽さと縦のそろいが勝負。</li>
-            <li><strong>⑥ <code>[20]</code> Presto：</strong><strong>3本とも主旋律側に回る</strong>。スピード感あふれるフィナーレを牽引する見せ場。</li>
+            <li><strong>⑥ <code>[20]</code> <button type="button" class="tm" data-t="Presto">Presto</button>：</strong><strong>3本とも主旋律側に回る</strong>。スピード感あふれるフィナーレを牽引する見せ場。</li>
           </ul>
         </div>
         <div class="inst-subbox">
@@ -1670,9 +1737,9 @@ Mit dem treuesten Blauäugleinpaar...</div>
         <div class="inst-subbox">
           <strong class="box-label">スコア・場面ごとの注目ポイント</strong>
           <ul>
-            <li><strong>③ <code>[6]</code> Walzer（ユーフォニアム）：</strong>低音木管・トロンボーンとともに <strong><em>ff marcato</em> の対旋律</strong>。芯のある朗々とした響きで音楽を押し上げる。</li>
+            <li><strong>③ <code>[6]</code> <button type="button" class="tm" data-t="Walzer">Walzer</button>（ユーフォニアム）：</strong>低音木管・トロンボーンとともに <strong><em><button type="button" class="tm" data-t="ff marcato">ff marcato</button></em> の対旋律</strong>。芯のある朗々とした響きで音楽を押し上げる。</li>
             <li><strong>② <code>[4]</code>・③ <code>[6]</code>（チューバ・Cb）：</strong>3/4 の 1 拍目に温かみと弾力を与え、音を引きずらず 2・3 拍目へ心地よく送り出す。</li>
-            <li><strong>⑤ <code>[14]</code> 行進曲・⑥ <code>[20]</code> Presto：</strong>2/4 の軽快なベースライン。重たい軍楽隊にならず、テンポの土台をスマートに保つ。</li>
+            <li><strong>⑤ <code>[14]</code> 行進曲・⑥ <code>[20]</code> <button type="button" class="tm" data-t="Presto">Presto</button>：</strong>2/4 の軽快なベースライン。重たい軍楽隊にならず、テンポの土台をスマートに保つ。</li>
           </ul>
         </div>
         <div class="inst-subbox">
@@ -1695,7 +1762,7 @@ Mit dem treuesten Blauäugleinpaar...</div>
             <li><strong>① <code>[1]</code>（p.2）：</strong><strong>ティンパニ・ソロ</strong>。冒頭の勢いを引き締める重要な見せ場。</li>
             <li><strong>④ <code>[8]</code>（p.15）＆ <code>[11]</code>（p.21）：</strong><code>[8]</code> で <strong>Sleigh Bells（or Tambourine）</strong> が民族的な彩りを添え、<code>[11]</code> では <strong>Glockenspiel・Vibraphone・Marimba・Piano (Harp)</strong> によるオルゴール風の繊細なセクションを構成。</li>
             <li><strong>⑤ <code>[17]</code>（p.31）：</strong>Trp. の Harmon mute に寄り添う <strong>Wood Block ＆ Triangle</strong> のコミカルな掛け合い。</li>
-            <li><strong>⑥ <code>[20]</code> Presto〜<code>[22]</code> Più mosso：</strong>スネア・バスドラム・シンバル・ティンパニ等のキレの良いリズムで、走りすぎずにフィナーレを推進する。</li>
+            <li><strong>⑥ <code>[20]</code> <button type="button" class="tm" data-t="Presto">Presto</button>〜<code>[22]</code> <button type="button" class="tm" data-t="Più mosso">Più mosso</button>：</strong>スネア・バスドラム・シンバル・ティンパニ等のキレの良いリズムで、走りすぎずにフィナーレを推進する。</li>
           </ul>
         </div>
         <div class="inst-subbox">
@@ -1722,6 +1789,8 @@ Mit dem treuesten Blauäugleinpaar...</div>
           </tr>
         </thead>
         <tbody>
+          <tr><td><strong>吹奏楽版の参考演奏（小編成版）</strong></td><td>楽譜を出版しているブレーンの公式チャンネルの動画。</td><td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=zgNHmlt_8LM">▶ YouTubeで聴く</a></td></tr>
+          <tr><td><strong>原曲「ヴィリアの歌」</strong></td><td>歌：インゲボルク・ハルシュタイン。</td><td><a class="video-btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=wzJjCVazRlg">▶ YouTubeで聴く</a></td></tr>
           <tr>
             <td><strong>メルビッシュ湖上音楽祭</strong><br><small><em>Seefestspiele Mörbisch</em></small></td>
             <td><strong>2005年上演</strong>（指揮：ルドルフ・ビーブル、演出：ヘルムート・ローナー）の映像・CDあり。オーストリア本場の華麗なワルツや群舞、ウィーン風の粋な「間」がわかりやすい。</td>
@@ -1751,7 +1820,7 @@ Mit dem treuesten Blauäugleinpaar...</div>
   <section id="checklist">
     <h2><span class="sec-num">10</span>合奏・スコア読み込み用チェックリスト</h2>
     <div class="card">
-      <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">チェック状態はこのブラウザに自動保存されます。</p>
+      <p style="font-size:0.95rem; color:var(--text-muted); margin-top:0;">チェック状態はこのブラウザに自動保存されます。</p>
       <ul class="checklist">
         <li><input type="checkbox" id="c1"><label for="c1"><strong>使用版の確認：</strong>小編成版（<code>YDAL-A01</code>）か、大編成版（<code>YDAL-A02</code>）か（大編成版の場合は練習番号・見出しの差異を照合）</label></li>
         <li><input type="checkbox" id="c2"><label for="c2"><strong>カットの確認：</strong>約8分20秒の全曲演奏か、コンクール等でのカットがあるか</label></li>
@@ -1783,7 +1852,24 @@ Mit dem treuesten Blauäugleinpaar...</div>
   </ul>
 </footer>
 
+<div class="tip" role="status" hidden><div><b></b><p></p><span></span><button type="button">閉じる</button></div></div>
+
 <script>
+  // 本文の用語を押すと、画面の下に意味が出る（読んでいる場所は動かない）
+  const TERMS = {"Prestissimo": ["Prestissimo", "プレスティッシモ", "できるだけ速く", "<a href=\"../tools/music-terms/terms/prestissimo.html\">辞典でくわしく<\/a>"], "Marcia": ["Marcia", "マルチャ", "行進曲", "<a href=\"../tools/music-terms/terms/tempo-di-marcia.html\">辞典でくわしく<\/a>"], "Allegro": ["Allegro", "アレグロ", "速く、快活に", "<a href=\"../tools/music-terms/terms/allegro.html\">辞典でくわしく<\/a>"], "Walzer": ["Walzer", "ヴァルツァー", "ワルツ（ドイツ語）", ""], "ff marcato": ["ff marcato", "フォルティッシモ・マルカート", "とても強く、一つ一つの音をはっきりと", "<a href=\"../tools/music-terms/terms/fortissimo.html\">Fortissimo を辞典で見る<\/a><a href=\"../tools/music-terms/terms/marcato.html\">Marcato を辞典で見る<\/a>"], "Meno mosso": ["Meno mosso", "メノ・モッソ", "今までより遅く", "<a href=\"../tools/music-terms/terms/meno-mosso.html\">辞典でくわしく<\/a>"], "Allegretto": ["Allegretto", "アレグレット", "やや速く", "<a href=\"../tools/music-terms/terms/allegretto.html\">辞典でくわしく<\/a>"], "Più mosso": ["Più mosso", "ピウ・モッソ", "今までより速く", "<a href=\"../tools/music-terms/terms/piu-mosso.html\">辞典でくわしく<\/a>"], "a tempo": ["a tempo", "ア・テンポ", "もとの速さで", "<a href=\"../tools/music-terms/terms/a-tempo.html\">辞典でくわしく<\/a>"], "Broadly": ["Broadly", "ブロードリー", "幅広く、ゆったりと（英語）", ""], "molto allarg.": ["molto allarg.", "モルト・アラルガンド", "とても幅広く、だんだん遅く", "<a href=\"../tools/music-terms/terms/molto.html\">Molto を辞典で見る<\/a><a href=\"../tools/music-terms/terms/allargando.html\">Allargando を辞典で見る<\/a>"], "accel.": ["accel.", "アッチェレランド", "だんだん速く", "<a href=\"../tools/music-terms/terms/accelerando.html\">辞典でくわしく<\/a>"], "Presto": ["Presto", "プレスト", "とても速く", "<a href=\"../tools/music-terms/terms/presto.html\">辞典でくわしく<\/a>"], "Tempo di Marcia": ["Tempo di Marcia", "テンポ・ディ・マルチャ", "行進曲の速さで", "<a href=\"../tools/music-terms/terms/tempo-di-marcia.html\">辞典でくわしく<\/a>"], "Allegretto moderato": ["Allegretto moderato", "アレグレット・モデラート", "やや速く、ほどよい速さで", "<a href=\"../tools/music-terms/terms/allegretto.html\">Allegretto を辞典で見る<\/a><a href=\"../tools/music-terms/terms/moderato.html\">Moderato を辞典で見る<\/a>"]};
+  const tip = document.querySelector('.tip');
+  let from = null;
+  const closeTip = () => { tip.hidden = true; if (from) from.focus({ preventScroll: true }); };
+  document.querySelectorAll('.tm').forEach(b => b.addEventListener('click', () => {
+    const [t, y, m, a] = TERMS[b.dataset.t];
+    from = b; tip.hidden = false;
+    tip.querySelector('b').textContent = t + '（' + y + '）';
+    tip.querySelector('p').textContent = m;
+    tip.querySelector('span').innerHTML = a;
+  }));
+  tip.querySelector('button').addEventListener('click', closeTip);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tip.hidden) closeTip(); });
+
   // Filter for All 16 Numbers table
   const filterBtns = document.querySelectorAll('.filter-btn');
   const rows = document.querySelectorAll('#numbers-table tbody tr');
