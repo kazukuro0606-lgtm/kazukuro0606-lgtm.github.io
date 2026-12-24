@@ -7,7 +7,8 @@
 
 ## ファイル構成
 
-- `index.html` — トップページ（プロフィール・経歴・活動・発信リンク・お問い合わせ）
+- `index.html` — トップページ（無料ツールとデータベースの入口・困りごと別の案内・記事と教材・お問い合わせ）
+- `profile/index.html` — 黒川和輝の紹介ページ（活動・レッスン・自己紹介・経歴・演奏歴）
 - `privacy.html` — プライバシーポリシー（YouTube API 利用アプリ「zundamon-video uploader」向け）
 - `.nojekyll` — GitHub Pages で Jekyll 処理をスキップし静的ファイルをそのまま配信するための設定ファイル
 - `.gitignore` — 認証情報・macOS・エディタの不要ファイルを Git 管理から除外する設定ファイル

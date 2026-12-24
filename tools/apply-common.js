@@ -21,7 +21,7 @@ const LINKS = [
   ['和音判定', 'tools/chord-finder/index.html', /^tools\/chord-finder\//],
   ['用語辞典', 'tools/music-terms/index.html', /^tools\/music-terms\//],
   ['コラム', 'tools/index.html#columns', /^articles\//],
-  ['プロフィール', 'index.html#about', /^(index|about)\.html$/],
+  ['プロフィール', 'profile/index.html', /^(profile\/|about\.html$)/],
 ];
 
 function listHtml(dir) {
