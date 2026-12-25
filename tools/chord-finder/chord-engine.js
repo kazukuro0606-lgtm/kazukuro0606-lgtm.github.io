@@ -184,6 +184,39 @@
     }
   };
 
+  // テンションなど、同じ半音差でも役割の名前や目安が変わる音
+  const SHARP_NINTH = { degree: '♯9', roleName: '増9度', cents: 0, direction: 'zero', advice: '長3度とぶつかるのが持ち味の音。まず平均律で合わせ、長3度のほうを低めに取る' };
+  const FLAT_FIFTH = { degree: '♭5', roleName: '減5度', cents: -10, direction: 'flat', advice: '「やや低め（-10ct目安）」。次に進む音も意識して調整' };
+  const SHARP_ELEVENTH = { degree: '♯11', roleName: '増11度', cents: -10, direction: 'flat', advice: '「やや低め（-10ct目安）」。長3度や長7度の音と聴き合って合わせる' };
+  const ELEVENTH = { degree: '11', roleName: '完全11度', cents: -2, direction: 'flat', advice: 'ほぼ0に合わせる感覚でOK。根音とまっすぐ合わせる' };
+  const THIRTEENTH = { degree: '13', roleName: '長13度', cents: -16, direction: 'flat', advice: '長3度と同じように「低め（-16ct目安）」に取る' };
+  const FLAT_THIRTEENTH = { degree: '♭13', roleName: '短13度', cents: 14, direction: 'sharp', advice: '「やや高め（+14ct目安）」。5度の音とぶつかるので、聴き合いながら調整' };
+  const SUS_SEVENTH = { degree: 'm7', roleName: '短7度', cents: -4, direction: 'flat', advice: '4度の音と完全4度の関係になる音。「ほんの少し低め（-4ct目安）」で4度の音と合わせる' };
+  const AUG_FIFTH = CHORD_TUNING_OVERRIDES.aug[8];
+
+  function addTuning(ids, interval, tuning) {
+    ids.forEach(function (id) {
+      CHORD_TUNING_OVERRIDES[id] = CHORD_TUNING_OVERRIDES[id] || {};
+      CHORD_TUNING_OVERRIDES[id][interval] = tuning;
+    });
+  }
+  addTuning(['m7_11', 'm11', 'm13', 'm9b5', 'm11b5'], 10, MINOR_SEVENTH);
+  addTuning(['7sus4', '9sus4', '7sus4b9', '13sus4'], 10, SUS_SEVENTH);
+  addTuning(['dimM7', 'm9b5', 'm11b5'], 6, DIM_FIFTH);
+  addTuning(['7b5', 'M7b5', '9b5', '7b5b9'], 6, FLAT_FIFTH);
+  addTuning(['adds11', '7s11', 'M7s11', 'M9s11', '9s11'], 6, SHARP_ELEVENTH);
+  addTuning(['aug7', 'augM7', '9s5', '7s5b9', '7s5s9'], 8, AUG_FIFTH);
+  addTuning(['7b13', '7b9b13'], 8, FLAT_THIRTEENTH);
+  addTuning(['7s9', '7s5s9'], 3, SHARP_NINTH);
+  addTuning(['7_11', 'm7_11', 'm11b5', '11', 'm11'], 5, ELEVENTH);
+  addTuning(['7_13', 'M7_13', '13', 'M13', 'm13', '13sus4', '7b9_13'], 9, THIRTEENTH);
+
+  /** 分数コードで、上の和音に含まれない低音の目安 */
+  const SLASH_BASS_TUNING = { degree: '低音', roleName: '和音の外の低音', cents: 0, direction: 'zero', advice: '上の和音とは別の音。低音はまっすぐ伸ばし、上の和音どうしを先に合わせる' };
+
+  /** 分数コードの上に乗せる和音（よく使う形だけ） */
+  const SLASH_UPPER_IDS = ['maj', 'min', '7', 'maj7', 'm7', 'dim', 'aug', 'm7b5', 'dim7'];
+
   /**
    * 判定対象の和音テンプレート（優先度順）
    * @type {Array<{id: string, suffix: string, jaName: string, intervals: number[], priority: number}>}
@@ -208,10 +241,75 @@
     { id: '9', suffix: '9', jaName: 'ナインス', intervals: [0, 2, 4, 7, 10], priority: 76 },
     { id: 'maj9', suffix: 'M9', jaName: 'メジャーナインス', intervals: [0, 2, 4, 7, 11], priority: 75 },
     { id: 'm9', suffix: 'm9', jaName: 'マイナーナインス', intervals: [0, 2, 3, 7, 10], priority: 74 },
+    // 変化和音・テンション（音が多いものほど優先度を下げる）
+    { id: 'mM7', suffix: 'm(M7)', jaName: 'マイナーメジャーセブンス', intervals: [0, 3, 7, 11], priority: 73 },
+    { id: 'aug7', suffix: '7(♯5)', jaName: '増5度の属七（オーギュメントセブンス）', intervals: [0, 4, 8, 10], priority: 72 },
+    { id: 'augM7', suffix: 'M7(♯5)', jaName: '増5度の長七', intervals: [0, 4, 8, 11], priority: 71 },
+    { id: '7b5', suffix: '7(♭5)', jaName: '減5度の属七', intervals: [0, 4, 6, 10], priority: 70 },
+    { id: 'M7b5', suffix: 'M7(♭5)', jaName: '減5度の長七', intervals: [0, 4, 6, 11], priority: 62 },
+    { id: 'dimM7', suffix: 'dim(M7)', jaName: 'ディミニッシュメジャーセブンス', intervals: [0, 3, 6, 11], priority: 62 },
+    { id: 'M7sus4', suffix: 'M7sus4', jaName: 'メジャーセブンスサスフォー', intervals: [0, 5, 7, 11], priority: 61 },
+    { id: 'add4', suffix: 'add4', jaName: 'アドフォー', intervals: [0, 4, 5, 7], priority: 61 },
+    { id: 'madd4', suffix: 'm(add4)', jaName: 'マイナーアドフォー', intervals: [0, 3, 5, 7], priority: 60 },
+    { id: 'adds11', suffix: 'add♯11', jaName: 'アドシャープイレブンス', intervals: [0, 4, 6, 7], priority: 60 },
+    { id: '69', suffix: '6(9)', jaName: 'シックスナインス', intervals: [0, 2, 4, 7, 9], priority: 69 },
+    { id: 'm69', suffix: 'm6(9)', jaName: 'マイナーシックスナインス', intervals: [0, 2, 3, 7, 9], priority: 68 },
+    { id: '7b9', suffix: '7(♭9)', jaName: '短9度の属九（フラットナインス）', intervals: [0, 1, 4, 7, 10], priority: 69 },
+    { id: '7s9', suffix: '7(♯9)', jaName: '増9度の属九（シャープナインス）', intervals: [0, 3, 4, 7, 10], priority: 68 },
+    { id: '9sus4', suffix: '9sus4', jaName: 'ナインスサスフォー', intervals: [0, 2, 5, 7, 10], priority: 67 },
+    { id: '7sus4b9', suffix: '7sus4(♭9)', jaName: 'セブンスサスフォー＋短9度', intervals: [0, 1, 5, 7, 10], priority: 64 },
+    { id: 'mM9', suffix: 'm(M9)', jaName: 'マイナーメジャーナインス', intervals: [0, 2, 3, 7, 11], priority: 66 },
+    { id: '7_11', suffix: '7(11)', jaName: '属七＋11度', intervals: [0, 4, 5, 7, 10], priority: 63 },
+    { id: 'm7_11', suffix: 'm7(11)', jaName: '短七＋11度', intervals: [0, 3, 5, 7, 10], priority: 66 },
+    { id: '7s11', suffix: '7(♯11)', jaName: '属七＋増11度', intervals: [0, 4, 6, 7, 10], priority: 65 },
+    { id: 'M7s11', suffix: 'M7(♯11)', jaName: '長七＋増11度', intervals: [0, 4, 6, 7, 11], priority: 65 },
+    { id: '7_13', suffix: '7(13)', jaName: '属七＋13度', intervals: [0, 4, 7, 9, 10], priority: 66 },
+    { id: 'M7_13', suffix: 'M7(13)', jaName: '長七＋13度', intervals: [0, 4, 7, 9, 11], priority: 63 },
+    { id: '7b13', suffix: '7(♭13)', jaName: '属七＋短13度', intervals: [0, 4, 7, 8, 10], priority: 64 },
+    { id: '9s5', suffix: '9(♯5)', jaName: '増5度の属九', intervals: [0, 2, 4, 8, 10], priority: 62 },
+    { id: '9b5', suffix: '9(♭5)', jaName: '減5度の属九', intervals: [0, 2, 4, 6, 10], priority: 61 },
+    { id: '7s5b9', suffix: '7(♯5, ♭9)', jaName: '増5度・短9度の属九', intervals: [0, 1, 4, 8, 10], priority: 61 },
+    { id: '7s5s9', suffix: '7(♯5, ♯9)', jaName: '増5度・増9度の属九', intervals: [0, 3, 4, 8, 10], priority: 60 },
+    { id: '7b5b9', suffix: '7(♭5, ♭9)', jaName: '減5度・短9度の属九', intervals: [0, 1, 4, 6, 10], priority: 60 },
+    { id: 'm9b5', suffix: 'm9(♭5)', jaName: '半減七＋長9度', intervals: [0, 2, 3, 6, 10], priority: 62 },
+    { id: 'm11b5', suffix: 'm7(♭5, 11)', jaName: '半減七＋11度', intervals: [0, 3, 5, 6, 10], priority: 61 },
+    { id: '11', suffix: '11', jaName: 'イレブンス', intervals: [0, 2, 4, 5, 7, 10], priority: 56 },
+    { id: 'm11', suffix: 'm11', jaName: 'マイナーイレブンス', intervals: [0, 2, 3, 5, 7, 10], priority: 57 },
+    { id: 'M9s11', suffix: 'M9(♯11)', jaName: 'メジャーナインス＋増11度', intervals: [0, 2, 4, 6, 7, 11], priority: 55 },
+    { id: '9s11', suffix: '9(♯11)', jaName: 'ナインス＋増11度', intervals: [0, 2, 4, 6, 7, 10], priority: 55 },
+    { id: '13', suffix: '13', jaName: 'サーティーンス（11度なし）', intervals: [0, 2, 4, 7, 9, 10], priority: 56 },
+    { id: 'M13', suffix: 'M13', jaName: 'メジャーサーティーンス（11度なし）', intervals: [0, 2, 4, 7, 9, 11], priority: 54 },
+    { id: 'm13', suffix: 'm13', jaName: 'マイナーサーティーンス（11度なし）', intervals: [0, 2, 3, 7, 9, 10], priority: 53 },
+    { id: '13sus4', suffix: '13sus4', jaName: 'サーティーンスサスフォー', intervals: [0, 2, 5, 7, 9, 10], priority: 54 },
+    { id: '7b9b13', suffix: '7(♭9, ♭13)', jaName: '属七＋短9度＋短13度', intervals: [0, 1, 4, 7, 8, 10], priority: 54 },
+    { id: '7b9_13', suffix: '7(♭9, 13)', jaName: '属七＋短9度＋13度', intervals: [0, 1, 4, 7, 9, 10], priority: 54 },
+
+    // 5度を省略した形（合奏ではよく省かれる）。base は音程の目安を引き継ぐ元の和音
+    { id: '7no5', base: '7', omitted: true, suffix: '7（5度省略）', jaName: '属七の和音（5度省略）', intervals: [0, 4, 10], priority: 68 },
+    { id: 'maj7no5', base: 'maj7', omitted: true, suffix: 'M7（5度省略）', jaName: '長七の和音（5度省略）', intervals: [0, 4, 11], priority: 67 },
+    { id: 'm7no5', base: 'm7', omitted: true, suffix: 'm7（5度省略）', jaName: '短七の和音（5度省略）', intervals: [0, 3, 10], priority: 66 },
+    { id: 'mM7no5', base: 'mM7', omitted: true, suffix: 'm(M7)（5度省略）', jaName: 'マイナーメジャーセブンス（5度省略）', intervals: [0, 3, 11], priority: 55 },
+    { id: 'add9no5', base: 'add9', omitted: true, suffix: 'add9（5度省略）', jaName: 'アドナインス（5度省略）', intervals: [0, 2, 4], priority: 56 },
+    { id: 'madd9no5', base: 'madd9', omitted: true, suffix: 'm(add9)（5度省略）', jaName: 'マイナーアドナインス（5度省略）', intervals: [0, 2, 3], priority: 55 },
+    { id: '9no5', base: '9', omitted: true, suffix: '9（5度省略）', jaName: 'ナインス（5度省略）', intervals: [0, 2, 4, 10], priority: 59 },
+    { id: 'maj9no5', base: 'maj9', omitted: true, suffix: 'M9（5度省略）', jaName: 'メジャーナインス（5度省略）', intervals: [0, 2, 4, 11], priority: 58 },
+    { id: 'm9no5', base: 'm9', omitted: true, suffix: 'm9（5度省略）', jaName: 'マイナーナインス（5度省略）', intervals: [0, 2, 3, 10], priority: 57 },
+    { id: '7b9no5', base: '7b9', omitted: true, suffix: '7(♭9)（5度省略）', jaName: 'フラットナインス（5度省略）', intervals: [0, 1, 4, 10], priority: 56 },
+    { id: '7s9no5', base: '7s9', omitted: true, suffix: '7(♯9)（5度省略）', jaName: 'シャープナインス（5度省略）', intervals: [0, 3, 4, 10], priority: 55 },
+    { id: '9sus4no5', base: '9sus4', omitted: true, suffix: '9sus4（5度省略）', jaName: 'ナインスサスフォー（5度省略）', intervals: [0, 2, 5, 10], priority: 51 },
+    { id: '7_13no5', base: '7_13', omitted: true, suffix: '7(13)（5度省略）', jaName: '属七＋13度（5度省略）', intervals: [0, 4, 9, 10], priority: 56 },
+    { id: '13no5', base: '13', omitted: true, suffix: '13（5度省略）', jaName: 'サーティーンス（5度省略）', intervals: [0, 2, 4, 9, 10], priority: 52 },
+    // 3度を省略した形
+    { id: '7no3', base: '7', omitted: true, suffix: '7（3度省略）', jaName: '七の和音（3度省略）', intervals: [0, 7, 10], priority: 54 },
+    { id: 'M7no3', base: 'maj7', omitted: true, suffix: 'M7（3度省略）', jaName: '長七の和音（3度省略）', intervals: [0, 7, 11], priority: 53 },
+
     // 2音だけのときの補助判定
     { id: 'power5', suffix: '5（完全5度）', jaName: '根音＋完全5度（3度省略）', intervals: [0, 7], priority: 60 },
     { id: 'dyadM3', suffix: '（長3度・5度省略）', jaName: '長三和音の一部（根音＋長3度）', intervals: [0, 4], priority: 58 },
-    { id: 'dyadm3', suffix: 'm（短3度・5度省略）', jaName: '短三和音の一部（根音＋短3度）', intervals: [0, 3], priority: 57 }
+    { id: 'dyadm3', suffix: 'm（短3度・5度省略）', jaName: '短三和音の一部（根音＋短3度）', intervals: [0, 3], priority: 57 },
+    { id: 'dyad7', base: '7', omitted: true, suffix: '7（3度・5度省略）', jaName: '七の和音の一部（根音＋短7度）', intervals: [0, 10], priority: 50 },
+    { id: 'dyadM7', base: 'maj7', omitted: true, suffix: 'M7（3度・5度省略）', jaName: '長七の和音の一部（根音＋長7度）', intervals: [0, 11], priority: 49 },
+    { id: 'dyadb5', base: 'dim', omitted: true, suffix: 'dim（3度省略）', jaName: '減三和音の一部（根音＋減5度）', intervals: [0, 6], priority: 48 }
   ];
 
   /**
@@ -251,7 +349,7 @@
    * @param {number|null} [bassPc=null] 最低音の実音ピッチクラス（転回形判定用）
    * @returns {Array<{symbol: string, rootPc: number, rootName: string, template: object, isInversion: boolean, bassPc: number|null, intervals: number[], score: number}>}
    */
-  function detectChords(concertPcs, bassPc) {
+  function matchTemplates(concertPcs, bassPc) {
     const uniquePcs = Array.from(new Set(concertPcs.map(function (pc) {
       return ((pc % 12) + 12) % 12;
     }))).sort(function (a, b) { return a - b; });
@@ -309,6 +407,49 @@
   }
 
   /**
+   * 低音だけが和音の外にある形（分数コード・ペダル音。例: A♭ / B♭）を探す
+   * @param {number[]} concertPcs
+   * @param {number|null} bassPc
+   * @returns {object[]} detectChords と同じ形の候補（isSlash: true）
+   */
+  function detectSlashChords(concertPcs, bassPc) {
+    if (bassPc === null || bassPc === undefined) {
+      return [];
+    }
+    const upper = concertPcs.filter(function (pc) { return pc !== bassPc; });
+    return matchTemplates(upper, null).filter(function (c) {
+      return SLASH_UPPER_IDS.indexOf(c.template.id) !== -1;
+    }).map(function (c) {
+      return Object.assign({}, c, {
+        symbol: c.symbol + ' / ' + getChordRootLabel(bassPc),
+        bassPc: bassPc,
+        isSlash: true,
+        score: c.template.intervals.length === 3 ? 72 : 62
+      });
+    });
+  }
+
+  /**
+   * 実音ピッチクラス配列から和音候補を判定する（型との一致＋分数コード）
+   * @param {number[]} concertPcs 入力された実音ピッチクラス配列
+   * @param {number|null} [bassPc=null] 最低音の実音ピッチクラス
+   * @returns {object[]} 優先度順の候補
+   */
+  function detectChords(concertPcs, bassPc) {
+    const matches = matchTemplates(concertPcs, bassPc);
+    // 最低音を根音とする名前があれば分数コードは省く（C7 を「Edim / C」とも出さない）。
+    // sus4系だけは「A♭ / B♭」のような書き方も多いので両方出す
+    const rooted = matches.some(function (m) {
+      return !m.isInversion && m.template.id.indexOf('sus4') === -1;
+    });
+    if (rooted) {
+      return matches;
+    }
+    return matches.concat(detectSlashChords(concertPcs, bassPc))
+      .sort(function (a, b) { return b.score - a.score; });
+  }
+
+  /**
    * 完全一致の和音が見つからないときに、1音だけ除いた「非和声音（経過音・掛留音・刺繍音等）候補」を探す
    * @param {number[]} concertPcs 入力された実音ピッチクラス配列
    * @param {number|null} [bassPc=null] 最低音の実音ピッチクラス
@@ -334,7 +475,7 @@
 
       // 3音以上のちゃんとした和音（2音のみの補助判定は除外）を優先提案
       const solidMatches = matches.filter(function (m) {
-        return m.template.intervals.length >= 3;
+        return m.template.intervals.length >= 3 && !m.template.omitted && !m.isSlash;
       });
 
       if (solidMatches.length > 0) {
@@ -360,14 +501,16 @@
    * @param {Array<{id: string, partName: string, instrument: string, writtenPc: number, octave: number}>} entries
    * @param {number} rootPc 基準となる和音のルート実音ピッチクラス
    * @param {string} [chordId] 和音の種類（CHORD_TEMPLATES の id）。種類で変わる補正に使う
+   * @param {number|null} [slashBassPc] 分数コードのとき、和音の外にある低音
    * @returns {Array<{id: string, partName: string, instrument: string, writtenPc: number, writtenLabel: string, concertPc: number, concertLabel: string, solfege: string, interval: number, tuning: object, octave: number}>}
    */
-  function buildTuningGuide(entries, rootPc, chordId) {
-    const overrides = CHORD_TUNING_OVERRIDES[chordId] || {};
+  function buildTuningGuide(entries, rootPc, chordId, slashBassPc) {
+    const template = CHORD_TEMPLATES.find(function (t) { return t.id === chordId; });
+    const overrides = CHORD_TUNING_OVERRIDES[(template && template.base) || chordId] || {};
     return entries.map(function (entry) {
       const concertPc = writtenToConcertPc(entry.writtenPc, entry.instrument);
       const interval = (concertPc - rootPc + 12) % 12;
-      const tuning = overrides[interval] || INTERVAL_TUNING[interval] || INTERVAL_TUNING[0];
+      const tuning = (concertPc === slashBassPc && SLASH_BASS_TUNING) || overrides[interval] || INTERVAL_TUNING[interval] || INTERVAL_TUNING[0];
       return {
         id: entry.id,
         partName: entry.partName,

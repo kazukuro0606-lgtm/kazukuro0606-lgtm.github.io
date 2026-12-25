@@ -348,12 +348,12 @@
 
     document.getElementById('result-symbol').textContent = active.symbol;
     document.getElementById('result-ja').textContent = active.template.jaName +
-      (active.isInversion ? '（転回形：最低音がルート以外）' : '（基本形）');
+      (active.isSlash ? '＋和音の外の低音（分数コード）' : active.isInversion ? '（転回形：最低音がルート以外）' : '（基本形）');
 
     // 別解釈の候補タブ
     elCandidateTabs.innerHTML = '';
     if (candidates.length > 1) {
-      candidates.slice(0, 4).forEach(function (cand, idx) {
+      candidates.slice(0, 8).forEach(function (cand, idx) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'cand-tab' + (idx === selectedCandidateIndex ? ' is-active' : '');
@@ -367,7 +367,7 @@
     }
 
     // パート別 純正律音程ガイド表
-    const guideRows = CE.buildTuningGuide(entries, active.rootPc, active.template && active.template.id);
+    const guideRows = CE.buildTuningGuide(entries, active.rootPc, active.template && active.template.id, active.isSlash ? active.bassPc : null);
     elTuningTableBody.innerHTML = '';
 
     guideRows.forEach(function (row) {
@@ -439,7 +439,7 @@
       elUnmatchedHint.appendChild(list);
     } else {
       const lead = document.createElement('p');
-      lead.textContent = '入力された音の組み合わせは、一般的な三和音・四和音の型に当てはまりませんでした。';
+      lead.textContent = '入力された音の組み合わせは、登録してある和音の型に当てはまりませんでした。';
       elUnmatchedHint.appendChild(lead);
     }
 
@@ -453,7 +453,7 @@
       '<li><strong>非和声音（経過音・掛留音・刺繍音・先取音）</strong>：メロディや対旋律の動く音が含まれていませんか？</li>' +
       '<li><strong>移調楽器の選択</strong>：B管・Es管・F管・C管のタブが正しいか確認してみてください。</li>' +
       '<li><strong>調号や臨時記号（♯・♭）</strong>：楽譜の調号による♭・♯を付け忘れていませんか？</li>' +
-      '<li><strong>現代曲・特殊な響き</strong>：吹奏楽の現代曲では、意図的なクラスター（隣接音のぶつかり）や複調、テンション和音（11th / 13th）が使われることもあります。</li>';
+      '<li><strong>現代曲・特殊な響き</strong>：吹奏楽の現代曲では、意図的なクラスター（隣接音のぶつかり）や複調が使われることもあります。</li>';
     elUnmatchedHint.appendChild(ul);
   }
 
@@ -498,7 +498,7 @@
     if (candidates.length === 0) return;
 
     const active = candidates[selectedCandidateIndex] || candidates[0];
-    const guideRows = CE.buildTuningGuide(entries, active.rootPc, active.template && active.template.id);
+    const guideRows = CE.buildTuningGuide(entries, active.rootPc, active.template && active.template.id, active.isSlash ? active.bassPc : null);
 
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!audioCtx) {
